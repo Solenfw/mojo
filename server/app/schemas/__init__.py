@@ -109,6 +109,7 @@ from app.schemas.speaking import (
 )
 from app.schemas.user import (
     DailyActivity,
+    DailyPractice,
     DashboardData,
     DashboardResponse,
     DashboardUser,
@@ -119,6 +120,7 @@ from app.schemas.user import (
     ProgressResponse,
     SkillCompletionRead,
     SkillProgress,
+    UpdateProfileRequest,
     UserRead,
 )
 from app.schemas.vocabulary import (
@@ -156,6 +158,7 @@ __all__ = [
     "CourseListResponse",
     "CourseRead",
     "DailyActivity",
+    "DailyPractice",
     "DailyStudyMinutes",
     "DashboardData",
     "DashboardResponse",
@@ -244,6 +247,7 @@ __all__ = [
     "TokenizeItem",
     "TokenizeRequest",
     "TokenizeResponse",
+    "UpdateProfileRequest",
     "UserRead",
     "VideoContent",
     "VideoExerciseRead",

@@ -23,15 +23,15 @@ class HeartsAlreadyFullError(Exception):
 
 async def award_xp(db: AsyncSession, user: User, *, skill_code: str, xp: int, now: datetime, tz: ZoneInfo) -> None:
     """
-    Record a finished practice: it counts towards today's streak whether or not it earned XP, and any XP is
-    added and logged. `tz` is the learner's timezone, which decides what "today" is. The caller commits.
+    Record a finished practice: it is logged and counts towards today's streak and daily goal whether or not
+    it earned XP, and any XP is added. `tz` is the learner's timezone, which decides what "today" is.
+    The caller commits.
     """
     record_practice_day(user, now.astimezone(tz).date())
-    if xp <= 0:
-        return
-    user.xp = User.xp + xp  # evaluated in SQL, so concurrent awards don't overwrite each other
     skill_id = await db.scalar(select(Skill.id).where(Skill.code == skill_code))
-    db.add(ActivityLog(user_id=user.id, skill_id=skill_id, xp_earned=xp, created_at=now))
+    db.add(ActivityLog(user_id=user.id, skill_id=skill_id, xp_earned=max(xp, 0), created_at=now))
+    if xp > 0:
+        user.xp = User.xp + xp  # evaluated in SQL, so concurrent awards don't overwrite each other
 
 
 def record_practice_day(user: User, today: date) -> None:

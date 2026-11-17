@@ -408,6 +408,43 @@ async def test_profile_shows_onboarding_answers(api, headers):
     profile = (await api.get("/api/v1/users/me/profile", headers=headers)).json()["data"]
 
     assert (profile["studyIntention"], profile["targetLevel"], profile["dailyStudyMinutes"]) == ("work", "N2", 30)
+    assert profile["dailyPracticeGoal"] == 6  # 30 minutes at about 5 minutes a practice
+
+
+async def test_profile_week_counts_practices_with_or_without_xp(api, headers, lesson, session_factory):
+    async with session_factory() as db:  # eleven more cards, so twelve reviews in all: one practice
+        db.add_all(
+            Vocabulary(lesson_id=lesson["lesson"], kana=f"ご{i}", romaji="", meaning="", xp_reward=5) for i in range(11)
+        )
+        await db.commit()
+        word_ids = list(await db.scalars(select(Vocabulary.id)))
+    wrong = [{"questionId": lesson["q1"], "selectedOptionId": lesson["q1_wrong"]}]
+    for _ in range(2):  # failed attempts earn nothing but are still practice
+        await api.post(
+            "/api/v1/reading/attempts", json={"passageId": lesson["passage"], "answers": wrong}, headers=headers
+        )
+    for word_id in word_ids:
+        await api.post("/api/v1/vocabulary/reviews", json={"vocabId": word_id, "result": "good"}, headers=headers)
+
+    profile = (await api.get("/api/v1/users/me/profile", headers=headers)).json()["data"]
+
+    assert len(profile["week"]) == 7
+    assert profile["week"][-1] == {"day": datetime.now(UTC).date().isoformat(), "practices": 3}
+    assert all(day["practices"] == 0 for day in profile["week"][:-1])
+    assert profile["dailyPracticeGoal"] is None  # no daily time set
+
+
+async def test_goals_can_be_edited_without_onboarding(api, headers):
+    updated = await api.patch("/api/v1/users/me/profile", json={"dailyStudyMinutes": 60}, headers=headers)
+    again = await api.patch(
+        "/api/v1/users/me/profile", json={"studyReason": "travel", "targetLevel": "N3"}, headers=headers
+    )
+    invalid = await api.patch("/api/v1/users/me/profile", json={"dailyStudyMinutes": 45}, headers=headers)
+
+    assert (updated.status_code, updated.json()["data"]["dailyPracticeGoal"]) == (200, 12)
+    profile = again.json()["data"]
+    assert (profile["studyIntention"], profile["targetLevel"], profile["dailyStudyMinutes"]) == ("travel", "N3", 60)
+    assert invalid.status_code == 422
 
 
 async def test_gamification_status_is_stable_across_calls(api, headers):

@@ -119,14 +119,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Profile */
+        /**
+         * Get Profile
+         * @description Account details, learning goals, and practices per day this week against the daily goal.
+         */
         get: operations["get_profile_api_v1_users_me_profile_get"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Update Profile
+         * @description Change learning goals: study reason, target level and daily study time.
+         */
+        patch: operations["update_profile_api_v1_users_me_profile_patch"];
         trace?: never;
     };
     "/api/v1/users/me/progress": {
@@ -764,6 +771,16 @@ export interface components {
             day: string;
             /** Xp */
             xp: number;
+        };
+        /** DailyPractice */
+        DailyPractice: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Practices */
+            practices: number;
         };
         /** DashboardData */
         DashboardData: {
@@ -1630,6 +1647,13 @@ export interface components {
             studyIntention: string | null;
             /** Dailystudyminutes */
             dailyStudyMinutes: number | null;
+            /** Dailypracticegoal */
+            dailyPracticeGoal: number | null;
+            /**
+             * Week
+             * @default []
+             */
+            week: components["schemas"]["DailyPractice"][];
             /**
              * Membersince
              * Format: date-time
@@ -2203,6 +2227,18 @@ export interface components {
             /** Tokens */
             tokens: components["schemas"]["TokenizeItem"][];
         };
+        /**
+         * UpdateProfileRequest
+         * @description Change learning goals (the onboarding answers). Fields left out, or null, stay as they are.
+         */
+        UpdateProfileRequest: {
+            /** Studyreason */
+            studyReason?: ("travel" | "work" | "anime_manga" | "jlpt" | "living_in_japan" | "other") | null;
+            /** Targetlevel */
+            targetLevel?: ("beginner" | "N5" | "N4" | "N3" | "N2" | "N1") | null;
+            /** Dailystudyminutes */
+            dailyStudyMinutes?: (10 | 20 | 30 | 60) | null;
+        };
         /** UserRead */
         UserRead: {
             /** Id */
@@ -2435,6 +2471,7 @@ export type BlankSegmentRead = components['schemas']['BlankSegmentRead'];
 export type CourseListResponse = components['schemas']['CourseListResponse'];
 export type CourseRead = components['schemas']['CourseRead'];
 export type DailyActivity = components['schemas']['DailyActivity'];
+export type DailyPractice = components['schemas']['DailyPractice'];
 export type DashboardData = components['schemas']['DashboardData'];
 export type DashboardResponse = components['schemas']['DashboardResponse'];
 export type DashboardUser = components['schemas']['DashboardUser'];
@@ -2522,6 +2559,7 @@ export type TextSegmentRead = components['schemas']['TextSegmentRead'];
 export type TokenizeItem = components['schemas']['TokenizeItem'];
 export type TokenizeRequest = components['schemas']['TokenizeRequest'];
 export type TokenizeResponse = components['schemas']['TokenizeResponse'];
+export type UpdateProfileRequest = components['schemas']['UpdateProfileRequest'];
 export type UserRead = components['schemas']['UserRead'];
 export type ValidationError = components['schemas']['ValidationError'];
 export type VideoExerciseRead = components['schemas']['VideoExerciseRead'];
@@ -2757,6 +2795,42 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_profile_api_v1_users_me_profile_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateProfileRequest"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

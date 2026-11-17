@@ -7,6 +7,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { DAILY_TIMES, TARGET_LEVELS } from '@/features/onboarding/goal-options';
 import { STUDY_REASONS } from '@/features/onboarding/study-reasons';
 import type { OnboardingRequest } from '@/types/api.generated';
 
@@ -16,22 +17,6 @@ interface OnboardingProps {
   isSubmitting?: boolean;
   error?: string | null;
 }
-
-const targetLevels: { id: OnboardingRequest['targetLevel']; label: string; desc: string }[] = [
-  { id: 'beginner', label: 'Complete Beginner', desc: 'Starting from zero: hiragana, katakana and survival phrases.' },
-  { id: 'N5', label: 'JLPT N5', desc: 'Basic greetings, simple sentences and everyday words.' },
-  { id: 'N4', label: 'JLPT N4', desc: 'Basic conversations and simple everyday reading.' },
-  { id: 'N3', label: 'JLPT N3', desc: 'Everyday situations and moderately complex texts.' },
-  { id: 'N2', label: 'JLPT N2', desc: 'News, articles and most workplace situations.' },
-  { id: 'N1', label: 'JLPT N1', desc: 'Near-native: complex, abstract topics at natural speed.' },
-];
-
-const dailyTimes: { id: OnboardingRequest['dailyStudyMinutes']; label: string; intensity: string }[] = [
-  { id: 10, label: '10 Minutes', intensity: 'Casual' },
-  { id: 20, label: '20 Minutes', intensity: 'Regular' },
-  { id: 30, label: '30 Minutes', intensity: 'Steady' },
-  { id: 60, label: '60+ Minutes', intensity: 'Intense' },
-];
 
 export const OnboardingView = ({ onComplete, onSkip, isSubmitting = false, error = null }: OnboardingProps) => {
   const [step, setStep] = useState(1);
@@ -110,7 +95,7 @@ export const OnboardingView = ({ onComplete, onSkip, isSubmitting = false, error
                 <p className="text-muted-foreground">This helps us prioritize the right vocabulary and grammar.</p>
               </div>
               <div className="space-y-4">
-                {targetLevels.map(g => (
+                {TARGET_LEVELS.map(g => (
                    <button
                     key={g.id}
                     onClick={() => setData({ ...data, targetLevel: g.id })}
@@ -138,7 +123,7 @@ export const OnboardingView = ({ onComplete, onSkip, isSubmitting = false, error
                 <p className="text-muted-foreground">Consistency is key to mastery. How much time can you spare?</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {dailyTimes.map(t => (
+                {DAILY_TIMES.map(t => (
                   <button
                     key={t.id}
                     onClick={() => setData({ ...data, dailyStudyMinutes: t.id })}

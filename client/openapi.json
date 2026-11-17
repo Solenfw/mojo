@@ -295,6 +295,7 @@
           "users"
         ],
         "summary": "Get Profile",
+        "description": "Account details, learning goals, and practices per day this week against the daily goal.",
         "operationId": "get_profile_api_v1_users_me_profile_get",
         "security": [
           {
@@ -322,6 +323,72 @@
             "description": "The learner's IANA timezone"
           }
         ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Update Profile",
+        "description": "Change learning goals: study reason, target level and daily study time.",
+        "operationId": "update_profile_api_v1_users_me_profile_patch",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-timezone",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The learner's IANA timezone",
+              "title": "X-Timezone"
+            },
+            "description": "The learner's IANA timezone"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProfileRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -2042,6 +2109,25 @@
           "xp"
         ],
         "title": "DailyActivity"
+      },
+      "DailyPractice": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "practices": {
+            "type": "integer",
+            "title": "Practices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "practices"
+        ],
+        "title": "DailyPractice"
       },
       "DashboardData": {
         "properties": {
@@ -4091,6 +4177,25 @@
             ],
             "title": "Dailystudyminutes"
           },
+          "dailyPracticeGoal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dailypracticegoal"
+          },
+          "week": {
+            "items": {
+              "$ref": "#/components/schemas/DailyPractice"
+            },
+            "type": "array",
+            "title": "Week",
+            "default": []
+          },
           "memberSince": {
             "type": "string",
             "format": "date-time",
@@ -4112,6 +4217,8 @@
           "targetLevel",
           "studyIntention",
           "dailyStudyMinutes",
+          "dailyPracticeGoal",
+          "week",
           "memberSince",
           "avatarUrl"
         ],
@@ -5279,6 +5386,68 @@
           "tokens"
         ],
         "title": "TokenizeResponse"
+      },
+      "UpdateProfileRequest": {
+        "properties": {
+          "studyReason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "travel",
+                  "work",
+                  "anime_manga",
+                  "jlpt",
+                  "living_in_japan",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Studyreason"
+          },
+          "targetLevel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "beginner",
+                  "N5",
+                  "N4",
+                  "N3",
+                  "N2",
+                  "N1"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetlevel"
+          },
+          "dailyStudyMinutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  10,
+                  20,
+                  30,
+                  60
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dailystudyminutes"
+          }
+        },
+        "type": "object",
+        "title": "UpdateProfileRequest",
+        "description": "Change learning goals (the onboarding answers). Fields left out, or null, stay as they are."
       },
       "UserRead": {
         "properties": {

@@ -1,6 +1,6 @@
 """The signed-in user: account, dashboard summary, learning profile and level progress."""
 
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 from fastapi import APIRouter
 from sqlalchemy import Date, cast, func, select
@@ -9,6 +9,7 @@ from app.api.deps import CurrentUser, DbSession, LocalTimezone
 from app.models import ActivityLog, LearnerProfile, ProficiencyLevel, Skill, User
 from app.schemas import (
     DailyActivity,
+    DailyPractice,
     DashboardData,
     DashboardResponse,
     DashboardUser,
@@ -19,9 +20,10 @@ from app.schemas import (
     ProgressResponse,
     SkillCompletionRead,
     SkillProgress,
+    UpdateProfileRequest,
     UserRead,
 )
-from app.services import progress
+from app.services import goals, progress
 from app.services.gamification import current_streak
 
 router = APIRouter(prefix="/users", tags=["users"])
@@ -87,24 +89,54 @@ async def get_dashboard(db: DbSession, current_user: CurrentUser, tz: LocalTimez
     )
 
 
-@router.get("/me/profile", response_model=ProfileResponse)
-async def get_profile(db: DbSession, current_user: CurrentUser, tz: LocalTimezone) -> ProfileResponse:
-    profile = await db.scalar(select(LearnerProfile).where(LearnerProfile.user_id == current_user.id))
+async def _profile(db: DbSession, user: User, tz: LocalTimezone) -> ProfileResponse:
+    profile = await db.scalar(select(LearnerProfile).where(LearnerProfile.user_id == user.id))
+    today = datetime.now(tz).date()
+    days = [today - timedelta(days=offset) for offset in reversed(range(ACTIVITY_DAYS))]
+    practices = await goals.practices_by_day(db, user, first_day=days[0], tz=tz)
     return ProfileResponse(
         data=ProfileData(
-            name=current_user.full_name or current_user.username,
-            username=current_user.username,
-            email=current_user.email,
-            xp=current_user.xp,
-            streak=current_streak(current_user, datetime.now(tz).date()),
-            current_level=await _level_name(db, current_user),
+            name=user.full_name or user.username,
+            username=user.username,
+            email=user.email,
+            xp=user.xp,
+            streak=current_streak(user, today),
+            current_level=await _level_name(db, user),
             target_level=profile.target_level if profile else None,
             study_intention=profile.study_intention if profile else None,
             daily_study_minutes=profile.daily_study_minutes if profile else None,
-            member_since=current_user.created_at,
-            avatar_url=_avatar_url(current_user),
+            daily_practice_goal=goals.daily_goal(profile.daily_study_minutes if profile else None),
+            week=[DailyPractice(day=day, practices=practices.get(day, 0)) for day in days],
+            member_since=user.created_at,
+            avatar_url=_avatar_url(user),
         )
     )
+
+
+@router.get("/me/profile", response_model=ProfileResponse)
+async def get_profile(db: DbSession, current_user: CurrentUser, tz: LocalTimezone) -> ProfileResponse:
+    """Account details, learning goals, and practices per day this week against the daily goal."""
+    return await _profile(db, current_user, tz)
+
+
+@router.patch("/me/profile", response_model=ProfileResponse)
+async def update_profile(
+    payload: UpdateProfileRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
+) -> ProfileResponse:
+    """Change learning goals: study reason, target level and daily study time."""
+    profile = await db.scalar(select(LearnerProfile).where(LearnerProfile.user_id == current_user.id))
+    if profile is None:  # skipped onboarding
+        profile = LearnerProfile(user_id=current_user.id)
+        db.add(profile)
+    if payload.study_reason is not None:
+        profile.study_intention = payload.study_reason
+    if payload.target_level is not None:
+        profile.target_level = payload.target_level
+    if payload.daily_study_minutes is not None:
+        profile.daily_study_minutes = payload.daily_study_minutes
+    profile.updated_at = datetime.now(UTC)
+    await db.commit()
+    return await _profile(db, current_user, tz)
 
 
 @router.get("/me/progress", response_model=ProgressResponse)

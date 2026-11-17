@@ -4,6 +4,7 @@ from datetime import date, datetime
 
 from app.schemas.base import ApiResponse, CamelModel
 from app.schemas.lookup import SkillCode
+from app.schemas.onboarding import DailyStudyMinutes, StudyReason, TargetLevel
 
 
 class UserRead(CamelModel):
@@ -50,6 +51,11 @@ class DashboardResponse(ApiResponse[DashboardData]):
     pass
 
 
+class DailyPractice(CamelModel):
+    day: date
+    practices: int  # finished practices that day (vocabulary: one per ten cards reviewed)
+
+
 class ProfileData(CamelModel):
     name: str
     username: str
@@ -60,12 +66,22 @@ class ProfileData(CamelModel):
     target_level: str | None = None
     study_intention: str | None = None
     daily_study_minutes: int | None = None
+    daily_practice_goal: int | None = None  # practices per day, from daily_study_minutes
+    week: list[DailyPractice] = []  # the last 7 local days, oldest first
     member_since: datetime
     avatar_url: str
 
 
 class ProfileResponse(ApiResponse[ProfileData]):
     pass
+
+
+class UpdateProfileRequest(CamelModel):
+    """Change learning goals (the onboarding answers). Fields left out, or null, stay as they are."""
+
+    study_reason: StudyReason | None = None
+    target_level: TargetLevel | None = None
+    daily_study_minutes: DailyStudyMinutes | None = None
 
 
 class SkillCompletionRead(CamelModel):
