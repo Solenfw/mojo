@@ -96,14 +96,6 @@ const Sidebar = ({ onSignOut }: { onSignOut: () => void }) => {
           </button>
         </div>
       </ScrollArea>
-
-      <div className="p-4 border-t">
-        <div className="bg-secondary/50 rounded-lg p-4">
-          <p className="text-xs font-bold text-primary mb-1">PRO SUBSCRIPTION</p>
-          <p className="text-[10px] text-muted-foreground mb-3">Learn 3x faster with AI feedback</p>
-          <Button className="w-full h-8 text-[11px] bg-accent hover:bg-accent/90">Upgrade Now</Button>
-        </div>
-      </div>
     </div>
   );
 };
