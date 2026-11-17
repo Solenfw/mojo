@@ -1,11 +1,11 @@
 """The signed-in user: account, dashboard summary, learning profile and level progress."""
 
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from fastapi import APIRouter
 from sqlalchemy import Date, cast, func, select
 
-from app.api.deps import CurrentUser, DbSession
+from app.api.deps import CurrentUser, DbSession, LocalTimezone
 from app.models import ActivityLog, LearnerProfile, ProficiencyLevel, Skill, User
 from app.schemas import (
     DailyActivity,
@@ -22,6 +22,7 @@ from app.schemas import (
     UserRead,
 )
 from app.services import progress
+from app.services.gamification import current_streak
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -39,16 +40,18 @@ async def _level_name(db: DbSession, user: User) -> str | None:
 
 
 @router.get("/me", response_model=UserRead)
-async def read_users_me(current_user: CurrentUser) -> User:
-    return current_user
+async def read_users_me(current_user: CurrentUser, tz: LocalTimezone) -> UserRead:
+    user = UserRead.model_validate(current_user)
+    user.streak = current_streak(current_user, datetime.now(tz).date())
+    return user
 
 
 @router.get("/me/dashboard", response_model=DashboardResponse)
-async def get_dashboard(db: DbSession, current_user: CurrentUser) -> DashboardResponse:
-    """XP per day over the last week and XP per skill, both from the activity log."""
-    today = datetime.now(UTC).date()
+async def get_dashboard(db: DbSession, current_user: CurrentUser, tz: LocalTimezone) -> DashboardResponse:
+    """XP per day (the learner's local days) over the last week and XP per skill, both from the activity log."""
+    today = datetime.now(tz).date()
     first_day = today - timedelta(days=ACTIVITY_DAYS - 1)
-    day = cast(func.timezone("UTC", ActivityLog.created_at), Date)
+    day = cast(func.timezone(tz.key, ActivityLog.created_at), Date)
     xp_by_day: dict[date, int] = {
         row.day: row.xp
         for row in await db.execute(
@@ -69,7 +72,7 @@ async def get_dashboard(db: DbSession, current_user: CurrentUser) -> DashboardRe
             user=DashboardUser(
                 name=current_user.full_name or current_user.username,
                 xp=current_user.xp,
-                streak=current_user.streak,
+                streak=current_streak(current_user, today),
                 level=await _level_name(db, current_user),
                 avatar_url=_avatar_url(current_user),
             ),
@@ -85,7 +88,7 @@ async def get_dashboard(db: DbSession, current_user: CurrentUser) -> DashboardRe
 
 
 @router.get("/me/profile", response_model=ProfileResponse)
-async def get_profile(db: DbSession, current_user: CurrentUser) -> ProfileResponse:
+async def get_profile(db: DbSession, current_user: CurrentUser, tz: LocalTimezone) -> ProfileResponse:
     profile = await db.scalar(select(LearnerProfile).where(LearnerProfile.user_id == current_user.id))
     return ProfileResponse(
         data=ProfileData(
@@ -93,7 +96,7 @@ async def get_profile(db: DbSession, current_user: CurrentUser) -> ProfileRespon
             username=current_user.username,
             email=current_user.email,
             xp=current_user.xp,
-            streak=current_user.streak,
+            streak=current_streak(current_user, datetime.now(tz).date()),
             current_level=await _level_name(db, current_user),
             target_level=profile.target_level if profile else None,
             study_intention=profile.study_intention if profile else None,

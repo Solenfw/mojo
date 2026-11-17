@@ -12,7 +12,7 @@ from sqlalchemy import exists, select
 from sqlalchemy.orm import selectinload
 
 from app.api.access import require_lesson_open, require_level_open
-from app.api.deps import CurrentUser, DbSession
+from app.api.deps import CurrentUser, DbSession, LocalTimezone
 from app.api.errors import invalid, not_found
 from app.models import (
     Course,
@@ -77,7 +77,7 @@ async def get_practice(practice_id: int, db: DbSession, current_user: CurrentUse
 
 @router.post("/attempts", response_model=SubmitListeningAttemptResponse, status_code=status.HTTP_201_CREATED)
 async def submit_attempt(
-    payload: SubmitListeningAttemptRequest, db: DbSession, current_user: CurrentUser
+    payload: SubmitListeningAttemptRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
 ) -> SubmitListeningAttemptResponse:
     practice = await _load_practice(db, payload.practice_id)
     await require_lesson_open(db, current_user, practice.lesson_id)
@@ -109,7 +109,7 @@ async def submit_attempt(
         completed_at=now,
     )
     db.add(attempt)
-    await award_xp(db, current_user, skill_code="listening", xp=xp, now=now)
+    await award_xp(db, current_user, skill_code="listening", xp=xp, now=now, tz=tz)
     await db.commit()
 
     return SubmitListeningAttemptResponse(
@@ -243,7 +243,7 @@ async def get_exercise(exercise_id: int, db: DbSession, current_user: CurrentUse
     "/exercise-attempts", response_model=SubmitListeningExerciseAttemptResponse, status_code=status.HTTP_201_CREATED
 )
 async def submit_exercise_attempt(
-    payload: SubmitExerciseAttemptRequest, db: DbSession, current_user: CurrentUser
+    payload: SubmitExerciseAttemptRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
 ) -> SubmitListeningExerciseAttemptResponse:
     exercise = await _load_exercise(db, payload.exercise_id)
     await require_lesson_open(db, current_user, exercise.lesson_id)
@@ -278,7 +278,7 @@ async def submit_exercise_attempt(
         completed_at=now,
     )
     db.add(attempt)
-    await award_xp(db, current_user, skill_code="listening", xp=xp, now=now)
+    await award_xp(db, current_user, skill_code="listening", xp=xp, now=now, tz=tz)
     if grade.passed:
         await progress.advance_if_complete(db, current_user)
     await db.commit()

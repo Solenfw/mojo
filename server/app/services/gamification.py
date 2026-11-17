@@ -1,6 +1,7 @@
 """XP, streaks and hearts."""
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -20,20 +21,32 @@ class HeartsAlreadyFullError(Exception):
     pass
 
 
-async def award_xp(db: AsyncSession, user: User, *, skill_code: str, xp: int, now: datetime) -> None:
-    """Add XP, extend the streak and log the activity. The caller commits."""
+async def award_xp(db: AsyncSession, user: User, *, skill_code: str, xp: int, now: datetime, tz: ZoneInfo) -> None:
+    """
+    Record a finished practice: it counts towards today's streak whether or not it earned XP, and any XP is
+    added and logged. `tz` is the learner's timezone, which decides what "today" is. The caller commits.
+    """
+    record_practice_day(user, now.astimezone(tz).date())
     if xp <= 0:
         return
     user.xp = User.xp + xp  # evaluated in SQL, so concurrent awards don't overwrite each other
     skill_id = await db.scalar(select(Skill.id).where(Skill.code == skill_code))
     db.add(ActivityLog(user_id=user.id, skill_id=skill_id, xp_earned=xp, created_at=now))
 
-    today = now.date()
-    if user.last_activity_date == today - timedelta(days=1):
-        user.streak += 1
-    elif user.last_activity_date != today:
-        user.streak = 1
+
+def record_practice_day(user: User, today: date) -> None:
+    """Practising on consecutive days adds to the streak; after a missed day it starts again at 1."""
+    last = user.last_activity_date
+    if last is not None and last >= today:  # already counted (or a later day, after a timezone change)
+        return
+    user.streak = user.streak + 1 if last == today - timedelta(days=1) else 1
     user.last_activity_date = today
+
+
+def current_streak(user: User, today: date) -> int:
+    """The streak as of `today`: it holds while the last practice was today or yesterday, and is 0 after a miss."""
+    last = user.last_activity_date
+    return user.streak if last is not None and last >= today - timedelta(days=1) else 0
 
 
 def regenerate_hearts(user: User, now: datetime) -> None:

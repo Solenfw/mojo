@@ -101,7 +101,7 @@ export interface paths {
         };
         /**
          * Get Dashboard
-         * @description XP per day over the last week and XP per skill, both from the activity log.
+         * @description XP per day (the learner's local days) over the last week and XP per skill, both from the activity log.
          */
         get: operations["get_dashboard_api_v1_users_me_dashboard_get"];
         put?: never;
@@ -2685,7 +2685,10 @@ export interface operations {
     read_users_me_api_v1_users_me_get: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2700,12 +2703,24 @@ export interface operations {
                     "application/json": components["schemas"]["UserRead"];
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
     };
     get_dashboard_api_v1_users_me_dashboard_get: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2720,12 +2735,24 @@ export interface operations {
                     "application/json": components["schemas"]["DashboardResponse"];
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
     };
     get_profile_api_v1_users_me_profile_get: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -2738,6 +2765,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -2962,7 +2998,10 @@ export interface operations {
     review_api_v1_vocabulary_reviews_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3026,7 +3065,10 @@ export interface operations {
     submit_attempt_api_v1_reading_attempts_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3090,7 +3132,10 @@ export interface operations {
     submit_attempt_api_v1_listening_attempts_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3185,7 +3230,10 @@ export interface operations {
     submit_exercise_attempt_api_v1_listening_exercise_attempts_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3249,7 +3297,10 @@ export interface operations {
     submit_attempt_api_v1_speaking_attempts_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3379,7 +3430,10 @@ export interface operations {
     evaluate_api_v1_writing_evaluations_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3475,7 +3529,10 @@ export interface operations {
     submit_exercise_attempt_api_v1_writing_exercise_attempts_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3508,7 +3565,10 @@ export interface operations {
     get_status_api_v1_gamification_status_get: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3523,12 +3583,24 @@ export interface operations {
                     "application/json": components["schemas"]["GamificationStatusResponse"];
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
     };
     refill_hearts_api_v1_gamification_hearts_refill_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -3541,6 +3613,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GamificationStatusResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

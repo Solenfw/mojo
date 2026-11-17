@@ -1,4 +1,5 @@
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import pytest
 from sqlalchemy import select
@@ -18,6 +19,7 @@ from app.models import (
     Vocabulary,
     VocabularyReview,
 )
+from app.services.gamification import current_streak, record_practice_day
 from app.services.srs import schedule_next
 
 pytestmark = pytest.mark.anyio
@@ -342,6 +344,58 @@ async def test_dashboard_reports_logged_xp_by_day_and_skill(api, headers, lesson
         "writing": 0,
         "listening": 0,
     }
+
+
+# Streaks
+
+
+def test_streak_grows_on_consecutive_days_and_restarts_after_a_miss():
+    user = User(streak=0, last_activity_date=None)
+    for day in (date(2026, 3, 1), date(2026, 3, 1), date(2026, 3, 2), date(2026, 3, 3)):
+        record_practice_day(user, day)
+    assert user.streak == 3  # practising twice on one day counts once
+
+    assert current_streak(user, date(2026, 3, 4)) == 3  # yesterday still holds the streak
+    assert current_streak(user, date(2026, 3, 5)) == 0  # a missed day shows 0
+
+    record_practice_day(user, date(2026, 3, 5))
+    assert (user.streak, user.last_activity_date) == (1, date(2026, 3, 5))
+
+
+async def test_practice_without_xp_keeps_the_streak_and_a_miss_reads_as_zero(api, headers, lesson, session_factory):
+    wrong = [{"questionId": lesson["q1"], "selectedOptionId": lesson["q1_wrong"]}]
+    await api.post("/api/v1/reading/attempts", json={"passageId": lesson["passage"], "answers": wrong}, headers=headers)
+
+    status = (await api.get("/api/v1/gamification/status", headers=headers)).json()["data"]
+    assert (status["streak"], status["xp"]) == (1, 0)  # a failed attempt is still practice
+
+    async with session_factory() as db:
+        user = await db.scalar(select(User))
+        user.streak, user.xp = 12, 300
+        user.last_activity_date = datetime.now(UTC).date() - timedelta(days=3)
+        await db.commit()
+    me = (await api.get("/api/v1/users/me", headers=headers)).json()
+    status = (await api.get("/api/v1/gamification/status", headers=headers)).json()["data"]
+
+    assert (me["streak"], status["streak"], status["xp"]) == (0, 0, 300)  # XP never resets
+
+
+async def test_the_day_follows_the_learners_timezone(api, headers, lesson):
+    # Tokyo is UTC+9: for part of every UTC day its date is already the next one. The dashboard's last day
+    # (and the XP logged on it) must be Tokyo's date, not the server's.
+    answers = [
+        {"questionId": lesson["q1"], "selectedOptionId": lesson["q1_right"]},
+        {"questionId": lesson["q2"], "selectedOptionId": lesson["q2_right"]},
+    ]
+    tokyo = {**headers, "X-Timezone": "Asia/Tokyo"}
+    await api.post("/api/v1/reading/attempts", json={"passageId": lesson["passage"], "answers": answers}, headers=tokyo)
+
+    in_tokyo = (await api.get("/api/v1/users/me/dashboard", headers=tokyo)).json()["data"]
+    with_bad_zone = await api.get("/api/v1/users/me/dashboard", headers={**headers, "X-Timezone": "Mars/Base"})
+
+    assert in_tokyo["activity"][-1]["day"] == datetime.now(UTC).astimezone(ZoneInfo("Asia/Tokyo")).date().isoformat()
+    assert in_tokyo["activity"][-1]["xp"] == 10
+    assert with_bad_zone.status_code == 200  # unknown zones fall back to UTC
 
 
 async def test_profile_shows_onboarding_answers(api, headers):

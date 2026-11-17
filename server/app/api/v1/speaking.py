@@ -8,7 +8,7 @@ from sqlalchemy import exists, select
 from sqlalchemy.orm import selectinload
 
 from app.api.access import require_lesson_open
-from app.api.deps import CurrentUser, DbSession
+from app.api.deps import CurrentUser, DbSession, LocalTimezone
 from app.api.errors import invalid, not_found
 from app.clients.audio import AudioClient
 from app.models import Dialogue, DialogueAttempt
@@ -49,7 +49,7 @@ async def get_dialogue(dialogue_id: int, db: DbSession, current_user: CurrentUse
 
 @router.post("/attempts", response_model=SubmitDialogueAttemptResponse, status_code=status.HTTP_201_CREATED)
 async def submit_attempt(
-    payload: SubmitDialogueAttemptRequest, db: DbSession, current_user: CurrentUser
+    payload: SubmitDialogueAttemptRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
 ) -> SubmitDialogueAttemptResponse:
     """
     Rates each transcript against the scripted line; the expected text always comes from the dialogue.
@@ -95,7 +95,7 @@ async def submit_attempt(
         completed_at=now,
     )
     db.add(attempt)
-    await award_xp(db, current_user, skill_code="speaking", xp=xp, now=now)
+    await award_xp(db, current_user, skill_code="speaking", xp=xp, now=now, tz=tz)
     if score >= PASS_MARK:
         await progress.advance_if_complete(db, current_user)
     await db.commit()
