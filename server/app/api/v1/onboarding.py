@@ -39,6 +39,6 @@ async def submit_onboarding(payload: OnboardingRequest, current_user: CurrentUse
             is_onboarded=True,
             study_reason=payload.study_reason,
             target_level=payload.target_level,
-            daily_study_minutes=payload.daily_study_minutes
+            daily_study_minutes=payload.daily_study_minutes,
         ),
     )

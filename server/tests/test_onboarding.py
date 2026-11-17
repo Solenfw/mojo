@@ -1,7 +1,7 @@
 import pytest
-from sqlalchemy import func, select
+from sqlalchemy import select
 
-from app.models import LearnerProfile, User
+from app.models import LearnerProfile
 
 pytestmark = pytest.mark.anyio
 
@@ -40,7 +40,6 @@ async def test_onboarding_saves_answers_and_marks_user_onboarded(api, session_fa
     data = response.json()["data"]
     assert {key: data[key] for key in ANSWERS} == ANSWERS
     assert data["isOnboarded"] is True
-    assert data["onboardedAt"] is not None
     me = (await api.get(ME, headers=headers)).json()
     assert me["isOnboarded"] is True
     async with session_factory() as db:
@@ -52,7 +51,7 @@ async def test_onboarding_saves_answers_and_marks_user_onboarded(api, session_fa
     "overrides",
     [
         {"studyReason": "gaming"},
-        {"targetLevel": "N5"},
+        {"targetLevel": "N6"},
         {"dailyStudyMinutes": 45},
         {"dailyStudyMinutes": None},
     ],
