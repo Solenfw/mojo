@@ -12,8 +12,9 @@ import {
   ChevronRight,
   Sparkles,
   CheckCircle,
-  Keyboard,
-  ArrowRight
+  ArrowRight,
+  SkipForward,
+  AlertTriangle,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -48,6 +49,7 @@ interface ChatMessage {
   userTranscript?: string;
   score?: number;
   feedback?: string;
+  skipped?: boolean;
 }
 
 interface SpeechRecognitionLike {
@@ -60,9 +62,35 @@ interface SpeechRecognitionLike {
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
+  abort: () => void; // stops without delivering a result
 }
 
 type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
+
+const speechRecognition = (): SpeechRecognitionConstructor | undefined => {
+  if (typeof window === 'undefined') return undefined;
+  const speechWindow = window as Window & {
+    SpeechRecognition?: SpeechRecognitionConstructor;
+    webkitSpeechRecognition?: SpeechRecognitionConstructor;
+  };
+  return speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
+};
+
+/** What to tell the learner for a recognition error; null when there's nothing to say (e.g. they stopped it). */
+const recognitionErrorText = (error: string): string | null => {
+  switch (error) {
+    case 'aborted':
+      return null;
+    case 'no-speech':
+      return "Didn't hear anything. Tap the microphone and say the line.";
+    case 'audio-capture':
+      return 'No microphone was found. Connect one, or skip this line.';
+    case 'network':
+      return "Speech recognition couldn't reach its service. Check your connection, or skip this line.";
+    default:
+      return `Speech recognition stopped (${error}). Try again, or skip this line.`;
+  }
+};
 
 const errorText = (err: unknown, fallback: string) => (err instanceof Error ? err.message : fallback);
 
@@ -85,8 +113,10 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
   const [isRecording, setIsRecording] = useState(false);
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [manualInput, setManualInput] = useState('');
-  const [showManualInput, setShowManualInput] = useState(false);
+  // Read once in the browser; the practice screen that uses it never renders on the server.
+  const [speechSupported] = useState(() => speechRecognition() !== undefined);
+  const [micDenied, setMicDenied] = useState(false);
+  const [micNotice, setMicNotice] = useState<string | null>(null);
   const [hasJapaneseVoice, setHasJapaneseVoice] = useState(true);
 
   // Feedback states
@@ -222,7 +252,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
       // User Turn: Wait for user interaction
       setCurrentLineIndex(index);
       setCurrentTurnFeedback(null);
-      setManualInput('');
+      setMicNotice(null);
     }
   };
 
@@ -233,8 +263,9 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
       try {
         recognitionRef.current?.start();
       } catch (err) {
-        console.error("Recognition start failed", err);
+        console.error('Recognition start failed', err);
         setIsRecording(false);
+        setMicNotice("The microphone couldn't start. Try again, or skip this line.");
       }
     }
   };
@@ -246,10 +277,18 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
     void evaluateUserSpeech(currentLine.jaText);
   };
 
-  const handleManualSubmit = () => {
-    if (!manualInput.trim()) return;
-    setShowManualInput(false);
-    void evaluateUserSpeech(manualInput);
+  /** Move past a line the learner can't say right now. It's sent without a transcript, so it scores 0. */
+  const skipLine = () => {
+    if (!dialogue) return;
+    const currentLine = dialogue.exchanges[currentLineIndex];
+    if (!currentLine) return;
+    recognitionRef.current?.abort();
+    turnsRef.current = turnsRef.current.filter((turn) => turn.exchangeId !== currentLine.id);
+    setChatHistory((prev) => [
+      ...prev,
+      { id: `user-${currentLine.id}`, speaker: currentLine.speaker, role: 'user', japanese: currentLine.jaText, skipped: true },
+    ]);
+    handleNextLine();
   };
 
   const evaluateUserSpeech = useCallback(async (spokenText: string) => {
@@ -295,22 +334,23 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
 
   // Initialize Speech Recognition after its callback is available.
   useEffect(() => {
-    const speechWindow = window as Window & {
-      SpeechRecognition?: SpeechRecognitionConstructor;
-      webkitSpeechRecognition?: SpeechRecognitionConstructor;
-    };
-    const SpeechRecognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
+    const SpeechRecognition = speechRecognition();
     if (!SpeechRecognition) return;
 
     const recognition = new SpeechRecognition();
     recognition.lang = 'ja-JP';
     recognition.continuous = false;
     recognition.interimResults = false;
-    recognition.onstart = () => setIsRecording(true);
+    recognition.onstart = () => {
+      setIsRecording(true);
+      setMicNotice(null);
+    };
     recognition.onresult = (event) => void evaluateUserSpeech(event.results[0][0].transcript);
     recognition.onerror = (event) => {
       console.error('Speech recognition error:', event.error);
       setIsRecording(false);
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') setMicDenied(true);
+      else setMicNotice(recognitionErrorText(event.error));
     };
     recognition.onend = () => setIsRecording(false);
     recognitionRef.current = recognition;
@@ -469,6 +509,9 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                             {msg.score}/100 points
                           </Badge>
                         )}
+                        {msg.skipped && (
+                          <Badge className="bg-gray-200 text-gray-600 border-none font-black text-[9px]">Skipped · 0 points</Badge>
+                        )}
                         {msg.role === 'assistant' && (
                           <button 
                             onClick={() => handleRepeatLine(msg.japanese)} 
@@ -583,25 +626,24 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
               {/* Bottom: Interactive Recording and Controls */}
               <div className="p-8 bg-white border-t border-gray-100 flex flex-col gap-6">
                 
-                {/* Fallback Manual Input Field Toggle */}
-                {showManualInput && (
-                  <motion.div 
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    className="space-y-2"
-                  >
-                    <label className="text-[9px] font-black uppercase text-muted-foreground tracking-widest">No microphone? Enter Japanese text:</label>
-                    <div className="flex gap-2">
-                      <input 
-                        type="text"
-                        value={manualInput}
-                        onChange={(e) => setManualInput(e.target.value)}
-                        placeholder="Ví dụ: はい、ホットコーヒーを..."
-                        className="flex-1 border rounded-xl px-4 h-12 text-sm outline-none focus:border-primary"
-                      />
-                      <Button onClick={handleManualSubmit} className="bg-primary h-12 rounded-xl font-bold text-xs uppercase px-4">Send</Button>
-                    </div>
-                  </motion.div>
+                {(!speechSupported || micDenied) && !currentTurnFeedback && (
+                  <div className="flex gap-3 rounded-2xl border border-amber-100 bg-amber-50 p-4 text-xs text-amber-800">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <p>
+                      {!speechSupported ? (
+                        <>
+                          <span className="font-bold">This browser can&apos;t recognise speech.</span> Kaiwa works in Chrome,
+                          Edge and Safari.
+                        </>
+                      ) : (
+                        <>
+                          <span className="font-bold">Microphone access is blocked.</span> Allow it in the site settings
+                          next to the address bar, then reload the page.
+                        </>
+                      )}{' '}
+                      You can skip lines meanwhile, but a skipped line scores 0.
+                    </p>
+                  </div>
                 )}
 
                 <div className="flex items-center justify-center gap-6 w-full">
@@ -631,8 +673,9 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                     // Capture User audio
                     <button
                       onClick={toggleRecording}
-                      disabled={isEvaluating}
-                      className="relative outline-none"
+                      disabled={isEvaluating || isSubmitting || !speechSupported || micDenied}
+                      aria-label={isRecording ? 'Stop recording' : 'Start recording'}
+                      className="relative outline-none disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       <div className={`absolute inset-0 bg-accent transition-all duration-500 rounded-full ${isRecording ? 'opacity-20 scale-150 animate-ping' : 'opacity-0 scale-110'}`} />
                       <div className={`w-20 h-20 rounded-full flex items-center justify-center shadow-xl relative z-10 border-4 border-white transition-all ${
@@ -647,31 +690,35 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                     </button>
                   )}
 
-                  {/* Keyboard input option toggler */}
-                  <button 
-                    onClick={() => setShowManualInput(!showManualInput)}
-                    className="flex flex-col items-center gap-1.5 group outline-none"
-                  >
-                    <div className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all bg-white shadow-xs ${
-                      showManualInput ? 'border-primary bg-primary/5 text-primary' : 'border-gray-200 text-gray-400 group-hover:text-primary group-hover:border-primary'
-                    }`}>
-                      <Keyboard className="w-4 h-4" />
-                    </div>
-                    <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-primary">Enter Text</span>
-                  </button>
+                  {/* Skip a line the learner can't say right now */}
+                  {!currentTurnFeedback && (
+                    <button
+                      onClick={skipLine}
+                      disabled={isEvaluating || isSubmitting}
+                      className="flex flex-col items-center gap-1.5 group outline-none disabled:opacity-40"
+                      title="Can't speak right now? Skip this line (it scores 0)"
+                    >
+                      <div className="w-10 h-10 rounded-full border border-gray-200 text-gray-400 group-hover:text-primary group-hover:border-primary flex items-center justify-center transition-all bg-white shadow-xs">
+                        <SkipForward className="w-4 h-4" />
+                      </div>
+                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-primary">Skip line</span>
+                    </button>
+                  )}
                 </div>
 
                 <div className="text-center">
                   {error && <p className="text-xs font-bold text-destructive mb-2">{error}</p>}
+                  {micNotice && <p className="text-xs font-bold text-amber-700 mb-2">{micNotice}</p>}
                   <p className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">
                     {isSubmitting
                       ? 'Submitting your dialogue for final scoring...'
                       : currentTurnFeedback 
-                      ? "Press the red button to proceed to the next line" 
-                      : isRecording 
-                        ? "Recording... Please speak the sentence above into the microphone" 
-                        : "Press the microphone button to start recording"
-                    }
+                      ? 'Press the arrow to go to the next line'
+                      : isRecording
+                        ? 'Recording... Say the line above into the microphone'
+                        : !speechSupported || micDenied
+                          ? 'Speaking is unavailable, so lines can only be skipped'
+                          : 'Press the microphone to start recording'}
                   </p>
                 </div>
               </div>
@@ -688,20 +735,33 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
             className="flex-1 overflow-y-auto p-8 max-w-xl mx-auto w-full flex flex-col justify-center items-center py-16"
           >
             <div className="bg-white rounded-[40px] border border-gray-100 shadow-2xl p-12 text-center w-full space-y-8 relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-2 bg-linear-to-r from-emerald-500 to-primary" />
-              
-              <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto shadow-xs border border-emerald-100">
-                <CheckCircle className="w-10 h-10 text-emerald-500" />
+              <div className={`absolute top-0 left-0 w-full h-2 bg-linear-to-r ${result.passed ? 'from-emerald-500' : 'from-amber-400'} to-primary`} />
+
+              <div
+                className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto shadow-xs border ${
+                  result.passed ? 'bg-emerald-50 border-emerald-100' : 'bg-amber-50 border-amber-100'
+                }`}
+              >
+                {result.passed ? (
+                  <CheckCircle className="w-10 h-10 text-emerald-500" />
+                ) : (
+                  <AlertTriangle className="w-10 h-10 text-amber-500" />
+                )}
               </div>
 
               <div className="space-y-2">
-                <Badge className="bg-emerald-50 text-emerald-600 border-none font-bold uppercase text-[10px] tracking-widest px-3 py-1">
-                  Conversation Completed!
+                <Badge
+                  className={`border-none font-bold uppercase text-[10px] tracking-widest px-3 py-1 ${
+                    result.passed ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'
+                  }`}
+                >
+                  {result.passed ? 'Passed' : 'Not passed yet'}
                 </Badge>
-                <h2 className="text-3xl font-black text-primary tracking-tight">Script Completed</h2>
-                <p className="text-sm text-muted-foreground font-medium">
-                  {result.aiFeedback}
-                </p>
+                <h2 className="text-3xl font-black text-primary tracking-tight">{dialogue?.title ?? 'Conversation'}</h2>
+                {!result.passed && (
+                  <p className="text-sm font-bold text-amber-700">You need 70 to pass. Skipped lines count as 0.</p>
+                )}
+                <p className="text-sm text-muted-foreground font-medium whitespace-pre-line text-left">{result.aiFeedback}</p>
               </div>
 
               {/* Central circular score graph */}
@@ -714,7 +774,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                       cy="50"
                       r="45"
                       fill="none"
-                      stroke="#10b981"
+                      stroke={result.passed ? '#10b981' : '#f59e0b'}
                       strokeWidth="6"
                       strokeLinecap="round"
                       initial={{ strokeDasharray: "282.7", strokeDashoffset: "282.7" }}
@@ -723,7 +783,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                     />
                   </svg>
                   <div className="flex flex-col items-center justify-center">
-                    <span className="text-5xl font-black text-emerald-500">{result.aiScore}</span>
+                    <span className={`text-5xl font-black ${result.passed ? 'text-emerald-500' : 'text-amber-500'}`}>{Math.round(result.aiScore)}</span>
                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground mt-1">AI SCORE</span>
                   </div>
                 </div>

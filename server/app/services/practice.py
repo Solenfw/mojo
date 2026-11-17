@@ -66,6 +66,22 @@ def grade_choices(questions: Iterable[_Question], selected: Mapping[int, int]) -
     return Grade(answers, score, bool(answers) and score >= PASS_MARK)
 
 
+class _Line(Protocol):
+    order_index: int
+    speaker: str
+
+
+def learner_lines[LineT: _Line](lines: Iterable[LineT]) -> list[LineT]:
+    """
+    The lines the learner speaks in a scripted dialogue. The partner (the app) opens the dialogue and plays
+    that speaker; the learner plays everyone else. A one-speaker dialogue is all the learner's.
+    """
+    ordered = sorted(lines, key=lambda line: line.order_index)
+    if not ordered:
+        return []
+    return [line for line in ordered if line.speaker != ordered[0].speaker] or ordered
+
+
 # Typed answers. The server is the only grader: exercises are served without their answers, and the
 # client shows the results each attempt returns.
 

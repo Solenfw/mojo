@@ -25,7 +25,7 @@ from app.schemas import (
 )
 from app.services import progress
 from app.services.gamification import award_xp
-from app.services.practice import PASS_MARK, clamp_score
+from app.services.practice import PASS_MARK, clamp_score, learner_lines
 
 router = APIRouter(prefix="/speaking", tags=["speaking"])
 audio = AudioClient()
@@ -51,23 +51,29 @@ async def get_dialogue(dialogue_id: int, db: DbSession, current_user: CurrentUse
 async def submit_attempt(
     payload: SubmitDialogueAttemptRequest, db: DbSession, current_user: CurrentUser
 ) -> SubmitDialogueAttemptResponse:
-    """Rates each transcript against the scripted line; the expected text always comes from the dialogue."""
+    """
+    Rates each transcript against the scripted line; the expected text always comes from the dialogue.
+    The score covers every line the learner speaks, so a skipped line counts as 0.
+    """
     dialogue = await _load_dialogue(db, payload.dialogue_id)
     await require_lesson_open(db, current_user, dialogue.lesson_id)
-    exchanges = {exchange.id: exchange for exchange in dialogue.exchanges}
-    if any(turn.exchange_id not in exchanges for turn in payload.turns):
-        raise invalid("One or more turns refer to lines outside this dialogue.")
+    lines = learner_lines(dialogue.exchanges)
+    transcripts = {turn.exchange_id: turn.transcript for turn in payload.turns}
+    if set(transcripts) - {line.id for line in lines}:
+        raise invalid("One or more turns refer to lines the learner doesn't speak in this dialogue.")
 
     scores, feedback = [], []
-    for turn in payload.turns:
-        line = exchanges[turn.exchange_id]
-        rating = await anyio.to_thread.run_sync(
-            audio.evaluate_pronunciation, turn.transcript, line.ja_text, line.ja_romaji
-        )
+    for line in lines:
+        transcript = transcripts.get(line.id, "").strip()
+        if not transcript:
+            scores.append(0)
+            feedback.append(f"Line {line.order_index}: skipped.")
+            continue
+        rating = await anyio.to_thread.run_sync(audio.evaluate_pronunciation, transcript, line.ja_text, line.ja_romaji)
         scores.append(clamp_score(rating.get("score")))
         feedback.append(f"Line {line.order_index}: {rating.get('feedback', '')}")
 
-    score = round(sum(scores) / len(scores), 2)
+    score = round(sum(scores) / len(scores), 2) if scores else 0.0
     already_passed = await db.scalar(
         select(
             exists().where(
@@ -96,7 +102,12 @@ async def submit_attempt(
 
     return SubmitDialogueAttemptResponse(
         data=SubmitDialogueAttemptData(
-            attempt_id=attempt.id, ai_score=score, ai_feedback=attempt.ai_feedback or "", xp_earned=xp, completed_at=now
+            attempt_id=attempt.id,
+            ai_score=score,
+            passed=score >= PASS_MARK,
+            ai_feedback=attempt.ai_feedback or "",
+            xp_earned=xp,
+            completed_at=now,
         )
     )
 

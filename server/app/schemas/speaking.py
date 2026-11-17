@@ -37,15 +37,19 @@ class DialogueTurnSubmission(CamelModel):
 
 
 class SubmitDialogueAttemptRequest(CamelModel):
-    """The learner's transcripts per exchange; the server rates them and awards XP."""
+    """
+    The learner's transcripts per exchange; the server rates them and awards XP. A line of the learner's
+    without a turn (skipped) scores 0.
+    """
 
     dialogue_id: int = Field(gt=0)
-    turns: list[DialogueTurnSubmission] = Field(min_length=1)
+    turns: list[DialogueTurnSubmission] = Field(max_length=200)
 
 
 class SubmitDialogueAttemptData(CamelModel):
     attempt_id: int
     ai_score: float
+    passed: bool  # ai_score reached the pass mark
     ai_feedback: str
     xp_earned: int
     completed_at: datetime

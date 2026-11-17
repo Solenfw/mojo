@@ -254,7 +254,40 @@ async def test_dialogue_is_rated_against_the_scripted_line(api, headers, lesson,
     result = (await api.post("/api/v1/speaking/attempts", json=body, headers=headers)).json()["data"]
 
     assert seen == ["きっぷ"]
-    assert (result["aiScore"], result["xpEarned"]) == (90.0, 15)
+    assert (result["aiScore"], result["passed"], result["xpEarned"]) == (90.0, True, 15)
+
+
+async def test_skipped_dialogue_lines_score_zero(api, headers, lesson, session_factory, monkeypatch):
+    monkeypatch.setattr(speaking.audio, "evaluate_pronunciation", lambda *args: {"score": 90, "feedback": "Clear."})
+    async with session_factory() as db:
+        # The app opens as A; the learner plays B's two lines.
+        dialogue = Dialogue(lesson_id=lesson["lesson"], title="At the shop", xp_reward=15)
+        lines = [
+            DialogueExchange(
+                dialogue=dialogue, order_index=index, speaker=speaker, ja_text=ja, ja_romaji="", en_text=""
+            )
+            for index, (speaker, ja) in enumerate(
+                [("A", "いらっしゃい"), ("B", "これ"), ("A", "はい"), ("B", "どうも")], 1
+            )
+        ]
+        db.add_all([dialogue, *lines])
+        await db.commit()
+
+    def attempt(turns):
+        return api.post(
+            "/api/v1/speaking/attempts",
+            json={"dialogueId": dialogue.id, "turns": [{"exchangeId": line.id, "transcript": "x"} for line in turns]},
+            headers=headers,
+        )
+
+    one_line = (await attempt([lines[1]])).json()["data"]
+    nothing = (await attempt([])).json()["data"]
+    partner_line = await attempt([lines[0]])
+
+    assert (one_line["aiScore"], one_line["passed"], one_line["xpEarned"]) == (45.0, False, 0)  # 90 and a skipped 0
+    assert "Line 4: skipped." in one_line["aiFeedback"]
+    assert nothing["aiScore"] == 0.0
+    assert partner_line.status_code == 400
 
 
 async def test_writing_takes_the_target_kanji_from_the_practice(api, headers, lesson, monkeypatch):
