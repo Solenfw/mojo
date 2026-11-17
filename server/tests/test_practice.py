@@ -147,6 +147,49 @@ async def test_unanswered_and_foreign_options_count_as_wrong(api, headers, lesso
     ).json()["data"]
 
     assert (result["score"], result["passed"], result["xpEarned"]) == (0.0, False, 0)
+    assert result["results"] == [
+        {"questionId": lesson["q1"], "selectedOptionId": None, "correctOptionId": lesson["q1_right"], "correct": False},
+        {
+            "questionId": lesson["q2"],
+            "selectedOptionId": lesson["q1_right"],
+            "correctOptionId": lesson["q2_right"],
+            "correct": False,
+        },
+    ]
+    assert result["newWords"] == []
+
+
+async def test_passing_queues_the_passages_words_for_review_once(api, headers, lesson, session_factory):
+    async with session_factory() as db:
+        # 駅 is in the passage ("駅です。"); the fixture's kana-only えき isn't, and kanji words match by kanji.
+        station = Vocabulary(lesson_id=lesson["lesson"], kanji="駅", kana="えき", romaji="eki", meaning="station")
+        db.add(station)
+        await db.commit()
+    wrong = [{"questionId": lesson["q1"], "selectedOptionId": lesson["q1_wrong"]}]
+    right = [
+        {"questionId": lesson["q1"], "selectedOptionId": lesson["q1_right"]},
+        {"questionId": lesson["q2"], "selectedOptionId": lesson["q2_right"]},
+    ]
+
+    async def submit(answers):
+        response = await api.post(
+            "/api/v1/reading/attempts", json={"passageId": lesson["passage"], "answers": answers}, headers=headers
+        )
+        return response.json()["data"]
+
+    failed = await submit(wrong)
+    first = await submit(right)
+    second = await submit(right)
+
+    assert failed["newWords"] == []
+    assert [word["id"] for word in first["newWords"]] == [station.id]
+    assert second["newWords"] == []
+    queue = (await api.get("/api/v1/vocabulary/review-queue", headers=headers)).json()["data"]
+    assert [word["id"] for word in queue] == [station.id]
+    # Queued isn't reviewed: vocabulary progress only moves once the learner reviews the card.
+    progress = (await api.get("/api/v1/users/me/progress", headers=headers)).json()["data"]
+    vocab = next(skill for skill in progress["levels"][0]["skills"] if skill["skill"] == "vocab")
+    assert (vocab["completed"], vocab["total"]) == (0, 2)
 
 
 async def test_answers_to_other_passages_questions_are_rejected(api, headers, lesson):

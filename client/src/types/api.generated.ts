@@ -449,6 +449,7 @@ export interface paths {
         /**
          * Submit Attempt
          * @description Rates each transcript against the scripted line; the expected text always comes from the dialogue.
+         *     The score covers every line the learner speaks, so a skipped line counts as 0.
          */
         post: operations["submit_attempt_api_v1_speaking_attempts_post"];
         delete?: never;
@@ -1783,6 +1784,17 @@ export interface components {
              */
             options: components["schemas"]["ReadingOptionRead"][];
         };
+        /** ReadingQuestionResult */
+        ReadingQuestionResult: {
+            /** Questionid */
+            questionId: number;
+            /** Selectedoptionid */
+            selectedOptionId: number | null;
+            /** Correctoptionid */
+            correctOptionId: number | null;
+            /** Correct */
+            correct: boolean;
+        };
         /** RefreshResponse */
         RefreshResponse: {
             /**
@@ -1953,6 +1965,8 @@ export interface components {
             attemptId: number;
             /** Aiscore */
             aiScore: number;
+            /** Passed */
+            passed: boolean;
             /** Aifeedback */
             aiFeedback: string;
             /** Xpearned */
@@ -1965,7 +1979,8 @@ export interface components {
         };
         /**
          * SubmitDialogueAttemptRequest
-         * @description The learner's transcripts per exchange; the server rates them and awards XP.
+         * @description The learner's transcripts per exchange; the server rates them and awards XP. A line of the learner's
+         *     without a turn (skipped) scores 0.
          */
         SubmitDialogueAttemptRequest: {
             /** Dialogueid */
@@ -2093,6 +2108,13 @@ export interface components {
              * Format: date-time
              */
             completedAt: string;
+            /** Results */
+            results: components["schemas"]["ReadingQuestionResult"][];
+            /**
+             * Newwords
+             * @default []
+             */
+            newWords: components["schemas"]["VocabularyRead"][];
         };
         /** SubmitReadingAttemptRequest */
         SubmitReadingAttemptRequest: {
@@ -2472,6 +2494,7 @@ export type ReadingOptionRead = components['schemas']['ReadingOptionRead'];
 export type ReadingPassageRead = components['schemas']['ReadingPassageRead'];
 export type ReadingPassageResponse = components['schemas']['ReadingPassageResponse'];
 export type ReadingQuestionRead = components['schemas']['ReadingQuestionRead'];
+export type ReadingQuestionResult = components['schemas']['ReadingQuestionResult'];
 export type RefreshResponse = components['schemas']['RefreshResponse'];
 export type RegisterData = components['schemas']['RegisterData'];
 export type RegisterRequest = components['schemas']['RegisterRequest'];

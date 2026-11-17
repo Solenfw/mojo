@@ -1,10 +1,12 @@
 """Spaced repetition (SM-2) for vocabulary flashcards."""
 
 import math
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import User, Vocabulary, VocabularyReview
@@ -51,6 +53,44 @@ async def due_cards(db: AsyncSession, user: User, now: datetime) -> list[Vocabul
             .limit(QUEUE_LIMIT)
         )
     )
+
+
+def words_in(text: str, words: Iterable[Vocabulary]) -> list[Vocabulary]:
+    """
+    The words that appear in `text`, matched by how they are written: the kanji form when a word has one,
+    otherwise the kana. (Matching 二 by its kana に would find it in almost any sentence.)
+    """
+    return [word for word in words if (word.kanji or word.kana) in text]
+
+
+async def enqueue(db: AsyncSession, user: User, words: Iterable[Vocabulary], now: datetime) -> list[Vocabulary]:
+    """
+    Put words the learner hasn't met into their review queue, due now. Words already scheduled keep their
+    schedule. Returns the words added. Queued words aren't reviewed yet, so they don't count towards
+    vocabulary progress. The caller commits.
+    """
+    by_id = {word.id: word for word in words}
+    if not by_id:
+        return []
+    added = await db.scalars(
+        insert(VocabularyReview)
+        .values(
+            [
+                {
+                    "user_id": user.id,
+                    "vocabulary_id": word_id,
+                    "ease_factor": DEFAULT_EASE_FACTOR,
+                    "interval_days": 0,
+                    "repetitions": 0,
+                    "next_review_at": now,
+                }
+                for word_id in by_id
+            ]
+        )
+        .on_conflict_do_nothing(index_elements=[VocabularyReview.user_id, VocabularyReview.vocabulary_id])
+        .returning(VocabularyReview.vocabulary_id)
+    )
+    return [by_id[word_id] for word_id in added]
 
 
 async def review_card(

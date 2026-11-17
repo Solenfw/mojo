@@ -1006,7 +1006,7 @@
           "speaking"
         ],
         "summary": "Submit Attempt",
-        "description": "Rates each transcript against the scripted line; the expected text always comes from the dialogue.",
+        "description": "Rates each transcript against the scripted line; the expected text always comes from the dialogue.\nThe score covers every line the learner speaks, so a skipped line counts as 0.",
         "operationId": "submit_attempt_api_v1_speaking_attempts_post",
         "requestBody": {
           "content": {
@@ -4133,6 +4133,48 @@
         ],
         "title": "ReadingQuestionRead"
       },
+      "ReadingQuestionResult": {
+        "properties": {
+          "questionId": {
+            "type": "integer",
+            "title": "Questionid"
+          },
+          "selectedOptionId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selectedoptionid"
+          },
+          "correctOptionId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correctoptionid"
+          },
+          "correct": {
+            "type": "boolean",
+            "title": "Correct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "questionId",
+          "selectedOptionId",
+          "correctOptionId",
+          "correct"
+        ],
+        "title": "ReadingQuestionResult"
+      },
       "RefreshResponse": {
         "properties": {
           "success": {
@@ -4478,6 +4520,10 @@
             "type": "number",
             "title": "Aiscore"
           },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
           "aiFeedback": {
             "type": "string",
             "title": "Aifeedback"
@@ -4496,6 +4542,7 @@
         "required": [
           "attemptId",
           "aiScore",
+          "passed",
           "aiFeedback",
           "xpEarned",
           "completedAt"
@@ -4514,7 +4561,7 @@
               "$ref": "#/components/schemas/DialogueTurnSubmission"
             },
             "type": "array",
-            "minItems": 1,
+            "maxItems": 200,
             "title": "Turns"
           }
         },
@@ -4524,7 +4571,7 @@
           "turns"
         ],
         "title": "SubmitDialogueAttemptRequest",
-        "description": "The learner's transcripts per exchange; the server rates them and awards XP."
+        "description": "The learner's transcripts per exchange; the server rates them and awards XP. A line of the learner's\nwithout a turn (skipped) scores 0."
       },
       "SubmitDialogueAttemptResponse": {
         "properties": {
@@ -4737,6 +4784,21 @@
             "type": "string",
             "format": "date-time",
             "title": "Completedat"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/ReadingQuestionResult"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "newWords": {
+            "items": {
+              "$ref": "#/components/schemas/VocabularyRead"
+            },
+            "type": "array",
+            "title": "Newwords",
+            "default": []
           }
         },
         "type": "object",
@@ -4745,7 +4807,9 @@
           "score",
           "passed",
           "xpEarned",
-          "completedAt"
+          "completedAt",
+          "results",
+          "newWords"
         ],
         "title": "SubmitReadingAttemptData"
       },

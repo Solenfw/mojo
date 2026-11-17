@@ -6,9 +6,10 @@ Rules (client/docs/client-review.md, "Spec gaps"):
 - A learner's level is User.current_level. Every level at or below it is open; nothing else gates access.
 - A new account starts at the entry level (the lowest sort_order, N5). set_level() is the one way to
   change it, so a placement test can call it when it returns.
-- A skill's percentage at a level is the share of that level's practice items the learner has passed
-  at least once (vocabulary: a word reviewed once). Adding content lowers the percentage but never
-  re-locks a level, because access depends only on current_level, which only moves up.
+- A skill's percentage at a level is the share of that level's practice items the learner has
+  passed at least once (vocabulary: a word reviewed once; a word a reading passage only queued
+  doesn't count). Adding content lowers the percentage but never re-locks a level, because access
+  depends only on current_level, which only moves up.
 - When every skill at the current level is at 100% (and has content), the next level opens.
 """
 
@@ -147,7 +148,9 @@ def _item_queries(user: User) -> list[tuple[str, Select[tuple[int, int, int]]]]:
             _counts(
                 Vocabulary.id,
                 Vocabulary.lesson_id,
-                select(VocabularyReview.vocabulary_id).where(VocabularyReview.user_id == user.id),
+                select(VocabularyReview.vocabulary_id).where(
+                    VocabularyReview.user_id == user.id, VocabularyReview.last_reviewed_at.is_not(None)
+                ),
             ),
         ),
         (

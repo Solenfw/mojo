@@ -1,4 +1,7 @@
-"""Reading practice: a passage with comprehension questions; passing earns the passage's XP once."""
+"""
+Reading practice: a passage with multiple-choice comprehension questions. Passing earns the passage's XP
+once and puts the lesson words it uses into the learner's review queue.
+"""
 
 from datetime import UTC, datetime
 
@@ -9,15 +12,17 @@ from sqlalchemy.orm import selectinload
 from app.api.access import require_lesson_open
 from app.api.deps import CurrentUser, DbSession
 from app.api.errors import invalid, not_found
-from app.models import ReadingAttempt, ReadingAttemptAnswer, ReadingPassage, ReadingQuestion
+from app.models import ReadingAttempt, ReadingAttemptAnswer, ReadingPassage, ReadingQuestion, Vocabulary
 from app.schemas import (
     ReadingPassageRead,
     ReadingPassageResponse,
+    ReadingQuestionResult,
     SubmitReadingAttemptData,
     SubmitReadingAttemptRequest,
     SubmitReadingAttemptResponse,
+    VocabularyRead,
 )
-from app.services import progress
+from app.services import progress, srs
 from app.services.gamification import award_xp
 from app.services.practice import UnknownQuestionError, grade_choices
 
@@ -87,12 +92,35 @@ async def submit_attempt(
         for answer in grade.answers
     )
     await award_xp(db, current_user, skill_code="reading", xp=xp, now=now)
+    new_words: list[Vocabulary] = []
     if grade.passed:
+        lesson_words = await db.scalars(
+            select(Vocabulary).where(Vocabulary.lesson_id == passage.lesson_id).order_by(Vocabulary.id)
+        )
+        new_words = await srs.enqueue(db, current_user, srs.words_in(passage.content_japanese, lesson_words), now)
         await progress.advance_if_complete(db, current_user)
     await db.commit()
 
+    correct_options = {
+        question.id: next((option.id for option in question.options if option.is_correct), None)
+        for question in passage.questions
+    }
     return SubmitReadingAttemptResponse(
         data=SubmitReadingAttemptData(
-            attempt_id=attempt.id, score=grade.score, passed=grade.passed, xp_earned=xp, completed_at=now
+            attempt_id=attempt.id,
+            score=grade.score,
+            passed=grade.passed,
+            xp_earned=xp,
+            completed_at=now,
+            results=[
+                ReadingQuestionResult(
+                    question_id=answer.question_id,
+                    selected_option_id=answer.selected_option_id,
+                    correct_option_id=correct_options[answer.question_id],
+                    correct=answer.is_correct,
+                )
+                for answer in grade.answers
+            ],
+            new_words=[VocabularyRead.model_validate(word) for word in new_words],
         )
     )
