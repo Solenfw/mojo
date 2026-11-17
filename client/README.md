@@ -11,8 +11,7 @@ client/
 │   │   ├── (auth)/            # login, signup, forgot-password (shared auth layout)
 │   │   ├── onboarding/        # first-run questionnaire, behind AuthGuard
 │   │   ├── dashboard/         # the signed-in app, behind AuthGuard (one folder per screen)
-│   │   ├── admin/             # admin dashboard
-│   │   └── api/webhooks/      # Next.js route handler (stub)
+│   │   └── admin/             # admin dashboard mockup (development only)
 │   ├── features/              # one folder per domain: <name>-view.tsx (UI) + api.ts (calls)
 │   │   └── auth/              # session.ts (login/register/logout), auth-guard.tsx
 │   ├── components/ui/         # shared primitives (button, card, dialog, tabs, ...)
@@ -40,11 +39,7 @@ Domains match the server's: `features/reading/api.ts` calls `/api/v1/reading/*`,
 
 ## Status
 
-These screens are still UI-only, with no API behind them:
-
-- `admin/` and `dashboard/live/`: mockups with placeholder data.
-- `features/curriculum/lesson-view.tsx`: reads static N5 data from `lib/constants.ts` and the types in `types/index.ts`. Move it to `features/curriculum/api.ts`, then remove both files.
-- `app/api/webhooks/route.ts`: returns `{ ok: true }`.
+- `admin/` is UI-only, a mockup on placeholder data. The server has no admin role yet, so the page returns 404 in production builds and only renders in development.
 
 ## Commands
 
