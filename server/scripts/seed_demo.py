@@ -1,15 +1,18 @@
 """
-Demo data for prototype presentations: levels, courses, lessons with content for all five skills,
-and two users (one onboarded with progress, one fresh for the onboarding flow).
+Demo data for prototype presentations: courses, lessons with content for all five skills, and two
+users (one onboarded with progress, one fresh for the onboarding flow). Levels (N5-N1) are reference
+data from the migrations. Listening and writing exercises come from practice_exercises.json.
 
     make seed            # refuses to run twice
     make seed-reset      # wipes everything except skills, then seeds again
 """
 
 import asyncio
+import json
 import random
 import sys
 from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
 
 from sqlalchemy import select, text
 
@@ -23,6 +26,7 @@ from app.models import (
     KanjiPractice,
     LearnerProfile,
     Lesson,
+    ListeningExercise,
     ListeningPractice,
     ListeningQuestion,
     ListeningQuestionOption,
@@ -34,9 +38,11 @@ from app.models import (
     User,
     Vocabulary,
     VocabularyReview,
+    WritingExercise,
 )
 
-LEVELS = ["N5", "N4", "N3"]  # JLPT names: the client looks levels up by name
+# Exercises keyed by lesson position in the first N5 course (1 = its first lesson), as the client mocks were.
+EXERCISES_FILE = Path(__file__).with_name("practice_exercises.json")
 
 # Each question is (text, [options], index of the correct option).
 LESSONS = [
@@ -45,7 +51,14 @@ LESSONS = [
         "title": "Greetings & Introductions",
         "content": "Learn how to greet people and introduce yourself in Japanese.",
         "vocab": [
-            (None, "こんにちは", "konnichiwa", "hello / good afternoon", "こんにちは、田中さん。", "Hello, Mr. Tanaka."),
+            (
+                None,
+                "こんにちは",
+                "konnichiwa",
+                "hello / good afternoon",
+                "こんにちは、田中さん。",
+                "Hello, Mr. Tanaka.",
+            ),
             (None, "おはよう", "ohayou", "good morning", "おはよう、ママ。", "Good morning, Mom."),
             (None, "こんばんは", "konbanwa", "good evening", "こんばんは、みなさん。", "Good evening, everyone."),
             (None, "ありがとう", "arigatou", "thank you", "どうもありがとう。", "Thank you very much."),
@@ -127,7 +140,9 @@ LESSONS = [
             "source_type": "sentences",
             "ja": "電話番号は、ゼロ・キュウ・ゼロ、イチ・ニ・サン・ヨン、ゴ・ロク・ナナ・ハチです。",
             "vi": "Số điện thoại là 090-1234-5678.",
-            "questions": [("Which number did you hear?", ["090-1234-5678", "080-1234-5678", "090-4321-8765", "070-1234-5678"], 0)],
+            "questions": [
+                ("Which number did you hear?", ["090-1234-5678", "080-1234-5678", "090-4321-8765", "070-1234-5678"], 0)
+            ],
         },
     },
     {
@@ -156,7 +171,12 @@ LESSONS = [
             "title": "Family photo",
             "description": "Show a friend a photo of your family.",
             "exchanges": [
-                ("A", "これは家族の写真ですか。", "Kore wa kazoku no shashin desu ka.", "Is this a photo of your family?"),
+                (
+                    "A",
+                    "これは家族の写真ですか。",
+                    "Kore wa kazoku no shashin desu ka.",
+                    "Is this a photo of your family?",
+                ),
                 ("B", "はい、そうです。", "Hai, sou desu.", "Yes, it is."),
                 ("A", "この人はだれですか。", "Kono hito wa dare desu ka.", "Who is this person?"),
                 ("B", "姉です。先生です。", "Ane desu. Sensei desu.", "My older sister. She's a teacher."),
@@ -246,7 +266,12 @@ LESSONS = [
             "exchanges": [
                 ("A", "明日、時間がありますか。", "Ashita, jikan ga arimasu ka.", "Do you have time tomorrow?"),
                 ("B", "はい、午後は大丈夫です。", "Hai, gogo wa daijoubu desu.", "Yes, the afternoon is fine."),
-                ("A", "じゃあ、三時に駅で会いましょう。", "Jaa, sanji ni eki de aimashou.", "Then let's meet at the station at three."),
+                (
+                    "A",
+                    "じゃあ、三時に駅で会いましょう。",
+                    "Jaa, sanji ni eki de aimashou.",
+                    "Then let's meet at the station at three.",
+                ),
                 ("B", "わかりました。", "Wakarimashita.", "Got it."),
             ],
         },
@@ -280,7 +305,11 @@ LESSONS = [
             "vi": "Cuối tuần tôi đi mua sắm ở trung tâm thương mại. Tôi muốn mua áo len màu xanh nhưng quá đắt. Vì vậy tôi mua hai chiếc áo phông rẻ.",
             "questions": [
                 ("何がほしかったですか。", ["赤いシャツ", "青いセーター", "黒いくつ", "白いかばん"], 1),
-                ("どうしてセーターを買いませんでしたか。", ["小さかった", "高すぎた", "色が悪かった", "店が閉まっていた"], 1),
+                (
+                    "どうしてセーターを買いませんでしたか。",
+                    ["小さかった", "高すぎた", "色が悪かった", "店が閉まっていた"],
+                    1,
+                ),
                 ("何を買いましたか。", ["セーター", "Tシャツ二枚", "くつ", "何も買わなかった"], 1),
             ],
         },
@@ -288,9 +317,24 @@ LESSONS = [
             "title": "Trying on clothes",
             "description": "Ask a shop assistant for a different size.",
             "exchanges": [
-                ("You", "すみません、これを着てみてもいいですか。", "Sumimasen, kore o kite mite mo ii desu ka.", "Excuse me, may I try this on?"),
-                ("Staff", "はい、どうぞ。試着室はあちらです。", "Hai, douzo. Shichakushitsu wa achira desu.", "Sure. The fitting room is over there."),
-                ("You", "ちょっと小さいです。Lサイズはありますか。", "Chotto chiisai desu. L saizu wa arimasu ka.", "It's a little small. Do you have a large?"),
+                (
+                    "You",
+                    "すみません、これを着てみてもいいですか。",
+                    "Sumimasen, kore o kite mite mo ii desu ka.",
+                    "Excuse me, may I try this on?",
+                ),
+                (
+                    "Staff",
+                    "はい、どうぞ。試着室はあちらです。",
+                    "Hai, douzo. Shichakushitsu wa achira desu.",
+                    "Sure. The fitting room is over there.",
+                ),
+                (
+                    "You",
+                    "ちょっと小さいです。Lサイズはありますか。",
+                    "Chotto chiisai desu. L saizu wa arimasu ka.",
+                    "It's a little small. Do you have a large?",
+                ),
                 ("Staff", "少々お待ちください。", "Shoushou omachi kudasai.", "One moment, please."),
             ],
         },
@@ -331,8 +375,18 @@ LESSONS = [
             "title": "Lost in the city",
             "description": "Ask a passer-by how to get to the station.",
             "exchanges": [
-                ("You", "すみません、駅はどこですか。", "Sumimasen, eki wa doko desu ka.", "Excuse me, where is the station?"),
-                ("Passer-by", "この道をまっすぐ行って、左です。", "Kono michi o massugu itte, hidari desu.", "Go straight down this road, it's on the left."),
+                (
+                    "You",
+                    "すみません、駅はどこですか。",
+                    "Sumimasen, eki wa doko desu ka.",
+                    "Excuse me, where is the station?",
+                ),
+                (
+                    "Passer-by",
+                    "この道をまっすぐ行って、左です。",
+                    "Kono michi o massugu itte, hidari desu.",
+                    "Go straight down this road, it's on the left.",
+                ),
                 ("You", "歩いて何分ぐらいですか。", "Aruite nanpun gurai desu ka.", "About how many minutes on foot?"),
                 ("Passer-by", "五分ぐらいです。", "Gofun gurai desu.", "About five minutes."),
                 ("You", "ありがとうございました。", "Arigatou gozaimashita.", "Thank you very much."),
@@ -353,9 +407,23 @@ LESSONS = [
         "content": "Polite expressions for the office and meetings.",
         "vocab": [
             ("会議", "かいぎ", "kaigi", "meeting", "三時から会議があります。", "There's a meeting from three."),
-            ("資料", "しりょう", "shiryou", "documents / materials", "資料を準備しました。", "I prepared the materials."),
+            (
+                "資料",
+                "しりょう",
+                "shiryou",
+                "documents / materials",
+                "資料を準備しました。",
+                "I prepared the materials.",
+            ),
             ("名刺", "めいし", "meishi", "business card", "名刺をどうぞ。", "Here is my business card."),
-            ("お疲れ様", "おつかれさま", "otsukaresama", "thanks for your hard work", "お疲れ様でした。", "Good work today."),
+            (
+                "お疲れ様",
+                "おつかれさま",
+                "otsukaresama",
+                "thanks for your hard work",
+                "お疲れ様でした。",
+                "Good work today.",
+            ),
             ("担当", "たんとう", "tantou", "person in charge", "担当の鈴木です。", "I'm Suzuki, the person in charge."),
             ("確認", "かくにん", "kakunin", "confirmation", "確認いたします。", "I will confirm."),
         ],
@@ -373,11 +441,26 @@ LESSONS = [
             "title": "Exchanging business cards",
             "description": "Meet a client for the first time.",
             "exchanges": [
-                ("Client", "はじめまして。ABC商事の佐藤と申します。", "Hajimemashite. ABC Shouji no Satou to moushimasu.", "Nice to meet you. My name is Sato, from ABC Trading."),
-                ("You", "はじめまして。モジョの山田と申します。", "Hajimemashite. Mojo no Yamada to moushimasu.", "Nice to meet you. I'm Yamada from Mojo."),
+                (
+                    "Client",
+                    "はじめまして。ABC商事の佐藤と申します。",
+                    "Hajimemashite. ABC Shouji no Satou to moushimasu.",
+                    "Nice to meet you. My name is Sato, from ABC Trading.",
+                ),
+                (
+                    "You",
+                    "はじめまして。モジョの山田と申します。",
+                    "Hajimemashite. Mojo no Yamada to moushimasu.",
+                    "Nice to meet you. I'm Yamada from Mojo.",
+                ),
                 ("Client", "名刺をどうぞ。", "Meishi o douzo.", "Here's my card."),
                 ("You", "ちょうだいいたします。", "Choudai itashimasu.", "Thank you, I'll gladly accept it."),
-                ("Client", "本日はよろしくお願いいたします。", "Honjitsu wa yoroshiku onegai itashimasu.", "I look forward to working with you today."),
+                (
+                    "Client",
+                    "本日はよろしくお願いいたします。",
+                    "Honjitsu wa yoroshiku onegai itashimasu.",
+                    "I look forward to working with you today.",
+                ),
             ],
         },
         "kanji": [("Meeting", "会", "medium"), ("Company", "社", "medium"), ("Work", "仕", "hard")],
@@ -387,7 +470,11 @@ LESSONS = [
             "ja": "お世話になっております。ABC商事の佐藤です。明日の打ち合わせですが、午後二時に変更していただけますか。よろしくお願いいたします。",
             "vi": "Cảm ơn sự giúp đỡ của anh/chị. Tôi là Sato từ ABC Trading. Về cuộc họp ngày mai, có thể đổi sang 2 giờ chiều được không?",
             "questions": [
-                ("What does the caller want?", ["Cancel the meeting", "Change the time", "Change the place", "Send documents"], 1),
+                (
+                    "What does the caller want?",
+                    ["Cancel the meeting", "Change the time", "Change the place", "Send documents"],
+                    1,
+                ),
                 ("What is the new time?", ["10 AM", "Noon", "2 PM", "4 PM"], 2),
             ],
         },
@@ -423,6 +510,10 @@ USERS = [
 
 CONTENT_TABLES = [
     "activity_log",
+    "listening_exercise_attempt",
+    "writing_exercise_attempt",
+    "listening_exercise",
+    "writing_exercise",
     "vocabulary_review",
     "reading_attempt_answer",
     "reading_attempt",
@@ -444,7 +535,6 @@ CONTENT_TABLES = [
     "learner_profile",
     "auth_session",
     '"user"',
-    "proficiency_level",
 ]
 
 
@@ -457,11 +547,12 @@ async def seed(reset: bool) -> None:
     async with SessionLocal() as db:
         if reset:
             await db.execute(text(f"TRUNCATE {', '.join(CONTENT_TABLES)} RESTART IDENTITY CASCADE"))
-        elif await db.scalar(select(ProficiencyLevel.id).limit(1)) is not None:
+        elif await db.scalar(select(Course.id).limit(1)) is not None:
             sys.exit("Database already has data. Use `make seed-reset` to wipe and reseed.")
 
-        levels = {name: ProficiencyLevel(name=name, sort_order=i) for i, name in enumerate(LEVELS, start=1)}
-        db.add_all(levels.values())
+        levels = {level.name: level for level in await db.scalars(select(ProficiencyLevel))}
+        if "N5" not in levels:
+            sys.exit("Levels are missing. Run `make migrate` first.")
 
         courses: dict[str, Course] = {}
         lessons: list[Lesson] = []
@@ -533,6 +624,34 @@ async def seed(reset: bool) -> None:
                 practice.questions.append(question)
             db.add(practice)
 
+        exercises = json.loads(EXERCISES_FILE.read_text(encoding="utf-8"))
+        first_course = next(iter(courses.values()))
+        course_lessons = [lesson for lesson in lessons if lesson.course is first_course]
+        for position, rows in exercises["listening"].items():
+            for order, row in enumerate(rows, start=1):
+                db.add(
+                    ListeningExercise(
+                        lesson=course_lessons[int(position) - 1],
+                        mode=row["mode"],
+                        title=row["title"],
+                        media_url=row["mediaUrl"],
+                        poster_url=row["posterUrl"],
+                        content=row["content"],
+                        sort_order=order,
+                    )
+                )
+        for position, rows in exercises["writing"].items():
+            for order, row in enumerate(rows, start=1):
+                db.add(
+                    WritingExercise(
+                        lesson=course_lessons[int(position) - 1],
+                        type=row["content"]["type"],
+                        title=row["title"],
+                        content=row["content"],
+                        sort_order=order,
+                    )
+                )
+
         today = date.today()
         now = datetime.now(UTC)
         users: dict[str, User] = {}
@@ -543,7 +662,7 @@ async def seed(reset: bool) -> None:
                 full_name=data["full_name"],
                 hashed_password=get_password_hash(data["password"]),
                 is_onboarded=data["onboarded"],
-                current_level=levels[data["level"]] if data["level"] else None,
+                current_level=levels[data["level"] or "N5"],  # every account has a level; N5 is the entry level
                 xp=data["xp"],
                 streak=data["streak"],
                 gems=data["gems"],
@@ -581,10 +700,7 @@ async def seed(reset: bool) -> None:
             )
 
         await db.commit()
-        print(
-            f"Seeded {len(levels)} levels, {len(courses)} courses, {len(lessons)} lessons, "
-            f"{len(vocabulary)} words, {len(users)} users."
-        )
+        print(f"Seeded {len(courses)} courses, {len(lessons)} lessons, {len(vocabulary)} words, {len(users)} users.")
         for data in USERS:
             print(f"  login: {data['email']} / {data['password']}")
 

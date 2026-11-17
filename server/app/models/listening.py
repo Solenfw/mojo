@@ -1,14 +1,16 @@
 """
-Listening practice - audio from a conversation, song, or set of sentences, with comprehension
-questions (same pass/question/option shape as reading).
+Listening practice. ListeningExercise is dictation (what the Listening page uses): a video clip with
+one sentence to write down, or a dialogue whose lines contain blanks. ListeningPractice is the older
+multiple-choice shape (audio with comprehension questions, like reading); no page uses it yet.
 """
 
 from __future__ import annotations
 
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from sqlalchemy import Boolean, DateTime, ForeignKey, Identity, Integer, Numeric, String, Text, text
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.database import Base
@@ -70,3 +72,35 @@ class ListeningAttempt(Base):
 
     user: Mapped[User] = relationship()
     practice: Mapped[ListeningPractice] = relationship()
+
+
+class ListeningExercise(Base):
+    __tablename__ = "listening_exercise"
+
+    id: Mapped[int] = mapped_column(Identity(start=1), primary_key=True)
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("lesson.id"), nullable=False, index=True)
+    mode: Mapped[str] = mapped_column(String(20), nullable=False)  # 'video' | 'dialogue'
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    media_url: Mapped[str] = mapped_column(String(500), nullable=False)
+    poster_url: Mapped[str | None] = mapped_column(String(500))
+    # The mode's body with its answer key: app.schemas.listening.VideoContent | DialogueContent.
+    content: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    xp_reward: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("10"))
+    sort_order: Mapped[int | None] = mapped_column(Integer)
+
+    lesson: Mapped[Lesson] = relationship()
+
+
+class ListeningExerciseAttempt(Base):
+    __tablename__ = "listening_exercise_attempt"
+
+    id: Mapped[int] = mapped_column(Identity(start=1), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False, index=True)
+    exercise_id: Mapped[int] = mapped_column(ForeignKey("listening_exercise.id"), nullable=False)
+    score: Mapped[float] = mapped_column(Numeric(5, 2), nullable=False)
+    passed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    xp_earned: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+    completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+    user: Mapped[User] = relationship()
+    exercise: Mapped[ListeningExercise] = relationship()

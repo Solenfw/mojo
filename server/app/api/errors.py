@@ -6,6 +6,7 @@ from app.schemas import ErrorDetail, ErrorResponse
 BUSINESS_INVALID = "LMS-RESP-INVALID_INPUT"
 BUSINESS_UNAUTHORIZED = "LMS-RESP-UNAUTHORIZED"
 BUSINESS_NOT_FOUND = "LMS-RESP-NOT_FOUND"
+BUSINESS_LEVEL_LOCKED = "LMS-RESP-LEVEL_LOCKED"
 BUSINESS_UNAVAILABLE = "LMS-RESP-UNAVAILABLE"
 AUTH_REGISTER_DUPLICATE = "LMS-AUTH-REGISTER-INVALID_INPUT"
 AUTH_LOGIN_UNAUTHORIZED = "LMS-AUTH-LOGIN-UNAUTHORIZED"
@@ -43,6 +44,10 @@ def unauthorized(message: str = "Unauthorized access.", business_code: str = BUS
 
 def not_found(message: str = "Resource not found.") -> ApiError:
     return ApiError(status.HTTP_404_NOT_FOUND, BUSINESS_NOT_FOUND, message)
+
+
+def level_locked(message: str = "This content is above your current level.") -> ApiError:
+    return ApiError(status.HTTP_403_FORBIDDEN, BUSINESS_LEVEL_LOCKED, message)
 
 
 def invalid(message: str, errors: list[ErrorDetail] | None = None) -> ApiError:

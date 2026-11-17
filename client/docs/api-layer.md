@@ -23,7 +23,7 @@ types/api.generated.ts              generated from openapi.json; never edited by
 4. **`api.ts` functions return contract data unchanged.** For enveloped responses (`{ success, data, ... }`) they return `.data`. For the few routes that aren't enveloped (`/users/me`, `/speaking/pronunciation`, `/speaking/kaiwa`) they return the body. They don't reshape data for the UI.
 5. **On failure, `api.ts` functions throw `ApiError`.** It carries the server's message and the HTTP status. Components catch it, show `error.message`, and `console.error` anything unexpected.
 6. **The server computes scores and XP.** The client never sends a score or XP and never adds XP up itself. It shows the `xpEarned` the server returns.
-7. **Features may import another feature's `api.ts`, never its components.** The main example is `features/curriculum/api.ts`, which owns levels, courses and lessons and is shared by every practice screen.
+7. **Features may import another feature's `api.ts`, never its components.** The main example is `features/curriculum/api.ts`, which owns levels, courses, lessons and the learner's progress and is shared by every practice screen. `features/curriculum/use-level.ts` is shared the same way: every skill page gets its level from `useActiveLevel()` (the `?level=` it was opened with if unlocked, else the current level), never a hardcoded one.
 8. **Naming.** Functions start with a verb: `get*`, `submit*`, `review*`, `rate*`, `evaluate*`. Path params keep the server's names (`{ lesson_id: id }`). Query params and bodies are camelCase.
 9. **Contract changes start on the server.** Change the schema, run `make api-types`, commit `openapi.json` and `api.generated.ts`, then run `npm run type-check`. The compiler lists every call site that broke.
 

@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { getLevelLessons } from '@/features/curriculum/api';
+import { getActiveLevel } from '@/features/curriculum/use-level';
 import type { EvaluateWritingData, KanjiPracticeRead } from '@/types/api.generated';
 import { evaluateWriting, getKanjiPractice } from './api';
 
@@ -32,7 +33,8 @@ export const KanjiCanvas = ({ onBack }: { onBack: () => void }) => {
   useEffect(() => {
     const loadPractices = async () => {
       try {
-        const lessons = await getLevelLessons('N5');
+        const level = await getActiveLevel();
+        const lessons = await getLevelLessons(level.id);
         const practiceRefs = lessons.flatMap((lesson) => lesson.kanjiPractices);
         const loadedPractices = await Promise.all(practiceRefs.map((practice) => getKanjiPractice(practice.id)));
         setPractices(loadedPractices);

@@ -7,6 +7,7 @@ from fastapi import APIRouter, status
 from sqlalchemy import exists, select
 from sqlalchemy.orm import selectinload
 
+from app.api.access import require_lesson_open
 from app.api.deps import CurrentUser, DbSession
 from app.api.errors import invalid, not_found
 from app.clients.audio import AudioClient
@@ -22,6 +23,7 @@ from app.schemas import (
     SubmitDialogueAttemptRequest,
     SubmitDialogueAttemptResponse,
 )
+from app.services import progress
 from app.services.gamification import award_xp
 from app.services.practice import PASS_MARK, clamp_score
 
@@ -39,8 +41,9 @@ async def _load_dialogue(db: DbSession, dialogue_id: int) -> Dialogue:
 
 
 @router.get("/dialogues/{dialogue_id}", response_model=DialogueResponse)
-async def get_dialogue(dialogue_id: int, db: DbSession, _: CurrentUser) -> DialogueResponse:
+async def get_dialogue(dialogue_id: int, db: DbSession, current_user: CurrentUser) -> DialogueResponse:
     dialogue = await _load_dialogue(db, dialogue_id)
+    await require_lesson_open(db, current_user, dialogue.lesson_id)
     return DialogueResponse(data=DialogueRead.model_validate(dialogue))
 
 
@@ -50,6 +53,7 @@ async def submit_attempt(
 ) -> SubmitDialogueAttemptResponse:
     """Rates each transcript against the scripted line; the expected text always comes from the dialogue."""
     dialogue = await _load_dialogue(db, payload.dialogue_id)
+    await require_lesson_open(db, current_user, dialogue.lesson_id)
     exchanges = {exchange.id: exchange for exchange in dialogue.exchanges}
     if any(turn.exchange_id not in exchanges for turn in payload.turns):
         raise invalid("One or more turns refer to lines outside this dialogue.")
@@ -86,6 +90,8 @@ async def submit_attempt(
     )
     db.add(attempt)
     await award_xp(db, current_user, skill_code="speaking", xp=xp, now=now)
+    if score >= PASS_MARK:
+        await progress.advance_if_complete(db, current_user)
     await db.commit()
 
     return SubmitDialogueAttemptResponse(

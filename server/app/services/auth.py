@@ -24,6 +24,7 @@ from app.core.security import (
     verify_password,
 )
 from app.models import AuthSession, User
+from app.services import progress
 
 # How long a just-rotated refresh token is still accepted. Covers two tabs refreshing at once:
 # the slower one gets a new access token but no new refresh token (the browser already has it).
@@ -82,6 +83,8 @@ async def register_user(
         email=email,
         hashed_password=await anyio.to_thread.run_sync(get_password_hash, password),
     )
+    if level := await progress.entry_level(db):  # every account starts at N5; a placement test may move it later
+        await progress.set_level(db, user, level.id)
     db.add(user)
     try:
         await db.commit()

@@ -1,10 +1,21 @@
 /**
- * The curriculum tree (levels → courses → lessons) that every practice screen browses.
+ * The curriculum tree (levels → courses → lessons) that every practice screen browses, and the
+ * learner's progress through it (which levels are open, how far each skill is).
  * A lesson has no type of its own: screens filter on what it contains (vocabularyCount,
  * readingPassages, dialogues, kanjiPractices).
  */
 import { api, unwrap } from '@/lib/api-client';
-import type { CourseRead, LessonDetailRead, LessonRead, ProficiencyLevelRead } from '@/types/api.generated';
+import type {
+  CourseRead,
+  LessonDetailRead,
+  LessonRead,
+  ProficiencyLevelRead,
+  ProgressData,
+} from '@/types/api.generated';
+
+/** Every level with its unlock state and per-skill completion; the server decides all of it. */
+export const getProgress = async (): Promise<ProgressData> =>
+  unwrap(await api.GET('/api/v1/users/me/progress'), 'Unable to load your progress.').data;
 
 export const getLevels = async (): Promise<ProficiencyLevelRead[]> =>
   unwrap(await api.GET('/api/v1/levels'), 'Unable to load levels.').data;
@@ -25,14 +36,11 @@ export const getLesson = async (lessonId: number): Promise<LessonDetailRead> =>
   ).data;
 
 /**
- * Lessons of the first course at a level (by name, e.g. 'N5'), with what each one contains.
+ * Every lesson at a level, course by course in curriculum order, with what each one contains.
  * One request per lesson until the lesson list reports its contents (docs/api-layer.md, gap G1).
  */
-export const getLevelLessons = async (levelName: string): Promise<LessonDetailRead[]> => {
-  const level = (await getLevels()).find((item) => item.name === levelName);
-  if (!level) return [];
-  const [course] = await getCourses(level.id);
-  if (!course) return [];
-  const lessons = await getLessons(course.id);
+export const getLevelLessons = async (levelId: number): Promise<LessonDetailRead[]> => {
+  const courses = await getCourses(levelId);
+  const lessons = (await Promise.all(courses.map((course) => getLessons(course.id)))).flat();
   return Promise.all(lessons.map((lesson) => getLesson(lesson.id)));
 };

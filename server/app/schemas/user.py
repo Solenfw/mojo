@@ -66,3 +66,29 @@ class ProfileData(CamelModel):
 
 class ProfileResponse(ApiResponse[ProfileData]):
     pass
+
+
+class SkillCompletionRead(CamelModel):
+    skill: SkillCode
+    completed: int  # practice items passed at least once
+    total: int  # practice items at this level; 0 means the skill has no content here yet
+    percent: int  # 0-100, rounded down
+
+
+class LevelProgressRead(CamelModel):
+    id: int
+    name: str  # "N5" ... "N1"
+    sort_order: int
+    unlocked: bool  # at or below the learner's level
+    current: bool
+    percent: int  # mean of the five skill percentages
+    skills: list[SkillCompletionRead]  # always all five, in SkillCode order
+
+
+class ProgressData(CamelModel):
+    current_level_id: int | None = None  # null only when no levels exist
+    levels: list[LevelProgressRead]  # every level, lowest first
+
+
+class ProgressResponse(ApiResponse[ProgressData]):
+    pass

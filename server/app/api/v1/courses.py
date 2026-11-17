@@ -1,10 +1,14 @@
-"""Curriculum structure: levels, courses and lessons. Practice content is served by each skill's router."""
+"""
+Curriculum structure: levels, courses and lessons. Practice content is served by each skill's router.
+Courses are listed at every level (to show what is ahead); a level's lessons open once the learner reaches it.
+"""
 
 from typing import Annotated
 
 from fastapi import APIRouter, Query
 from sqlalchemy import func, select
 
+from app.api.access import require_lesson_open, require_level_open
 from app.api.deps import CurrentUser, DbSession
 from app.api.errors import not_found
 from app.models import (
@@ -52,9 +56,11 @@ async def list_courses(
 
 
 @router.get("/courses/{course_id}/lessons", response_model=LessonListResponse)
-async def list_lessons(course_id: int, db: DbSession, _: CurrentUser) -> LessonListResponse:
-    if await db.get(Course, course_id) is None:
+async def list_lessons(course_id: int, db: DbSession, current_user: CurrentUser) -> LessonListResponse:
+    course = await db.get(Course, course_id)
+    if course is None:
         raise not_found("Course not found.")
+    await require_level_open(db, current_user, course.level_id)
     lessons = await db.scalars(
         select(Lesson).where(Lesson.course_id == course_id).order_by(Lesson.sort_order, Lesson.id)
     )
@@ -62,11 +68,12 @@ async def list_lessons(course_id: int, db: DbSession, _: CurrentUser) -> LessonL
 
 
 @router.get("/lessons/{lesson_id}", response_model=LessonDetailResponse)
-async def get_lesson(lesson_id: int, db: DbSession, _: CurrentUser) -> LessonDetailResponse:
+async def get_lesson(lesson_id: int, db: DbSession, current_user: CurrentUser) -> LessonDetailResponse:
     """The lesson plus what it contains, so the client knows which practices to offer."""
     lesson = await db.get(Lesson, lesson_id)
     if lesson is None:
         raise not_found("Lesson not found.")
+    await require_lesson_open(db, current_user, lesson_id)
 
     async def refs(model: type[ReadingPassage | Dialogue | KanjiPractice | ListeningPractice]) -> list[PracticeRef]:
         rows = await db.execute(

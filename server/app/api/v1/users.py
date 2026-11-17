@@ -1,4 +1,4 @@
-"""The signed-in user: account, dashboard summary and learning profile."""
+"""The signed-in user: account, dashboard summary, learning profile and level progress."""
 
 from datetime import UTC, date, datetime, timedelta
 
@@ -12,11 +12,16 @@ from app.schemas import (
     DashboardData,
     DashboardResponse,
     DashboardUser,
+    LevelProgressRead,
     ProfileData,
     ProfileResponse,
+    ProgressData,
+    ProgressResponse,
+    SkillCompletionRead,
     SkillProgress,
     UserRead,
 )
+from app.services import progress
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -95,5 +100,41 @@ async def get_profile(db: DbSession, current_user: CurrentUser) -> ProfileRespon
             daily_study_minutes=profile.daily_study_minutes if profile else None,
             member_since=current_user.created_at,
             avatar_url=_avatar_url(current_user),
+        )
+    )
+
+
+@router.get("/me/progress", response_model=ProgressResponse)
+async def get_progress(db: DbSession, current_user: CurrentUser) -> ProgressResponse:
+    """
+    Every level with the learner's completion per skill: the single source for the curriculum
+    pentagon, the dashboard's total progress and which level each skill page shows.
+    """
+    levels = await progress.progress(db, current_user)
+    unlocked = [entry for entry in levels if entry.unlocked]
+    current = unlocked[-1].level.id if unlocked else None
+    return ProgressResponse(
+        data=ProgressData(
+            current_level_id=current,
+            levels=[
+                LevelProgressRead(
+                    id=entry.level.id,
+                    name=entry.level.name,
+                    sort_order=entry.level.sort_order,
+                    unlocked=entry.unlocked,
+                    current=entry.level.id == current,
+                    percent=entry.percent,
+                    skills=[
+                        SkillCompletionRead(
+                            skill=skill.skill,
+                            completed=skill.completed,
+                            total=skill.total,
+                            percent=skill.percent,
+                        )
+                        for skill in entry.skills
+                    ],
+                )
+                for entry in levels
+            ],
         )
     )

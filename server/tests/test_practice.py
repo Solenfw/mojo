@@ -42,7 +42,7 @@ async def headers(api) -> dict[str, str]:
 async def lesson(session_factory) -> dict[str, int]:
     """One lesson with a two-question reading passage, a word, a dialogue and a kanji practice."""
     async with session_factory() as db:
-        level = ProficiencyLevel(name="Beginner", sort_order=1)
+        level = await db.scalar(select(ProficiencyLevel).where(ProficiencyLevel.name == "N5"))  # seeded by migration
         course = Course(title="Basics", level=level, sort_order=1)
         lesson = Lesson(course=course, title="Greetings", sort_order=1)
         passage = ReadingPassage(lesson=lesson, title="At the station", content_japanese="駅です。", xp_reward=10)
@@ -57,7 +57,7 @@ async def lesson(session_factory) -> dict[str, int]:
             dialogue=dialogue, order_index=1, speaker="A", ja_text="きっぷ", ja_romaji="kippu", en_text="ticket"
         )
         kanji = KanjiPractice(lesson=lesson, title="Station", kanji="駅", xp_reward=10)
-        db.add_all([level, course, lesson, passage, q1, q2, q1_right, q1_wrong, q2_right, word, dialogue, line, kanji])
+        db.add_all([course, lesson, passage, q1, q2, q1_right, q1_wrong, q2_right, word, dialogue, line, kanji])
         await db.commit()
         return {
             "level": level.id,

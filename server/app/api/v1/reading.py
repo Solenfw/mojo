@@ -6,6 +6,7 @@ from fastapi import APIRouter, status
 from sqlalchemy import exists, select
 from sqlalchemy.orm import selectinload
 
+from app.api.access import require_lesson_open
 from app.api.deps import CurrentUser, DbSession
 from app.api.errors import invalid, not_found
 from app.models import ReadingAttempt, ReadingAttemptAnswer, ReadingPassage, ReadingQuestion
@@ -16,6 +17,7 @@ from app.schemas import (
     SubmitReadingAttemptRequest,
     SubmitReadingAttemptResponse,
 )
+from app.services import progress
 from app.services.gamification import award_xp
 from app.services.practice import UnknownQuestionError, grade_choices
 
@@ -34,8 +36,9 @@ async def _load_passage(db: DbSession, passage_id: int) -> ReadingPassage:
 
 
 @router.get("/passages/{passage_id}", response_model=ReadingPassageResponse)
-async def get_passage(passage_id: int, db: DbSession, _: CurrentUser) -> ReadingPassageResponse:
+async def get_passage(passage_id: int, db: DbSession, current_user: CurrentUser) -> ReadingPassageResponse:
     passage = await _load_passage(db, passage_id)
+    await require_lesson_open(db, current_user, passage.lesson_id)
     return ReadingPassageResponse(data=ReadingPassageRead.model_validate(passage))
 
 
@@ -44,6 +47,7 @@ async def submit_attempt(
     payload: SubmitReadingAttemptRequest, db: DbSession, current_user: CurrentUser
 ) -> SubmitReadingAttemptResponse:
     passage = await _load_passage(db, payload.passage_id)
+    await require_lesson_open(db, current_user, passage.lesson_id)
     try:
         grade = grade_choices(
             passage.questions, {answer.question_id: answer.selected_option_id for answer in payload.answers}
@@ -83,6 +87,8 @@ async def submit_attempt(
         for answer in grade.answers
     )
     await award_xp(db, current_user, skill_code="reading", xp=xp, now=now)
+    if grade.passed:
+        await progress.advance_if_complete(db, current_user)
     await db.commit()
 
     return SubmitReadingAttemptResponse(

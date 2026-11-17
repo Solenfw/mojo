@@ -32,7 +32,7 @@ from app.db.database import Base  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
-REFERENCE_TABLES = {"skill"}  # seeded by migrations, kept between tests
+REFERENCE_TABLES = {"skill", "proficiency_level"}  # seeded by migrations, kept between tests
 
 
 def _sync_url(url: str) -> str:

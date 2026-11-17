@@ -16,11 +16,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { getLevelLessons } from '@/features/curriculum/api';
-import type { DashboardData, LessonDetailRead, SkillProgress } from '@/types/api.generated';
+import { getLevelLessons, getProgress } from '@/features/curriculum/api';
+import type { DashboardData, LessonDetailRead, LevelProgressRead, SkillProgress } from '@/types/api.generated';
 import { getDashboard } from './api';
 
-const LEVEL = 'N5';
 const RECOMMENDED_LESSONS = 3;
 
 const SKILL_NAMES: Record<SkillProgress['skill'], string> = {
@@ -48,6 +47,7 @@ const DashboardContent = () => {
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [lessons, setLessons] = useState<LessonDetailRead[] | null>(null);
+  const [level, setLevel] = useState<LevelProgressRead | null>(null);
 
   useEffect(() => {
     getDashboard()
@@ -57,8 +57,13 @@ const DashboardContent = () => {
         setError(err instanceof Error ? err.message : 'Unable to load your dashboard.');
       });
     // Loaded separately so the rest of the dashboard doesn't wait for it.
-    getLevelLessons(LEVEL)
-      .then((items) => setLessons(items.slice(0, RECOMMENDED_LESSONS)))
+    getProgress()
+      .then(async ({ levels }) => {
+        const current = levels.find((item) => item.current) ?? null;
+        setLevel(current);
+        const items = current ? await getLevelLessons(current.id) : [];
+        setLessons(items.slice(0, RECOMMENDED_LESSONS));
+      })
       .catch((err) => {
         console.error('Failed to fetch lessons:', err);
         setLessons([]);
@@ -77,7 +82,7 @@ const DashboardContent = () => {
 
   const { user, skills } = dashboardData;
   const activity = dashboardData.activity.map((item) => ({ day: weekday(item.day), xp: item.xp }));
-  const topSkillXp = Math.max(0, ...skills.map((item) => item.xp));
+  const xpBySkill = Object.fromEntries(skills.map((item) => [item.skill, item.xp]));
 
   return (
     <div className="space-y-6">
@@ -86,7 +91,7 @@ const DashboardContent = () => {
           <h2 className="text-3xl font-bold tracking-tighter text-primary">Konnichiwa, {user.name.split(' ')[0]}! 👋</h2>
           <p className="text-muted-foreground">You&apos;re on a {user.streak}-day heat streak. Don&apos;t break it today!</p>
         </div>
-        <Button className="bg-primary group">
+        <Button className="bg-primary group" onClick={() => router.push('/dashboard/curriculum')}>
           Continue Learning
           <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </Button>
@@ -125,16 +130,26 @@ const DashboardContent = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg font-bold">Skills Mastery</CardTitle>
+            <div className="flex justify-between items-center">
+              <CardTitle className="text-lg font-bold">{level ? `${level.name} Progress` : 'Level Progress'}</CardTitle>
+              {level && <span className="text-2xl font-black text-primary">{level.percent}%</span>}
+            </div>
+            <CardDescription>All five skills at 100% opens the next level.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            {skills.map((item) => (
+            {!level && <p className="text-xs text-muted-foreground animate-pulse">Loading progress...</p>}
+            {level?.skills.map((item) => (
               <div key={item.skill} className="space-y-2">
                 <div className="flex justify-between text-xs font-medium">
                   <span>{SKILL_NAMES[item.skill]}</span>
-                  <span className="text-primary font-bold">{item.xp.toLocaleString()} XP</span>
+                  <span className="text-primary font-bold">
+                    {item.percent}%
+                    <span className="ml-2 font-medium text-muted-foreground">
+                      {(xpBySkill[item.skill] ?? 0).toLocaleString()} XP
+                    </span>
+                  </span>
                 </div>
-                <Progress value={topSkillXp ? (item.xp / topSkillXp) * 100 : 0} className="h-1.5" />
+                <Progress value={item.percent} className="h-1.5" />
               </div>
             ))}
           </CardContent>
@@ -146,7 +161,7 @@ const DashboardContent = () => {
           <CardHeader>
             <div className="flex justify-between items-center">
               <CardTitle className="text-lg font-bold">Recommended Lessons</CardTitle>
-              <Badge variant="secondary" className="font-bold">{LEVEL} Path</Badge>
+              {level && <Badge variant="secondary" className="font-bold">{level.name} Path</Badge>}
             </div>
           </CardHeader>
           <CardContent className="space-y-4">

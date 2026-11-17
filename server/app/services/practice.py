@@ -1,10 +1,15 @@
-"""Grading for multiple-choice practices (reading and listening share the question/option shape)."""
+"""
+Grading shared by the practices: multiple choice (reading and listening questions share the
+question/option shape) and typed answers to blanks (listening dictation, writing exercises).
+"""
 
-from collections.abc import Iterable, Mapping
+import unicodedata
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Literal, Protocol
 
 PASS_MARK = 70.0  # percent
+KANJI_PASS_SCORE = 60  # AI handwriting score, 0-100
 
 
 class _Option(Protocol):
@@ -59,3 +64,78 @@ def grade_choices(questions: Iterable[_Question], selected: Mapping[int, int]) -
 
     score = round(100 * sum(answer.is_correct for answer in answers) / len(answers), 2) if answers else 0.0
     return Grade(answers, score, bool(answers) and score >= PASS_MARK)
+
+
+# Typed answers. The server is the only grader: exercises are served without their answers, and the
+# client shows the results each attempt returns.
+
+
+@dataclass(frozen=True)
+class MatchOptions:
+    fold_kana: bool  # treat katakana and hiragana as equal (fine for listening, wrong for writing practice)
+    punctuation: Literal["all", "trailing"]  # ignore all punctuation and symbols, or only at the end
+
+
+LISTENING_MATCH = MatchOptions(fold_kana=True, punctuation="all")
+WRITING_MATCH = MatchOptions(fold_kana=False, punctuation="trailing")
+
+_KATAKANA = range(ord("ァ"), ord("ヶ") + 1)
+_KATAKANA_TO_HIRAGANA = 0x60
+
+
+def _is_punctuation(char: str) -> bool:
+    return unicodedata.category(char).startswith("P")
+
+
+def _is_ignored(char: str) -> bool:
+    """Whitespace, punctuation and symbols. The long-vowel mark ー is a letter (Lm), so it is kept."""
+    return char.isspace() or unicodedata.category(char)[0] in "PS"
+
+
+def normalize_answer(text: str, options: MatchOptions) -> str:
+    """
+    Canonical form for comparing answers. NFKC folds full/half width (ｺｰﾋｰ -> コーヒー, ２ -> 2);
+    kanji are never converted, so kanji/kana variants are listed as accepted answers.
+    """
+    result = unicodedata.normalize("NFKC", text).lower()
+    if options.punctuation == "all":
+        result = "".join(char for char in result if not _is_ignored(char))
+    else:
+        result = "".join(char for char in result if not char.isspace())
+        while result and _is_punctuation(result[-1]):
+            result = result[:-1]
+    if options.fold_kana:
+        result = "".join(chr(ord(char) - _KATAKANA_TO_HIRAGANA) if ord(char) in _KATAKANA else char for char in result)
+    return result
+
+
+def matches_any(given: str, accepted: Iterable[str], options: MatchOptions) -> bool:
+    """True when the input matches any accepted form; an empty answer never matches."""
+    normalized = normalize_answer(given, options)
+    return bool(normalized) and any(normalize_answer(candidate, options) == normalized for candidate in accepted)
+
+
+class UnknownBlankError(Exception):
+    """An answer refers to a blank that isn't part of the exercise."""
+
+
+@dataclass(frozen=True)
+class AnswerKey:
+    blank_id: str
+    accepted: Sequence[str]  # the canonical answer first
+
+
+@dataclass(frozen=True)
+class BlankGrade:
+    correct: dict[str, bool]  # blank id -> answered correctly
+    score: float  # percent of all blanks, unanswered ones count as wrong
+    passed: bool
+
+
+def grade_blanks(keys: Sequence[AnswerKey], given: Mapping[str, str], options: MatchOptions) -> BlankGrade:
+    """`given` maps blank id -> typed answer."""
+    if unknown := set(given) - {key.blank_id for key in keys}:
+        raise UnknownBlankError(sorted(unknown))
+    correct = {key.blank_id: matches_any(given.get(key.blank_id, ""), key.accepted, options) for key in keys}
+    score = round(100 * sum(correct.values()) / len(correct), 2) if correct else 0.0
+    return BlankGrade(correct, score, bool(correct) and score >= PASS_MARK)

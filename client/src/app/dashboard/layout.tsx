@@ -16,9 +16,9 @@ import {
   Search,
   Award,
   Library,
-  Video,
   Book,
   Mic,
+  Headphones,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -36,9 +36,9 @@ const Sidebar = ({ onSignOut }: { onSignOut: () => void }) => {
     { href: '/dashboard/curriculum', icon: BookOpen, label: 'Curriculum' },
     { href: '/dashboard/vocabulary', icon: Library, label: 'Vocabulary' },
     { href: '/dashboard/speaking', icon: Mic, label: 'Kaiwa Partner' },
+    { href: '/dashboard/listening', icon: Headphones, label: 'Listening' },
     { href: '/dashboard/reading', icon: Book, label: 'Reading' },
-    { href: '/dashboard/writing', icon: PenTool, label: 'Kanji Writing' },
-    { href: '/dashboard/live', icon: Video, label: 'VIP Session' },
+    { href: '/dashboard/writing', icon: PenTool, label: 'Writing' },
   ];
 
   return (
@@ -60,7 +60,8 @@ const Sidebar = ({ onSignOut }: { onSignOut: () => void }) => {
       <ScrollArea className="flex-1 px-4">
         <div className="space-y-1 py-4">
           {menuItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive =
+              pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(`${item.href}/`));
 
             return (
             <Link

@@ -253,6 +253,33 @@
         ]
       }
     },
+    "/api/v1/users/me/progress": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Get Progress",
+        "description": "Every level with the learner's completion per skill: the single source for the curriculum\npentagon, the dashboard's total progress and which level each skill page shows.",
+        "operationId": "get_progress_api_v1_users_me_progress_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/onboarding": {
       "post": {
         "tags": [
@@ -783,6 +810,149 @@
         ]
       }
     },
+    "/api/v1/listening/exercises": {
+      "get": {
+        "tags": [
+          "listening"
+        ],
+        "summary": "List Exercises",
+        "description": "A level's exercises in curriculum order, each with whether the learner has passed it.",
+        "operationId": "list_exercises_api_v1_listening_exercises_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "levelId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Levelid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListeningExerciseListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/listening/exercises/{exercise_id}": {
+      "get": {
+        "tags": [
+          "listening"
+        ],
+        "summary": "Get Exercise",
+        "description": "The exercise without its answers; they come back in the attempt's results.",
+        "operationId": "get_exercise_api_v1_listening_exercises__exercise_id__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "exercise_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Exercise Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListeningExerciseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/listening/exercise-attempts": {
+      "post": {
+        "tags": [
+          "listening"
+        ],
+        "summary": "Submit Exercise Attempt",
+        "operationId": "submit_exercise_attempt_api_v1_listening_exercise_attempts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitExerciseAttemptRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitListeningExerciseAttemptResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/speaking/dialogues/{dialogue_id}": {
       "get": {
         "tags": [
@@ -1065,6 +1235,163 @@
         ]
       }
     },
+    "/api/v1/writing/exercises": {
+      "get": {
+        "tags": [
+          "writing"
+        ],
+        "summary": "List Exercises",
+        "description": "A level's exercises in one category, in curriculum order, each with whether the learner has passed it.",
+        "operationId": "list_exercises_api_v1_writing_exercises_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "levelId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Levelid"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "sentence",
+                "paragraph"
+              ],
+              "type": "string",
+              "title": "Category"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WritingExerciseListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/writing/exercises/{exercise_id}": {
+      "get": {
+        "tags": [
+          "writing"
+        ],
+        "summary": "Get Exercise",
+        "description": "The exercise without its answers; they come back in the attempt's results.",
+        "operationId": "get_exercise_api_v1_writing_exercises__exercise_id__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "exercise_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Exercise Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WritingExerciseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/writing/exercise-attempts": {
+      "post": {
+        "tags": [
+          "writing"
+        ],
+        "summary": "Submit Exercise Attempt",
+        "description": "Grades fill-blank, ordering and paragraph-cloze. For an ordering, answer blank \"sentence\".",
+        "operationId": "submit_exercise_attempt_api_v1_writing_exercise_attempts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitExerciseAttemptRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitWritingExerciseAttemptResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/gamification/status": {
       "get": {
         "tags": [
@@ -1221,6 +1548,92 @@
         ],
         "title": "AccessTokenData",
         "description": "The refresh token is never in the body; it is set as an httpOnly cookie."
+      },
+      "BlankAnswerSubmission": {
+        "properties": {
+          "blankId": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Blankid"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "blankId",
+          "text"
+        ],
+        "title": "BlankAnswerSubmission"
+      },
+      "BlankRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "BlankRead"
+      },
+      "BlankResult": {
+        "properties": {
+          "blankId": {
+            "type": "string",
+            "title": "Blankid"
+          },
+          "correct": {
+            "type": "boolean",
+            "title": "Correct"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "blankId",
+          "correct",
+          "answer",
+          "explanation"
+        ],
+        "title": "BlankResult"
+      },
+      "BlankSegmentRead": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "blank",
+            "title": "Type"
+          },
+          "blank": {
+            "$ref": "#/components/schemas/BlankRead"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "blank"
+        ],
+        "title": "BlankSegmentRead"
       },
       "CourseListResponse": {
         "properties": {
@@ -1470,6 +1883,115 @@
         ],
         "title": "DialogueExchangeRead"
       },
+      "DialogueExerciseRead": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "dialogue",
+            "title": "Mode"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "lessonId": {
+            "type": "integer",
+            "title": "Lessonid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "audioUrl": {
+            "type": "string",
+            "title": "Audiourl"
+          },
+          "xpReward": {
+            "type": "integer",
+            "title": "Xpreward"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/DialogueLineRead"
+            },
+            "type": "array",
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "id",
+          "lessonId",
+          "title",
+          "audioUrl",
+          "xpReward",
+          "lines"
+        ],
+        "title": "DialogueExerciseRead"
+      },
+      "DialogueLineRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "speaker": {
+            "type": "string",
+            "title": "Speaker"
+          },
+          "start": {
+            "type": "number",
+            "title": "Start"
+          },
+          "end": {
+            "type": "number",
+            "title": "End"
+          },
+          "segments": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TextSegmentRead"
+                },
+                {
+                  "$ref": "#/components/schemas/BlankSegmentRead"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "blank": "#/components/schemas/BlankSegmentRead",
+                  "text": "#/components/schemas/TextSegmentRead"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Segments"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "speaker",
+          "start",
+          "end",
+          "segments",
+          "translation"
+        ],
+        "title": "DialogueLineRead"
+      },
       "DialogueRead": {
         "properties": {
           "id": {
@@ -1711,6 +2233,128 @@
         ],
         "title": "EvaluateWritingResponse"
       },
+      "ExerciseAttemptData": {
+        "properties": {
+          "attemptId": {
+            "type": "integer",
+            "title": "Attemptid"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "xpEarned": {
+            "type": "integer",
+            "title": "Xpearned"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Completedat"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/BlankResult"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attemptId",
+          "score",
+          "passed",
+          "xpEarned",
+          "completedAt",
+          "results"
+        ],
+        "title": "ExerciseAttemptData"
+      },
+      "FillBlankExerciseRead": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "fill-blank",
+            "title": "Type"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "lessonId": {
+            "type": "integer",
+            "title": "Lessonid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "xpReward": {
+            "type": "integer",
+            "title": "Xpreward"
+          },
+          "instruction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instruction"
+          },
+          "segments": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TextSegmentRead"
+                },
+                {
+                  "$ref": "#/components/schemas/BlankSegmentRead"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "blank": "#/components/schemas/BlankSegmentRead",
+                  "text": "#/components/schemas/TextSegmentRead"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Segments"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "lessonId",
+          "title",
+          "xpReward",
+          "instruction",
+          "segments",
+          "translation"
+        ],
+        "title": "FillBlankExerciseRead"
+      },
       "GamificationStatusData": {
         "properties": {
           "xp": {
@@ -1813,6 +2457,74 @@
           "translation"
         ],
         "title": "GenerateKaiwaResponse"
+      },
+      "GuidedWritingExerciseRead": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "guided-writing",
+            "title": "Type"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "lessonId": {
+            "type": "integer",
+            "title": "Lessonid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "xpReward": {
+            "type": "integer",
+            "title": "Xpreward"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "promptTranslation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompttranslation"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            },
+            "type": "array",
+            "title": "Requirements"
+          },
+          "targetSentences": {
+            "$ref": "#/components/schemas/SentenceRange"
+          },
+          "sampleAnswer": {
+            "type": "string",
+            "title": "Sampleanswer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "lessonId",
+          "title",
+          "xpReward",
+          "prompt",
+          "promptTranslation",
+          "requirements",
+          "targetSentences",
+          "sampleAnswer"
+        ],
+        "title": "GuidedWritingExerciseRead"
       },
       "HTTPValidationError": {
         "properties": {
@@ -2209,6 +2921,52 @@
         ],
         "title": "LessonRead"
       },
+      "LevelProgressRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "title": "Sortorder"
+          },
+          "unlocked": {
+            "type": "boolean",
+            "title": "Unlocked"
+          },
+          "current": {
+            "type": "boolean",
+            "title": "Current"
+          },
+          "percent": {
+            "type": "integer",
+            "title": "Percent"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillCompletionRead"
+            },
+            "type": "array",
+            "title": "Skills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "sortOrder",
+          "unlocked",
+          "current",
+          "percent",
+          "skills"
+        ],
+        "title": "LevelProgressRead"
+      },
       "ListeningAnswerSubmission": {
         "properties": {
           "questionId": {
@@ -2228,6 +2986,149 @@
           "selectedOptionId"
         ],
         "title": "ListeningAnswerSubmission"
+      },
+      "ListeningExerciseListResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ListeningExerciseSummary"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "ListeningExerciseListResponse"
+      },
+      "ListeningExerciseResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VideoExerciseRead"
+              },
+              {
+                "$ref": "#/components/schemas/DialogueExerciseRead"
+              }
+            ],
+            "title": "Data",
+            "discriminator": {
+              "propertyName": "mode",
+              "mapping": {
+                "dialogue": "#/components/schemas/DialogueExerciseRead",
+                "video": "#/components/schemas/VideoExerciseRead"
+              }
+            }
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "ListeningExerciseResponse"
+      },
+      "ListeningExerciseSummary": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "lessonId": {
+            "type": "integer",
+            "title": "Lessonid"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "video",
+              "dialogue"
+            ],
+            "title": "Mode"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "durationSeconds": {
+            "type": "number",
+            "title": "Durationseconds"
+          },
+          "blankCount": {
+            "type": "integer",
+            "title": "Blankcount"
+          },
+          "xpReward": {
+            "type": "integer",
+            "title": "Xpreward"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "lessonId",
+          "mode",
+          "title",
+          "durationSeconds",
+          "blankCount",
+          "xpReward",
+          "passed"
+        ],
+        "title": "ListeningExerciseSummary"
       },
       "ListeningOptionRead": {
         "properties": {
@@ -2593,6 +3494,141 @@
         ],
         "title": "OnboardingResponse"
       },
+      "OrderingExerciseRead": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "ordering",
+            "title": "Type"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "lessonId": {
+            "type": "integer",
+            "title": "Lessonid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "xpReward": {
+            "type": "integer",
+            "title": "Xpreward"
+          },
+          "tiles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tiles"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "lessonId",
+          "title",
+          "xpReward",
+          "tiles",
+          "translation"
+        ],
+        "title": "OrderingExerciseRead"
+      },
+      "ParagraphClozeExerciseRead": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "paragraph-cloze",
+            "title": "Type"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "lessonId": {
+            "type": "integer",
+            "title": "Lessonid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "xpReward": {
+            "type": "integer",
+            "title": "Xpreward"
+          },
+          "focus": {
+            "type": "string",
+            "title": "Focus"
+          },
+          "segments": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TextSegmentRead"
+                },
+                {
+                  "$ref": "#/components/schemas/BlankSegmentRead"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "blank": "#/components/schemas/BlankSegmentRead",
+                  "text": "#/components/schemas/TextSegmentRead"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Segments"
+          },
+          "wordBank": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Wordbank"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "lessonId",
+          "title",
+          "xpReward",
+          "focus",
+          "segments",
+          "wordBank",
+          "translation"
+        ],
+        "title": "ParagraphClozeExerciseRead"
+      },
       "PracticeRef": {
         "properties": {
           "id": {
@@ -2814,6 +3850,70 @@
           "timestamp"
         ],
         "title": "ProfileResponse"
+      },
+      "ProgressData": {
+        "properties": {
+          "currentLevelId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currentlevelid"
+          },
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/LevelProgressRead"
+            },
+            "type": "array",
+            "title": "Levels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "currentLevelId",
+          "levels"
+        ],
+        "title": "ProgressData"
+      },
+      "ProgressResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "$ref": "#/components/schemas/ProgressData"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "ProgressResponse"
       },
       "RatePronunciationRequest": {
         "properties": {
@@ -3158,6 +4258,41 @@
         ],
         "title": "RegisterResponse"
       },
+      "Requirement": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "grammar",
+              "vocabulary"
+            ],
+            "title": "Kind"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "detect": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Detect"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "detect"
+        ],
+        "title": "Requirement"
+      },
       "SRSReviewData": {
         "properties": {
           "repetitions": {
@@ -3252,6 +4387,61 @@
           "timestamp"
         ],
         "title": "SRSReviewResponse"
+      },
+      "SentenceRange": {
+        "properties": {
+          "min": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Min"
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Max"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min",
+          "max"
+        ],
+        "title": "SentenceRange"
+      },
+      "SkillCompletionRead": {
+        "properties": {
+          "skill": {
+            "type": "string",
+            "enum": [
+              "vocab",
+              "reading",
+              "speaking",
+              "writing",
+              "listening"
+            ],
+            "title": "Skill"
+          },
+          "completed": {
+            "type": "integer",
+            "title": "Completed"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "percent": {
+            "type": "integer",
+            "title": "Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill",
+          "completed",
+          "total",
+          "percent"
+        ],
+        "title": "SkillCompletionRead"
       },
       "SkillProgress": {
         "properties": {
@@ -3372,6 +4562,30 @@
         ],
         "title": "SubmitDialogueAttemptResponse"
       },
+      "SubmitExerciseAttemptRequest": {
+        "properties": {
+          "exerciseId": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Exerciseid"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/BlankAnswerSubmission"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Answers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exerciseId",
+          "answers"
+        ],
+        "title": "SubmitExerciseAttemptRequest",
+        "description": "Unanswered blanks count as wrong. An ordering exercise has one blank, ORDERING_BLANK_ID."
+      },
       "SubmitListeningAttemptData": {
         "properties": {
           "attemptId": {
@@ -3465,6 +4679,42 @@
         ],
         "title": "SubmitListeningAttemptResponse"
       },
+      "SubmitListeningExerciseAttemptResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "$ref": "#/components/schemas/ExerciseAttemptData"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "SubmitListeningExerciseAttemptResponse"
+      },
       "SubmitReadingAttemptData": {
         "properties": {
           "attemptId": {
@@ -3557,6 +4807,61 @@
           "timestamp"
         ],
         "title": "SubmitReadingAttemptResponse"
+      },
+      "SubmitWritingExerciseAttemptResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "$ref": "#/components/schemas/ExerciseAttemptData"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "SubmitWritingExerciseAttemptResponse"
+      },
+      "TextSegmentRead": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "text",
+            "title": "Type"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "text"
+        ],
+        "title": "TextSegmentRead"
       },
       "TokenizeItem": {
         "properties": {
@@ -3760,6 +5065,99 @@
         ],
         "title": "ValidationError"
       },
+      "VideoExerciseRead": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "video",
+            "title": "Mode"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "lessonId": {
+            "type": "integer",
+            "title": "Lessonid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "videoUrl": {
+            "type": "string",
+            "title": "Videourl"
+          },
+          "posterUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Posterurl"
+          },
+          "xpReward": {
+            "type": "integer",
+            "title": "Xpreward"
+          },
+          "clipStart": {
+            "type": "number",
+            "title": "Clipstart"
+          },
+          "clipEnd": {
+            "type": "number",
+            "title": "Clipend"
+          },
+          "contextBefore": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contextbefore"
+          },
+          "contextAfter": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contextafter"
+          },
+          "target": {
+            "$ref": "#/components/schemas/BlankRead"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "id",
+          "lessonId",
+          "title",
+          "videoUrl",
+          "posterUrl",
+          "xpReward",
+          "clipStart",
+          "clipEnd",
+          "contextBefore",
+          "contextAfter",
+          "target",
+          "translation"
+        ],
+        "title": "VideoExerciseRead"
+      },
       "VocabQueueResponse": {
         "properties": {
           "success": {
@@ -3914,6 +5312,154 @@
           "xpReward"
         ],
         "title": "VocabularyRead"
+      },
+      "WritingExerciseListResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/WritingExerciseSummary"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "WritingExerciseListResponse"
+      },
+      "WritingExerciseResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FillBlankExerciseRead"
+              },
+              {
+                "$ref": "#/components/schemas/OrderingExerciseRead"
+              },
+              {
+                "$ref": "#/components/schemas/ParagraphClozeExerciseRead"
+              },
+              {
+                "$ref": "#/components/schemas/GuidedWritingExerciseRead"
+              }
+            ],
+            "title": "Data",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "fill-blank": "#/components/schemas/FillBlankExerciseRead",
+                "guided-writing": "#/components/schemas/GuidedWritingExerciseRead",
+                "ordering": "#/components/schemas/OrderingExerciseRead",
+                "paragraph-cloze": "#/components/schemas/ParagraphClozeExerciseRead"
+              }
+            }
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "WritingExerciseResponse"
+      },
+      "WritingExerciseSummary": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "lessonId": {
+            "type": "integer",
+            "title": "Lessonid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "fill-blank",
+              "ordering",
+              "paragraph-cloze",
+              "guided-writing"
+            ],
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "itemCount": {
+            "type": "integer",
+            "title": "Itemcount"
+          },
+          "xpReward": {
+            "type": "integer",
+            "title": "Xpreward"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "lessonId",
+          "type",
+          "title",
+          "itemCount",
+          "xpReward",
+          "passed"
+        ],
+        "title": "WritingExerciseSummary"
       }
     },
     "securitySchemes": {

@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { getLevelLessons } from '@/features/curriculum/api';
+import { getActiveLevel } from '@/features/curriculum/use-level';
 import type {
   DialogueExchangeRead,
   DialogueRead,
@@ -69,6 +70,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
   // Navigation & Mode states
   const [screen, setScreen] = useState<'lessons' | 'dialogue-practice' | 'results'>('lessons');
   const [lessons, setLessons] = useState<PracticeLesson[]>([]);
+  const [levelName, setLevelName] = useState('');
   const [selectedLesson, setSelectedLesson] = useState<PracticeLesson | null>(null);
   const [dialogue, setDialogue] = useState<DialogueRead | null>(null);
 
@@ -98,11 +100,13 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const turnsRef = useRef<SubmitDialogueAttemptRequest['turns']>([]);
 
-  // Fetch every N5 lesson that contains at least one dialogue.
+  // Fetch every lesson at the learner's level that contains at least one dialogue.
   useEffect(() => {
     const fetchLessons = async () => {
       try {
-        const curriculum = await getLevelLessons('N5');
+        const level = await getActiveLevel();
+        setLevelName(level.name);
+        const curriculum = await getLevelLessons(level.id);
         setLessons(curriculum.flatMap((lesson) => lesson.dialogues.map((dialogueRef) => ({
           id: dialogueRef.id,
           dialogueId: dialogueRef.id,
@@ -368,7 +372,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
           >
             <div className="text-center space-y-3">
               <Badge className="bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 font-bold uppercase tracking-widest">
-                JLPT N5 Speaking Path
+                JLPT {levelName} Speaking Path
               </Badge>
               <h2 className="text-4xl font-black text-primary tracking-tight">Practicing Conversational Japanese dialogues with AI</h2>
               <p className="text-muted-foreground max-w-lg mx-auto font-medium">

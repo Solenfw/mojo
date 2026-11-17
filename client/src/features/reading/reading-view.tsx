@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { getLevelLessons } from '@/features/curriculum/api';
+import { getActiveLevel } from '@/features/curriculum/use-level';
 import { getLessonVocabulary } from '@/features/vocabulary/api';
 import type { LessonDetailRead, ReadingPassageRead, VocabularyRead } from '@/types/api.generated';
 import { getPassage, submitReadingAttempt } from './api';
@@ -60,6 +61,7 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
 
   // Practice States
   const [data, setData] = useState<ReadingViewData | null>(null);
+  const [levelName, setLevelName] = useState('');
   const [showPopup, setShowPopup] = useState<string | null>(null);
   const [showTranslation, setShowTranslation] = useState<Record<number, boolean>>({});
   
@@ -71,11 +73,13 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
   const [result, setResult] = useState<{ score: number; xpEarned: number; passed: boolean; maxScore: number } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // List each passage in the N5 curriculum as an individual practice.
+  // List each passage at the learner's level as an individual practice.
   useEffect(() => {
     const fetchPractices = async () => {
       try {
-        const lessons = await getLevelLessons('N5');
+        const level = await getActiveLevel();
+        setLevelName(level.name);
+        const lessons = await getLevelLessons(level.id);
         setPractices(lessons.flatMap(toReadingPractice));
         setError(null);
       } catch (err) {
@@ -113,7 +117,7 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
         passage,
         lessonId: practice.lessonId,
         lessonTitle: practice.lessonTitle,
-        difficulty: practice.lessonDifficulty ?? 'N5',
+        difficulty: practice.lessonDifficulty ?? levelName,
         words,
       });
       setScreen('practice');
@@ -252,9 +256,9 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
           >
             <div className="text-center space-y-3">
               <Badge className="bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 font-bold uppercase tracking-widest">
-                JLPT N5 Reading Foundation
+                JLPT {levelName} Reading Foundation
               </Badge>
-              <h2 className="text-4xl font-black text-primary tracking-tight">Japanese Reading Comprehension N5</h2>
+              <h2 className="text-4xl font-black text-primary tracking-tight">Japanese Reading Comprehension {levelName}</h2>
               <p className="text-muted-foreground max-w-lg mx-auto font-medium">
                 Pick one of the cultural articles below to build your vocabulary through images and practice reading comprehension.
               </p>

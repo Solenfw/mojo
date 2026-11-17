@@ -15,10 +15,9 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { getLevelLessons } from '@/features/curriculum/api';
+import { getActiveLevel } from '@/features/curriculum/use-level';
 import type { SrsReviewRequest, VocabularyRead } from '@/types/api.generated';
 import { getLessonVocabulary, getReviewQueue, reviewCard } from './api';
-
-const LEVEL = 'N5';
 
 type Deck = { key: string; title: string; description: string; totalItems: number } & (
   | { type: 'srs' }
@@ -68,7 +67,10 @@ export function Vocabulary({ onBack }: { onBack: () => void }) {
       try {
         setLoading(true);
         // The due queue is both the SRS deck's count and its cards.
-        const [queue, lessons] = await Promise.all([getReviewQueue(), getLevelLessons(LEVEL)]);
+        const [queue, lessons] = await Promise.all([
+          getReviewQueue(),
+          getActiveLevel().then((level) => getLevelLessons(level.id)),
+        ]);
 
         const lessonDecks: Deck[] = lessons
           .filter((lesson) => lesson.vocabularyCount > 0)
