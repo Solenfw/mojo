@@ -6,6 +6,9 @@ import { Badge } from '@/components/ui/badge';
 interface Props {
   correct: number;
   total: number;
+  /** A 0-100 score to show instead of correct/total (e.g. Kaiwa's AI rating); `heading` replaces "x / y correct". */
+  percent?: number;
+  heading?: string;
   /** Shown as "Best this session" when given. */
   best?: number;
   /** The server's verdict (70% to pass); passing for the first time completes the item. */
@@ -23,6 +26,8 @@ interface Props {
 export function ScoreCard({
   correct,
   total,
+  percent: percentOverride,
+  heading,
   best,
   passed,
   xpEarned,
@@ -33,8 +38,9 @@ export function ScoreCard({
   nextLabel = 'Next exercise',
   backLabel = 'Back to lesson',
 }: Props) {
-  const percent = total ? Math.round((correct / total) * 100) : 0;
-  const perfect = total > 0 && correct === total;
+  const percent = percentOverride ?? (total ? Math.round((correct / total) * 100) : 0);
+  const perfect = percent === 100;
+  const notPassed = passed === false;
 
   return (
     <motion.div
@@ -42,16 +48,16 @@ export function ScoreCard({
       animate={{ opacity: 1, y: 0 }}
       className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 relative overflow-hidden space-y-6"
     >
-      <div className="absolute top-0 left-0 w-full h-2 bg-linear-to-r from-emerald-500 to-primary" />
+      <div className={`absolute top-0 left-0 w-full h-2 bg-linear-to-r ${notPassed ? 'from-amber-400' : 'from-emerald-500'} to-primary`} />
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <Badge className="bg-emerald-50 text-emerald-600 border-none font-bold uppercase text-[10px] tracking-widest px-3 py-1">
+          <Badge
+            className={`${notPassed ? 'bg-amber-50 text-amber-600' : 'bg-emerald-50 text-emerald-600'} border-none font-bold uppercase text-[10px] tracking-widest px-3 py-1`}
+          >
             {perfect ? 'Perfect!' : passed === false ? 'Not passed yet' : passed ? 'Passed' : 'Complete'}
           </Badge>
-          <h3 className="text-2xl font-black text-primary tracking-tight">
-            {correct} / {total} correct
-          </h3>
+          <h3 className="text-2xl font-black text-primary tracking-tight">{heading ?? `${correct} / ${total} correct`}</h3>
           {passed === false && (
             <p className="text-xs text-muted-foreground font-medium">Get 70% or more to complete it.</p>
           )}
@@ -62,10 +68,12 @@ export function ScoreCard({
           )}
         </div>
         <div className="flex items-center gap-3 p-4 bg-[#f8fafc] rounded-2xl border">
-          <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white shadow-md">
+          <div
+            className={`w-10 h-10 ${notPassed ? 'bg-amber-500' : 'bg-emerald-500'} rounded-xl flex items-center justify-center text-white shadow-md`}
+          >
             <Award className="w-5 h-5" />
           </div>
-          <span className="text-3xl font-black text-emerald-500">{percent}%</span>
+          <span className={`text-3xl font-black ${notPassed ? 'text-amber-500' : 'text-emerald-500'}`}>{percent}%</span>
           {!!xpEarned && (
             <span className="inline-flex items-center gap-1 text-sm font-black text-orange-500">
               <Zap className="w-4 h-4 fill-orange-500" /> +{xpEarned} XP

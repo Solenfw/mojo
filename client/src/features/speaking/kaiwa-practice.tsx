@@ -5,21 +5,23 @@ import {
   MicOff,
   Volume2,
   Bot,
-  X,
   Lightbulb,
   BookOpen,
   Award,
   ChevronRight,
   Sparkles,
-  CheckCircle,
   ArrowRight,
   SkipForward,
   AlertTriangle,
+  MessageSquare,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
+import { BackLink, PageHeader } from '@/components/practice/practice-nav';
+import { ScoreCard } from '@/components/practice/score-card';
+import { EmptyState, ErrorState, LoadingState } from '@/components/practice/states';
 import { getLevelLessons } from '@/features/curriculum/api';
 import { getActiveLevel } from '@/features/curriculum/use-level';
 import type {
@@ -100,6 +102,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
   const [screen, setScreen] = useState<'lessons' | 'dialogue-practice' | 'results'>('lessons');
   const [lessons, setLessons] = useState<PracticeLesson[]>([]);
   const [levelName, setLevelName] = useState('');
+  const [loadingLessons, setLoadingLessons] = useState(true);
   const [selectedLesson, setSelectedLesson] = useState<PracticeLesson | null>(null);
   const [dialogue, setDialogue] = useState<DialogueRead | null>(null);
 
@@ -130,6 +133,8 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const turnsRef = useRef<SubmitDialogueAttemptRequest['turns']>([]);
+  // Bumped whenever a dialogue starts or is left; a pending partner turn from an older run does nothing.
+  const runRef = useRef(0);
 
   // Fetch every lesson at the learner's level that contains at least one dialogue.
   useEffect(() => {
@@ -150,6 +155,8 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
       } catch (err) {
         console.error('Failed to load speaking lessons:', err);
         setError(errorText(err, 'Unable to load speaking lessons.'));
+      } finally {
+        setLoadingLessons(false);
       }
     };
     void fetchLessons();
@@ -162,10 +169,14 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
     }
   }, [chatHistory]);
 
-  // Check once for a Japanese voice so the user can be told why the partner is silent; stop speaking on leave.
+  // Check once for a Japanese voice so the user can be told why the partner is silent; stop everything on leave.
   useEffect(() => {
     void getJapaneseVoice().then((voice) => setHasJapaneseVoice(voice !== null));
-    return stopSpeech;
+    const runs = runRef; // the ref object itself is stable
+    return () => {
+      runs.current += 1; // a dialogue left by navigating away must not carry on or submit
+      stopSpeech();
+    };
   }, []);
 
   const handleSelectLesson = async (lesson: PracticeLesson) => {
@@ -190,8 +201,9 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
       const firstSpeaker = exchanges[0]?.speaker || 'A';
       setAppRole(firstSpeaker);
 
+      const run = ++runRef.current;
       setTimeout(() => {
-        void runConversationTurn(0, exchanges, firstSpeaker, loadedDialogue.id);
+        runConversationTurn(0, exchanges, firstSpeaker, loadedDialogue.id, run);
       }, 500);
     } catch (err) {
       console.error('Failed to load dialogue details:', err);
@@ -222,7 +234,9 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
     exchanges: DialogueExchangeRead[],
     botRole: string,
     dialogueId: number,
+    run: number,
   ) => {
+    if (run !== runRef.current) return; // the learner left or restarted
     if (index >= exchanges.length) {
       void finishDialogue(dialogueId);
       return;
@@ -249,7 +263,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
         if (advanced) return;
         advanced = true;
         setCurrentLineIndex(index + 1);
-        runConversationTurn(index + 1, exchanges, botRole, dialogueId);
+        runConversationTurn(index + 1, exchanges, botRole, dialogueId, run);
       };
       void speakJapanese(currentLine.jaText, () => setTimeout(advance, 600));
       setTimeout(advance, Math.max(3500, currentLine.jaText.length * 300 + 2000));
@@ -374,7 +388,16 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
     const nextIndex = currentLineIndex + 1;
     setCurrentTurnFeedback(null);
     setCurrentLineIndex(nextIndex);
-    void runConversationTurn(nextIndex, dialogue.exchanges, appRole, dialogue.id);
+    runConversationTurn(nextIndex, dialogue.exchanges, appRole, dialogue.id, runRef.current);
+  };
+
+  /** Stop the partner and cancel the running dialogue, so nothing carries on (or submits) after leaving. */
+  const leaveDialogue = () => {
+    runRef.current += 1;
+    stopSpeech();
+    recognitionRef.current?.abort();
+    setIsRecording(false);
+    setScreen('lessons');
   };
 
   const handleRepeatLine = (text: string) => {
@@ -382,50 +405,30 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
   };
 
   const upNextId = lessons.find((lesson) => !lesson.passed)?.id;
+  const nextLesson = lessons.find((lesson) => !lesson.passed && lesson.dialogueId !== dialogue?.id);
+
+  if (loadingLessons && screen === 'lessons') return <LoadingState label="Loading dialogues..." />;
 
   return (
-    <div className="fixed inset-0 h-screen bg-[#f7f9fb] flex flex-col font-sans z-100">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 flex justify-between items-center px-6 h-16 w-full shrink-0 shadow-xs">
-        <div className="flex items-center gap-4">
-          <button 
-            onClick={() => {
-              if (screen !== 'lessons') {
-                setScreen('lessons');
-              } else {
-                onBack();
-              }
-            }} 
-            className="text-gray-500 hover:text-primary transition-colors p-2 rounded-full hover:bg-gray-100"
-          >
-            <X className="w-5 h-5" />
-          </button>
-          <div className="h-6 w-px bg-gray-200 mx-2"></div>
-          <h1 className="text-lg font-bold text-primary tracking-tight">Mojo</h1>
-          <Badge className="bg-accent/15 text-accent border-none font-bold text-[10px] tracking-widest px-3 py-1 uppercase">
-            Kaiwa Partner
-          </Badge>
-        </div>
-      </header>
-
+    <div className="max-w-6xl mx-auto py-4 font-sans">
       <AnimatePresence mode="wait">
         {/* SCREEN 1: LESSON SELECTION */}
         {screen === 'lessons' && (
-          <motion.main 
+          <motion.section 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
-            className="flex-1 overflow-y-auto p-8 max-w-4xl mx-auto w-full space-y-8"
+            className="space-y-8"
           >
-            <div className="text-center space-y-3">
-              <Badge className="bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 font-bold uppercase tracking-widest">
-                JLPT {levelName} Speaking Path
-              </Badge>
-              <h2 className="text-4xl font-black text-primary tracking-tight">Practicing Conversational Japanese dialogues with AI</h2>
-              <p className="text-muted-foreground max-w-lg mx-auto font-medium">
-                Choose a real-world conversational scenario below to start practicing your speaking skills with our AI assistant.
-              </p>
-              </div>
+            <PageHeader
+              title={`Kaiwa · ${levelName}`}
+              subtitle="Play your part in a short dialogue: listen to your partner, then say your line."
+              onBack={onBack}
+            />
+            {error && <ErrorState message={error} />}
+            {!error && lessons.length === 0 && (
+              <EmptyState title="No dialogues yet" body={`There are no dialogues at ${levelName} yet.`} icon={MessageSquare} />
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {lessons.map((lesson) => (
@@ -466,17 +469,19 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                 </Card>
               ))}
             </div>
-          </motion.main>
+          </motion.section>
         )}
 
         {/* SCREEN 2: ACTIVE PRACTICE FLOW */}
         {screen === 'dialogue-practice' && dialogue && (
-          <motion.main 
+          <motion.section 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="flex-1 flex flex-col lg:flex-row w-full overflow-hidden"
+            className="space-y-4"
           >
+            <BackLink label="All dialogues" onClick={leaveDialogue} />
+            <div className="flex flex-col lg:flex-row w-full overflow-hidden bg-white rounded-3xl border border-gray-100 shadow-xl lg:h-[calc(100vh-14rem)] lg:min-h-140">
             {/* Left Panel: Conversation log */}
             <div className="flex-1 flex flex-col bg-white border-r border-gray-100 relative h-full">
               <div className="p-6 border-b border-gray-50 flex justify-between items-center bg-gray-50/50 shrink-0">
@@ -497,7 +502,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
               )}
 
               {/* Chat View */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6 pb-24 no-scrollbar" ref={scrollRef}>
+              <div className="flex-1 overflow-y-auto p-6 space-y-6 pb-24 no-scrollbar max-h-[50vh] lg:max-h-none" ref={scrollRef}>
                 {chatHistory.map((msg) => (
                   <motion.div
                     key={msg.id}
@@ -738,105 +743,39 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                 </div>
               </div>
             </div>
-          </motion.main>
+            </div>
+          </motion.section>
         )}
 
         {/* SCREEN 3: RESULTS SUMMARY */}
         {screen === 'results' && result && (
-          <motion.main 
+          <motion.section 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            className="flex-1 overflow-y-auto p-8 max-w-xl mx-auto w-full flex flex-col justify-center items-center py-16"
+            className="max-w-3xl mx-auto space-y-6"
           >
-            <div className="bg-white rounded-[40px] border border-gray-100 shadow-2xl p-12 text-center w-full space-y-8 relative overflow-hidden">
-              <div className={`absolute top-0 left-0 w-full h-2 bg-linear-to-r ${result.passed ? 'from-emerald-500' : 'from-amber-400'} to-primary`} />
-
-              <div
-                className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto shadow-xs border ${
-                  result.passed ? 'bg-emerald-50 border-emerald-100' : 'bg-amber-50 border-amber-100'
-                }`}
-              >
-                {result.passed ? (
-                  <CheckCircle className="w-10 h-10 text-emerald-500" />
-                ) : (
-                  <AlertTriangle className="w-10 h-10 text-amber-500" />
-                )}
-              </div>
-
-              <div className="space-y-2">
-                <Badge
-                  className={`border-none font-bold uppercase text-[10px] tracking-widest px-3 py-1 ${
-                    result.passed ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'
-                  }`}
-                >
-                  {result.passed ? 'Passed' : 'Not passed yet'}
-                </Badge>
-                <h2 className="text-3xl font-black text-primary tracking-tight">{dialogue?.title ?? 'Conversation'}</h2>
-                {!result.passed && (
-                  <p className="text-sm font-bold text-amber-700">You need 70 to pass. Skipped lines count as 0.</p>
-                )}
-                <p className="text-sm text-muted-foreground font-medium whitespace-pre-line text-left">{result.aiFeedback}</p>
-              </div>
-
-              {/* Central circular score graph */}
-              <div className="flex justify-center py-4">
-                <div className="relative w-40 h-40 flex items-center justify-center">
-                  <svg className="w-full h-full absolute inset-0 transform -rotate-90" viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="45" fill="none" stroke="#E2E8F0" strokeWidth="6" />
-                    <motion.circle
-                      cx="50"
-                      cy="50"
-                      r="45"
-                      fill="none"
-                      stroke={result.passed ? '#10b981' : '#f59e0b'}
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                      initial={{ strokeDasharray: "282.7", strokeDashoffset: "282.7" }}
-                      animate={{ strokeDashoffset: (282.7 - (282.7 * result.aiScore) / 100) }}
-                      transition={{ duration: 1.2, ease: "easeOut" }}
-                    />
-                  </svg>
-                  <div className="flex flex-col items-center justify-center">
-                    <span className={`text-5xl font-black ${result.passed ? 'text-emerald-500' : 'text-amber-500'}`}>{Math.round(result.aiScore)}</span>
-                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground mt-1">AI SCORE</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Awarded XP Summary Card */}
-              <div className="p-5 bg-[#f8fafc] rounded-2xl border flex justify-between items-center max-w-sm mx-auto">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white shadow-md">
-                    <Award className="w-5 h-5" />
-                  </div>
-                  <div className="text-left">
-                    <p className="text-xs font-bold text-primary">Awarded Practice Points</p>
-                    <p className="text-[10px] text-muted-foreground uppercase font-black tracking-wider">Conversational Practice</p>
-                  </div>
-                </div>
-                <span className="bg-emerald-500 text-white font-black text-xs px-3 py-1 rounded-lg">
-                  +{result.xpEarned} XP
-                </span>
-              </div>
-
-              <div className="pt-4 flex flex-col gap-3">
-                <Button 
-                  onClick={() => setScreen('lessons')} 
-                  className="w-full h-12 bg-primary hover:bg-primary/95 font-bold uppercase text-[10px] tracking-widest rounded-xl transition-all"
-                >
-                  Practice Different Script
-                </Button>
-                <Button 
-                  onClick={onBack} 
-                  variant="outline"
-                  className="w-full h-12 border-2 text-muted-foreground font-bold uppercase text-[10px] tracking-widest rounded-xl hover:bg-gray-50"
-                >
-                  Return to Dashboard
-                </Button>
-              </div>
-            </div>
-          </motion.main>
+            <BackLink label="All dialogues" onClick={() => setScreen('lessons')} />
+            <ScoreCard
+              correct={0}
+              total={0}
+              percent={Math.round(result.aiScore)}
+              heading={dialogue?.title ?? 'Conversation'}
+              passed={result.passed}
+              xpEarned={result.xpEarned}
+              onRetry={() => selectedLesson && void handleSelectLesson(selectedLesson)}
+              retryLabel="Try again"
+              onNext={nextLesson ? () => void handleSelectLesson(nextLesson) : undefined}
+              nextLabel="Next dialogue"
+              onBack={() => setScreen('lessons')}
+              backLabel="All dialogues"
+            />
+            <section className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 space-y-3">
+              <h3 className="font-black text-primary tracking-tight">Feedback by line</h3>
+              {!result.passed && <p className="text-sm font-bold text-amber-700">Skipped lines count as 0.</p>}
+              <p className="text-sm text-muted-foreground font-medium whitespace-pre-line">{result.aiFeedback}</p>
+            </section>
+          </motion.section>
         )}
       </AnimatePresence>
     </div>
