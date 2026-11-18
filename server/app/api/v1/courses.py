@@ -6,7 +6,7 @@ Courses are listed at every level (to show what is ahead); a level's lessons ope
 from typing import Annotated
 
 from fastapi import APIRouter, Query
-from sqlalchemy import func, select
+from sqlalchemy import false, func, select
 
 from app.api.access import require_lesson_open, require_level_open
 from app.api.deps import CurrentUser, DbSession
@@ -32,6 +32,7 @@ from app.schemas import (
     ProficiencyLevelListResponse,
     ProficiencyLevelRead,
 )
+from app.services import progress
 
 router = APIRouter(tags=["courses"])
 
@@ -75,11 +76,17 @@ async def get_lesson(lesson_id: int, db: DbSession, current_user: CurrentUser) -
         raise not_found("Lesson not found.")
     await require_lesson_open(db, current_user, lesson_id)
 
+    passed_ids = progress.passed_ids(current_user)
+
     async def refs(model: type[ReadingPassage | Dialogue | KanjiPractice | ListeningPractice]) -> list[PracticeRef]:
+        # The multiple-choice ListeningPractice has no "passed" rule (no page offers it), so it reports False.
+        passed = model.id.in_(passed_ids[model]) if model in passed_ids else false()
         rows = await db.execute(
-            select(model.id, model.title, model.xp_reward).where(model.lesson_id == lesson_id).order_by(model.id)
+            select(model.id, model.title, model.xp_reward, passed.label("passed"))
+            .where(model.lesson_id == lesson_id)
+            .order_by(model.id)
         )
-        return [PracticeRef(id=row.id, title=row.title, xp_reward=row.xp_reward) for row in rows]
+        return [PracticeRef(id=row.id, title=row.title, xp_reward=row.xp_reward, passed=row.passed) for row in rows]
 
     vocabulary_count = await db.scalar(select(func.count()).where(Vocabulary.lesson_id == lesson_id))
     return LessonDetailResponse(

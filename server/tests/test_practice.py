@@ -99,6 +99,24 @@ async def test_lesson_detail_lists_its_practices(api, headers, lesson):
     assert [ref["id"] for ref in detail["kanjiPractices"]] == [lesson["kanji"]]
 
 
+async def test_lesson_detail_marks_what_the_learner_has_passed(api, headers, lesson):
+    def passed(detail):
+        return [ref["passed"] for ref in detail["readingPassages"] + detail["dialogues"]]
+
+    before = (await api.get(f"/api/v1/lessons/{lesson['lesson']}", headers=headers)).json()["data"]
+    answers = [
+        {"questionId": lesson["q1"], "selectedOptionId": lesson["q1_right"]},
+        {"questionId": lesson["q2"], "selectedOptionId": lesson["q2_right"]},
+    ]
+    await api.post(
+        "/api/v1/reading/attempts", json={"passageId": lesson["passage"], "answers": answers}, headers=headers
+    )
+    after = (await api.get(f"/api/v1/lessons/{lesson['lesson']}", headers=headers)).json()["data"]
+
+    assert passed(before) == [False, False]
+    assert passed(after) == [True, False]  # the passage, not the dialogue
+
+
 async def test_missing_lesson_is_404(api, headers):
     response = await api.get("/api/v1/lessons/999", headers=headers)
 

@@ -17,7 +17,15 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { getLevelLessons, getProgress } from '@/features/curriculum/api';
-import type { DashboardData, LessonDetailRead, LevelProgressRead, SkillProgress } from '@/types/api.generated';
+import { getReviewQueue } from '@/features/vocabulary/api';
+import { PASSAGE_PARAM } from '@/features/reading/api';
+import type {
+  DashboardData,
+  LessonDetailRead,
+  LevelProgressRead,
+  PracticeRef,
+  SkillProgress,
+} from '@/types/api.generated';
 import { getDashboard } from './api';
 
 const RECOMMENDED_LESSONS = 3;
@@ -42,12 +50,38 @@ const lessonRoute = (lesson: LessonDetailRead) => {
   return '/dashboard/vocabulary';
 };
 
+/** Lessons with something the learner hasn't passed yet come first in the recommendations. */
+const hasOpenWork = (lesson: LessonDetailRead) =>
+  [...lesson.readingPassages, ...lesson.dialogues, ...lesson.kanjiPractices].some((ref) => !ref.passed);
+
+interface NextItem {
+  id: number;
+  title: string;
+  lessonTitle: string;
+  minutes: number | null;
+}
+
+/** The first item not yet passed, in curriculum order; 'done' when all are passed, 'none' when there are none. */
+const nextUnpassed = (lessons: LessonDetailRead[], items: (lesson: LessonDetailRead) => PracticeRef[]) => {
+  const all = lessons.flatMap((lesson) => items(lesson).map((ref) => ({ ref, lesson })));
+  if (!all.length) return 'none' as const;
+  const next = all.find(({ ref }) => !ref.passed);
+  if (!next) return 'done' as const;
+  return {
+    id: next.ref.id,
+    title: next.ref.title ?? next.lesson.title,
+    lessonTitle: next.lesson.title,
+    minutes: next.lesson.estimatedMinutes,
+  } satisfies NextItem;
+};
+
 const DashboardContent = () => {
   const router = useRouter();
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [lessons, setLessons] = useState<LessonDetailRead[] | null>(null);
+  const [levelLessons, setLevelLessons] = useState<LessonDetailRead[] | null>(null);
   const [level, setLevel] = useState<LevelProgressRead | null>(null);
+  const [dueCards, setDueCards] = useState<number | null>(null);
 
   useEffect(() => {
     getDashboard()
@@ -61,14 +95,26 @@ const DashboardContent = () => {
       .then(async ({ levels }) => {
         const current = levels.find((item) => item.current) ?? null;
         setLevel(current);
-        const items = current ? await getLevelLessons(current.id) : [];
-        setLessons(items.slice(0, RECOMMENDED_LESSONS));
+        setLevelLessons(current ? await getLevelLessons(current.id) : []);
       })
       .catch((err) => {
         console.error('Failed to fetch lessons:', err);
-        setLessons([]);
+        setLevelLessons([]);
       });
+    getReviewQueue()
+      .then((cards) => setDueCards(cards.length))
+      .catch((err) => console.error('Failed to fetch the review queue:', err));
   }, []);
+
+  const lessons = levelLessons
+    ? [...levelLessons.filter(hasOpenWork), ...levelLessons.filter((lesson) => !hasOpenWork(lesson))].slice(
+        0,
+        RECOMMENDED_LESSONS,
+      )
+    : null;
+  const nextPassage = levelLessons ? nextUnpassed(levelLessons, (lesson) => lesson.readingPassages) : null;
+  const nextDialogue = levelLessons ? nextUnpassed(levelLessons, (lesson) => lesson.dialogues) : null;
+  const levelName = level?.name ?? 'this level';
 
   if (!dashboardData) {
     return (
@@ -203,7 +249,13 @@ const DashboardContent = () => {
                 </div>
                 <div>
                   <p className="text-sm font-bold">Today&apos;s SRS Queue</p>
-                  <p className="text-[11px] opacity-70 italic">Cards waiting for review</p>
+                  <p className="text-[11px] opacity-70 italic">
+                    {dueCards === null
+                      ? 'Checking your queue...'
+                      : dueCards === 0
+                        ? 'Nothing due. Learn new words in a lesson deck.'
+                        : `${dueCards >= 50 ? '50+' : dueCards} ${dueCards === 1 ? 'card' : 'cards'} waiting for review`}
+                  </p>
                 </div>
               </div>
               <Button className="w-full bg-white text-primary hover:bg-white/90 font-bold" onClick={() => router.push('/dashboard/vocabulary')}>
@@ -226,12 +278,29 @@ const DashboardContent = () => {
                   <MessageSquare className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold">New Session: Dining Out</p>
-                  <p className="text-[11px] opacity-70 italic">Focus: Ordering food</p>
+                  {nextDialogue === null ? (
+                    <p className="text-sm font-bold animate-pulse">Finding your next dialogue...</p>
+                  ) : nextDialogue === 'none' ? (
+                    <p className="text-sm font-bold">No dialogues at {levelName} yet</p>
+                  ) : nextDialogue === 'done' ? (
+                    <>
+                      <p className="text-sm font-bold">Every {levelName} dialogue passed</p>
+                      <p className="text-[11px] opacity-70 italic">Practise any of them again</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-sm font-bold">Up next: {nextDialogue.title}</p>
+                      <p className="text-[11px] opacity-70 italic">{nextDialogue.lessonTitle}</p>
+                    </>
+                  )}
                 </div>
               </div>
-              <Button className="w-full bg-white text-primary hover:bg-white/90 font-bold" onClick={() => router.push('/dashboard/speaking')}>
-                Start Practice
+              <Button
+                className="w-full bg-white text-primary hover:bg-white/90 font-bold"
+                disabled={nextDialogue === 'none'}
+                onClick={() => router.push('/dashboard/speaking')}
+              >
+                {nextDialogue === 'done' ? 'Browse Dialogues' : 'Start Practice'}
               </Button>
             </div>
             <div className="flex items-center gap-2 text-[10px] opacity-60">
@@ -252,12 +321,39 @@ const DashboardContent = () => {
                   <Book className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-gray-800">The Shinkansen</p>
-                  <p className="text-[11px] text-muted-foreground uppercase font-black tracking-widest">Culture • 5 min read</p>
+                  {nextPassage === null ? (
+                    <p className="text-sm font-bold text-gray-800 animate-pulse">Finding your next passage...</p>
+                  ) : nextPassage === 'none' ? (
+                    <p className="text-sm font-bold text-gray-800">No passages at {levelName} yet</p>
+                  ) : nextPassage === 'done' ? (
+                    <>
+                      <p className="text-sm font-bold text-gray-800">Every {levelName} passage passed</p>
+                      <p className="text-[11px] text-muted-foreground uppercase font-black tracking-widest">Read any of them again</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-sm font-bold text-gray-800 font-jp">{nextPassage.title}</p>
+                      <p className="text-[11px] text-muted-foreground uppercase font-black tracking-widest">
+                        {nextPassage.lessonTitle}
+                        {nextPassage.minutes != null && ` • ${nextPassage.minutes} min`}
+                      </p>
+                    </>
+                  )}
                 </div>
               </div>
-              <Button variant="outline" className="w-full border-2 hover:bg-primary hover:text-white font-bold transition-all" onClick={() => router.push('/dashboard/reading')}>
-                Read Article
+              <Button
+                variant="outline"
+                className="w-full border-2 hover:bg-primary hover:text-white font-bold transition-all"
+                disabled={nextPassage === 'none'}
+                onClick={() =>
+                  router.push(
+                    typeof nextPassage === 'object' && nextPassage
+                      ? `/dashboard/reading?${PASSAGE_PARAM}=${nextPassage.id}`
+                      : '/dashboard/reading',
+                  )
+                }
+              >
+                {typeof nextPassage === 'object' && nextPassage ? 'Read Passage' : 'Browse Passages'}
               </Button>
             </div>
           </CardContent>

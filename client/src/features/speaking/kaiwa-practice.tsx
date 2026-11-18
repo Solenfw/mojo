@@ -37,6 +37,7 @@ interface PracticeLesson {
   title: string;
   lessonTitle: string;
   estimatedMinutes: number | null;
+  passed: boolean;
 }
 
 interface ChatMessage {
@@ -143,6 +144,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
           title: dialogueRef.title ?? lesson.title,
           lessonTitle: lesson.title,
           estimatedMinutes: lesson.estimatedMinutes,
+          passed: dialogueRef.passed ?? false,
         }))));
         setError(null);
       } catch (err) {
@@ -203,6 +205,9 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
     try {
       const attempt = await submitDialogueAttempt({ dialogueId, turns: turnsRef.current });
       setResult(attempt);
+      if (attempt.passed) {
+        setLessons((prev) => prev.map((item) => (item.dialogueId === dialogueId ? { ...item, passed: true } : item)));
+      }
       setScreen('results');
     } catch (err) {
       console.error('Failed to submit dialogue attempt:', err);
@@ -376,6 +381,8 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
     void speakJapanese(text);
   };
 
+  const upNextId = lessons.find((lesson) => !lesson.passed)?.id;
+
   return (
     <div className="fixed inset-0 h-screen bg-[#f7f9fb] flex flex-col font-sans z-100">
       {/* Header */}
@@ -432,15 +439,23 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                       <div className="p-3 bg-secondary rounded-2xl group-hover:bg-primary group-hover:text-white transition-colors duration-300">
                         <BookOpen className="w-6 h-6 text-primary group-hover:text-white" />
                       </div>
-                      <Badge variant="outline" className="text-[10px] font-bold text-muted-foreground uppercase border-gray-200">
-                        {lesson.estimatedMinutes ?? '—'} min
-                      </Badge>
+                      <div className="flex items-center gap-2">
+                        {lesson.passed ? (
+                          <Badge className="bg-emerald-50 text-emerald-600 border-none text-[10px] font-bold uppercase">Passed</Badge>
+                        ) : lesson.id === upNextId ? (
+                          <Badge className="bg-accent text-white border-none text-[10px] font-bold uppercase">Up next</Badge>
+                        ) : null}
+                        <Badge variant="outline" className="text-[10px] font-bold text-muted-foreground uppercase border-gray-200">
+                          {lesson.estimatedMinutes ?? '—'} min
+                        </Badge>
+                      </div>
                     </div>
 
                     <div className="space-y-2">
                       <h3 className="text-xl font-bold text-primary tracking-tight leading-snug group-hover:text-accent transition-colors">
                         {lesson.title}
                       </h3>
+                      <p className="text-xs font-medium text-muted-foreground">{lesson.lessonTitle}</p>
                     </div>
 
                     <div className="flex items-center gap-2 text-xs font-bold text-primary group-hover:gap-3 transition-all pt-2">

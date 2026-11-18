@@ -137,70 +137,54 @@ def _counts(
     )
 
 
+PracticeItem = type[Vocabulary | ReadingPassage | Dialogue | KanjiPractice | WritingExercise | ListeningExercise]
+
+
+def passed_ids(user: User) -> dict[PracticeItem, Select[tuple[int]]]:
+    """
+    For each kind of practice item, the ids the learner has passed at least once (vocabulary: a word
+    reviewed once). The one definition of "passed", shared by level progress and the lesson lists.
+    """
+    return {
+        Vocabulary: select(VocabularyReview.vocabulary_id).where(
+            VocabularyReview.user_id == user.id, VocabularyReview.last_reviewed_at.is_not(None)
+        ),
+        ReadingPassage: select(ReadingAttempt.passage_id).where(
+            ReadingAttempt.user_id == user.id, ReadingAttempt.passed
+        ),
+        Dialogue: select(DialogueAttempt.dialogue_id).where(
+            DialogueAttempt.user_id == user.id, DialogueAttempt.ai_score >= PASS_MARK
+        ),
+        KanjiPractice: select(KanjiPracticeAttempt.kanji_practice_id).where(
+            KanjiPracticeAttempt.user_id == user.id, KanjiPracticeAttempt.ai_score >= KANJI_PASS_SCORE
+        ),
+        WritingExercise: select(WritingExerciseAttempt.exercise_id).where(
+            WritingExerciseAttempt.user_id == user.id, WritingExerciseAttempt.passed
+        ),
+        ListeningExercise: select(ListeningExerciseAttempt.exercise_id).where(
+            ListeningExerciseAttempt.user_id == user.id, ListeningExerciseAttempt.passed
+        ),
+    }
+
+
 def _item_queries(user: User) -> list[tuple[str, Select[tuple[int, int, int]]]]:
     """
     What counts towards each skill. ListeningPractice (multiple choice) is left out: no page offers it,
     so counting it would keep Listening below 100% for good.
     """
+    passed = passed_ids(user)
     return [
-        (
-            "vocab",
-            _counts(
-                Vocabulary.id,
-                Vocabulary.lesson_id,
-                select(VocabularyReview.vocabulary_id).where(
-                    VocabularyReview.user_id == user.id, VocabularyReview.last_reviewed_at.is_not(None)
-                ),
-            ),
-        ),
-        (
-            "reading",
-            _counts(
-                ReadingPassage.id,
-                ReadingPassage.lesson_id,
-                select(ReadingAttempt.passage_id).where(ReadingAttempt.user_id == user.id, ReadingAttempt.passed),
-            ),
-        ),
-        (
-            "speaking",
-            _counts(
-                Dialogue.id,
-                Dialogue.lesson_id,
-                select(DialogueAttempt.dialogue_id).where(
-                    DialogueAttempt.user_id == user.id, DialogueAttempt.ai_score >= PASS_MARK
-                ),
-            ),
-        ),
+        ("vocab", _counts(Vocabulary.id, Vocabulary.lesson_id, passed[Vocabulary])),
+        ("reading", _counts(ReadingPassage.id, ReadingPassage.lesson_id, passed[ReadingPassage])),
+        ("speaking", _counts(Dialogue.id, Dialogue.lesson_id, passed[Dialogue])),
+        ("writing", _counts(KanjiPractice.id, KanjiPractice.lesson_id, passed[KanjiPractice])),
         (
             "writing",
-            _counts(
-                KanjiPractice.id,
-                KanjiPractice.lesson_id,
-                select(KanjiPracticeAttempt.kanji_practice_id).where(
-                    KanjiPracticeAttempt.user_id == user.id, KanjiPracticeAttempt.ai_score >= KANJI_PASS_SCORE
-                ),
+            _counts(WritingExercise.id, WritingExercise.lesson_id, passed[WritingExercise]).where(
+                WritingExercise.type.not_in(UNSCORED_WRITING_TYPES)
             ),
         ),
-        (
-            "writing",
-            _counts(
-                WritingExercise.id,
-                WritingExercise.lesson_id,
-                select(WritingExerciseAttempt.exercise_id).where(
-                    WritingExerciseAttempt.user_id == user.id, WritingExerciseAttempt.passed
-                ),
-            ).where(WritingExercise.type.not_in(UNSCORED_WRITING_TYPES)),
-        ),
-        (
-            "listening",
-            _counts(
-                ListeningExercise.id,
-                ListeningExercise.lesson_id,
-                select(ListeningExerciseAttempt.exercise_id).where(
-                    ListeningExerciseAttempt.user_id == user.id, ListeningExerciseAttempt.passed
-                ),
-            ),
-        ),
+        ("listening", _counts(ListeningExercise.id, ListeningExercise.lesson_id, passed[ListeningExercise])),
     ]
 
 

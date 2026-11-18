@@ -1592,6 +1592,11 @@ export interface components {
             title: string | null;
             /** Xpreward */
             xpReward: number;
+            /**
+             * Passed
+             * @default false
+             */
+            passed: boolean;
         };
         /** ProficiencyLevelListResponse */
         ProficiencyLevelListResponse: {

@@ -36,6 +36,7 @@ class PracticeRef(CamelModel):
     id: int
     title: str | None = None
     xp_reward: int
+    passed: bool = False  # by the signed-in learner, at least once
 
 
 class LessonDetailRead(LessonRead):

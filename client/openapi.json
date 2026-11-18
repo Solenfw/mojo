@@ -4037,13 +4037,19 @@
           "xpReward": {
             "type": "integer",
             "title": "Xpreward"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed",
+            "default": false
           }
         },
         "type": "object",
         "required": [
           "id",
           "title",
-          "xpReward"
+          "xpReward",
+          "passed"
         ],
         "title": "PracticeRef",
         "description": "A practice item inside a lesson; fetch its content from the skill's own endpoint."

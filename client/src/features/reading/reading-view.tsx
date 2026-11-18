@@ -28,7 +28,7 @@ import type {
   SubmitReadingAttemptData,
   VocabularyRead,
 } from '@/types/api.generated';
-import { getPassage, submitReadingAttempt } from './api';
+import { getPassage, PASSAGE_PARAM, submitReadingAttempt } from './api';
 
 interface ReadingPractice {
   passageId: number;
@@ -37,6 +37,7 @@ interface ReadingPractice {
   lessonTitle: string;
   lessonDifficulty: string | null;
   estimatedMinutes: number | null;
+  passed: boolean;
 }
 
 type GlossaryEntry = Pick<VocabularyRead, 'kana' | 'kanji' | 'romaji' | 'meaning'>;
@@ -57,7 +58,31 @@ const toReadingPractice = (lesson: LessonDetailRead): ReadingPractice[] =>
     lessonTitle: lesson.title,
     lessonDifficulty: lesson.difficulty,
     estimatedMinutes: lesson.estimatedMinutes,
+    passed: passage.passed ?? false,
   }));
+
+/** The passage with its lesson's words for the glossary. */
+const loadPractice = async (practice: ReadingPractice, levelName: string): Promise<ReadingViewData> => {
+  const [passage, vocabulary] = await Promise.all([
+    getPassage(practice.passageId),
+    getLessonVocabulary(practice.lessonId),
+  ]);
+  const words = Object.fromEntries(
+    vocabulary.map((word) => [word.kanji ?? word.kana, {
+      kana: word.kana,
+      kanji: word.kanji,
+      romaji: word.romaji,
+      meaning: word.meaning,
+    }]),
+  );
+  return {
+    passage,
+    lessonId: practice.lessonId,
+    lessonTitle: practice.lessonTitle,
+    difficulty: practice.lessonDifficulty ?? levelName,
+    words,
+  };
+};
 
 const errorText = (err: unknown, fallback: string) => (err instanceof Error ? err.message : fallback);
 
@@ -88,8 +113,15 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
         const level = await getActiveLevel();
         setLevelName(level.name);
         const lessons = await getLevelLessons(level.id);
-        setPractices(lessons.flatMap(toReadingPractice));
+        const list = lessons.flatMap(toReadingPractice);
+        setPractices(list);
         setError(null);
+        const requested = Number(new URLSearchParams(window.location.search).get(PASSAGE_PARAM));
+        const target = list.find((practice) => practice.passageId === requested);
+        if (target) {
+          setData(await loadPractice(target, level.name));
+          setScreen('practice');
+        }
       } catch (err) {
         console.error('Failed to load reading practices:', err);
         setError(errorText(err, 'Unable to load reading practices.'));
@@ -108,25 +140,7 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
     setError(null);
 
     try {
-      const [passage, vocabulary] = await Promise.all([
-        getPassage(practice.passageId),
-        getLessonVocabulary(practice.lessonId),
-      ]);
-      const words = Object.fromEntries(
-        vocabulary.map((word) => [word.kanji ?? word.kana, {
-          kana: word.kana,
-          kanji: word.kanji,
-          romaji: word.romaji,
-          meaning: word.meaning,
-        }]),
-      );
-      setData({
-        passage,
-        lessonId: practice.lessonId,
-        lessonTitle: practice.lessonTitle,
-        difficulty: practice.lessonDifficulty ?? levelName,
-        words,
-      });
+      setData(await loadPractice(practice, levelName));
       setScreen('practice');
     } catch (err) {
       console.error('Failed to load reading passage:', err);
@@ -155,6 +169,10 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
       });
       setResult(attempt);
       setScreen('results');
+      if (attempt.passed) {
+        const passageId = data.passage.id;
+        setPractices((prev) => prev.map((item) => (item.passageId === passageId ? { ...item, passed: true } : item)));
+      }
     } catch (err) {
       console.error('Failed to submit reading attempt:', err);
       setError(errorText(err, 'Unable to submit your reading attempt.'));
@@ -219,6 +237,8 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
     return parts;
   };
 
+  const upNextId = practices.find((practice) => !practice.passed)?.passageId;
+
   return (
     <div className="min-h-screen bg-[#f7f9fb] flex flex-col font-sans selection:bg-primary/10">
       
@@ -276,9 +296,16 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
                       <div className="p-3 bg-secondary rounded-2xl group-hover:bg-primary group-hover:text-white transition-colors duration-300">
                         <BookOpen className="w-6 h-6 text-primary group-hover:text-white" />
                       </div>
-                      <Badge variant="outline" className="text-[10px] font-bold text-muted-foreground uppercase border-gray-200">
-                        {practice.estimatedMinutes ?? '—'} min
-                      </Badge>
+                      <div className="flex items-center gap-2">
+                        {practice.passed ? (
+                          <Badge className="bg-emerald-50 text-emerald-600 border-none text-[10px] font-bold uppercase">Passed</Badge>
+                        ) : practice.passageId === upNextId ? (
+                          <Badge className="bg-accent text-white border-none text-[10px] font-bold uppercase">Up next</Badge>
+                        ) : null}
+                        <Badge variant="outline" className="text-[10px] font-bold text-muted-foreground uppercase border-gray-200">
+                          {practice.estimatedMinutes ?? '—'} min
+                        </Badge>
+                      </div>
                     </div>
 
                     <div className="space-y-2">
