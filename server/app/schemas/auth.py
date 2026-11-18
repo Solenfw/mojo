@@ -8,6 +8,13 @@ from app.core.security import BCRYPT_MAX_BYTES
 from app.schemas.base import ApiResponse, CamelModel
 
 
+def fits_bcrypt(password: str) -> str:
+    """bcrypt only reads the first 72 bytes, so a longer password would be silently truncated."""
+    if len(password.encode("utf-8")) > BCRYPT_MAX_BYTES:
+        raise ValueError(f"Password must be at most {BCRYPT_MAX_BYTES} bytes.")
+    return password
+
+
 class RegisterRequest(CamelModel):
     username: str = Field(min_length=2, max_length=50, pattern=r"^[A-Za-z0-9_.-]+$")
     full_name: str = Field(min_length=2, max_length=100)
@@ -22,9 +29,7 @@ class RegisterRequest(CamelModel):
     @field_validator("password")
     @classmethod
     def _fits_bcrypt(cls, value: str) -> str:
-        if len(value.encode("utf-8")) > BCRYPT_MAX_BYTES:
-            raise ValueError(f"Password must be at most {BCRYPT_MAX_BYTES} bytes.")
-        return value
+        return fits_bcrypt(value)
 
 
 class RegisterData(CamelModel):
@@ -68,3 +73,13 @@ class Token(BaseModel):
 
     access_token: str
     token_type: str
+
+
+class ChangePasswordRequest(CamelModel):
+    current_password: str = Field(min_length=1, max_length=255)
+    new_password: str = Field(min_length=8)
+
+    @field_validator("new_password")
+    @classmethod
+    def _fits_bcrypt(cls, value: str) -> str:
+        return fits_bcrypt(value)

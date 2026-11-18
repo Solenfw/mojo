@@ -298,3 +298,54 @@ async def test_logout_ends_session_immediately(api):
 async def test_logout_is_idempotent(api):
     assert (await api.post(LOGOUT)).status_code == 204
     assert (await api.post(LOGOUT)).status_code == 204
+
+
+# Account settings
+
+PASSWORD = "/api/v1/users/me/password"
+
+
+async def test_learner_can_change_their_display_name(api):
+    await register(api)
+    token = (await login(api)).json()["data"]["accessToken"]
+
+    updated = await api.patch(ME, json={"fullName": "  Alex J.  "}, headers=bearer(token))
+    too_short = await api.patch(ME, json={"fullName": " A "}, headers=bearer(token))
+
+    assert (updated.status_code, updated.json()["fullName"]) == (200, "Alex J.")
+    assert too_short.status_code == 422
+    assert (await api.get(ME, headers=bearer(token))).json()["fullName"] == "Alex J."
+
+
+async def test_changing_the_password_signs_out_other_devices_only(api):
+    await register(api)
+    laptop = (await login(api)).json()["data"]["accessToken"]
+    phone = (await login(api)).json()["data"]["accessToken"]
+
+    response = await api.post(
+        PASSWORD, json={"currentPassword": "correct-horse", "newPassword": "battery-staple"}, headers=bearer(laptop)
+    )
+
+    assert response.status_code == 204
+    assert (await api.get(ME, headers=bearer(laptop))).status_code == 200  # this device stays in
+    assert (await api.get(ME, headers=bearer(phone))).status_code == 401  # every other one is out
+    assert (await login(api)).status_code == 401  # the old password no longer works
+    assert (await login(api, password="battery-staple")).status_code == 200
+
+
+@pytest.mark.parametrize(
+    ("body", "status"),
+    [
+        ({"currentPassword": "wrong-horse", "newPassword": "battery-staple"}, 400),  # not 401: the session is fine
+        ({"currentPassword": "correct-horse", "newPassword": "correct-horse"}, 400),
+        ({"currentPassword": "correct-horse", "newPassword": "short"}, 422),
+    ],
+)
+async def test_password_change_is_refused(api, body, status):
+    await register(api)
+    token = (await login(api)).json()["data"]["accessToken"]
+
+    response = await api.post(PASSWORD, json=body, headers=bearer(token))
+
+    assert response.status_code == status
+    assert (await login(api)).status_code == 200  # the password is unchanged

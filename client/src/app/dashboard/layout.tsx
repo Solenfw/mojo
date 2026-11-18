@@ -12,8 +12,6 @@ import {
   Settings, 
   Zap, 
   LogOut,
-  Bell,
-  Search,
   Award,
   Library,
   Book,
@@ -122,14 +120,6 @@ const Header = ({ user, onOpenMenu }: { user: UserRead; onOpenMenu: () => void }
       <Button variant="ghost" size="icon" className="lg:hidden shrink-0" onClick={onOpenMenu} aria-label="Open menu">
         <Menu className="w-5 h-5" />
       </Button>
-      <div className="hidden md:flex items-center gap-4 bg-muted/50 px-3 py-1 rounded-full border">
-        <Search className="w-4 h-4 text-muted-foreground" />
-        <input 
-          type="text" 
-          placeholder="Search lessons, kanji..." 
-          className="bg-transparent border-none text-sm outline-none w-48 focus:w-64 transition-all"
-        />
-      </div>
 
       <div className="flex items-center gap-3 sm:gap-6 ml-auto">
         <div className="flex items-center gap-2">
@@ -141,10 +131,6 @@ const Header = ({ user, onOpenMenu }: { user: UserRead; onOpenMenu: () => void }
           <span className="font-bold text-sm tracking-tight">{(user?.xp || 0).toLocaleString()} XP</span>
         </div>
         <Separator orientation="vertical" className="h-6 hidden sm:block" />
-        <Button variant="ghost" size="icon" className="relative hidden sm:inline-flex">
-          <Bell className="w-5 h-5" />
-          <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full border-2 border-white"></span>
-        </Button>
         <Link href="/dashboard/profile" aria-label="Open profile">
           <Avatar className="w-8 h-8 cursor-pointer ring-2 ring-transparent hover:ring-primary transition-all">
             <AvatarImage src={avatarUrl} />

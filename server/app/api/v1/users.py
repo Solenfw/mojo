@@ -2,12 +2,14 @@
 
 from datetime import UTC, date, datetime, timedelta
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Response, status
 from sqlalchemy import Date, cast, func, select
 
-from app.api.deps import CurrentUser, DbSession, LocalTimezone
+from app.api.deps import AccessClaims, CurrentUser, DbSession, LocalTimezone
+from app.api.errors import invalid
 from app.models import ActivityLog, LearnerProfile, ProficiencyLevel, Skill, User
 from app.schemas import (
+    ChangePasswordRequest,
     DailyActivity,
     DailyPractice,
     DashboardData,
@@ -20,9 +22,11 @@ from app.schemas import (
     ProgressResponse,
     SkillCompletionRead,
     SkillProgress,
+    UpdateAccountRequest,
     UpdateProfileRequest,
     UserRead,
 )
+from app.services import auth as auth_service
 from app.services import goals, progress
 from app.services.gamification import current_streak
 
@@ -46,6 +50,38 @@ async def read_users_me(current_user: CurrentUser, tz: LocalTimezone) -> UserRea
     user = UserRead.model_validate(current_user)
     user.streak = current_streak(current_user, datetime.now(tz).date())
     return user
+
+
+@router.patch("/me", response_model=UserRead)
+async def update_me(
+    payload: UpdateAccountRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
+) -> UserRead:
+    """Change account details the learner may edit themselves (for now, their display name)."""
+    current_user.full_name = payload.full_name
+    await db.commit()
+    return await read_users_me(current_user, tz)
+
+
+@router.post("/me/password", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
+async def change_password(
+    payload: ChangePasswordRequest, db: DbSession, current_user: CurrentUser, claims: AccessClaims
+) -> Response:
+    """Change the password; this device stays signed in and every other one is signed out."""
+    if payload.new_password == payload.current_password:
+        raise invalid("The new password must be different from the current one.")
+    try:
+        await auth_service.change_password(
+            db,
+            current_user,
+            current_password=payload.current_password,
+            new_password=payload.new_password,
+            keep_session_id=claims.session_id,
+        )
+    except auth_service.InvalidCredentialsError:
+        # 400, not 401: the session is fine, only the confirmation was wrong (a 401 would make the client sign out).
+        raise invalid("Your current password is incorrect.") from None
+    await db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get("/me/dashboard", response_model=DashboardResponse)

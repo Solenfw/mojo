@@ -7,6 +7,7 @@ Import from the package:
 
 from app.schemas.auth import (
     AccessTokenData,
+    ChangePasswordRequest,
     LoginRequest,
     LoginResponse,
     RefreshResponse,
@@ -120,6 +121,7 @@ from app.schemas.user import (
     ProgressResponse,
     SkillCompletionRead,
     SkillProgress,
+    UpdateAccountRequest,
     UpdateProfileRequest,
     UserRead,
 )
@@ -220,6 +222,7 @@ __all__ = [
     "ReadingQuestionRead",
     "RefreshResponse",
     "RegisterData",
+    "ChangePasswordRequest",
     "RegisterRequest",
     "RegisterResponse",
     "ReviewResult",
@@ -247,6 +250,7 @@ __all__ = [
     "TokenizeItem",
     "TokenizeRequest",
     "TokenizeResponse",
+    "UpdateAccountRequest",
     "UpdateProfileRequest",
     "UserRead",
     "VideoContent",

@@ -89,6 +89,30 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
+        /**
+         * Update Me
+         * @description Change account details the learner may edit themselves (for now, their display name).
+         */
+        patch: operations["update_me_api_v1_users_me_patch"];
+        trace?: never;
+    };
+    "/api/v1/users/me/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change Password
+         * @description Change the password; this device stays signed in and every other one is signed out.
+         */
+        post: operations["change_password_api_v1_users_me_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
         patch?: never;
         trace?: never;
     };
@@ -723,6 +747,13 @@ export interface components {
              */
             type: "blank";
             blank: components["schemas"]["BlankRead"];
+        };
+        /** ChangePasswordRequest */
+        ChangePasswordRequest: {
+            /** Currentpassword */
+            currentPassword: string;
+            /** Newpassword */
+            newPassword: string;
         };
         /** CourseListResponse */
         CourseListResponse: {
@@ -2232,6 +2263,11 @@ export interface components {
             /** Tokens */
             tokens: components["schemas"]["TokenizeItem"][];
         };
+        /** UpdateAccountRequest */
+        UpdateAccountRequest: {
+            /** Fullname */
+            fullName: string;
+        };
         /**
          * UpdateProfileRequest
          * @description Change learning goals (the onboarding answers). Fields left out, or null, stay as they are.
@@ -2473,6 +2509,7 @@ export type BlankAnswerSubmission = components['schemas']['BlankAnswerSubmission
 export type BlankRead = components['schemas']['BlankRead'];
 export type BlankResult = components['schemas']['BlankResult'];
 export type BlankSegmentRead = components['schemas']['BlankSegmentRead'];
+export type ChangePasswordRequest = components['schemas']['ChangePasswordRequest'];
 export type CourseListResponse = components['schemas']['CourseListResponse'];
 export type CourseRead = components['schemas']['CourseRead'];
 export type DailyActivity = components['schemas']['DailyActivity'];
@@ -2564,6 +2601,7 @@ export type TextSegmentRead = components['schemas']['TextSegmentRead'];
 export type TokenizeItem = components['schemas']['TokenizeItem'];
 export type TokenizeRequest = components['schemas']['TokenizeRequest'];
 export type TokenizeResponse = components['schemas']['TokenizeResponse'];
+export type UpdateAccountRequest = components['schemas']['UpdateAccountRequest'];
 export type UpdateProfileRequest = components['schemas']['UpdateProfileRequest'];
 export type UserRead = components['schemas']['UserRead'];
 export type ValidationError = components['schemas']['ValidationError'];
@@ -2745,6 +2783,73 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["UserRead"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_me_api_v1_users_me_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The learner's IANA timezone */
+                "x-timezone"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_password_api_v1_users_me_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

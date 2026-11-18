@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
 import anyio
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -167,6 +167,27 @@ async def revoke_session(db: AsyncSession, refresh_token: str) -> None:
     if session is not None:
         session.revoked_at = _utcnow()
         await db.commit()
+
+
+async def change_password(
+    db: AsyncSession, user: User, *, current_password: str, new_password: str, keep_session_id: int
+) -> None:
+    """
+    Replace the password once the current one checks out, and sign out every other device (a changed
+    password usually means someone else might know the old one). The caller commits.
+    """
+    if not await anyio.to_thread.run_sync(verify_password, current_password, user.hashed_password):
+        raise InvalidCredentialsError
+    user.hashed_password = await anyio.to_thread.run_sync(get_password_hash, new_password)
+    await db.execute(
+        update(AuthSession)
+        .where(
+            AuthSession.user_id == user.id,
+            AuthSession.id != keep_session_id,
+            AuthSession.revoked_at.is_(None),
+        )
+        .values(revoked_at=_utcnow())
+    )
 
 
 async def load_session_user(db: AsyncSession, claims: AccessTokenClaims) -> User | None:

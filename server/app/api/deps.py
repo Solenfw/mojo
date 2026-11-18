@@ -15,7 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app import models
 from app.api.errors import AUTH_SESSION_INVALID, unauthorized
 from app.api.v1 import API_PREFIX
-from app.core.security import InvalidTokenError, decode_access_token
+from app.core.security import AccessTokenClaims, InvalidTokenError, decode_access_token
 from app.db.database import SessionLocal
 from app.services import auth as auth_service
 
@@ -49,17 +49,19 @@ def get_timezone(
 LocalTimezone = Annotated[ZoneInfo, Depends(get_timezone)]
 
 
-async def get_current_user(
-    token: Annotated[str | None, Depends(oauth2_scheme)],
-    db: DbSession,
-) -> models.User:
+def get_access_claims(token: Annotated[str | None, Depends(oauth2_scheme)]) -> AccessTokenClaims:
     if token is None:
         raise unauthorized("Not authenticated.", AUTH_SESSION_INVALID)
     try:
-        claims = decode_access_token(token)
+        return decode_access_token(token)
     except InvalidTokenError:
         raise unauthorized("Could not validate credentials.", AUTH_SESSION_INVALID) from None
 
+
+AccessClaims = Annotated[AccessTokenClaims, Depends(get_access_claims)]
+
+
+async def get_current_user(claims: AccessClaims, db: DbSession) -> models.User:
     user = await auth_service.load_session_user(db, claims)
     if user is None:
         raise unauthorized("Session has ended. Please sign in again.", AUTH_SESSION_INVALID)

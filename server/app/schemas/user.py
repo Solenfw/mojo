@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
+from pydantic import Field, field_validator
+
 from app.schemas.base import ApiResponse, CamelModel
 from app.schemas.lookup import SkillCode
 from app.schemas.onboarding import DailyStudyMinutes, StudyReason, TargetLevel
@@ -21,6 +23,15 @@ class UserRead(CamelModel):
     hearts: int
     hearts_last_updated: datetime | None = None
     last_activity_date: date | None = None
+
+
+class UpdateAccountRequest(CamelModel):
+    full_name: str = Field(min_length=2, max_length=100)
+
+    @field_validator("full_name", mode="before")
+    @classmethod
+    def _strip(cls, value: object) -> object:
+        return value.strip() if isinstance(value, str) else value
 
 
 class DashboardUser(CamelModel):
