@@ -70,7 +70,7 @@ LESSONS = [
         "reading": {
             "title": "はじめまして",
             "ja": "はじめまして。私はアンです。ベトナムから来ました。大学の学生です。日本語を勉強しています。どうぞよろしくお願いします。",
-            "vi": "Xin chào. Tôi là An. Tôi đến từ Việt Nam. Tôi là sinh viên đại học. Tôi đang học tiếng Nhật. Rất mong được giúp đỡ.",
+            "en": "Nice to meet you. I'm An. I came from Vietnam. I'm a university student. I'm studying Japanese. Pleased to meet you.",
             "questions": [
                 ("アンさんはどこから来ましたか。", ["日本", "ベトナム", "中国", "アメリカ"], 1),
                 ("アンさんは何ですか。", ["先生", "医者", "学生", "会社員"], 2),
@@ -94,7 +94,7 @@ LESSONS = [
             "title": "Morning greetings",
             "source_type": "dialogue",
             "ja": "A: おはようございます。\nB: おはようございます。今日はいい天気ですね。\nA: そうですね。",
-            "vi": "A: Chào buổi sáng.\nB: Chào buổi sáng. Hôm nay trời đẹp nhỉ.\nA: Đúng vậy.",
+            "en": "A: Good morning.\nB: Good morning. Nice weather today, isn't it?\nA: It is.",
             "questions": [
                 ("What time of day is it?", ["Morning", "Afternoon", "Evening", "Night"], 0),
                 ("How is the weather?", ["Rainy", "Nice", "Cold", "Windy"], 1),
@@ -118,7 +118,7 @@ LESSONS = [
         "reading": {
             "title": "コンビニで",
             "ja": "私はコンビニに行きました。おにぎりを二つとお茶を一本買いました。全部で三百円でした。",
-            "vi": "Tôi đã đi đến cửa hàng tiện lợi. Tôi mua hai cơm nắm và một chai trà. Tổng cộng là ba trăm yên.",
+            "en": "I went to the convenience store. I bought two rice balls and a bottle of tea. It was 300 yen in total.",
             "questions": [
                 ("おにぎりをいくつ買いましたか。", ["一つ", "二つ", "三つ", "四つ"], 1),
                 ("全部でいくらでしたか。", ["百円", "二百円", "三百円", "五百円"], 2),
@@ -139,7 +139,7 @@ LESSONS = [
             "title": "Phone numbers",
             "source_type": "sentences",
             "ja": "電話番号は、ゼロ・キュウ・ゼロ、イチ・ニ・サン・ヨン、ゴ・ロク・ナナ・ハチです。",
-            "vi": "Số điện thoại là 090-1234-5678.",
+            "en": "The phone number is 090-1234-5678.",
             "questions": [
                 ("Which number did you hear?", ["090-1234-5678", "080-1234-5678", "090-4321-8765", "070-1234-5678"], 0)
             ],
@@ -160,7 +160,7 @@ LESSONS = [
         "reading": {
             "title": "私の家族",
             "ja": "私の家族は五人です。父と母と兄と妹と私です。父は医者です。母は先生です。兄は大学生です。",
-            "vi": "Gia đình tôi có năm người: bố, mẹ, anh trai, em gái và tôi. Bố là bác sĩ. Mẹ là giáo viên. Anh trai là sinh viên đại học.",
+            "en": "There are five people in my family: my father, my mother, my older brother, my younger sister and me. My father is a doctor. My mother is a teacher. My older brother is a university student.",
             "questions": [
                 ("家族は何人ですか。", ["三人", "四人", "五人", "六人"], 2),
                 ("お父さんの仕事は何ですか。", ["先生", "医者", "学生", "会社員"], 1),
@@ -187,7 +187,7 @@ LESSONS = [
             "title": "How many siblings?",
             "source_type": "dialogue",
             "ja": "A: 兄弟がいますか。\nB: はい、姉が一人と弟が二人います。",
-            "vi": "A: Bạn có anh chị em không?\nB: Có, tôi có một chị gái và hai em trai.",
+            "en": "A: Do you have any brothers or sisters?\nB: Yes, I have one older sister and two younger brothers.",
             "questions": [
                 ("How many younger brothers does B have?", ["None", "One", "Two", "Three"], 2),
                 ("Does B have an older sister?", ["Yes, one", "Yes, two", "No", "Not mentioned"], 0),
@@ -210,7 +210,7 @@ LESSONS = [
         "reading": {
             "title": "ラーメン屋",
             "ja": "昨日、友達とラーメン屋に行きました。私はしょうゆラーメンを食べました。友達はみそラーメンを食べました。とてもおいしかったです。",
-            "vi": "Hôm qua tôi đã đi quán ramen với bạn. Tôi ăn ramen shoyu. Bạn tôi ăn ramen miso. Rất ngon.",
+            "en": "Yesterday I went to a ramen shop with a friend. I had shoyu ramen. My friend had miso ramen. It was delicious.",
             "questions": [
                 ("いつラーメン屋に行きましたか。", ["今日", "昨日", "明日", "先週"], 1),
                 ("友達は何を食べましたか。", ["しょうゆラーメン", "みそラーメン", "寿司", "カレー"], 1),
@@ -232,7 +232,7 @@ LESSONS = [
             "title": "What do you want to eat?",
             "source_type": "dialogue",
             "ja": "A: 何を食べたいですか。\nB: 寿司が食べたいです。\nA: いいですね。駅の近くにおいしい店がありますよ。",
-            "vi": "A: Bạn muốn ăn gì?\nB: Tôi muốn ăn sushi.\nA: Hay đấy. Gần ga có một quán ngon.",
+            "en": "A: What would you like to eat?\nB: I'd like to eat sushi.\nA: Sounds good. There's a good place near the station.",
             "questions": [
                 ("What does B want to eat?", ["Ramen", "Sushi", "Curry", "Tempura"], 1),
                 ("Where is the restaurant?", ["Near the station", "Near the school", "At home", "In the park"], 0),
@@ -254,7 +254,7 @@ LESSONS = [
         "reading": {
             "title": "私の一日",
             "ja": "私は毎朝六時に起きます。七時に朝ご飯を食べて、八時に学校へ行きます。夜は十一時に寝ます。",
-            "vi": "Mỗi sáng tôi dậy lúc sáu giờ. Bảy giờ tôi ăn sáng và tám giờ đi học. Buổi tối tôi ngủ lúc mười một giờ.",
+            "en": "I get up at six every morning. I have breakfast at seven and go to school at eight. At night I go to bed at eleven.",
             "questions": [
                 ("何時に起きますか。", ["五時", "六時", "七時", "八時"], 1),
                 ("何時に寝ますか。", ["九時", "十時", "十一時", "十二時"], 2),
@@ -280,7 +280,7 @@ LESSONS = [
             "title": "Train announcement",
             "source_type": "sentences",
             "ja": "まもなく、三番線に八時十五分発の電車がまいります。",
-            "vi": "Sắp tới, tàu khởi hành lúc 8 giờ 15 sẽ đến sân ga số 3.",
+            "en": "The 8:15 train will shortly arrive at platform 3.",
             "questions": [
                 ("What time does the train leave?", ["8:05", "8:15", "8:50", "3:15"], 1),
                 ("Which platform?", ["1", "2", "3", "8"], 2),
@@ -302,7 +302,7 @@ LESSONS = [
         "reading": {
             "title": "デパートで",
             "ja": "週末、デパートへ買い物に行きました。青いセーターがほしかったですが、高すぎました。それで、安いTシャツを二枚買いました。",
-            "vi": "Cuối tuần tôi đi mua sắm ở trung tâm thương mại. Tôi muốn mua áo len màu xanh nhưng quá đắt. Vì vậy tôi mua hai chiếc áo phông rẻ.",
+            "en": "At the weekend I went shopping at a department store. I wanted a blue sweater, but it was too expensive. So I bought two cheap T-shirts.",
             "questions": [
                 ("何がほしかったですか。", ["赤いシャツ", "青いセーター", "黒いくつ", "白いかばん"], 1),
                 (
@@ -343,7 +343,7 @@ LESSONS = [
             "title": "Sale announcement",
             "source_type": "sentences",
             "ja": "本日はセール中です。全品三十パーセントオフです。三階の売り場へどうぞ。",
-            "vi": "Hôm nay đang giảm giá. Tất cả sản phẩm giảm 30%. Mời quý khách lên quầy tầng 3.",
+            "en": "There's a sale on today. Everything is 30% off. Please come to the third-floor sales area.",
             "questions": [
                 ("How big is the discount?", ["10%", "20%", "30%", "50%"], 2),
                 ("Which floor?", ["1st", "2nd", "3rd", "4th"], 2),
@@ -365,7 +365,7 @@ LESSONS = [
         "reading": {
             "title": "道案内",
             "ja": "駅を出て、まっすぐ行ってください。二つ目の信号を右に曲がると、左に郵便局があります。図書館は郵便局のとなりです。",
-            "vi": "Ra khỏi ga, hãy đi thẳng. Rẽ phải ở đèn giao thông thứ hai, bưu điện ở bên trái. Thư viện ở cạnh bưu điện.",
+            "en": "Leave the station and go straight ahead. Turn right at the second traffic light and the post office is on your left. The library is next to the post office.",
             "questions": [
                 ("何番目の信号を曲がりますか。", ["一つ目", "二つ目", "三つ目", "四つ目"], 1),
                 ("図書館はどこですか。", ["駅の前", "郵便局のとなり", "信号の右", "学校の後ろ"], 1),
@@ -397,7 +397,7 @@ LESSONS = [
             "title": "Bus stop",
             "source_type": "dialogue",
             "ja": "A: このバスは空港に行きますか。\nB: いいえ、空港行きは五番のバスです。\nA: ありがとうございます。",
-            "vi": "A: Xe buýt này có đi sân bay không?\nB: Không, xe đi sân bay là xe số 5.\nA: Cảm ơn.",
+            "en": "A: Does this bus go to the airport?\nB: No, the airport bus is number 5.\nA: Thank you.",
             "questions": [("Which bus goes to the airport?", ["No. 1", "No. 3", "No. 5", "No. 7"], 2)],
         },
     },
@@ -430,7 +430,7 @@ LESSONS = [
         "reading": {
             "title": "会議のお知らせ",
             "ja": "来週の月曜日、午前十時から新しいプロジェクトの会議を行います。参加者は資料を読んでおいてください。場所は五階の会議室です。",
-            "vi": "Thứ Hai tuần sau, từ 10 giờ sáng sẽ có cuộc họp về dự án mới. Người tham gia vui lòng đọc tài liệu trước. Địa điểm là phòng họp tầng 5.",
+            "en": "Next Monday from 10 a.m. we will hold a meeting about the new project. Participants, please read the materials beforehand. It will be in the meeting room on the fifth floor.",
             "questions": [
                 ("会議はいつですか。", ["今週の月曜日", "来週の月曜日", "来週の金曜日", "明日"], 1),
                 ("会議の前に何をしますか。", ["名刺を作る", "資料を読む", "部屋を予約する", "電話をする"], 1),
@@ -468,7 +468,7 @@ LESSONS = [
             "title": "Voicemail from a client",
             "source_type": "sentences",
             "ja": "お世話になっております。ABC商事の佐藤です。明日の打ち合わせですが、午後二時に変更していただけますか。よろしくお願いいたします。",
-            "vi": "Cảm ơn sự giúp đỡ của anh/chị. Tôi là Sato từ ABC Trading. Về cuộc họp ngày mai, có thể đổi sang 2 giờ chiều được không?",
+            "en": "Thank you for your continued support. This is Sato from ABC Trading. About tomorrow's meeting, could we move it to 2 p.m.? Thank you in advance.",
             "questions": [
                 (
                     "What does the caller want?",
@@ -591,7 +591,7 @@ async def seed(reset: bool) -> None:
 
             reading = data["reading"]
             passage = ReadingPassage(
-                lesson=lesson, title=reading["title"], content_japanese=reading["ja"], content_vietnamese=reading["vi"]
+                lesson=lesson, title=reading["title"], content_japanese=reading["ja"], translation=reading["en"]
             )
             for order, (question_text, options, correct) in enumerate(reading["questions"], start=1):
                 question = ReadingQuestion(question_text=question_text, sort_order=order)
@@ -616,7 +616,7 @@ async def seed(reset: bool) -> None:
                 title=listening["title"],
                 source_type=listening["source_type"],
                 transcript_japanese=listening["ja"],
-                transcript_vietnamese=listening["vi"],
+                transcript_translation=listening["en"],
             )
             for order, (question_text, options, correct) in enumerate(listening["questions"], start=1):
                 question = ListeningQuestion(question_text=question_text, sort_order=order)

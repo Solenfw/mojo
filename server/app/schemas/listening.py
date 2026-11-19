@@ -27,7 +27,7 @@ class ListeningPracticeRead(CamelModel):
     source_type: Literal["dialogue", "song", "sentences"]
     audio_url: str | None = None
     transcript_japanese: str | None = None
-    transcript_vietnamese: str | None = None
+    transcript_translation: str | None = None  # English
     xp_reward: int
     questions: list[ListeningQuestionRead] = []
 

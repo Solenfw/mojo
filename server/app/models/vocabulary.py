@@ -22,6 +22,7 @@ class Vocabulary(Base):
     __tablename__ = "vocabulary"
 
     id: Mapped[int] = mapped_column(Identity(start=1), primary_key=True)
+    content_key: Mapped[str | None] = mapped_column(String(200), unique=True)  # stable key from server/content
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lesson.id"), nullable=False)
     kanji: Mapped[str | None] = mapped_column(String(100))
     kana: Mapped[str] = mapped_column(String(100), nullable=False)

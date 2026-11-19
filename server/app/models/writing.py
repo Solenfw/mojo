@@ -23,6 +23,7 @@ class KanjiPractice(Base):
     __tablename__ = "kanji_practice"
 
     id: Mapped[int] = mapped_column(Identity(start=1), primary_key=True)
+    content_key: Mapped[str | None] = mapped_column(String(200), unique=True)  # stable key from server/content
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lesson.id"), nullable=False)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     kanji: Mapped[str] = mapped_column(String(50), nullable=False)
@@ -52,6 +53,7 @@ class WritingExercise(Base):
     __tablename__ = "writing_exercise"
 
     id: Mapped[int] = mapped_column(Identity(start=1), primary_key=True)
+    content_key: Mapped[str | None] = mapped_column(String(200), unique=True)  # stable key from server/content
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lesson.id"), nullable=False, index=True)
     type: Mapped[str] = mapped_column(
         String(30), nullable=False

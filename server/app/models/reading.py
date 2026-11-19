@@ -19,10 +19,11 @@ class ReadingPassage(Base):
     __tablename__ = "reading_passage"
 
     id: Mapped[int] = mapped_column(Identity(start=1), primary_key=True)
+    content_key: Mapped[str | None] = mapped_column(String(200), unique=True)  # stable key from server/content
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lesson.id"), nullable=False)
     title: Mapped[str | None] = mapped_column(String(255))
     content_japanese: Mapped[str] = mapped_column(Text, nullable=False)
-    content_vietnamese: Mapped[str | None] = mapped_column(Text)
+    translation: Mapped[str | None] = mapped_column(Text)  # English, one line per paragraph
     xp_reward: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("10"))
 
     lesson: Mapped[Lesson] = relationship()

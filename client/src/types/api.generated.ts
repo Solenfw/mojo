@@ -1422,8 +1422,8 @@ export interface components {
             audioUrl: string | null;
             /** Transcriptjapanese */
             transcriptJapanese: string | null;
-            /** Transcriptvietnamese */
-            transcriptVietnamese: string | null;
+            /** Transcripttranslation */
+            transcriptTranslation: string | null;
             /** Xpreward */
             xpReward: number;
             /**
@@ -1796,8 +1796,8 @@ export interface components {
             title: string | null;
             /** Contentjapanese */
             contentJapanese: string;
-            /** Contentvietnamese */
-            contentVietnamese: string | null;
+            /** Translation */
+            translation: string | null;
             /** Xpreward */
             xpReward: number;
             /**

@@ -330,7 +330,7 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
                   {/* Keep the translation toggle per paragraph. */}
                   <div className="space-y-10">
                     {data.passage.contentJapanese.split('\n').map((paragraph, index) => {
-                      const translation = data.passage.contentVietnamese?.split('\n')[index];
+                      const translation = data.passage.translation?.split('\n')[index];
                       return (
                         <div key={`${index}-${paragraph}`} className="space-y-4">
                           <div className="text-xl sm:text-2xl font-jp leading-[1.9] text-gray-800 whitespace-pre-wrap">

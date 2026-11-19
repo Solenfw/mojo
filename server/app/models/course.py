@@ -20,6 +20,7 @@ class Course(Base):
     __tablename__ = "course"
 
     id: Mapped[int] = mapped_column(Identity(start=1), primary_key=True)
+    content_key: Mapped[str | None] = mapped_column(String(200), unique=True)  # stable key from server/content
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     status: Mapped[str | None] = mapped_column(String(50))
     level_id: Mapped[int] = mapped_column(ForeignKey("proficiency_level.id"), nullable=False)
@@ -33,6 +34,7 @@ class Lesson(Base):
     __tablename__ = "lesson"
 
     id: Mapped[int] = mapped_column(Identity(start=1), primary_key=True)
+    content_key: Mapped[str | None] = mapped_column(String(200), unique=True)  # stable key from server/content
     course_id: Mapped[int] = mapped_column(ForeignKey("course.id"), nullable=False)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     content: Mapped[str | None] = mapped_column(Text)

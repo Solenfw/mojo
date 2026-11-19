@@ -24,7 +24,7 @@ class ReadingPassageRead(CamelModel):
     id: int
     title: str | None = None
     content_japanese: str
-    content_vietnamese: str | None = None
+    translation: str | None = None  # English, one line per paragraph of content_japanese
     xp_reward: int
     questions: list[ReadingQuestionRead] = []
 

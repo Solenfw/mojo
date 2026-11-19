@@ -29,7 +29,7 @@ class ListeningPractice(Base):
     source_type: Mapped[str] = mapped_column(String(50), nullable=False)  # 'dialogue' | 'song' | 'sentences'
     audio_url: Mapped[str | None] = mapped_column(String(500))
     transcript_japanese: Mapped[str | None] = mapped_column(Text)
-    transcript_vietnamese: Mapped[str | None] = mapped_column(Text)
+    transcript_translation: Mapped[str | None] = mapped_column(Text)  # English
     xp_reward: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("10"))
 
     lesson: Mapped[Lesson] = relationship()
@@ -78,6 +78,7 @@ class ListeningExercise(Base):
     __tablename__ = "listening_exercise"
 
     id: Mapped[int] = mapped_column(Identity(start=1), primary_key=True)
+    content_key: Mapped[str | None] = mapped_column(String(200), unique=True)  # stable key from server/content
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lesson.id"), nullable=False, index=True)
     mode: Mapped[str] = mapped_column(String(20), nullable=False)  # 'video' | 'dialogue'
     title: Mapped[str] = mapped_column(String(255), nullable=False)
