@@ -1,8 +1,9 @@
 # Content data format
 
-**Status: agreed, not built.** This describes how curriculum content (lessons and every practice in them)
-is written, so it can be gathered before the importer exists. The importer, the content-key migration and
-the `make content-*` targets described here are **not built yet**. Decisions are listed at the end.
+**Status: in use.** This describes how curriculum content (lessons and every practice in them) is written
+and loaded. The checks and the importer live in `app/services/content/` (`files.py`: schema and checks;
+`importer.py`: writing to the database), run by `scripts/content.py`. Decisions are listed at the end.
+Still to come: the demo content converted into `content/n5/`, and `MEDIA_BASE_URL` (see "Media").
 
 Content today comes from `scripts/seed_demo.py` (Python dicts) and `scripts/practice_exercises.json`, and
 `make seed-reset` truncates every table, learners' progress included. Real content replaces both with the
@@ -78,7 +79,8 @@ Top level:
 | `writing`          | no       | List of writing exercises. |
 
 Every practice item has a `key` that is unique **within its lesson** (the importer prefixes the lesson
-key), and an optional `xp` that overrides the default reward. Items are shown in the order they appear.
+key), and an optional `xp` that overrides the default reward. New items are shown in the order they appear
+(see "Reordering" for existing ones).
 
 ### `vocabulary`
 
@@ -209,8 +211,8 @@ A blank:
 - `text` is a list of plain strings and blanks. As a shorthand, `{{…}}` inside a string is a blank whose
   answer is the text between the braces (`"{{おはよう}}ございます。"`). Use the object form when a blank
   needs `accepted` or `explanation`.
-- Times are seconds from the start of the media file. Lines must be in order, must not overlap, and must
-  end before the media does.
+- Times are seconds from the start of the media file. Lines must be in order and must not overlap. (They
+  are not yet checked against the media's length.)
 - `xp`: default 10. Passed at 70% of blanks correct.
 
 ### `writing`
@@ -280,8 +282,8 @@ Errors stop the import; warnings are reported and the import goes ahead.
 - Reading: an `answer` that isn't one of its `options`; duplicate options; `translation` with a different
   number of entries than `paragraphs`.
 - Dialogue: fewer than two speakers.
-- Listening: a line or clip that ends before it starts, overlaps the previous line, or (when the media file
-  can be read) runs past the end of the media; a missing media file; an exercise with no blanks.
+- Listening: a line or clip that ends before it starts or overlaps the previous line; a media file missing
+  from the local media folder (`--media-dir`); an exercise with no blanks.
 - Writing: an exercise with no blanks (`fill-blank`, `paragraph-cloze`); a word bank missing an answer;
   `accepted[0]` of an `ordering` exercise that isn't its tiles in order.
 - Removing something learners have already practised (see "Updating content").
@@ -299,7 +301,9 @@ Errors stop the import; warnings are reported and the import goes ahead.
   Rows are matched by key and updated in place; learners keep their history.
 - **Adding** items, lessons or courses: add them and import. New items lower a level's percentage for
   learners who were at 100%, but never re-lock a level (unlocking is permanent).
-- **Reordering**: change `order` (courses, lessons) or the position in the list (items).
+- **Reordering**: change `order` (courses, lessons) or the position in the list (listening and writing
+  exercises). Vocabulary, reading passages, dialogues and kanji have no sort column yet: they keep the
+  order in which they were first imported, so reordering existing ones has no effect.
 - **Removing** an item, lesson or course: the importer reports content that exists in the database but no
   longer in the files and leaves it alone. Deleting it is a separate, explicit step, refused for anything a
   learner has an attempt on.
@@ -316,7 +320,8 @@ Moving to another host later means changing that setting, not the content.
 
 - Bucket layout mirrors the skill: `listening/…` for clips and audio, `listening/posters/…` for images.
 - Files are uploaded with any S3-compatible tool (e.g. `rclone`) before the content that uses them is
-  imported; `make content-check` fails when a referenced file is missing from the bucket.
+  imported. `make content-check` only checks files in a local folder (`client/public` for now); checking
+  the bucket itself is not built yet.
 - Prefer MP4 (H.264 + AAC) for video and MP3 or M4A for audio, so every browser can play them.
 - Only use media you have the rights to publish. Record the source and licence of every file next to it in
   the bucket (`listening/greetings-introduction.mp4.txt`), so it can be checked or replaced later.
@@ -324,12 +329,20 @@ Moving to another host later means changing that setting, not the content.
 Until the bucket exists, files can go under `client/public/` with `MEDIA_BASE_URL` left empty, so paths are
 served from the site root (`listening/x.mp4` → `/listening/x.mp4`).
 
-## Workflow (planned)
+## Workflow
 
 ```bash
 make content-check        # validate every file; prints errors and warnings, writes nothing
 make content-import       # validate, then add/update in one transaction; prints what changed
 ```
+
+Both read `server/content` and, until media moves to R2, check media files against `client/public`. To
+check another folder: `python -m scripts.content check --dir PATH [--media-dir PATH]` (from `server/`).
+
+`content-import` prints, per kind, how many rows it created and updated, the keys that are in the
+database but no longer in the files (left as they are), and how many rows have no content key at all
+(content loaded before keys existed, such as the demo seed). If anything would break existing learner
+data, it prints why and writes nothing.
 
 The current demo content (`seed_demo.py`, `practice_exercises.json`) will be converted into `content/n5/`
 in this format, so there is one way to load content.
@@ -338,8 +351,8 @@ in this format, so there is one way to load content.
 
 1. **Translation language: English only.** Vietnamese translations are dropped everywhere and never added
    again. The existing Vietnamese columns (`reading_passage.content_vietnamese`,
-   `listening_practice.transcript_vietnamese`) are renamed to hold English when the importer is built, and
-   the demo passages are re-translated.
+   `listening_practice.transcript_vietnamese`) were renamed to `translation` / `transcript_translation`
+   and emptied; the demo passages get English translations when they are converted into `content/n5/`.
 2. **Media storage: Cloudflare R2**, served from a custom domain through the CDN (see "Media").
    The database is hosted on **Supabase, used as Postgres only**: authentication stays in this server
    (`services/auth.py`) and files stay in R2. Connect through the direct or session-mode connection string;

@@ -15,7 +15,7 @@ COMPOSE := docker compose --env-file $(ENV_FILE)
 
 .DEFAULT_GOAL := help
 .PHONY: help check-env dev api db-up db-down migrate migration downgrade db-current \
-	seed seed-reset test-db test-db-down test lint format typecheck check hooks api-types \
+	seed seed-reset content-check content-import test-db test-db-down test lint format typecheck check hooks api-types \
 	client-install client-dev client-build client-typecheck
 
 help: ## List the available commands
@@ -58,6 +58,12 @@ seed: check-env ## Fill an empty database with demo data (run after migrate)
 
 seed-reset: check-env ## Wipe all data except skills, then seed demo data again
 	$(RUN) python -m scripts.seed_demo --reset
+
+content-check: check-env ## Validate the content files (server/content); writes nothing
+	$(RUN) python -m scripts.content check --media-dir ../client/public
+
+content-import: check-env ## Validate, then create/update content by key; learners' progress is kept
+	$(RUN) python -m scripts.content import --media-dir ../client/public
 
 # ── Tests ─────────────────────────────────────────────────────
 
