@@ -13,6 +13,7 @@ from app.api.errors import invalid, not_found
 from app.clients.audio import AudioClient
 from app.models import Dialogue, DialogueAttempt
 from app.schemas import (
+    DialogueExchangeRead,
     DialogueRead,
     DialogueResponse,
     GenerateKaiwaRequest,
@@ -44,7 +45,28 @@ async def _load_dialogue(db: DbSession, dialogue_id: int) -> Dialogue:
 async def get_dialogue(dialogue_id: int, db: DbSession, current_user: CurrentUser) -> DialogueResponse:
     dialogue = await _load_dialogue(db, dialogue_id)
     await require_lesson_open(db, current_user, dialogue.lesson_id)
-    return DialogueResponse(data=DialogueRead.model_validate(dialogue))
+    learner_ids = {line.id for line in learner_lines(dialogue.exchanges, dialogue.learner_role)}
+    exchanges = [
+        DialogueExchangeRead(
+            id=line.id,
+            order_index=line.order_index,
+            speaker=line.speaker,
+            ja_text=line.ja_text,
+            ja_romaji=line.ja_romaji,
+            en_text=line.en_text,
+            is_learner=line.id in learner_ids,
+        )
+        for line in dialogue.exchanges
+    ]
+    return DialogueResponse(
+        data=DialogueRead(
+            id=dialogue.id,
+            title=dialogue.title,
+            description=dialogue.description,
+            xp_reward=dialogue.xp_reward,
+            exchanges=exchanges,
+        )
+    )
 
 
 @router.post("/attempts", response_model=SubmitDialogueAttemptResponse, status_code=status.HTTP_201_CREATED)
@@ -57,7 +79,7 @@ async def submit_attempt(
     """
     dialogue = await _load_dialogue(db, payload.dialogue_id)
     await require_lesson_open(db, current_user, dialogue.lesson_id)
-    lines = learner_lines(dialogue.exchanges)
+    lines = learner_lines(dialogue.exchanges, dialogue.learner_role)
     transcripts = {turn.exchange_id: turn.transcript for turn in payload.turns}
     if set(transcripts) - {line.id for line in lines}:
         raise invalid("One or more turns refer to lines the learner doesn't speak in this dialogue.")

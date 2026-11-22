@@ -178,6 +178,7 @@ async def import_content(db: AsyncSession, content: Content) -> ImportResult:
                 lesson_id=lesson.id,
                 title=dialogue_file.title,
                 description=dialogue_file.description,
+                learner_role=dialogue_file.learner,
                 xp_reward=dialogue_file.xp if dialogue_file.xp is not None else XP["dialogue"],
             )
             await db.flush()

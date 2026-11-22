@@ -1,0 +1,49 @@
+{
+  "key": "n5-foundation-directions",
+  "title": "Directions & Transport",
+  "summary": "Ask for directions and use public transport.",
+  "order": 7,
+  "estimatedMinutes": 15,
+  "vocabulary": [
+    {"kanji": "駅", "kana": "えき", "romaji": "eki", "meaning": "station", "example": "駅はどこですか。", "exampleTranslation": "Where is the station?"},
+    {"kanji": "右", "kana": "みぎ", "romaji": "migi", "meaning": "right", "example": "右に曲がってください。", "exampleTranslation": "Please turn right."},
+    {"kanji": "左", "kana": "ひだり", "romaji": "hidari", "meaning": "left", "example": "左にあります。", "exampleTranslation": "It's on the left."},
+    {"kana": "まっすぐ", "romaji": "massugu", "meaning": "straight ahead", "example": "まっすぐ行ってください。", "exampleTranslation": "Please go straight."},
+    {"kanji": "電車", "kana": "でんしゃ", "romaji": "densha", "meaning": "train", "example": "電車で行きます。", "exampleTranslation": "I'll go by train."},
+    {"kanji": "近い", "kana": "ちかい", "romaji": "chikai", "meaning": "near", "example": "駅は近いです。", "exampleTranslation": "The station is close."}
+  ],
+  "reading": [
+    {
+      "key": "directions",
+      "title": "道案内",
+      "paragraphs": ["駅を出て、まっすぐ行ってください。二つ目の信号を右に曲がると、左に郵便局があります。図書館は郵便局のとなりです。"],
+      "translation": [
+        "Leave the station and go straight ahead. Turn right at the second traffic light and the post office is on your left. The library is next to the post office."
+      ],
+      "questions": [
+        {"question": "何番目の信号を曲がりますか。", "options": ["一つ目", "二つ目", "三つ目", "四つ目"], "answer": "二つ目"},
+        {"question": "図書館はどこですか。", "options": ["駅の前", "郵便局のとなり", "信号の右", "学校の後ろ"], "answer": "郵便局のとなり"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "lost-in-the-city",
+      "title": "Lost in the city",
+      "description": "Ask a passer-by how to get to the station.",
+      "learner": "You",
+      "lines": [
+        {"speaker": "You", "ja": "すみません、駅はどこですか。", "romaji": "Sumimasen, eki wa doko desu ka.", "en": "Excuse me, where is the station?"},
+        {"speaker": "Passer-by", "ja": "この道をまっすぐ行って、左です。", "romaji": "Kono michi o massugu itte, hidari desu.", "en": "Go straight down this road, it's on the left."},
+        {"speaker": "You", "ja": "歩いて何分ぐらいですか。", "romaji": "Aruite nanpun gurai desu ka.", "en": "About how many minutes on foot?"},
+        {"speaker": "Passer-by", "ja": "五分ぐらいです。", "romaji": "Gofun gurai desu.", "en": "About five minutes."},
+        {"speaker": "You", "ja": "ありがとうございました。", "romaji": "Arigatou gozaimashita.", "en": "Thank you very much."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "右", "kanji": "右", "meaning": "Right", "difficulty": "medium"},
+    {"key": "左", "kanji": "左", "meaning": "Left", "difficulty": "medium"},
+    {"key": "駅", "kanji": "駅", "meaning": "Station", "difficulty": "hard"}
+  ]
+}

@@ -4,6 +4,8 @@ import pytest
 from sqlalchemy import select
 
 from app.api.v1 import speaking, writing
+from app.api.v1.listening import media_url
+from app.core.config import settings
 from app.models import (
     Course,
     Dialogue,
@@ -235,3 +237,13 @@ async def test_completing_every_skill_opens_the_next_level(api, headers, content
     assert [level["unlocked"] for level in after["levels"]] == [True, True, False, False, False]
     assert after["levels"][0]["percent"] == 100  # an earlier level keeps its real percentage
     assert (await api.get(f"/api/v1/reading/passages/{content['n4_passage']}", headers=headers)).status_code == 200
+
+
+def test_media_paths_become_urls_under_the_media_base_url(monkeypatch):
+    monkeypatch.setattr(settings, "media_base_url", "")
+    assert media_url("listening/a.mp3") == "/listening/a.mp3"
+    assert media_url("/listening/a.mp3") == "/listening/a.mp3"
+
+    monkeypatch.setattr(settings, "media_base_url", "https://media.example.com/")
+    assert media_url("listening/a.mp3") == "https://media.example.com/listening/a.mp3"
+    assert media_url("https://cdn.example.org/a.mp3") == "https://cdn.example.org/a.mp3"

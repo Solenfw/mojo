@@ -3,11 +3,9 @@
 **Status: in use.** This describes how curriculum content (lessons and every practice in them) is written
 and loaded. The checks and the importer live in `app/services/content/` (`files.py`: schema and checks;
 `importer.py`: writing to the database), run by `scripts/content.py`. Decisions are listed at the end.
-Still to come: the demo content converted into `content/n5/`, and `MEDIA_BASE_URL` (see "Media").
 
-Content today comes from `scripts/seed_demo.py` (Python dicts) and `scripts/practice_exercises.json`, and
-`make seed-reset` truncates every table, learners' progress included. Real content replaces both with the
-files below, loaded by an importer that **adds and updates, never wipes**.
+All content, the demo lessons included (`content/n5/foundation`, `content/n4/business`), is loaded from
+these files by an importer that **adds and updates, never wipes**. `make seed` only adds demo users.
 
 ## Principles
 
@@ -78,8 +76,8 @@ Top level:
 | `listening`        | no       | List of listening exercises. |
 | `writing`          | no       | List of writing exercises. |
 
-Every practice item has a `key` that is unique **within its lesson** (the importer prefixes the lesson
-key), and an optional `xp` that overrides the default reward. New items are shown in the order they appear
+Every practice item has a `key` that is unique **among its kind in its lesson** (a word and a kanji can
+both be `一`; the importer prefixes the lesson key and the kind), and an optional `xp` that overrides the default reward. New items are shown in the order they appear
 (see "Reordering" for existing ones).
 
 ### `vocabulary`
@@ -147,8 +145,11 @@ with 4 or 5 questions, one mistake still passes. Prefer 4 or 5.
 }
 ```
 
-- **The first line's speaker is the partner (the app); the learner speaks every other speaker's lines.**
-  The score covers all of the learner's lines, so a dialogue needs at least one line by a second speaker.
+- **Who the learner plays:** by default the first line's speaker is the partner (the app), and the learner
+  speaks every other speaker's lines. When the learner's character speaks first (asking a stranger for
+  directions), name it with `"learner": "You"`: the learner then speaks that speaker's lines and the app
+  speaks everyone else's. The score covers all of the learner's lines, so a dialogue needs at least two
+  speakers, and `learner` must be one of them.
 - `romaji` is required: it is used to rate pronunciation.
 - `xp`: default 15.
 
@@ -278,12 +279,12 @@ Errors stop the import; warnings are reported and the import goes ahead.
 **Errors**
 - Unknown fields, missing required fields, wrong types (the files are validated against the same Pydantic
   models the API uses).
-- Duplicate keys: course and lesson keys across all content; item keys within a lesson.
+- Duplicate keys: course and lesson keys across all content; item keys of the same kind within a lesson.
 - Reading: an `answer` that isn't one of its `options`; duplicate options; `translation` with a different
   number of entries than `paragraphs`.
-- Dialogue: fewer than two speakers.
-- Listening: a line or clip that ends before it starts or overlaps the previous line; a media file missing
-  from the local media folder (`--media-dir`); an exercise with no blanks.
+- Dialogue: fewer than two speakers; a `learner` who speaks no line.
+- Listening: a line or clip that ends before it starts or overlaps the previous line; an exercise with no
+  blanks.
 - Writing: an exercise with no blanks (`fill-blank`, `paragraph-cloze`); a word bank missing an answer;
   `accepted[0]` of an `ordering` exercise that isn't its tiles in order.
 - Removing something learners have already practised (see "Updating content").
@@ -294,6 +295,8 @@ Errors stop the import; warnings are reported and the import goes ahead.
   can move past it.
 - A reading passage that contains none of its lesson's vocabulary (so passing it adds no words to review).
 - A reading passage with fewer than 4 questions (one mistake then fails it).
+- A media file missing from the local media folder (`--media-dir`). It is a warning, not an error, so
+  content can be imported before its media is ready; the exercise is there but its player has nothing to play.
 
 ## Updating content
 
@@ -315,8 +318,10 @@ Errors stop the import; warnings are reported and the import goes ahead.
 
 Video, audio and poster images live in **Cloudflare R2**, not in git. In content files, `media` and
 `poster` are paths inside the bucket (`listening/greetings-introduction.mp4`); the server turns them into
-URLs with one setting, `MEDIA_BASE_URL` (the bucket's public custom domain, served through Cloudflare's CDN).
-Moving to another host later means changing that setting, not the content.
+URLs with one setting, `MEDIA_BASE_URL` (the bucket's public custom domain, served through Cloudflare's CDN):
+with `MEDIA_BASE_URL=https://media.example.com`, learners get `https://media.example.com/listening/…`.
+Moving to another host later means changing that setting, not the content. A full `https://` URL in a
+file is used as it is.
 
 - Bucket layout mirrors the skill: `listening/…` for clips and audio, `listening/posters/…` for images.
 - Files are uploaded with any S3-compatible tool (e.g. `rclone`) before the content that uses them is
@@ -326,8 +331,9 @@ Moving to another host later means changing that setting, not the content.
 - Only use media you have the rights to publish. Record the source and licence of every file next to it in
   the bucket (`listening/greetings-introduction.mp4.txt`), so it can be checked or replaced later.
 
-Until the bucket exists, files can go under `client/public/` with `MEDIA_BASE_URL` left empty, so paths are
-served from the site root (`listening/x.mp4` → `/listening/x.mp4`).
+Until the bucket exists, files can go under `client/public/` with `MEDIA_BASE_URL` left empty (the
+default), so paths are served from the site root (`listening/x.mp4` → `/listening/x.mp4`). The demo
+lessons' media files don't exist yet, so `make content-check` warns about them.
 
 ## Workflow
 
@@ -341,18 +347,18 @@ check another folder: `python -m scripts.content check --dir PATH [--media-dir P
 
 `content-import` prints, per kind, how many rows it created and updated, the keys that are in the
 database but no longer in the files (left as they are), and how many rows have no content key at all
-(content loaded before keys existed, such as the demo seed). If anything would break existing learner
-data, it prints why and writes nothing.
+(content loaded before keys existed). If anything would break existing learner data, it prints why and
+writes nothing.
 
-The current demo content (`seed_demo.py`, `practice_exercises.json`) will be converted into `content/n5/`
-in this format, so there is one way to load content.
+A fresh database: `make migrate`, `make content-import`, then `make seed` for the demo users.
+`make seed-reset` deletes every user and their progress and adds the demo users again; content stays.
 
 ## Decisions
 
 1. **Translation language: English only.** Vietnamese translations are dropped everywhere and never added
    again. The existing Vietnamese columns (`reading_passage.content_vietnamese`,
    `listening_practice.transcript_vietnamese`) were renamed to `translation` / `transcript_translation`
-   and emptied; the demo passages get English translations when they are converted into `content/n5/`.
+   and emptied; the demo passages carry English translations in their lesson files.
 2. **Media storage: Cloudflare R2**, served from a custom domain through the CDN (see "Media").
    The database is hosted on **Supabase, used as Postgres only**: authentication stays in this server
    (`services/auth.py`) and files stay in R2. Connect through the direct or session-mode connection string;

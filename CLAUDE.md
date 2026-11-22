@@ -13,7 +13,8 @@ make db-up && make migrate      # PostgreSQL via docker compose, then Alembic
 make dev                        # db-up + API with reload on :8000 (docs at /docs)
 make client-dev                 # Next.js on :3000, NEXT_PUBLIC_API_URL from API_URL (default http://localhost:8000)
 make migration m="..."          # autogenerate; review the file in server/migrations/versions/ before applying
-make seed / make seed-reset     # demo data (scripts/seed_demo.py)
+make content-import             # lesson files in server/content -> database (server/docs/DATA_FORMAT.md)
+make seed / make seed-reset     # demo users (scripts/seed_demo.py); run after content-import
 make lint / make format         # ruff (server only)
 make typecheck                  # mypy on server + tsc on client
 make check                      # lint + typecheck + test

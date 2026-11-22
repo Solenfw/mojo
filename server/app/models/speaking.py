@@ -26,6 +26,8 @@ class Dialogue(Base):
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lesson.id"), nullable=False)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str | None] = mapped_column(Text)
+    # The speaker the learner plays; null: everyone but the opening speaker (see learner_lines).
+    learner_role: Mapped[str | None] = mapped_column(String(50))
     xp_reward: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("15"))
 
     lesson: Mapped[Lesson] = relationship()

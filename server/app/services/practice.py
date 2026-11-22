@@ -71,14 +71,17 @@ class _Line(Protocol):
     speaker: str
 
 
-def learner_lines[LineT: _Line](lines: Iterable[LineT]) -> list[LineT]:
+def learner_lines[LineT: _Line](lines: Iterable[LineT], learner_role: str | None = None) -> list[LineT]:
     """
-    The lines the learner speaks in a scripted dialogue. The partner (the app) opens the dialogue and plays
-    that speaker; the learner plays everyone else. A one-speaker dialogue is all the learner's.
+    The lines the learner speaks in a scripted dialogue; the app speaks the rest. With a `learner_role`,
+    the learner plays that speaker. Without one, the partner (the app) opens the dialogue and plays that
+    speaker, and the learner plays everyone else. A one-speaker dialogue is all the learner's.
     """
     ordered = sorted(lines, key=lambda line: line.order_index)
     if not ordered:
         return []
+    if learner_role is not None:
+        return [line for line in ordered if line.speaker == learner_role]
     return [line for line in ordered if line.speaker != ordered[0].speaker] or ordered
 
 

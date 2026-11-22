@@ -109,7 +109,6 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
   // Practice Flow states
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   const [currentLineIndex, setCurrentLineIndex] = useState(0);
-  const [appRole, setAppRole] = useState<string>('');
   const [result, setResult] = useState<SubmitDialogueAttemptData | null>(null);
   const [error, setError] = useState<string | null>(null);
   
@@ -197,13 +196,10 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
       setCurrentLineIndex(0);
       setCurrentTurnFeedback(null);
 
-      // The first speaker is the App (Assistant); other speakers are played by the user.
-      const firstSpeaker = exchanges[0]?.speaker || 'A';
-      setAppRole(firstSpeaker);
-
+      // The server marks the learner's lines (isLearner); the app speaks the others.
       const run = ++runRef.current;
       setTimeout(() => {
-        runConversationTurn(0, exchanges, firstSpeaker, loadedDialogue.id, run);
+        runConversationTurn(0, exchanges, loadedDialogue.id, run);
       }, 500);
     } catch (err) {
       console.error('Failed to load dialogue details:', err);
@@ -232,7 +228,6 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
   const runConversationTurn = (
     index: number,
     exchanges: DialogueExchangeRead[],
-    botRole: string,
     dialogueId: number,
     run: number,
   ) => {
@@ -244,7 +239,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
 
     const currentLine = exchanges[index];
     
-    if (currentLine.speaker === botRole) {
+    if (!currentLine.isLearner) {
       // App (Bot) Turn
       const newMsg: ChatMessage = {
         id: `bot-${currentLine.id}`,
@@ -263,7 +258,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
         if (advanced) return;
         advanced = true;
         setCurrentLineIndex(index + 1);
-        runConversationTurn(index + 1, exchanges, botRole, dialogueId, run);
+        runConversationTurn(index + 1, exchanges, dialogueId, run);
       };
       void speakJapanese(currentLine.jaText, () => setTimeout(advance, 600));
       setTimeout(advance, Math.max(3500, currentLine.jaText.length * 300 + 2000));
@@ -388,7 +383,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
     const nextIndex = currentLineIndex + 1;
     setCurrentTurnFeedback(null);
     setCurrentLineIndex(nextIndex);
-    runConversationTurn(nextIndex, dialogue.exchanges, appRole, dialogue.id, runRef.current);
+    runConversationTurn(nextIndex, dialogue.exchanges, dialogue.id, runRef.current);
   };
 
   /** Stop the partner and cancel the running dialogue, so nothing carries on (or submits) after leaving. */

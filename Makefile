@@ -53,10 +53,10 @@ downgrade: check-env ## Roll back the most recent migration
 db-current: check-env ## Show the database's current migration
 	$(RUN) alembic current
 
-seed: check-env ## Fill an empty database with demo data (run after migrate)
+seed: check-env ## Add the demo users (run after content-import)
 	$(RUN) python -m scripts.seed_demo
 
-seed-reset: check-env ## Wipe all data except skills, then seed demo data again
+seed-reset: check-env ## Delete every user and their progress, then add the demo users again (content is kept)
 	$(RUN) python -m scripts.seed_demo --reset
 
 content-check: check-env ## Validate the content files (server/content); writes nothing

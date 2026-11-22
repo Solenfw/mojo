@@ -1,0 +1,49 @@
+{
+  "key": "n4-business-etiquette",
+  "title": "Business Etiquette",
+  "summary": "Polite expressions for the office and meetings.",
+  "order": 1,
+  "estimatedMinutes": 15,
+  "vocabulary": [
+    {"kanji": "会議", "kana": "かいぎ", "romaji": "kaigi", "meaning": "meeting", "example": "三時から会議があります。", "exampleTranslation": "There's a meeting from three."},
+    {"kanji": "資料", "kana": "しりょう", "romaji": "shiryou", "meaning": "documents / materials", "example": "資料を準備しました。", "exampleTranslation": "I prepared the materials."},
+    {"kanji": "名刺", "kana": "めいし", "romaji": "meishi", "meaning": "business card", "example": "名刺をどうぞ。", "exampleTranslation": "Here is my business card."},
+    {"kanji": "お疲れ様", "kana": "おつかれさま", "romaji": "otsukaresama", "meaning": "thanks for your hard work", "example": "お疲れ様でした。", "exampleTranslation": "Good work today."},
+    {"kanji": "担当", "kana": "たんとう", "romaji": "tantou", "meaning": "person in charge", "example": "担当の鈴木です。", "exampleTranslation": "I'm Suzuki, the person in charge."},
+    {"kanji": "確認", "kana": "かくにん", "romaji": "kakunin", "meaning": "confirmation", "example": "確認いたします。", "exampleTranslation": "I will confirm."}
+  ],
+  "reading": [
+    {
+      "key": "meeting-notice",
+      "title": "会議のお知らせ",
+      "paragraphs": ["来週の月曜日、午前十時から新しいプロジェクトの会議を行います。参加者は資料を読んでおいてください。場所は五階の会議室です。"],
+      "translation": [
+        "Next Monday from 10 a.m. we will hold a meeting about the new project. Participants, please read the materials beforehand. It will be in the meeting room on the fifth floor."
+      ],
+      "questions": [
+        {"question": "会議はいつですか。", "options": ["今週の月曜日", "来週の月曜日", "来週の金曜日", "明日"], "answer": "来週の月曜日"},
+        {"question": "会議の前に何をしますか。", "options": ["名刺を作る", "資料を読む", "部屋を予約する", "電話をする"], "answer": "資料を読む"},
+        {"question": "会議室は何階ですか。", "options": ["三階", "四階", "五階", "六階"], "answer": "五階"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "exchanging-business-cards",
+      "title": "Exchanging business cards",
+      "description": "Meet a client for the first time.",
+      "lines": [
+        {"speaker": "Client", "ja": "はじめまして。ABC商事の佐藤と申します。", "romaji": "Hajimemashite. ABC Shouji no Satou to moushimasu.", "en": "Nice to meet you. My name is Sato, from ABC Trading."},
+        {"speaker": "You", "ja": "はじめまして。モジョの山田と申します。", "romaji": "Hajimemashite. Mojo no Yamada to moushimasu.", "en": "Nice to meet you. I'm Yamada from Mojo."},
+        {"speaker": "Client", "ja": "名刺をどうぞ。", "romaji": "Meishi o douzo.", "en": "Here's my card."},
+        {"speaker": "You", "ja": "ちょうだいいたします。", "romaji": "Choudai itashimasu.", "en": "Thank you, I'll gladly accept it."},
+        {"speaker": "Client", "ja": "本日はよろしくお願いいたします。", "romaji": "Honjitsu wa yoroshiku onegai itashimasu.", "en": "I look forward to working with you today."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "会", "kanji": "会", "meaning": "Meeting", "difficulty": "medium"},
+    {"key": "社", "kanji": "社", "meaning": "Company", "difficulty": "medium"},
+    {"key": "仕", "kanji": "仕", "meaning": "Work", "difficulty": "hard"}
+  ]
+}

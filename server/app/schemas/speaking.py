@@ -17,6 +17,7 @@ class DialogueExchangeRead(CamelModel):
     ja_text: str
     ja_romaji: str
     en_text: str
+    is_learner: bool  # the learner speaks this line; the app speaks the others
 
 
 class DialogueRead(CamelModel):

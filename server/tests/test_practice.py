@@ -310,6 +310,30 @@ async def test_skipped_dialogue_lines_score_zero(api, headers, lesson, session_f
     assert partner_line.status_code == 400
 
 
+async def test_a_dialogue_can_name_the_learners_role(api, headers, lesson, session_factory, monkeypatch):
+    monkeypatch.setattr(speaking.audio, "evaluate_pronunciation", lambda *args: {"score": 90, "feedback": "Clear."})
+    async with session_factory() as db:
+        # The learner's character opens, so the default (learner plays all but the first) would be backwards.
+        dialogue = Dialogue(lesson_id=lesson["lesson"], title="Lost", learner_role="You", xp_reward=15)
+        lines = [
+            DialogueExchange(
+                dialogue=dialogue, order_index=index, speaker=speaker, ja_text=ja, ja_romaji="", en_text=""
+            )
+            for index, (speaker, ja) in enumerate([("You", "すみません"), ("Passer-by", "はい"), ("You", "どうも")], 1)
+        ]
+        db.add_all([dialogue, *lines])
+        await db.commit()
+
+    served = (await api.get(f"/api/v1/speaking/dialogues/{dialogue.id}", headers=headers)).json()["data"]
+    turns = [{"exchangeId": lines[0].id, "transcript": "x"}, {"exchangeId": lines[2].id, "transcript": "x"}]
+    result = await api.post(
+        "/api/v1/speaking/attempts", json={"dialogueId": dialogue.id, "turns": turns}, headers=headers
+    )
+
+    assert [line["isLearner"] for line in served["exchanges"]] == [True, False, True]
+    assert result.json()["data"]["aiScore"] == 90.0
+
+
 async def test_writing_takes_the_target_kanji_from_the_practice(api, headers, lesson, monkeypatch):
     seen = []
     monkeypatch.setattr(

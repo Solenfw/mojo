@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 
 from app.models import (
     Course,
+    Dialogue,
     DialogueExchange,
     Lesson,
     ListeningExercise,
@@ -52,6 +53,7 @@ LESSON = {
         {
             "key": "classmate",
             "title": "Meeting a classmate",
+            "learner": "B",
             "lines": [
                 {"speaker": "A", "ja": "はじめまして。", "romaji": "Hajimemashite.", "en": "Nice to meet you."},
                 {"speaker": "B", "ja": "よろしく。", "romaji": "Yoroshiku.", "en": "Likewise."},
@@ -144,8 +146,9 @@ def test_errors_name_the_file_and_the_place_in_it(tmp_path):
     lesson["reading"][0]["questions"][0]["answer"] = "ベトナム"
     lesson["writing"][0]["accepted"] = ["コーヒーを私は飲みます。"]
     lesson["listening"][0]["lines"][1]["start"] = 1  # starts before line 1 ends
-    lesson["dialogues"][0]["lines"][1]["speaker"] = "A"
-    lesson["kanji"].append({"key": "intro", "kanji": "日", "meaning": "sun"})  # the reading already uses "intro"
+    lesson["dialogues"][0]["lines"][1]["speaker"] = "A"  # now only A speaks, and the learner is B
+    lesson["kanji"].append({"key": "hito", "kanji": "日", "meaning": "sun"})
+    lesson["kanji"].append({"key": "intro", "kanji": "本", "meaning": "book"})  # fine: only the reading uses it
 
     errors = load(write(tmp_path, lesson)).errors
 
@@ -154,7 +157,9 @@ def test_errors_name_the_file_and_the_place_in_it(tmp_path):
     assert f"{file}: writing[0].accepted[0]: must be the tiles joined in order (final punctuation aside)" in errors
     assert f"{file}: listening[0].lines[1]: overlaps the previous line" in errors
     assert any(error.startswith(f"{file}: dialogues[0]: needs lines by at least two speakers") for error in errors)
-    assert f"{file}: (lesson): key 'intro' is used by 2 items" in errors
+    assert f"{file}: dialogues[0].learner: 'B' speaks no line (A)" in errors
+    assert f"{file}: kanji: key 'hito' is used by 2 items" in errors
+    assert not any("'intro'" in error for error in errors)
 
 
 def test_misspelt_fields_and_wrong_types_are_errors(tmp_path):
@@ -178,13 +183,14 @@ def test_warnings_for_a_missing_skill_and_a_passage_without_lesson_words(tmp_pat
     assert any("reading[0]: uses none of the lesson's vocabulary" in warning for warning in warnings)
 
 
-def test_missing_media_is_an_error_when_a_media_folder_is_given(tmp_path):
+def test_missing_media_is_a_warning_when_a_media_folder_is_given(tmp_path):
     media = tmp_path / "media"
     media.mkdir()
 
-    errors = load(write(tmp_path / "content"), media_dir=media).errors
+    content = load(write(tmp_path / "content"), media_dir=media)
 
-    assert errors == ["n5/basics/01-greetings.json: listening[0]: media file not found: listening/morning.mp3"]
+    assert content.errors == []
+    assert "n5/basics/01-greetings.json: listening[0]: media file not found: listening/morning.mp3" in content.warnings
 
 
 # Importing
@@ -213,6 +219,7 @@ async def test_import_creates_everything_with_stable_keys(tmp_path, session_fact
         passage = await db.scalar(select(ReadingPassage))
         assert passage.content_japanese == "私はアンです。\n大学の学生です。"
         assert await db.scalar(select(func.count()).select_from(DialogueExchange)) == 2
+        assert await db.scalar(select(Dialogue.learner_role)) == "B"
         ordering = await db.scalar(select(WritingExercise).where(WritingExercise.type == "ordering"))
         assert ordering.content["acceptedAnswers"] == ["私はコーヒーを飲みます。"]
         listening = await db.scalar(select(ListeningExercise))

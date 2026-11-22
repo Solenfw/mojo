@@ -1,0 +1,91 @@
+{
+  "key": "n5-foundation-family",
+  "title": "Family",
+  "summary": "Talk about your family members.",
+  "order": 3,
+  "estimatedMinutes": 15,
+  "vocabulary": [
+    {"kanji": "家族", "kana": "かぞく", "romaji": "kazoku", "meaning": "family", "example": "家族は四人です。", "exampleTranslation": "There are four people in my family."},
+    {"kanji": "父", "kana": "ちち", "romaji": "chichi", "meaning": "(my) father", "example": "父は会社員です。", "exampleTranslation": "My father is an office worker."},
+    {"kanji": "母", "kana": "はは", "romaji": "haha", "meaning": "(my) mother", "example": "母は料理が上手です。", "exampleTranslation": "My mother is good at cooking."},
+    {"kanji": "兄", "kana": "あに", "romaji": "ani", "meaning": "(my) older brother", "example": "兄は東京にいます。", "exampleTranslation": "My older brother is in Tokyo."},
+    {"kanji": "姉", "kana": "あね", "romaji": "ane", "meaning": "(my) older sister", "example": "姉は先生です。", "exampleTranslation": "My older sister is a teacher."},
+    {"kanji": "弟", "kana": "おとうと", "romaji": "otouto", "meaning": "younger brother", "example": "弟は十歳です。", "exampleTranslation": "My younger brother is ten."}
+  ],
+  "reading": [
+    {
+      "key": "my-family",
+      "title": "私の家族",
+      "paragraphs": ["私の家族は五人です。父と母と兄と妹と私です。父は医者です。母は先生です。兄は大学生です。"],
+      "translation": [
+        "There are five people in my family: my father, my mother, my older brother, my younger sister and me. My father is a doctor. My mother is a teacher. My older brother is a university student."
+      ],
+      "questions": [
+        {"question": "家族は何人ですか。", "options": ["三人", "四人", "五人", "六人"], "answer": "五人"},
+        {"question": "お父さんの仕事は何ですか。", "options": ["先生", "医者", "学生", "会社員"], "answer": "医者"},
+        {"question": "お兄さんは何ですか。", "options": ["大学生", "高校生", "先生", "医者"], "answer": "大学生"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "family-photo",
+      "title": "Family photo",
+      "description": "Show a friend a photo of your family.",
+      "lines": [
+        {"speaker": "A", "ja": "これは家族の写真ですか。", "romaji": "Kore wa kazoku no shashin desu ka.", "en": "Is this a photo of your family?"},
+        {"speaker": "B", "ja": "はい、そうです。", "romaji": "Hai, sou desu.", "en": "Yes, it is."},
+        {"speaker": "A", "ja": "この人はだれですか。", "romaji": "Kono hito wa dare desu ka.", "en": "Who is this person?"},
+        {"speaker": "B", "ja": "姉です。先生です。", "romaji": "Ane desu. Sensei desu.", "en": "My older sister. She's a teacher."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "父", "kanji": "父", "meaning": "Father", "difficulty": "medium"},
+    {"key": "母", "kanji": "母", "meaning": "Mother", "difficulty": "medium"},
+    {"key": "子", "kanji": "子", "meaning": "Child", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "family-photo-video",
+      "mode": "video",
+      "title": "Talking about family",
+      "media": "listening/video/family-photo.mp4",
+      "clip": {"start": 0, "end": 17},
+      "contextBefore": ["A：リンさんは何人家族ですか。"],
+      "target": {"answer": "四人家族です。", "accepted": ["よにんかぞくです。", "4人家族です。"]},
+      "contextAfter": ["A：兄弟はいますか。"],
+      "translation": "There are four people in my family."
+    },
+    {
+      "key": "family-siblings-dialogue",
+      "mode": "dialogue",
+      "title": "How many siblings?",
+      "media": "listening/audio/family-siblings.mp3",
+      "lines": [
+        {
+          "speaker": "A",
+          "start": 0,
+          "end": 3,
+          "text": ["リンさんは何人", {"answer": "兄弟", "accepted": ["きょうだい"]}, "ですか。"],
+          "translation": "How many siblings do you have, Linh?"
+        },
+        {
+          "speaker": "B",
+          "start": 3,
+          "end": 7.5,
+          "text": ["三人兄弟です。", {"answer": "姉", "accepted": ["あね"]}, "が一人と弟が一人います。"],
+          "translation": "There are three of us. I have one older sister and one younger brother."
+        },
+        {
+          "speaker": "A",
+          "start": 7.5,
+          "end": 10.5,
+          "text": ["いいですね。私は", {"answer": "一人っ子", "accepted": ["ひとりっこ"]}, "です。"],
+          "translation": "That is nice. I am an only child."
+        },
+        {"speaker": "B", "start": 10.5, "end": 12.5, "text": ["そうですか。"], "translation": "I see."}
+      ]
+    }
+  ]
+}

@@ -872,6 +872,8 @@ export interface components {
             jaRomaji: string;
             /** Entext */
             enText: string;
+            /** Islearner */
+            isLearner: boolean;
         };
         /** DialogueExerciseRead */
         DialogueExerciseRead: {

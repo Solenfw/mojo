@@ -14,6 +14,7 @@ from sqlalchemy.orm import selectinload
 from app.api.access import require_lesson_open, require_level_open
 from app.api.deps import CurrentUser, DbSession, LocalTimezone
 from app.api.errors import invalid, not_found
+from app.core.config import settings
 from app.models import (
     Course,
     Lesson,
@@ -128,6 +129,13 @@ def _content(exercise: ListeningExercise) -> VideoContent | DialogueContent:
     return DialogueContent.model_validate(exercise.content)
 
 
+def media_url(path: str) -> str:
+    """A stored media path (listening/x.mp4) as a URL under MEDIA_BASE_URL; full URLs are left alone."""
+    if path.startswith(("http://", "https://")):
+        return path
+    return f"{settings.media_base_url.rstrip('/')}/{path.lstrip('/')}"
+
+
 def _blanks(content: VideoContent | DialogueContent) -> list[BlankContent]:
     if isinstance(content, VideoContent):
         return [content.target]
@@ -148,8 +156,8 @@ def _read(exercise: ListeningExercise) -> ListeningExerciseRead:
             id=exercise.id,
             lesson_id=exercise.lesson_id,
             title=exercise.title,
-            video_url=exercise.media_url,
-            poster_url=exercise.poster_url,
+            video_url=media_url(exercise.media_url),
+            poster_url=media_url(exercise.poster_url) if exercise.poster_url else None,
             xp_reward=exercise.xp_reward,
             clip_start=content.clip_start,
             clip_end=content.clip_end,
@@ -163,7 +171,7 @@ def _read(exercise: ListeningExercise) -> ListeningExerciseRead:
         id=exercise.id,
         lesson_id=exercise.lesson_id,
         title=exercise.title,
-        audio_url=exercise.media_url,
+        audio_url=media_url(exercise.media_url),
         xp_reward=exercise.xp_reward,
         lines=[
             DialogueLineRead(

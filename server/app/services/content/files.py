@@ -109,6 +109,7 @@ class DialogueFile(FileModel):
     key: ItemKey
     title: Text
     description: str | None = None
+    learner: str | None = None  # the speaker the learner plays; default: everyone but the first speaker
     lines: list[DialogueLineFile] = Field(min_length=2)
     xp: Xp | None = None
 
@@ -397,7 +398,8 @@ def _parse[M: FileModel](model: type[M], path: Path, root: Path, errors: list[st
 def load(root: Path, *, media_dir: Path | None = None) -> Content:
     """
     Read every course and lesson under `root` and check them. Errors make the content unusable; warnings
-    don't. `media_dir`, when given, is a local copy of the media root used to check that files exist.
+    don't. `media_dir`, when given, is a local copy of the media root; files missing from it are warnings
+    (the media may already be in the bucket, or not be ready yet).
     """
     content = Content()
     if not root.is_dir():
@@ -466,17 +468,19 @@ def _check_lesson(lesson: LoadedLesson, root: Path, media_dir: Path | None, cont
     def warning(where: str, message: str) -> None:
         content.warnings.append(f"{name}: {where}: {message}")
 
-    keys = (
-        [word.item_key for word in file.vocabulary]
-        + [item.key for item in file.reading]
-        + [item.key for item in file.dialogues]
-        + [item.key for item in file.kanji]
-        + [item.key for item in file.listening]
-        + [item.key for item in file.writing]
-    )
-    for key, total in Counter(keys).items():
-        if total > 1:
-            error("(lesson)", f"key {key!r} is used by {total} items")
+    # Stored keys include the kind (item_content_key), so a word and a kanji can share one.
+    keys = {
+        "vocabulary": [word.item_key for word in file.vocabulary],
+        "reading": [item.key for item in file.reading],
+        "dialogues": [item.key for item in file.dialogues],
+        "kanji": [item.key for item in file.kanji],
+        "listening": [item.key for item in file.listening],
+        "writing": [item.key for item in file.writing],
+    }
+    for kind, kind_keys in keys.items():
+        for key, total in Counter(kind_keys).items():
+            if total > 1:
+                error(kind, f"key {key!r} is used by {total} items")
     for index, word in enumerate(file.vocabulary):
         if "/" in word.item_key or any(char.isspace() for char in word.item_key):
             error(f"vocabulary[{index}]", f"key {word.item_key!r} can't contain '/' or spaces; set `key`")
@@ -497,14 +501,17 @@ def _check_lesson(lesson: LoadedLesson, root: Path, media_dir: Path | None, cont
             warning(where, f"{len(passage.questions)} questions: one mistake fails it; use 4 or 5")
 
     for index, dialogue in enumerate(file.dialogues):
-        if len({line.speaker for line in dialogue.lines}) < 2:
-            error(f"dialogues[{index}]", "needs lines by at least two speakers (the learner plays all but the first)")
+        speakers = {line.speaker for line in dialogue.lines}
+        if len(speakers) < 2:
+            error(f"dialogues[{index}]", "needs lines by at least two speakers (the app and the learner)")
+        if dialogue.learner is not None and dialogue.learner not in speakers:
+            error(f"dialogues[{index}].learner", f"{dialogue.learner!r} speaks no line ({', '.join(sorted(speakers))})")
 
     for index, item in enumerate(file.listening):
         where = f"listening[{index}]"
         for media in (item.media, item.poster):
             if media and media_dir is not None and not (media_dir / media.lstrip("/")).is_file():
-                error(where, f"media file not found: {media}")
+                warning(where, f"media file not found: {media}")
         if isinstance(item, VideoListeningFile):
             if item.clip.end <= item.clip.start:
                 error(f"{where}.clip", "ends before it starts")

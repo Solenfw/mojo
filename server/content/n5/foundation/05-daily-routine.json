@@ -1,0 +1,47 @@
+{
+  "key": "n5-foundation-daily-routine",
+  "title": "Time & Daily Routine",
+  "summary": "Tell the time and describe your day.",
+  "order": 5,
+  "estimatedMinutes": 15,
+  "vocabulary": [
+    {"kanji": "今", "kana": "いま", "romaji": "ima", "meaning": "now", "example": "今、何時ですか。", "exampleTranslation": "What time is it now?"},
+    {"kanji": "時", "kana": "じ", "romaji": "ji", "meaning": "o'clock", "example": "七時に起きます。", "exampleTranslation": "I get up at seven."},
+    {"kanji": "毎日", "kana": "まいにち", "romaji": "mainichi", "meaning": "every day", "example": "毎日勉強します。", "exampleTranslation": "I study every day."},
+    {"kanji": "朝", "kana": "あさ", "romaji": "asa", "meaning": "morning", "example": "朝ご飯を食べます。", "exampleTranslation": "I eat breakfast."},
+    {"kanji": "夜", "kana": "よる", "romaji": "yoru", "meaning": "night", "example": "夜は本を読みます。", "exampleTranslation": "I read books at night."},
+    {"kanji": "起きる", "kana": "おきる", "romaji": "okiru", "meaning": "to wake up", "example": "六時に起きました。", "exampleTranslation": "I woke up at six."}
+  ],
+  "reading": [
+    {
+      "key": "my-day",
+      "title": "私の一日",
+      "paragraphs": ["私は毎朝六時に起きます。七時に朝ご飯を食べて、八時に学校へ行きます。夜は十一時に寝ます。"],
+      "translation": [
+        "I get up at six every morning. I have breakfast at seven and go to school at eight. At night I go to bed at eleven."
+      ],
+      "questions": [
+        {"question": "何時に起きますか。", "options": ["五時", "六時", "七時", "八時"], "answer": "六時"},
+        {"question": "何時に寝ますか。", "options": ["九時", "十時", "十一時", "十二時"], "answer": "十一時"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "making-plans",
+      "title": "Making plans",
+      "description": "Agree on a time to meet a friend.",
+      "lines": [
+        {"speaker": "A", "ja": "明日、時間がありますか。", "romaji": "Ashita, jikan ga arimasu ka.", "en": "Do you have time tomorrow?"},
+        {"speaker": "B", "ja": "はい、午後は大丈夫です。", "romaji": "Hai, gogo wa daijoubu desu.", "en": "Yes, the afternoon is fine."},
+        {"speaker": "A", "ja": "じゃあ、三時に駅で会いましょう。", "romaji": "Jaa, sanji ni eki de aimashou.", "en": "Then let's meet at the station at three."},
+        {"speaker": "B", "ja": "わかりました。", "romaji": "Wakarimashita.", "en": "Got it."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "時", "kanji": "時", "meaning": "Time / hour", "difficulty": "medium"},
+    {"key": "今", "kanji": "今", "meaning": "Now", "difficulty": "medium"},
+    {"key": "朝", "kanji": "朝", "meaning": "Morning", "difficulty": "hard"}
+  ]
+}
