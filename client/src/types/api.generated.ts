@@ -360,40 +360,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/listening/practices/{practice_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Practice */
-        get: operations["get_practice_api_v1_listening_practices__practice_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/listening/attempts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Submit Attempt */
-        post: operations["submit_attempt_api_v1_listening_attempts_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/listening/exercises": {
         parameters: {
             query?: never;
@@ -423,7 +389,7 @@ export interface paths {
         };
         /**
          * Get Exercise
-         * @description The exercise without its answers; they come back in the attempt's results.
+         * @description The exercise without its answers or script; they come back with the attempt.
          */
         get: operations["get_exercise_api_v1_listening_exercises__exercise_id__get"];
         put?: never;
@@ -434,7 +400,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/listening/exercise-attempts": {
+    "/api/v1/listening/attempts": {
         parameters: {
             query?: never;
             header?: never;
@@ -443,8 +409,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Submit Exercise Attempt */
-        post: operations["submit_exercise_attempt_api_v1_listening_exercise_attempts_post"];
+        /** Submit Attempt */
+        post: operations["submit_attempt_api_v1_listening_attempts_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -755,6 +721,13 @@ export interface components {
             /** Newpassword */
             newPassword: string;
         };
+        /** ChoiceSubmission */
+        ChoiceSubmission: {
+            /** Questionid */
+            questionId: string;
+            /** Option */
+            option: number;
+        };
         /** CourseListResponse */
         CourseListResponse: {
             /**
@@ -874,41 +847,6 @@ export interface components {
             enText: string;
             /** Islearner */
             isLearner: boolean;
-        };
-        /** DialogueExerciseRead */
-        DialogueExerciseRead: {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            mode: "dialogue";
-            /** Id */
-            id: number;
-            /** Lessonid */
-            lessonId: number;
-            /** Title */
-            title: string;
-            /** Audiourl */
-            audioUrl: string;
-            /** Xpreward */
-            xpReward: number;
-            /** Lines */
-            lines: components["schemas"]["DialogueLineRead"][];
-        };
-        /** DialogueLineRead */
-        DialogueLineRead: {
-            /** Id */
-            id: string;
-            /** Speaker */
-            speaker: string;
-            /** Start */
-            start: number;
-            /** End */
-            end: number;
-            /** Segments */
-            segments: (components["schemas"]["TextSegmentRead"] | components["schemas"]["BlankSegmentRead"])[];
-            /** Translation */
-            translation: string | null;
         };
         /** DialogueRead */
         DialogueRead: {
@@ -1070,6 +1008,13 @@ export interface components {
             segments: (components["schemas"]["TextSegmentRead"] | components["schemas"]["BlankSegmentRead"])[];
             /** Translation */
             translation: string | null;
+        };
+        /** FillInRead */
+        FillInRead: {
+            /** Instruction */
+            instruction: string | null;
+            /** Lines */
+            lines: (components["schemas"]["TextSegmentRead"] | components["schemas"]["BlankSegmentRead"])[][];
         };
         /** GamificationStatusData */
         GamificationStatusData: {
@@ -1233,10 +1178,10 @@ export interface components {
              */
             kanjiPractices: components["schemas"]["PracticeRef"][];
             /**
-             * Listeningpractices
+             * Listeningexercises
              * @default []
              */
-            listeningPractices: components["schemas"]["PracticeRef"][];
+            listeningExercises: components["schemas"]["PracticeRef"][];
         };
         /** LessonDetailResponse */
         LessonDetailResponse: {
@@ -1323,12 +1268,27 @@ export interface components {
             /** Skills */
             skills: components["schemas"]["SkillCompletionRead"][];
         };
-        /** ListeningAnswerSubmission */
-        ListeningAnswerSubmission: {
-            /** Questionid */
-            questionId: number;
-            /** Selectedoptionid */
-            selectedOptionId: number;
+        /** ListeningAttemptData */
+        ListeningAttemptData: {
+            /** Attemptid */
+            attemptId: number;
+            /** Score */
+            score: number;
+            /** Passed */
+            passed: boolean;
+            /** Xpearned */
+            xpEarned: number;
+            /**
+             * Completedat
+             * Format: date-time
+             */
+            completedAt: string;
+            /** Questionresults */
+            questionResults: components["schemas"]["QuestionResult"][];
+            /** Blankresults */
+            blankResults: components["schemas"]["BlankResult"][];
+            /** Scripturl */
+            scriptUrl: string | null;
         };
         /** ListeningExerciseListResponse */
         ListeningExerciseListResponse: {
@@ -1355,6 +1315,22 @@ export interface components {
              */
             timestamp: string;
         };
+        /** ListeningExerciseRead */
+        ListeningExerciseRead: {
+            /** Id */
+            id: number;
+            /** Lessonid */
+            lessonId: number;
+            /** Title */
+            title: string;
+            /** Audiourl */
+            audioUrl: string;
+            /** Xpreward */
+            xpReward: number;
+            /** Questions */
+            questions: components["schemas"]["ListeningQuestionRead"][];
+            fillIn: components["schemas"]["FillInRead"];
+        };
         /** ListeningExerciseResponse */
         ListeningExerciseResponse: {
             /**
@@ -1372,8 +1348,7 @@ export interface components {
              * @default Request completed successfully.
              */
             message: string;
-            /** Data */
-            data: components["schemas"]["VideoExerciseRead"] | components["schemas"]["DialogueExerciseRead"];
+            data: components["schemas"]["ListeningExerciseRead"];
             /**
              * Timestamp
              * Format: date-time
@@ -1386,15 +1361,10 @@ export interface components {
             id: number;
             /** Lessonid */
             lessonId: number;
-            /**
-             * Mode
-             * @enum {string}
-             */
-            mode: "video" | "dialogue";
             /** Title */
             title: string;
-            /** Durationseconds */
-            durationSeconds: number;
+            /** Questioncount */
+            questionCount: number;
             /** Blankcount */
             blankCount: number;
             /** Xpreward */
@@ -1402,75 +1372,14 @@ export interface components {
             /** Passed */
             passed: boolean;
         };
-        /** ListeningOptionRead */
-        ListeningOptionRead: {
-            /** Id */
-            id: number;
-            /** Optiontext */
-            optionText: string;
-        };
-        /** ListeningPracticeRead */
-        ListeningPracticeRead: {
-            /** Id */
-            id: number;
-            /** Title */
-            title: string;
-            /**
-             * Sourcetype
-             * @enum {string}
-             */
-            sourceType: "dialogue" | "song" | "sentences";
-            /** Audiourl */
-            audioUrl: string | null;
-            /** Transcriptjapanese */
-            transcriptJapanese: string | null;
-            /** Transcripttranslation */
-            transcriptTranslation: string | null;
-            /** Xpreward */
-            xpReward: number;
-            /**
-             * Questions
-             * @default []
-             */
-            questions: components["schemas"]["ListeningQuestionRead"][];
-        };
-        /** ListeningPracticeResponse */
-        ListeningPracticeResponse: {
-            /**
-             * Success
-             * @default true
-             */
-            success: boolean;
-            /**
-             * Businesscode
-             * @default LMS-RESP-SUCCESS
-             */
-            businessCode: string;
-            /**
-             * Message
-             * @default Request completed successfully.
-             */
-            message: string;
-            data: components["schemas"]["ListeningPracticeRead"];
-            /**
-             * Timestamp
-             * Format: date-time
-             */
-            timestamp: string;
-        };
         /** ListeningQuestionRead */
         ListeningQuestionRead: {
             /** Id */
-            id: number;
-            /** Questiontext */
-            questionText: string;
-            /** Sortorder */
-            sortOrder: number | null;
-            /**
-             * Options
-             * @default []
-             */
-            options: components["schemas"]["ListeningOptionRead"][];
+            id: string;
+            /** Question */
+            question: string;
+            /** Options */
+            options: string[];
         };
         /** LoginRequest */
         LoginRequest: {
@@ -1754,6 +1663,17 @@ export interface components {
              * Format: date-time
              */
             timestamp: string;
+        };
+        /** QuestionResult */
+        QuestionResult: {
+            /** Questionid */
+            questionId: string;
+            /** Correct */
+            correct: boolean;
+            /** Answer */
+            answer: number;
+            /** Explanation */
+            explanation: string | null;
         };
         /** RatePronunciationRequest */
         RatePronunciationRequest: {
@@ -2084,28 +2004,17 @@ export interface components {
             /** Answers */
             answers: components["schemas"]["BlankAnswerSubmission"][];
         };
-        /** SubmitListeningAttemptData */
-        SubmitListeningAttemptData: {
-            /** Attemptid */
-            attemptId: number;
-            /** Score */
-            score: number;
-            /** Passed */
-            passed: boolean;
-            /** Xpearned */
-            xpEarned: number;
-            /**
-             * Completedat
-             * Format: date-time
-             */
-            completedAt: string;
-        };
-        /** SubmitListeningAttemptRequest */
+        /**
+         * SubmitListeningAttemptRequest
+         * @description Unanswered questions and empty blanks count as wrong.
+         */
         SubmitListeningAttemptRequest: {
-            /** Practiceid */
-            practiceId: number;
-            /** Answers */
-            answers: components["schemas"]["ListeningAnswerSubmission"][];
+            /** Exerciseid */
+            exerciseId: number;
+            /** Choices */
+            choices: components["schemas"]["ChoiceSubmission"][];
+            /** Blanks */
+            blanks: components["schemas"]["BlankAnswerSubmission"][];
         };
         /** SubmitListeningAttemptResponse */
         SubmitListeningAttemptResponse: {
@@ -2124,31 +2033,7 @@ export interface components {
              * @default Request completed successfully.
              */
             message: string;
-            data: components["schemas"]["SubmitListeningAttemptData"];
-            /**
-             * Timestamp
-             * Format: date-time
-             */
-            timestamp: string;
-        };
-        /** SubmitListeningExerciseAttemptResponse */
-        SubmitListeningExerciseAttemptResponse: {
-            /**
-             * Success
-             * @default true
-             */
-            success: boolean;
-            /**
-             * Businesscode
-             * @default LMS-RESP-SUCCESS
-             */
-            businessCode: string;
-            /**
-             * Message
-             * @default Request completed successfully.
-             */
-            message: string;
-            data: components["schemas"]["ExerciseAttemptData"];
+            data: components["schemas"]["ListeningAttemptData"];
             /**
              * Timestamp
              * Format: date-time
@@ -2324,37 +2209,6 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
-        /** VideoExerciseRead */
-        VideoExerciseRead: {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            mode: "video";
-            /** Id */
-            id: number;
-            /** Lessonid */
-            lessonId: number;
-            /** Title */
-            title: string;
-            /** Videourl */
-            videoUrl: string;
-            /** Posterurl */
-            posterUrl: string | null;
-            /** Xpreward */
-            xpReward: number;
-            /** Clipstart */
-            clipStart: number;
-            /** Clipend */
-            clipEnd: number;
-            /** Contextbefore */
-            contextBefore: string[];
-            /** Contextafter */
-            contextAfter: string[];
-            target: components["schemas"]["BlankRead"];
-            /** Translation */
-            translation: string | null;
-        };
         /**
          * VocabQueueResponse
          * @description Due cards for today's SRS review session.
@@ -2512,6 +2366,7 @@ export type BlankRead = components['schemas']['BlankRead'];
 export type BlankResult = components['schemas']['BlankResult'];
 export type BlankSegmentRead = components['schemas']['BlankSegmentRead'];
 export type ChangePasswordRequest = components['schemas']['ChangePasswordRequest'];
+export type ChoiceSubmission = components['schemas']['ChoiceSubmission'];
 export type CourseListResponse = components['schemas']['CourseListResponse'];
 export type CourseRead = components['schemas']['CourseRead'];
 export type DailyActivity = components['schemas']['DailyActivity'];
@@ -2520,8 +2375,6 @@ export type DashboardData = components['schemas']['DashboardData'];
 export type DashboardResponse = components['schemas']['DashboardResponse'];
 export type DashboardUser = components['schemas']['DashboardUser'];
 export type DialogueExchangeRead = components['schemas']['DialogueExchangeRead'];
-export type DialogueExerciseRead = components['schemas']['DialogueExerciseRead'];
-export type DialogueLineRead = components['schemas']['DialogueLineRead'];
 export type DialogueRead = components['schemas']['DialogueRead'];
 export type DialogueResponse = components['schemas']['DialogueResponse'];
 export type DialogueTurnSubmission = components['schemas']['DialogueTurnSubmission'];
@@ -2532,6 +2385,7 @@ export type EvaluateWritingRequest = components['schemas']['EvaluateWritingReque
 export type EvaluateWritingResponse = components['schemas']['EvaluateWritingResponse'];
 export type ExerciseAttemptData = components['schemas']['ExerciseAttemptData'];
 export type FillBlankExerciseRead = components['schemas']['FillBlankExerciseRead'];
+export type FillInRead = components['schemas']['FillInRead'];
 export type GamificationStatusData = components['schemas']['GamificationStatusData'];
 export type GamificationStatusResponse = components['schemas']['GamificationStatusResponse'];
 export type GenerateKaiwaRequest = components['schemas']['GenerateKaiwaRequest'];
@@ -2546,13 +2400,11 @@ export type LessonDetailResponse = components['schemas']['LessonDetailResponse']
 export type LessonListResponse = components['schemas']['LessonListResponse'];
 export type LessonRead = components['schemas']['LessonRead'];
 export type LevelProgressRead = components['schemas']['LevelProgressRead'];
-export type ListeningAnswerSubmission = components['schemas']['ListeningAnswerSubmission'];
+export type ListeningAttemptData = components['schemas']['ListeningAttemptData'];
 export type ListeningExerciseListResponse = components['schemas']['ListeningExerciseListResponse'];
+export type ListeningExerciseRead = components['schemas']['ListeningExerciseRead'];
 export type ListeningExerciseResponse = components['schemas']['ListeningExerciseResponse'];
 export type ListeningExerciseSummary = components['schemas']['ListeningExerciseSummary'];
-export type ListeningOptionRead = components['schemas']['ListeningOptionRead'];
-export type ListeningPracticeRead = components['schemas']['ListeningPracticeRead'];
-export type ListeningPracticeResponse = components['schemas']['ListeningPracticeResponse'];
 export type ListeningQuestionRead = components['schemas']['ListeningQuestionRead'];
 export type LoginRequest = components['schemas']['LoginRequest'];
 export type LoginResponse = components['schemas']['LoginResponse'];
@@ -2568,6 +2420,7 @@ export type ProfileData = components['schemas']['ProfileData'];
 export type ProfileResponse = components['schemas']['ProfileResponse'];
 export type ProgressData = components['schemas']['ProgressData'];
 export type ProgressResponse = components['schemas']['ProgressResponse'];
+export type QuestionResult = components['schemas']['QuestionResult'];
 export type RatePronunciationRequest = components['schemas']['RatePronunciationRequest'];
 export type RatePronunciationResponse = components['schemas']['RatePronunciationResponse'];
 export type ReadingAnswerSubmission = components['schemas']['ReadingAnswerSubmission'];
@@ -2591,10 +2444,8 @@ export type SubmitDialogueAttemptData = components['schemas']['SubmitDialogueAtt
 export type SubmitDialogueAttemptRequest = components['schemas']['SubmitDialogueAttemptRequest'];
 export type SubmitDialogueAttemptResponse = components['schemas']['SubmitDialogueAttemptResponse'];
 export type SubmitExerciseAttemptRequest = components['schemas']['SubmitExerciseAttemptRequest'];
-export type SubmitListeningAttemptData = components['schemas']['SubmitListeningAttemptData'];
 export type SubmitListeningAttemptRequest = components['schemas']['SubmitListeningAttemptRequest'];
 export type SubmitListeningAttemptResponse = components['schemas']['SubmitListeningAttemptResponse'];
-export type SubmitListeningExerciseAttemptResponse = components['schemas']['SubmitListeningExerciseAttemptResponse'];
 export type SubmitReadingAttemptData = components['schemas']['SubmitReadingAttemptData'];
 export type SubmitReadingAttemptRequest = components['schemas']['SubmitReadingAttemptRequest'];
 export type SubmitReadingAttemptResponse = components['schemas']['SubmitReadingAttemptResponse'];
@@ -2607,7 +2458,6 @@ export type UpdateAccountRequest = components['schemas']['UpdateAccountRequest']
 export type UpdateProfileRequest = components['schemas']['UpdateProfileRequest'];
 export type UserRead = components['schemas']['UserRead'];
 export type ValidationError = components['schemas']['ValidationError'];
-export type VideoExerciseRead = components['schemas']['VideoExerciseRead'];
 export type VocabQueueResponse = components['schemas']['VocabQueueResponse'];
 export type VocabularyListResponse = components['schemas']['VocabularyListResponse'];
 export type VocabularyRead = components['schemas']['VocabularyRead'];
@@ -3284,73 +3134,6 @@ export interface operations {
             };
         };
     };
-    get_practice_api_v1_listening_practices__practice_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                practice_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ListeningPracticeResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    submit_attempt_api_v1_listening_attempts_post: {
-        parameters: {
-            query?: never;
-            header?: {
-                /** @description The learner's IANA timezone */
-                "x-timezone"?: string | null;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SubmitListeningAttemptRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SubmitListeningAttemptResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
     list_exercises_api_v1_listening_exercises_get: {
         parameters: {
             query: {
@@ -3413,7 +3196,7 @@ export interface operations {
             };
         };
     };
-    submit_exercise_attempt_api_v1_listening_exercise_attempts_post: {
+    submit_attempt_api_v1_listening_attempts_post: {
         parameters: {
             query?: never;
             header?: {
@@ -3425,7 +3208,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["SubmitExerciseAttemptRequest"];
+                "application/json": components["schemas"]["SubmitListeningAttemptRequest"];
             };
         };
         responses: {
@@ -3435,7 +3218,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SubmitListeningExerciseAttemptResponse"];
+                    "application/json": components["schemas"]["SubmitListeningAttemptResponse"];
                 };
             };
             /** @description Validation Error */

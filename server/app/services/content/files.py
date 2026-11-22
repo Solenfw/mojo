@@ -17,7 +17,7 @@ from typing import Annotated, Any, Literal
 from pydantic import ConfigDict, Field, ValidationError
 
 from app.schemas.base import CamelModel
-from app.schemas.listening import DialogueContent, DialogueLineContent, VideoContent
+from app.schemas.listening import FillInContent, ListeningContent, ListeningQuestionContent
 from app.schemas.practice import BlankContent, BlankSegmentContent, SegmentContent, TextSegmentContent, blanks_in
 from app.schemas.writing import (
     FillBlankContent,
@@ -32,6 +32,7 @@ from app.services.practice import WRITING_MATCH, normalize_answer
 LEVEL_FOLDERS = {"n5": "N5", "n4": "N4", "n3": "N3", "n2": "N2", "n1": "N1"}
 COURSE_FILE = "course.json"
 MIN_GOOD_QUESTIONS = 4  # with fewer, one mistake fails a passage (the pass mark is 70%)
+LISTENING_QUESTIONS = 3  # the norm: three questions and one fill-in task per audio
 
 # Default XP, matching the database defaults.
 XP = {"vocabulary": 5, "reading": 10, "dialogue": 15, "kanji": 10, "listening": 10, "writing": 10}
@@ -122,44 +123,26 @@ class KanjiFile(FileModel):
     xp: Xp | None = None
 
 
-class ClipFile(FileModel):
-    start: float = Field(ge=0)
-    end: float = Field(gt=0)
+class ListeningQuestionFile(QuestionFile):
+    explanation: str | None = None
 
 
-class VideoListeningFile(FileModel):
+FillInLine = Text | Annotated[list[str | BlankFile], Field(min_length=1)]  # a string with {{…}}, or parts
+
+
+class FillInFile(FileModel):
+    instruction: str | None = None
+    lines: list[FillInLine] = Field(min_length=1)
+
+
+class ListeningFile(FileModel):
     key: ItemKey
-    mode: Literal["video"]
     title: Text
-    media: Text
-    poster: str | None = None
-    clip: ClipFile
-    context_before: list[str] = []
-    target: BlankFile
-    context_after: list[str] = []
-    translation: str | None = None
+    audio: Text
+    script: str | None = None  # downloadable after the attempt, e.g. a PDF
+    questions: list[ListeningQuestionFile] = Field(min_length=1)
+    fill_in: FillInFile
     xp: Xp | None = None
-
-
-class ListeningLineFile(FileModel):
-    speaker: Text
-    start: float = Field(ge=0)
-    end: float = Field(gt=0)
-    text: TextParts
-    translation: str | None = None
-
-
-class DialogueListeningFile(FileModel):
-    key: ItemKey
-    mode: Literal["dialogue"]
-    title: Text
-    media: Text
-    poster: str | None = None
-    lines: list[ListeningLineFile] = Field(min_length=1)
-    xp: Xp | None = None
-
-
-ListeningFile = Annotated[VideoListeningFile | DialogueListeningFile, Field(discriminator="mode")]
 
 
 class FillBlankFile(FileModel):
@@ -270,29 +253,25 @@ def segments(parts: list[str | BlankFile], ids: Iterator[str]) -> list[SegmentCo
     return result
 
 
-def listening_content(item: VideoListeningFile | DialogueListeningFile) -> VideoContent | DialogueContent:
-    ids = _ids()
-    if isinstance(item, VideoListeningFile):
-        return VideoContent(
-            clip_start=item.clip.start,
-            clip_end=item.clip.end,
-            context_before=item.context_before,
-            context_after=item.context_after,
-            target=_blank(item.target, next(ids)),
-            translation=item.translation,
-        )
-    return DialogueContent(
-        lines=[
-            DialogueLineContent(
-                id=f"l{number}",
-                speaker=line.speaker,
-                start=line.start,
-                end=line.end,
-                segments=segments(line.text, ids),
-                translation=line.translation,
+def fill_in_lines(fill_in: FillInFile) -> list[list[SegmentContent]]:
+    ids = _ids()  # blank ids run across the lines: b1, b2, …
+    return [segments([line] if isinstance(line, str) else line, ids) for line in fill_in.lines]
+
+
+def listening_content(item: ListeningFile) -> ListeningContent:
+    """Call only on checked content: every answer is one of its options."""
+    return ListeningContent(
+        questions=[
+            ListeningQuestionContent(
+                id=f"q{number}",
+                question=question.question,
+                options=question.options,
+                answer=question.options.index(question.answer),
+                explanation=question.explanation,
             )
-            for number, line in enumerate(item.lines, start=1)
-        ]
+            for number, question in enumerate(item.questions, start=1)
+        ],
+        fill_in=FillInContent(instruction=item.fill_in.instruction, lines=fill_in_lines(item.fill_in)),
     )
 
 
@@ -388,9 +367,9 @@ def _parse[M: FileModel](model: type[M], path: Path, root: Path, errors: list[st
         return model.model_validate(data)
     except ValidationError as exc:
         for error in exc.errors():
-            # Union members appear in the location ("VideoListeningFile", tagged-union tags); leave them out.
+            # Union members appear in the location ("FillBlankFile", tagged-union tags); leave them out.
             loc = tuple(part for part in error["loc"] if not (isinstance(part, str) and part[:1].isupper()))
-            loc = tuple(part for part in loc if part not in {"str", "BlankFile"})
+            loc = tuple(part for part in loc if part not in {"str", "BlankFile"} and not str(part).startswith("list["))
             errors.append(f"{name}: {_where(loc) or '(file)'}: {error['msg']}")
         return None
 
@@ -468,6 +447,13 @@ def _check_lesson(lesson: LoadedLesson, root: Path, media_dir: Path | None, cont
     def warning(where: str, message: str) -> None:
         content.warnings.append(f"{name}: {where}: {message}")
 
+    def check_questions(where: str, questions: list[QuestionFile] | list[ListeningQuestionFile]) -> None:
+        for number, question in enumerate(questions):
+            if len(set(question.options)) != len(question.options):
+                error(f"{where}.questions[{number}]", "options must be different from each other")
+            if question.answer not in question.options:
+                error(f"{where}.questions[{number}]", f"no option matches the answer {question.answer!r}")
+
     # Stored keys include the kind (item_content_key), so a word and a kanji can share one.
     keys = {
         "vocabulary": [word.item_key for word in file.vocabulary],
@@ -489,11 +475,7 @@ def _check_lesson(lesson: LoadedLesson, root: Path, media_dir: Path | None, cont
         where = f"reading[{index}]"
         if passage.translation is not None and len(passage.translation) != len(passage.paragraphs):
             error(where, f"{len(passage.translation)} translations for {len(passage.paragraphs)} paragraphs")
-        for number, question in enumerate(passage.questions):
-            if len(set(question.options)) != len(question.options):
-                error(f"{where}.questions[{number}]", "options must be different from each other")
-            if question.answer not in question.options:
-                error(f"{where}.questions[{number}]", f"no option matches the answer {question.answer!r}")
+        check_questions(where, passage.questions)
         text = "\n".join(passage.paragraphs)
         if file.vocabulary and not any((word.kanji or word.kana) in text for word in file.vocabulary):
             warning(where, "uses none of the lesson's vocabulary, so passing it adds no words to review")
@@ -509,24 +491,14 @@ def _check_lesson(lesson: LoadedLesson, root: Path, media_dir: Path | None, cont
 
     for index, item in enumerate(file.listening):
         where = f"listening[{index}]"
-        for media in (item.media, item.poster):
+        for media in (item.audio, item.script):
             if media and media_dir is not None and not (media_dir / media.lstrip("/")).is_file():
                 warning(where, f"media file not found: {media}")
-        if isinstance(item, VideoListeningFile):
-            if item.clip.end <= item.clip.start:
-                error(f"{where}.clip", "ends before it starts")
-            continue
-        previous_end = 0.0
-        for number, line in enumerate(item.lines):
-            if line.end <= line.start:
-                error(f"{where}.lines[{number}]", "ends before it starts")
-            if line.start < previous_end:
-                error(f"{where}.lines[{number}]", "overlaps the previous line")
-            previous_end = line.end
-        listening = listening_content(item)
-        assert isinstance(listening, DialogueContent)
-        if not any(blanks_in(line.segments) for line in listening.lines):
-            error(where, "has no blanks to fill")
+        check_questions(where, item.questions)
+        if len(item.questions) != LISTENING_QUESTIONS:
+            warning(where, f"{len(item.questions)} questions; the norm is {LISTENING_QUESTIONS}")
+        if not any(blanks_in(line) for line in fill_in_lines(item.fill_in)):
+            error(f"{where}.fillIn", "has no blanks to fill")
 
     for index, exercise in enumerate(file.writing):
         where = f"writing[{index}]"

@@ -168,10 +168,7 @@ def passed_ids(user: User) -> dict[PracticeItem, Select[tuple[int]]]:
 
 
 def _item_queries(user: User) -> list[tuple[str, Select[tuple[int, int, int]]]]:
-    """
-    What counts towards each skill. ListeningPractice (multiple choice) is left out: no page offers it,
-    so counting it would keep Listening below 100% for good.
-    """
+    """What counts towards each skill."""
     passed = passed_ids(user)
     return [
         ("vocab", _counts(Vocabulary.id, Vocabulary.lesson_id, passed[Vocabulary])),

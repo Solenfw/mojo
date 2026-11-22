@@ -1,97 +1,42 @@
+"""
+Listening: an audio file with multiple-choice questions and a fill-in task. `*Content` models validate
+the JSON stored in ListeningExercise.content and include the answer key; `*Read` models are what the
+client receives before answering. Answers, explanations and the script come back with the attempt.
+"""
+
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Annotated, Literal
 
 from pydantic import Field
 
 from app.schemas.base import ApiResponse, CamelModel
-from app.schemas.practice import BlankContent, BlankRead, ExerciseAttemptData, SegmentContent, SegmentRead
+from app.schemas.practice import BlankAnswerSubmission, BlankResult, SegmentContent, SegmentRead
 
 
-class ListeningOptionRead(CamelModel):
-    id: int
-    option_text: str
+class ListeningQuestionContent(CamelModel):
+    id: str  # q1, q2, …
+    question: str
+    options: list[str]
+    answer: int  # index of the correct option
+    explanation: str | None = None
 
 
-class ListeningQuestionRead(CamelModel):
-    id: int
-    question_text: str
-    sort_order: int | None = None
-    options: list[ListeningOptionRead] = []
+class FillInContent(CamelModel):
+    instruction: str | None = None
+    lines: list[list[SegmentContent]]  # a short form or notes, one entry per line
 
 
-class ListeningPracticeRead(CamelModel):
-    id: int
-    title: str
-    source_type: Literal["dialogue", "song", "sentences"]
-    audio_url: str | None = None
-    transcript_japanese: str | None = None
-    transcript_translation: str | None = None  # English
-    xp_reward: int
-    questions: list[ListeningQuestionRead] = []
-
-
-class ListeningPracticeResponse(ApiResponse[ListeningPracticeRead]):
-    pass
-
-
-class ListeningAnswerSubmission(CamelModel):
-    question_id: int = Field(gt=0)
-    selected_option_id: int = Field(gt=0)
-
-
-class SubmitListeningAttemptRequest(CamelModel):
-    practice_id: int = Field(gt=0)
-    answers: list[ListeningAnswerSubmission] = Field(min_length=1)
-
-
-class SubmitListeningAttemptData(CamelModel):
-    attempt_id: int
-    score: float
-    passed: bool
-    xp_earned: int
-    completed_at: datetime
-
-
-class SubmitListeningAttemptResponse(ApiResponse[SubmitListeningAttemptData]):
-    pass
-
-
-# Dictation exercises (the Listening page). See app.schemas.practice for the blank/segment shapes.
-
-
-class VideoContent(CamelModel):
-    clip_start: float = Field(ge=0)  # seconds; the clip is clip_start..clip_end
-    clip_end: float = Field(gt=0)
-    context_before: list[str] = []  # lines around the target, shown as text
-    context_after: list[str] = []
-    target: BlankContent  # the sentence the learner writes down
-    translation: str | None = None
-
-
-class DialogueLineContent(CamelModel):
-    id: str
-    speaker: str
-    start: float = Field(ge=0)  # seconds into the audio
-    end: float = Field(gt=0)
-    segments: list[SegmentContent]
-    translation: str | None = None
-
-
-class DialogueContent(CamelModel):
-    lines: list[DialogueLineContent]
-
-
-ListeningMode = Literal["video", "dialogue"]
+class ListeningContent(CamelModel):
+    questions: list[ListeningQuestionContent]
+    fill_in: FillInContent
 
 
 class ListeningExerciseSummary(CamelModel):
     id: int
     lesson_id: int
-    mode: ListeningMode
     title: str
-    duration_seconds: float
+    question_count: int
     blank_count: int
     xp_reward: int
     passed: bool  # by the signed-in learner, at least once
@@ -101,47 +46,61 @@ class ListeningExerciseListResponse(ApiResponse[list[ListeningExerciseSummary]])
     pass
 
 
-class VideoExerciseRead(CamelModel):
-    mode: Literal["video"]
-    id: int
-    lesson_id: int
-    title: str
-    video_url: str
-    poster_url: str | None = None
-    xp_reward: int
-    clip_start: float
-    clip_end: float
-    context_before: list[str]
-    context_after: list[str]
-    target: BlankRead
-    translation: str | None = None
-
-
-class DialogueLineRead(CamelModel):
+class ListeningQuestionRead(CamelModel):
     id: str
-    speaker: str
-    start: float
-    end: float
-    segments: list[SegmentRead]
-    translation: str | None = None
+    question: str
+    options: list[str]
 
 
-class DialogueExerciseRead(CamelModel):
-    mode: Literal["dialogue"]
+class FillInRead(CamelModel):
+    instruction: str | None = None
+    lines: list[list[SegmentRead]]
+
+
+class ListeningExerciseRead(CamelModel):
     id: int
     lesson_id: int
     title: str
     audio_url: str
     xp_reward: int
-    lines: list[DialogueLineRead]
-
-
-ListeningExerciseRead = Annotated[VideoExerciseRead | DialogueExerciseRead, Field(discriminator="mode")]
+    questions: list[ListeningQuestionRead]
+    fill_in: FillInRead
 
 
 class ListeningExerciseResponse(ApiResponse[ListeningExerciseRead]):
     pass
 
 
-class SubmitListeningExerciseAttemptResponse(ApiResponse[ExerciseAttemptData]):
+class ChoiceSubmission(CamelModel):
+    question_id: str = Field(min_length=1)
+    option: int = Field(ge=0)  # index into the question's options
+
+
+class SubmitListeningAttemptRequest(CamelModel):
+    """Unanswered questions and empty blanks count as wrong."""
+
+    exercise_id: int = Field(gt=0)
+    choices: list[ChoiceSubmission] = Field(max_length=50)
+    blanks: list[BlankAnswerSubmission] = Field(max_length=100)
+
+
+class QuestionResult(CamelModel):
+    question_id: str
+    correct: bool
+    answer: int  # index of the correct option
+    explanation: str | None = None
+
+
+class ListeningAttemptData(CamelModel):
+    attempt_id: int
+    score: float  # percent of questions and blanks answered correctly
+    passed: bool
+    xp_earned: int
+    completed_at: datetime
+    question_results: list[QuestionResult]
+    blank_results: list[BlankResult]
+    script_url: str | None = None  # offered once the learner has a score
+
+
+class SubmitListeningAttemptResponse(ApiResponse[ListeningAttemptData]):
     pass

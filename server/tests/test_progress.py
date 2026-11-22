@@ -25,19 +25,17 @@ from app.services.practice import LISTENING_MATCH, WRITING_MATCH, normalize_answ
 
 pytestmark = pytest.mark.anyio
 
-DIALOGUE = {
-    "lines": [
-        {
-            "id": "line-1",
-            "speaker": "A",
-            "start": 0,
-            "end": 3,
-            "segments": [
+LISTENING = {
+    "questions": [{"id": "q1", "question": "何を買いますか。", "options": ["お茶", "コーヒー"], "answer": 1}],
+    "fillIn": {
+        "instruction": "Complete the order.",
+        "lines": [
+            [
+                {"type": "text", "text": "のみもの："},
                 {"type": "blank", "blank": {"id": "b1", "answer": "コーヒー", "acceptedAnswers": []}},
-                {"type": "text", "text": "をください。"},
-            ],
-        }
-    ]
+            ]
+        ],
+    },
 }
 ORDERING = {
     "type": "ordering",
@@ -80,7 +78,9 @@ async def content(session_factory) -> dict[str, int]:
             dialogue=dialogue, order_index=1, speaker="A", ja_text="きっぷ", ja_romaji="kippu", en_text="ticket"
         )
         kanji = KanjiPractice(lesson=n5, title="Station", kanji="駅")
-        listening = ListeningExercise(lesson=n5, mode="dialogue", title="Cafe", media_url="/a.mp3", content=DIALOGUE)
+        listening = ListeningExercise(
+            lesson=n5, title="Cafe", audio_url="listening/a.mp3", script_url="listening/a.pdf", content=LISTENING
+        )
         ordering = WritingExercise(lesson=n5, type="ordering", title="Build it", content=ORDERING)
         guided = WritingExercise(lesson=n5, type="guided-writing", title="Introduce yourself", content=GUIDED)
         n4_passage = ReadingPassage(lesson=n4, title="Office", content_japanese="会社です。")
@@ -150,21 +150,35 @@ async def test_content_above_the_learners_level_is_refused(api, headers, content
     assert open_.status_code == 200
 
 
-async def test_listening_exercise_hides_answers_and_grades_on_the_server(api, headers, content, session_factory):
+async def test_listening_hides_answers_and_the_script_and_grades_questions_and_blanks_together(api, headers, content):
     exercise = (await api.get(f"/api/v1/listening/exercises/{content['listening']}", headers=headers)).json()["data"]
-    assert exercise["lines"][0]["segments"][0] == {"type": "blank", "blank": {"id": "b1"}}
+    assert exercise["questions"] == [{"id": "q1", "question": "何を買いますか。", "options": ["お茶", "コーヒー"]}]
+    assert exercise["fillIn"]["lines"][0][1] == {"type": "blank", "blank": {"id": "b1"}}
+    assert exercise["audioUrl"] == "/listening/a.mp3"
+    assert "scriptUrl" not in exercise
 
-    body = {"exerciseId": content["listening"], "answers": [{"blankId": "b1", "text": "こーひー"}]}  # kana folded
-    first = (await api.post("/api/v1/listening/exercise-attempts", json=body, headers=headers)).json()["data"]
-    second = (await api.post("/api/v1/listening/exercise-attempts", json=body, headers=headers)).json()["data"]
+    def attempt(option, text):
+        body = {
+            "exerciseId": content["listening"],
+            "choices": [{"questionId": "q1", "option": option}],
+            "blanks": [{"blankId": "b1", "text": text}],
+        }
+        return api.post("/api/v1/listening/attempts", json=body, headers=headers)
 
-    assert (first["score"], first["passed"], first["xpEarned"]) == (100.0, True, 10)
-    assert first["results"] == [{"blankId": "b1", "correct": True, "answer": "コーヒー", "explanation": None}]
-    assert second["xpEarned"] == 0
+    half = (await attempt(0, "こーひー")).json()["data"]  # wrong option; the blank is right (kana folded)
+    full = (await attempt(1, "コーヒー")).json()["data"]
+    again = (await attempt(1, "コーヒー")).json()["data"]
+
+    assert (half["score"], half["passed"], half["xpEarned"]) == (50.0, False, 0)
+    assert half["questionResults"] == [{"questionId": "q1", "correct": False, "answer": 1, "explanation": None}]
+    assert half["blankResults"] == [{"blankId": "b1", "correct": True, "answer": "コーヒー", "explanation": None}]
+    assert half["scriptUrl"] == "/listening/a.pdf"
+    assert (full["score"], full["passed"], full["xpEarned"]) == (100.0, True, 10)
+    assert again["xpEarned"] == 0
 
     bad = await api.post(
-        "/api/v1/listening/exercise-attempts",
-        json={"exerciseId": content["listening"], "answers": [{"blankId": "nope", "text": "x"}]},
+        "/api/v1/listening/attempts",
+        json={"exerciseId": content["listening"], "choices": [{"questionId": "q9", "option": 0}], "blanks": []},
         headers=headers,
     )
     assert bad.status_code == 400
@@ -218,8 +232,12 @@ async def test_completing_every_skill_opens_the_next_level(api, headers, content
         headers=headers,
     )
     await api.post(
-        "/api/v1/listening/exercise-attempts",
-        json={"exerciseId": content["listening"], "answers": [{"blankId": "b1", "text": "コーヒー"}]},
+        "/api/v1/listening/attempts",
+        json={
+            "exerciseId": content["listening"],
+            "choices": [{"questionId": "q1", "option": 1}],
+            "blanks": [{"blankId": "b1", "text": "コーヒー"}],
+        },
         headers=headers,
     )
     before = await get_progress(api, headers)

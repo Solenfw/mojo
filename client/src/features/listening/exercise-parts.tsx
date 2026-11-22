@@ -6,13 +6,13 @@ export const formatTime = (seconds: number) => {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
 };
 
-export const MediaErrorCard = ({ kind, onRetry }: { kind: 'video' | 'audio'; onRetry: () => void }) => (
+export const MediaErrorCard = ({ onRetry }: { onRetry: () => void }) => (
   <div className="rounded-3xl border border-amber-200 bg-amber-50 p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
     <div className="p-2 bg-white rounded-xl border border-amber-200 shrink-0">
       <AlertTriangle className="w-5 h-5 text-amber-600" />
     </div>
     <div className="flex-1 space-y-1">
-      <p className="text-sm font-bold text-amber-900">This {kind} couldn&apos;t be loaded.</p>
+      <p className="text-sm font-bold text-amber-900">This audio couldn&apos;t be loaded.</p>
       <p className="text-xs text-amber-800">
         The file may be missing or unsupported. You can still fill in your answers.
       </p>

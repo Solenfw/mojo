@@ -1,5 +1,5 @@
 """
-Typed-answer building blocks shared by listening dictation and writing exercises.
+Typed-answer building blocks shared by the listening fill-in task and writing exercises.
 
 `*Content` models validate the JSON stored in an exercise's `content` column and include the answer
 key. `*Read` models are what the client receives before answering: blanks carry only their id.

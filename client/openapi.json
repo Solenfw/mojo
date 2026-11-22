@@ -1025,13 +1025,14 @@
         }
       }
     },
-    "/api/v1/listening/practices/{practice_id}": {
+    "/api/v1/listening/exercises": {
       "get": {
         "tags": [
           "listening"
         ],
-        "summary": "Get Practice",
-        "operationId": "get_practice_api_v1_listening_practices__practice_id__get",
+        "summary": "List Exercises",
+        "description": "A level's exercises in curriculum order, each with whether the learner has passed it.",
+        "operationId": "list_exercises_api_v1_listening_exercises_get",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1039,12 +1040,13 @@
         ],
         "parameters": [
           {
-            "name": "practice_id",
-            "in": "path",
+            "name": "levelId",
+            "in": "query",
             "required": true,
             "schema": {
               "type": "integer",
-              "title": "Practice Id"
+              "exclusiveMinimum": 0,
+              "title": "Levelid"
             }
           }
         ],
@@ -1054,7 +1056,55 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListeningPracticeResponse"
+                  "$ref": "#/components/schemas/ListeningExerciseListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/listening/exercises/{exercise_id}": {
+      "get": {
+        "tags": [
+          "listening"
+        ],
+        "summary": "Get Exercise",
+        "description": "The exercise without its answers or script; they come back with the attempt.",
+        "operationId": "get_exercise_api_v1_listening_exercises__exercise_id__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "exercise_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Exercise Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListeningExerciseResponse"
                 }
               }
             }
@@ -1122,170 +1172,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SubmitListeningAttemptResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/listening/exercises": {
-      "get": {
-        "tags": [
-          "listening"
-        ],
-        "summary": "List Exercises",
-        "description": "A level's exercises in curriculum order, each with whether the learner has passed it.",
-        "operationId": "list_exercises_api_v1_listening_exercises_get",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "levelId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "title": "Levelid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListeningExerciseListResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/listening/exercises/{exercise_id}": {
-      "get": {
-        "tags": [
-          "listening"
-        ],
-        "summary": "Get Exercise",
-        "description": "The exercise without its answers; they come back in the attempt's results.",
-        "operationId": "get_exercise_api_v1_listening_exercises__exercise_id__get",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "exercise_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "title": "Exercise Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListeningExerciseResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/listening/exercise-attempts": {
-      "post": {
-        "tags": [
-          "listening"
-        ],
-        "summary": "Submit Exercise Attempt",
-        "operationId": "submit_exercise_attempt_api_v1_listening_exercise_attempts_post",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SubmitExerciseAttemptRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SubmitListeningExerciseAttemptResponse"
                 }
               }
             }
@@ -2131,6 +2017,26 @@
         ],
         "title": "ChangePasswordRequest"
       },
+      "ChoiceSubmission": {
+        "properties": {
+          "questionId": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Questionid"
+          },
+          "option": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Option"
+          }
+        },
+        "type": "object",
+        "required": [
+          "questionId",
+          "option"
+        ],
+        "title": "ChoiceSubmission"
+      },
       "CourseListResponse": {
         "properties": {
           "success": {
@@ -2402,115 +2308,6 @@
           "isLearner"
         ],
         "title": "DialogueExchangeRead"
-      },
-      "DialogueExerciseRead": {
-        "properties": {
-          "mode": {
-            "type": "string",
-            "const": "dialogue",
-            "title": "Mode"
-          },
-          "id": {
-            "type": "integer",
-            "title": "Id"
-          },
-          "lessonId": {
-            "type": "integer",
-            "title": "Lessonid"
-          },
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "audioUrl": {
-            "type": "string",
-            "title": "Audiourl"
-          },
-          "xpReward": {
-            "type": "integer",
-            "title": "Xpreward"
-          },
-          "lines": {
-            "items": {
-              "$ref": "#/components/schemas/DialogueLineRead"
-            },
-            "type": "array",
-            "title": "Lines"
-          }
-        },
-        "type": "object",
-        "required": [
-          "mode",
-          "id",
-          "lessonId",
-          "title",
-          "audioUrl",
-          "xpReward",
-          "lines"
-        ],
-        "title": "DialogueExerciseRead"
-      },
-      "DialogueLineRead": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "Id"
-          },
-          "speaker": {
-            "type": "string",
-            "title": "Speaker"
-          },
-          "start": {
-            "type": "number",
-            "title": "Start"
-          },
-          "end": {
-            "type": "number",
-            "title": "End"
-          },
-          "segments": {
-            "items": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/TextSegmentRead"
-                },
-                {
-                  "$ref": "#/components/schemas/BlankSegmentRead"
-                }
-              ],
-              "discriminator": {
-                "propertyName": "type",
-                "mapping": {
-                  "blank": "#/components/schemas/BlankSegmentRead",
-                  "text": "#/components/schemas/TextSegmentRead"
-                }
-              }
-            },
-            "type": "array",
-            "title": "Segments"
-          },
-          "translation": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Translation"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "speaker",
-          "start",
-          "end",
-          "segments",
-          "translation"
-        ],
-        "title": "DialogueLineRead"
       },
       "DialogueRead": {
         "properties": {
@@ -2874,6 +2671,51 @@
           "translation"
         ],
         "title": "FillBlankExerciseRead"
+      },
+      "FillInRead": {
+        "properties": {
+          "instruction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instruction"
+          },
+          "lines": {
+            "items": {
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/TextSegmentRead"
+                  },
+                  {
+                    "$ref": "#/components/schemas/BlankSegmentRead"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "blank": "#/components/schemas/BlankSegmentRead",
+                    "text": "#/components/schemas/TextSegmentRead"
+                  }
+                }
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "instruction",
+          "lines"
+        ],
+        "title": "FillInRead"
       },
       "GamificationStatusData": {
         "properties": {
@@ -3255,12 +3097,12 @@
             "title": "Kanjipractices",
             "default": []
           },
-          "listeningPractices": {
+          "listeningExercises": {
             "items": {
               "$ref": "#/components/schemas/PracticeRef"
             },
             "type": "array",
-            "title": "Listeningpractices",
+            "title": "Listeningexercises",
             "default": []
           }
         },
@@ -3278,7 +3120,7 @@
           "readingPassages",
           "dialogues",
           "kanjiPractices",
-          "listeningPractices"
+          "listeningExercises"
         ],
         "title": "LessonDetailRead"
       },
@@ -3487,25 +3329,67 @@
         ],
         "title": "LevelProgressRead"
       },
-      "ListeningAnswerSubmission": {
+      "ListeningAttemptData": {
         "properties": {
-          "questionId": {
+          "attemptId": {
             "type": "integer",
-            "exclusiveMinimum": 0.0,
-            "title": "Questionid"
+            "title": "Attemptid"
           },
-          "selectedOptionId": {
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "xpEarned": {
             "type": "integer",
-            "exclusiveMinimum": 0.0,
-            "title": "Selectedoptionid"
+            "title": "Xpearned"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Completedat"
+          },
+          "questionResults": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionResult"
+            },
+            "type": "array",
+            "title": "Questionresults"
+          },
+          "blankResults": {
+            "items": {
+              "$ref": "#/components/schemas/BlankResult"
+            },
+            "type": "array",
+            "title": "Blankresults"
+          },
+          "scriptUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scripturl"
           }
         },
         "type": "object",
         "required": [
-          "questionId",
-          "selectedOptionId"
+          "attemptId",
+          "score",
+          "passed",
+          "xpEarned",
+          "completedAt",
+          "questionResults",
+          "blankResults",
+          "scriptUrl"
         ],
-        "title": "ListeningAnswerSubmission"
+        "title": "ListeningAttemptData"
       },
       "ListeningExerciseListResponse": {
         "properties": {
@@ -3547,6 +3431,51 @@
         ],
         "title": "ListeningExerciseListResponse"
       },
+      "ListeningExerciseRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "lessonId": {
+            "type": "integer",
+            "title": "Lessonid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "audioUrl": {
+            "type": "string",
+            "title": "Audiourl"
+          },
+          "xpReward": {
+            "type": "integer",
+            "title": "Xpreward"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/ListeningQuestionRead"
+            },
+            "type": "array",
+            "title": "Questions"
+          },
+          "fillIn": {
+            "$ref": "#/components/schemas/FillInRead"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "lessonId",
+          "title",
+          "audioUrl",
+          "xpReward",
+          "questions",
+          "fillIn"
+        ],
+        "title": "ListeningExerciseRead"
+      },
       "ListeningExerciseResponse": {
         "properties": {
           "success": {
@@ -3565,22 +3494,7 @@
             "default": "Request completed successfully."
           },
           "data": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/VideoExerciseRead"
-              },
-              {
-                "$ref": "#/components/schemas/DialogueExerciseRead"
-              }
-            ],
-            "title": "Data",
-            "discriminator": {
-              "propertyName": "mode",
-              "mapping": {
-                "dialogue": "#/components/schemas/DialogueExerciseRead",
-                "video": "#/components/schemas/VideoExerciseRead"
-              }
-            }
+            "$ref": "#/components/schemas/ListeningExerciseRead"
           },
           "timestamp": {
             "type": "string",
@@ -3608,21 +3522,13 @@
             "type": "integer",
             "title": "Lessonid"
           },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "video",
-              "dialogue"
-            ],
-            "title": "Mode"
-          },
           "title": {
             "type": "string",
             "title": "Title"
           },
-          "durationSeconds": {
-            "type": "number",
-            "title": "Durationseconds"
+          "questionCount": {
+            "type": "integer",
+            "title": "Questioncount"
           },
           "blankCount": {
             "type": "integer",
@@ -3641,182 +3547,36 @@
         "required": [
           "id",
           "lessonId",
-          "mode",
           "title",
-          "durationSeconds",
+          "questionCount",
           "blankCount",
           "xpReward",
           "passed"
         ],
         "title": "ListeningExerciseSummary"
       },
-      "ListeningOptionRead": {
-        "properties": {
-          "id": {
-            "type": "integer",
-            "title": "Id"
-          },
-          "optionText": {
-            "type": "string",
-            "title": "Optiontext"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "optionText"
-        ],
-        "title": "ListeningOptionRead"
-      },
-      "ListeningPracticeRead": {
-        "properties": {
-          "id": {
-            "type": "integer",
-            "title": "Id"
-          },
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "sourceType": {
-            "type": "string",
-            "enum": [
-              "dialogue",
-              "song",
-              "sentences"
-            ],
-            "title": "Sourcetype"
-          },
-          "audioUrl": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Audiourl"
-          },
-          "transcriptJapanese": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Transcriptjapanese"
-          },
-          "transcriptTranslation": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Transcripttranslation"
-          },
-          "xpReward": {
-            "type": "integer",
-            "title": "Xpreward"
-          },
-          "questions": {
-            "items": {
-              "$ref": "#/components/schemas/ListeningQuestionRead"
-            },
-            "type": "array",
-            "title": "Questions",
-            "default": []
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "title",
-          "sourceType",
-          "audioUrl",
-          "transcriptJapanese",
-          "transcriptTranslation",
-          "xpReward",
-          "questions"
-        ],
-        "title": "ListeningPracticeRead"
-      },
-      "ListeningPracticeResponse": {
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "title": "Success",
-            "default": true
-          },
-          "businessCode": {
-            "type": "string",
-            "title": "Businesscode",
-            "default": "LMS-RESP-SUCCESS"
-          },
-          "message": {
-            "type": "string",
-            "title": "Message",
-            "default": "Request completed successfully."
-          },
-          "data": {
-            "$ref": "#/components/schemas/ListeningPracticeRead"
-          },
-          "timestamp": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Timestamp"
-          }
-        },
-        "type": "object",
-        "required": [
-          "success",
-          "businessCode",
-          "message",
-          "data",
-          "timestamp"
-        ],
-        "title": "ListeningPracticeResponse"
-      },
       "ListeningQuestionRead": {
         "properties": {
           "id": {
-            "type": "integer",
+            "type": "string",
             "title": "Id"
           },
-          "questionText": {
+          "question": {
             "type": "string",
-            "title": "Questiontext"
-          },
-          "sortOrder": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Sortorder"
+            "title": "Question"
           },
           "options": {
             "items": {
-              "$ref": "#/components/schemas/ListeningOptionRead"
+              "type": "string"
             },
             "type": "array",
-            "title": "Options",
-            "default": []
+            "title": "Options"
           }
         },
         "type": "object",
         "required": [
           "id",
-          "questionText",
-          "sortOrder",
+          "question",
           "options"
         ],
         "title": "ListeningQuestionRead"
@@ -4461,6 +4221,41 @@
           "timestamp"
         ],
         "title": "ProgressResponse"
+      },
+      "QuestionResult": {
+        "properties": {
+          "questionId": {
+            "type": "string",
+            "title": "Questionid"
+          },
+          "correct": {
+            "type": "boolean",
+            "title": "Correct"
+          },
+          "answer": {
+            "type": "integer",
+            "title": "Answer"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "questionId",
+          "correct",
+          "answer",
+          "explanation"
+        ],
+        "title": "QuestionResult"
       },
       "RatePronunciationRequest": {
         "properties": {
@@ -5180,62 +4975,38 @@
         "title": "SubmitExerciseAttemptRequest",
         "description": "Unanswered blanks count as wrong. An ordering exercise has one blank, ORDERING_BLANK_ID."
       },
-      "SubmitListeningAttemptData": {
-        "properties": {
-          "attemptId": {
-            "type": "integer",
-            "title": "Attemptid"
-          },
-          "score": {
-            "type": "number",
-            "title": "Score"
-          },
-          "passed": {
-            "type": "boolean",
-            "title": "Passed"
-          },
-          "xpEarned": {
-            "type": "integer",
-            "title": "Xpearned"
-          },
-          "completedAt": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Completedat"
-          }
-        },
-        "type": "object",
-        "required": [
-          "attemptId",
-          "score",
-          "passed",
-          "xpEarned",
-          "completedAt"
-        ],
-        "title": "SubmitListeningAttemptData"
-      },
       "SubmitListeningAttemptRequest": {
         "properties": {
-          "practiceId": {
+          "exerciseId": {
             "type": "integer",
             "exclusiveMinimum": 0.0,
-            "title": "Practiceid"
+            "title": "Exerciseid"
           },
-          "answers": {
+          "choices": {
             "items": {
-              "$ref": "#/components/schemas/ListeningAnswerSubmission"
+              "$ref": "#/components/schemas/ChoiceSubmission"
             },
             "type": "array",
-            "minItems": 1,
-            "title": "Answers"
+            "maxItems": 50,
+            "title": "Choices"
+          },
+          "blanks": {
+            "items": {
+              "$ref": "#/components/schemas/BlankAnswerSubmission"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Blanks"
           }
         },
         "type": "object",
         "required": [
-          "practiceId",
-          "answers"
+          "exerciseId",
+          "choices",
+          "blanks"
         ],
-        "title": "SubmitListeningAttemptRequest"
+        "title": "SubmitListeningAttemptRequest",
+        "description": "Unanswered questions and empty blanks count as wrong."
       },
       "SubmitListeningAttemptResponse": {
         "properties": {
@@ -5255,7 +5026,7 @@
             "default": "Request completed successfully."
           },
           "data": {
-            "$ref": "#/components/schemas/SubmitListeningAttemptData"
+            "$ref": "#/components/schemas/ListeningAttemptData"
           },
           "timestamp": {
             "type": "string",
@@ -5272,42 +5043,6 @@
           "timestamp"
         ],
         "title": "SubmitListeningAttemptResponse"
-      },
-      "SubmitListeningExerciseAttemptResponse": {
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "title": "Success",
-            "default": true
-          },
-          "businessCode": {
-            "type": "string",
-            "title": "Businesscode",
-            "default": "LMS-RESP-SUCCESS"
-          },
-          "message": {
-            "type": "string",
-            "title": "Message",
-            "default": "Request completed successfully."
-          },
-          "data": {
-            "$ref": "#/components/schemas/ExerciseAttemptData"
-          },
-          "timestamp": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Timestamp"
-          }
-        },
-        "type": "object",
-        "required": [
-          "success",
-          "businessCode",
-          "message",
-          "data",
-          "timestamp"
-        ],
-        "title": "SubmitListeningExerciseAttemptResponse"
       },
       "SubmitReadingAttemptData": {
         "properties": {
@@ -5752,99 +5487,6 @@
           "type"
         ],
         "title": "ValidationError"
-      },
-      "VideoExerciseRead": {
-        "properties": {
-          "mode": {
-            "type": "string",
-            "const": "video",
-            "title": "Mode"
-          },
-          "id": {
-            "type": "integer",
-            "title": "Id"
-          },
-          "lessonId": {
-            "type": "integer",
-            "title": "Lessonid"
-          },
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "videoUrl": {
-            "type": "string",
-            "title": "Videourl"
-          },
-          "posterUrl": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Posterurl"
-          },
-          "xpReward": {
-            "type": "integer",
-            "title": "Xpreward"
-          },
-          "clipStart": {
-            "type": "number",
-            "title": "Clipstart"
-          },
-          "clipEnd": {
-            "type": "number",
-            "title": "Clipend"
-          },
-          "contextBefore": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Contextbefore"
-          },
-          "contextAfter": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Contextafter"
-          },
-          "target": {
-            "$ref": "#/components/schemas/BlankRead"
-          },
-          "translation": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Translation"
-          }
-        },
-        "type": "object",
-        "required": [
-          "mode",
-          "id",
-          "lessonId",
-          "title",
-          "videoUrl",
-          "posterUrl",
-          "xpReward",
-          "clipStart",
-          "clipEnd",
-          "contextBefore",
-          "contextAfter",
-          "target",
-          "translation"
-        ],
-        "title": "VideoExerciseRead"
       },
       "VocabQueueResponse": {
         "properties": {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getListeningExercise, getListeningSections } from './api';
-import type { ListeningExercise, ListeningSection } from './types';
+import type { ListeningExerciseRead, ListeningSection } from './types';
 
 const errorText = (err: unknown, fallback: string) => (err instanceof Error ? err.message : fallback);
 
@@ -39,7 +39,7 @@ export function useListeningSections(levelId: number | null) {
 }
 
 export function useListeningExercise(exerciseId: number | null) {
-  const [exercise, setExercise] = useState<ListeningExercise | null>(null);
+  const [exercise, setExercise] = useState<ListeningExerciseRead | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

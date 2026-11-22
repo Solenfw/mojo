@@ -9,12 +9,8 @@ from app.models.activity import ActivityLog
 from app.models.auth import AuthSession
 from app.models.course import Course, Lesson
 from app.models.listening import (
-    ListeningAttempt,
     ListeningExercise,
     ListeningExerciseAttempt,
-    ListeningPractice,
-    ListeningQuestion,
-    ListeningQuestionOption,
 )
 from app.models.lookup import ProficiencyLevel, Skill
 from app.models.reading import (
@@ -40,12 +36,8 @@ __all__ = [
     "KanjiPracticeAttempt",
     "LearnerProfile",
     "Lesson",
-    "ListeningAttempt",
     "ListeningExercise",
     "ListeningExerciseAttempt",
-    "ListeningPractice",
-    "ListeningQuestion",
-    "ListeningQuestionOption",
     "ProficiencyLevel",
     "ReadingAttempt",
     "ReadingAttemptAnswer",

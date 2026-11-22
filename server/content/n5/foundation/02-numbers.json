@@ -47,50 +47,6 @@
     {"key": "三", "kanji": "三", "meaning": "Three", "difficulty": "easy"},
     {"key": "十", "kanji": "十", "meaning": "Ten", "difficulty": "easy"}
   ],
-  "listening": [
-    {
-      "key": "convenience-store-video",
-      "mode": "video",
-      "title": "Ordering at the convenience store",
-      "media": "listening/video/convenience-store.mp4",
-      "clip": {"start": 0, "end": 16},
-      "contextBefore": ["店員：いらっしゃいませ。"],
-      "target": {"answer": "このおにぎりを二つください。", "accepted": ["このおにぎりをふたつください。", "このおにぎりを2つください。"]},
-      "contextAfter": ["店員：はい、三百円です。"],
-      "translation": "Two of these rice balls, please."
-    },
-    {
-      "key": "convenience-store-dialogue",
-      "mode": "dialogue",
-      "title": "Paying at the register",
-      "media": "listening/audio/convenience-store.mp3",
-      "lines": [
-        {"speaker": "店員", "start": 0, "end": 2, "text": ["いらっしゃいませ。"], "translation": "Welcome."},
-        {
-          "speaker": "客",
-          "start": 2,
-          "end": 5.5,
-          "text": ["すみません、お", {"answer": "水", "accepted": ["みず"]}, "はありますか。"],
-          "translation": "Excuse me, do you have water?"
-        },
-        {
-          "speaker": "店員",
-          "start": 5.5,
-          "end": 9,
-          "text": ["はい、こちらです。", {"answer": "百二十円", "accepted": ["ひゃくにじゅうえん", "120円"]}, "です。"],
-          "translation": "Yes, here it is. It is 120 yen."
-        },
-        {
-          "speaker": "客",
-          "start": 9,
-          "end": 12,
-          "text": ["じゃ、これを", {"answer": "一つ", "accepted": ["ひとつ", "1つ"]}, "ください。"],
-          "translation": "Then, one of these, please."
-        },
-        {"speaker": "店員", "start": 12, "end": 14.5, "text": ["ありがとうございました。"], "translation": "Thank you very much."}
-      ]
-    }
-  ],
   "writing": [
     {
       "key": "asking-the-price",

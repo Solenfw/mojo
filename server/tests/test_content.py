@@ -19,7 +19,7 @@ from app.models import (
     Vocabulary,
     WritingExercise,
 )
-from app.services.content.files import DialogueListeningFile, listening_content, load
+from app.services.content.files import listening_content, load
 from app.services.content.importer import ContentImportError, import_content
 
 pytestmark = pytest.mark.anyio
@@ -64,18 +64,18 @@ LESSON = {
     "listening": [
         {
             "key": "morning",
-            "mode": "dialogue",
             "title": "Morning",
-            "media": "listening/morning.mp3",
-            "lines": [
-                {"speaker": "A", "start": 0, "end": 2, "text": ["{{おはよう}}ございます。"]},
-                {
-                    "speaker": "B",
-                    "start": 2,
-                    "end": 4,
-                    "text": ["はい、", {"answer": "元気", "accepted": ["げんき"]}, "です。"],
-                },
+            "audio": "listening/morning.mp3",
+            "script": "listening/morning.pdf",
+            "questions": [
+                {"question": "いつですか。", "options": ["あさ", "ひる", "よる"], "answer": "あさ"},
+                {"question": "だれですか。", "options": ["先生", "学生"], "answer": "学生", "explanation": "B."},
+                {"question": "どこですか。", "options": ["駅", "学校"], "answer": "学校"},
             ],
+            "fillIn": {
+                "instruction": "Complete the notes.",
+                "lines": ["あいさつ：{{おはよう}}ございます", ["きぶん：", {"answer": "元気", "accepted": ["げんき"]}]],
+            },
         }
     ],
     "writing": [
@@ -123,17 +123,23 @@ def test_a_complete_lesson_loads_without_errors_or_warnings(tmp_path):
     assert lesson.vocabulary[1].item_key == "こんにちは"  # a kana-only word is keyed by its kana
 
 
-def test_blank_shorthand_becomes_segments_with_generated_ids(tmp_path):
+def test_listening_becomes_questions_by_index_and_fill_in_segments_with_generated_ids(tmp_path):
     item = load(write(tmp_path)).lessons[0].file.listening[0]
-    assert isinstance(item, DialogueListeningFile)
 
-    lines = listening_content(item).model_dump(mode="json")["lines"]
+    content = listening_content(item).model_dump(mode="json")
+    lines = content["fillIn"]["lines"]
 
-    assert lines[0]["segments"] == [
-        {"type": "blank", "blank": {"id": "b1", "answer": "おはよう", "acceptedAnswers": [], "explanation": None}},
-        {"type": "text", "text": "ございます。"},
+    assert [(question["id"], question["answer"]) for question in content["questions"]] == [
+        ("q1", 0),
+        ("q2", 1),
+        ("q3", 1),
     ]
-    assert lines[1]["segments"][1]["blank"] == {
+    assert lines[0] == [
+        {"type": "text", "text": "あいさつ："},
+        {"type": "blank", "blank": {"id": "b1", "answer": "おはよう", "acceptedAnswers": [], "explanation": None}},
+        {"type": "text", "text": "ございます"},
+    ]
+    assert lines[1][1]["blank"] == {
         "id": "b2",
         "answer": "元気",
         "acceptedAnswers": ["げんき"],
@@ -145,7 +151,8 @@ def test_errors_name_the_file_and_the_place_in_it(tmp_path):
     lesson = copy.deepcopy(LESSON)
     lesson["reading"][0]["questions"][0]["answer"] = "ベトナム"
     lesson["writing"][0]["accepted"] = ["コーヒーを私は飲みます。"]
-    lesson["listening"][0]["lines"][1]["start"] = 1  # starts before line 1 ends
+    lesson["listening"][0]["questions"][2]["answer"] = "家"
+    lesson["listening"][0]["fillIn"]["lines"] = ["no blanks here"]
     lesson["dialogues"][0]["lines"][1]["speaker"] = "A"  # now only A speaks, and the learner is B
     lesson["kanji"].append({"key": "hito", "kanji": "日", "meaning": "sun"})
     lesson["kanji"].append({"key": "intro", "kanji": "本", "meaning": "book"})  # fine: only the reading uses it
@@ -155,7 +162,8 @@ def test_errors_name_the_file_and_the_place_in_it(tmp_path):
     file = "n5/basics/01-greetings.json"
     assert f"{file}: reading[0].questions[0]: no option matches the answer 'ベトナム'" in errors
     assert f"{file}: writing[0].accepted[0]: must be the tiles joined in order (final punctuation aside)" in errors
-    assert f"{file}: listening[0].lines[1]: overlaps the previous line" in errors
+    assert f"{file}: listening[0].questions[2]: no option matches the answer '家'" in errors
+    assert f"{file}: listening[0].fillIn: has no blanks to fill" in errors
     assert any(error.startswith(f"{file}: dialogues[0]: needs lines by at least two speakers") for error in errors)
     assert f"{file}: dialogues[0].learner: 'B' speaks no line (A)" in errors
     assert f"{file}: kanji: key 'hito' is used by 2 items" in errors
@@ -183,6 +191,16 @@ def test_warnings_for_a_missing_skill_and_a_passage_without_lesson_words(tmp_pat
     assert any("reading[0]: uses none of the lesson's vocabulary" in warning for warning in warnings)
 
 
+def test_listening_without_three_questions_is_a_warning(tmp_path):
+    lesson = copy.deepcopy(LESSON)
+    del lesson["listening"][0]["questions"][2]
+
+    content = load(write(tmp_path, lesson))
+
+    assert content.errors == []
+    assert "n5/basics/01-greetings.json: listening[0]: 2 questions; the norm is 3" in content.warnings
+
+
 def test_missing_media_is_a_warning_when_a_media_folder_is_given(tmp_path):
     media = tmp_path / "media"
     media.mkdir()
@@ -190,7 +208,9 @@ def test_missing_media_is_a_warning_when_a_media_folder_is_given(tmp_path):
     content = load(write(tmp_path / "content"), media_dir=media)
 
     assert content.errors == []
-    assert "n5/basics/01-greetings.json: listening[0]: media file not found: listening/morning.mp3" in content.warnings
+    file = "n5/basics/01-greetings.json"
+    assert f"{file}: listening[0]: media file not found: listening/morning.mp3" in content.warnings
+    assert f"{file}: listening[0]: media file not found: listening/morning.pdf" in content.warnings
 
 
 # Importing
@@ -223,7 +243,8 @@ async def test_import_creates_everything_with_stable_keys(tmp_path, session_fact
         ordering = await db.scalar(select(WritingExercise).where(WritingExercise.type == "ordering"))
         assert ordering.content["acceptedAnswers"] == ["私はコーヒーを飲みます。"]
         listening = await db.scalar(select(ListeningExercise))
-        assert listening.media_url == "listening/morning.mp3"
+        assert (listening.audio_url, listening.script_url) == ("listening/morning.mp3", "listening/morning.pdf")
+        assert listening.content["questions"][1]["answer"] == 1
 
 
 async def test_reimport_updates_in_place_and_keeps_learner_history(tmp_path, session_factory):

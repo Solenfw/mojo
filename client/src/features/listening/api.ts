@@ -1,11 +1,17 @@
 /**
- * Listening practice data: dictation exercises (a video clip or a dialogue with blanks), graded on the
- * server. Sections are the level's curriculum lessons, each with its exercises.
+ * Listening practice data: an audio file with multiple-choice questions and a fill-in task, graded on
+ * the server. Sections are the level's curriculum lessons, each with its exercises.
  */
 import { getCourses, getLessons } from '@/features/curriculum/api';
 import { api, unwrap } from '@/lib/api-client';
-import type { BlankAnswerSubmission, ExerciseAttemptData, ListeningExerciseSummary } from '@/types/api.generated';
-import type { ListeningExercise, ListeningSection } from './types';
+import type {
+  BlankAnswerSubmission,
+  ChoiceSubmission,
+  ListeningAttemptData,
+  ListeningExerciseRead,
+  ListeningExerciseSummary,
+} from '@/types/api.generated';
+import type { ListeningSection } from './types';
 
 export const getListeningExercises = async (levelId: number): Promise<ListeningExerciseSummary[]> =>
   unwrap(
@@ -13,7 +19,7 @@ export const getListeningExercises = async (levelId: number): Promise<ListeningE
     'Unable to load listening exercises.',
   ).data;
 
-export const getListeningExercise = async (exerciseId: number): Promise<ListeningExercise> =>
+export const getListeningExercise = async (exerciseId: number): Promise<ListeningExerciseRead> =>
   unwrap(
     await api.GET('/api/v1/listening/exercises/{exercise_id}', { params: { path: { exercise_id: exerciseId } } }),
     'Unable to load this exercise.',
@@ -21,10 +27,11 @@ export const getListeningExercise = async (exerciseId: number): Promise<Listenin
 
 export const submitListeningAttempt = async (
   exerciseId: number,
-  answers: BlankAnswerSubmission[],
-): Promise<ExerciseAttemptData> =>
+  choices: ChoiceSubmission[],
+  blanks: BlankAnswerSubmission[],
+): Promise<ListeningAttemptData> =>
   unwrap(
-    await api.POST('/api/v1/listening/exercise-attempts', { body: { exerciseId, answers } }),
+    await api.POST('/api/v1/listening/attempts', { body: { exerciseId, choices, blanks } }),
     'Unable to check your answers.',
   ).data;
 

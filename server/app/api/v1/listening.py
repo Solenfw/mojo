@@ -1,7 +1,6 @@
 """
-Listening practice. Exercises (dictation: a video clip or a dialogue with blanks) are what the Listening
-page uses; practices (audio with multiple-choice questions) are the older shape. Passing either earns
-its XP once, graded on the server.
+Listening practice: an audio file with multiple-choice questions and a fill-in task, graded together
+on the server. Passing earns the exercise's XP once; the script link comes back with the attempt.
 """
 
 from datetime import UTC, datetime
@@ -9,181 +8,71 @@ from typing import Annotated
 
 from fastapi import APIRouter, Query, status
 from sqlalchemy import exists, select
-from sqlalchemy.orm import selectinload
 
 from app.api.access import require_lesson_open, require_level_open
 from app.api.deps import CurrentUser, DbSession, LocalTimezone
 from app.api.errors import invalid, not_found
 from app.core.config import settings
-from app.models import (
-    Course,
-    Lesson,
-    ListeningAttempt,
-    ListeningExercise,
-    ListeningExerciseAttempt,
-    ListeningPractice,
-    ListeningQuestion,
-)
+from app.models import Course, Lesson, ListeningExercise, ListeningExerciseAttempt
 from app.schemas import (
     BlankResult,
-    DialogueContent,
-    DialogueExerciseRead,
-    DialogueLineRead,
-    ExerciseAttemptData,
+    FillInRead,
+    ListeningAttemptData,
+    ListeningContent,
     ListeningExerciseListResponse,
+    ListeningExerciseRead,
     ListeningExerciseResponse,
     ListeningExerciseSummary,
-    ListeningPracticeRead,
-    ListeningPracticeResponse,
-    SubmitListeningAttemptData,
+    ListeningQuestionRead,
+    QuestionResult,
     SubmitListeningAttemptRequest,
     SubmitListeningAttemptResponse,
-    SubmitListeningExerciseAttemptResponse,
-    VideoContent,
-    VideoExerciseRead,
 )
-from app.schemas.listening import ListeningExerciseRead
-from app.schemas.practice import BlankContent, BlankRead, SubmitExerciseAttemptRequest, blanks_in, read_segments
+from app.schemas.practice import BlankContent, blanks_in, read_segments
 from app.services import progress
 from app.services.gamification import award_xp
 from app.services.practice import (
-    LISTENING_MATCH,
     AnswerKey,
+    ChoiceKey,
     UnknownBlankError,
     UnknownQuestionError,
-    grade_blanks,
-    grade_choices,
+    grade_listening,
 )
 
 router = APIRouter(prefix="/listening", tags=["listening"])
 
 
-async def _load_practice(db: DbSession, practice_id: int) -> ListeningPractice:
-    practice = await db.scalar(
-        select(ListeningPractice)
-        .where(ListeningPractice.id == practice_id)
-        .options(selectinload(ListeningPractice.questions).selectinload(ListeningQuestion.options))
-    )
-    if practice is None:
-        raise not_found("Listening practice not found.")
-    return practice
-
-
-@router.get("/practices/{practice_id}", response_model=ListeningPracticeResponse)
-async def get_practice(practice_id: int, db: DbSession, current_user: CurrentUser) -> ListeningPracticeResponse:
-    practice = await _load_practice(db, practice_id)
-    await require_lesson_open(db, current_user, practice.lesson_id)
-    return ListeningPracticeResponse(data=ListeningPracticeRead.model_validate(practice))
-
-
-@router.post("/attempts", response_model=SubmitListeningAttemptResponse, status_code=status.HTTP_201_CREATED)
-async def submit_attempt(
-    payload: SubmitListeningAttemptRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
-) -> SubmitListeningAttemptResponse:
-    practice = await _load_practice(db, payload.practice_id)
-    await require_lesson_open(db, current_user, practice.lesson_id)
-    try:
-        grade = grade_choices(
-            practice.questions, {answer.question_id: answer.selected_option_id for answer in payload.answers}
-        )
-    except UnknownQuestionError:
-        raise invalid("One or more answers refer to questions outside this practice.") from None
-
-    already_passed = await db.scalar(
-        select(
-            exists().where(
-                ListeningAttempt.user_id == current_user.id,
-                ListeningAttempt.practice_id == practice.id,
-                ListeningAttempt.passed.is_(True),
-            )
-        )
-    )
-    xp = practice.xp_reward if grade.passed and not already_passed else 0
-    now = datetime.now(UTC)
-
-    attempt = ListeningAttempt(
-        user_id=current_user.id,
-        practice_id=practice.id,
-        score=grade.score,
-        passed=grade.passed,
-        xp_earned=xp,
-        completed_at=now,
-    )
-    db.add(attempt)
-    await award_xp(db, current_user, skill_code="listening", xp=xp, now=now, tz=tz)
-    await db.commit()
-
-    return SubmitListeningAttemptResponse(
-        data=SubmitListeningAttemptData(
-            attempt_id=attempt.id, score=grade.score, passed=grade.passed, xp_earned=xp, completed_at=now
-        )
-    )
-
-
-# Dictation exercises
-
-
-def _content(exercise: ListeningExercise) -> VideoContent | DialogueContent:
-    if exercise.mode == "video":
-        return VideoContent.model_validate(exercise.content)
-    return DialogueContent.model_validate(exercise.content)
-
-
 def media_url(path: str) -> str:
-    """A stored media path (listening/x.mp4) as a URL under MEDIA_BASE_URL; full URLs are left alone."""
+    """A stored media path (listening/x.mp3) as a URL under MEDIA_BASE_URL; full URLs are left alone."""
     if path.startswith(("http://", "https://")):
         return path
     return f"{settings.media_base_url.rstrip('/')}/{path.lstrip('/')}"
 
 
-def _blanks(content: VideoContent | DialogueContent) -> list[BlankContent]:
-    if isinstance(content, VideoContent):
-        return [content.target]
-    return [blank for line in content.lines for blank in blanks_in(line.segments)]
+def _content(exercise: ListeningExercise) -> ListeningContent:
+    return ListeningContent.model_validate(exercise.content)
 
 
-def _duration(content: VideoContent | DialogueContent) -> float:
-    if isinstance(content, VideoContent):
-        return content.clip_end - content.clip_start
-    return max((line.end for line in content.lines), default=0)
+def _blanks(content: ListeningContent) -> list[BlankContent]:
+    return [blank for line in content.fill_in.lines for blank in blanks_in(line)]
 
 
 def _read(exercise: ListeningExercise) -> ListeningExerciseRead:
     content = _content(exercise)
-    if isinstance(content, VideoContent):
-        return VideoExerciseRead(
-            mode="video",
-            id=exercise.id,
-            lesson_id=exercise.lesson_id,
-            title=exercise.title,
-            video_url=media_url(exercise.media_url),
-            poster_url=media_url(exercise.poster_url) if exercise.poster_url else None,
-            xp_reward=exercise.xp_reward,
-            clip_start=content.clip_start,
-            clip_end=content.clip_end,
-            context_before=content.context_before,
-            context_after=content.context_after,
-            target=BlankRead(id=content.target.id),
-            translation=content.translation,
-        )
-    return DialogueExerciseRead(
-        mode="dialogue",
+    return ListeningExerciseRead(
         id=exercise.id,
         lesson_id=exercise.lesson_id,
         title=exercise.title,
-        audio_url=media_url(exercise.media_url),
+        audio_url=media_url(exercise.audio_url),
         xp_reward=exercise.xp_reward,
-        lines=[
-            DialogueLineRead(
-                id=line.id,
-                speaker=line.speaker,
-                start=line.start,
-                end=line.end,
-                segments=read_segments(line.segments),
-                translation=line.translation,
-            )
-            for line in content.lines
+        questions=[
+            ListeningQuestionRead(id=question.id, question=question.question, options=question.options)
+            for question in content.questions
         ],
+        fill_in=FillInRead(
+            instruction=content.fill_in.instruction,
+            lines=[read_segments(line) for line in content.fill_in.lines],
+        ),
     )
 
 
@@ -228,9 +117,8 @@ async def list_exercises(
             ListeningExerciseSummary(
                 id=exercise.id,
                 lesson_id=exercise.lesson_id,
-                mode=exercise.mode,
                 title=exercise.title,
-                duration_seconds=_duration(content),
+                question_count=len(content.questions),
                 blank_count=len(_blanks(content)),
                 xp_reward=exercise.xp_reward,
                 passed=bool(is_passed),
@@ -241,29 +129,29 @@ async def list_exercises(
 
 @router.get("/exercises/{exercise_id}", response_model=ListeningExerciseResponse)
 async def get_exercise(exercise_id: int, db: DbSession, current_user: CurrentUser) -> ListeningExerciseResponse:
-    """The exercise without its answers; they come back in the attempt's results."""
+    """The exercise without its answers or script; they come back with the attempt."""
     exercise = await _load_exercise(db, exercise_id)
     await require_lesson_open(db, current_user, exercise.lesson_id)
     return ListeningExerciseResponse(data=_read(exercise))
 
 
-@router.post(
-    "/exercise-attempts", response_model=SubmitListeningExerciseAttemptResponse, status_code=status.HTTP_201_CREATED
-)
-async def submit_exercise_attempt(
-    payload: SubmitExerciseAttemptRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
-) -> SubmitListeningExerciseAttemptResponse:
+@router.post("/attempts", response_model=SubmitListeningAttemptResponse, status_code=status.HTTP_201_CREATED)
+async def submit_attempt(
+    payload: SubmitListeningAttemptRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
+) -> SubmitListeningAttemptResponse:
     exercise = await _load_exercise(db, payload.exercise_id)
     await require_lesson_open(db, current_user, exercise.lesson_id)
-    blanks = _blanks(_content(exercise))
+    content = _content(exercise)
+    blanks = _blanks(content)
     try:
-        grade = grade_blanks(
+        grade = grade_listening(
+            [ChoiceKey(question.id, question.answer) for question in content.questions],
+            {choice.question_id: choice.option for choice in payload.choices},
             [AnswerKey(blank.id, [blank.answer, *blank.accepted_answers]) for blank in blanks],
-            {answer.blank_id: answer.text for answer in payload.answers},
-            LISTENING_MATCH,
+            {answer.blank_id: answer.text for answer in payload.blanks},
         )
-    except UnknownBlankError:
-        raise invalid("One or more answers refer to blanks outside this exercise.") from None
+    except (UnknownQuestionError, UnknownBlankError):
+        raise invalid("One or more answers refer to questions or blanks outside this exercise.") from None
 
     already_passed = await db.scalar(
         select(
@@ -291,21 +179,31 @@ async def submit_exercise_attempt(
         await progress.advance_if_complete(db, current_user)
     await db.commit()
 
-    return SubmitListeningExerciseAttemptResponse(
-        data=ExerciseAttemptData(
+    return SubmitListeningAttemptResponse(
+        data=ListeningAttemptData(
             attempt_id=attempt.id,
             score=grade.score,
             passed=grade.passed,
             xp_earned=xp,
             completed_at=now,
-            results=[
+            question_results=[
+                QuestionResult(
+                    question_id=question.id,
+                    correct=grade.choices[question.id],
+                    answer=question.answer,
+                    explanation=question.explanation,
+                )
+                for question in content.questions
+            ],
+            blank_results=[
                 BlankResult(
                     blank_id=blank.id,
-                    correct=grade.correct[blank.id],
+                    correct=grade.blanks[blank.id],
                     answer=blank.answer,
                     explanation=blank.explanation,
                 )
                 for blank in blanks
             ],
+            script_url=media_url(exercise.script_url) if exercise.script_url else None,
         )
     )

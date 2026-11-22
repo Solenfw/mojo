@@ -44,48 +44,5 @@
     {"key": "父", "kanji": "父", "meaning": "Father", "difficulty": "medium"},
     {"key": "母", "kanji": "母", "meaning": "Mother", "difficulty": "medium"},
     {"key": "子", "kanji": "子", "meaning": "Child", "difficulty": "easy"}
-  ],
-  "listening": [
-    {
-      "key": "family-photo-video",
-      "mode": "video",
-      "title": "Talking about family",
-      "media": "listening/video/family-photo.mp4",
-      "clip": {"start": 0, "end": 17},
-      "contextBefore": ["A：リンさんは何人家族ですか。"],
-      "target": {"answer": "四人家族です。", "accepted": ["よにんかぞくです。", "4人家族です。"]},
-      "contextAfter": ["A：兄弟はいますか。"],
-      "translation": "There are four people in my family."
-    },
-    {
-      "key": "family-siblings-dialogue",
-      "mode": "dialogue",
-      "title": "How many siblings?",
-      "media": "listening/audio/family-siblings.mp3",
-      "lines": [
-        {
-          "speaker": "A",
-          "start": 0,
-          "end": 3,
-          "text": ["リンさんは何人", {"answer": "兄弟", "accepted": ["きょうだい"]}, "ですか。"],
-          "translation": "How many siblings do you have, Linh?"
-        },
-        {
-          "speaker": "B",
-          "start": 3,
-          "end": 7.5,
-          "text": ["三人兄弟です。", {"answer": "姉", "accepted": ["あね"]}, "が一人と弟が一人います。"],
-          "translation": "There are three of us. I have one older sister and one younger brother."
-        },
-        {
-          "speaker": "A",
-          "start": 7.5,
-          "end": 10.5,
-          "text": ["いいですね。私は", {"answer": "一人っ子", "accepted": ["ひとりっこ"]}, "です。"],
-          "translation": "That is nice. I am an only child."
-        },
-        {"speaker": "B", "start": 10.5, "end": 12.5, "text": ["そうですか。"], "translation": "I see."}
-      ]
-    }
   ]
 }

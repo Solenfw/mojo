@@ -44,7 +44,7 @@ class LessonDetailRead(LessonRead):
     reading_passages: list[PracticeRef] = []
     dialogues: list[PracticeRef] = []
     kanji_practices: list[PracticeRef] = []
-    listening_practices: list[PracticeRef] = []
+    listening_exercises: list[PracticeRef] = []
 
 
 class LessonDetailResponse(ApiResponse[LessonDetailRead]):

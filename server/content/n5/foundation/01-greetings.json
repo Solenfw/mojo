@@ -49,37 +49,6 @@
     {"key": "日", "kanji": "日", "meaning": "Sun / day", "difficulty": "easy"},
     {"key": "本", "kanji": "本", "meaning": "Book / origin", "difficulty": "easy"}
   ],
-  "listening": [
-    {
-      "key": "greetings-introduction-video",
-      "mode": "video",
-      "title": "Self-introduction at school",
-      "media": "listening/video/greetings-introduction.mp4",
-      "clip": {"start": 0, "end": 18},
-      "contextBefore": ["A：はじめまして。田中です。"],
-      "target": {"answer": "はじめまして、リンです。どうぞよろしくお願いします。", "accepted": ["はじめまして、リンです。どうぞよろしくおねがいします。"]},
-      "contextAfter": ["A：こちらこそ、よろしく。"],
-      "translation": "Nice to meet you, I am Linh. Pleased to meet you."
-    },
-    {
-      "key": "greetings-classmate-dialogue",
-      "mode": "dialogue",
-      "title": "Meeting a classmate",
-      "media": "listening/audio/greetings-classmate.mp3",
-      "lines": [
-        {"speaker": "A", "start": 0, "end": 2.5, "text": ["{{おはよう}}ございます。"], "translation": "Good morning."},
-        {"speaker": "B", "start": 2.5, "end": 6.5, "text": ["おはようございます。{{はじめまして}}。山田です。"], "translation": "Good morning. Nice to meet you, I am Yamada."},
-        {
-          "speaker": "A",
-          "start": 6.5,
-          "end": 10.5,
-          "text": ["私はリンです。ベトナムから", {"answer": "来ました", "accepted": ["きました"]}, "。"],
-          "translation": "I am Linh. I came from Vietnam."
-        },
-        {"speaker": "B", "start": 10.5, "end": 13.5, "text": ["そうですか。よろしくお願いします。"], "translation": "I see. Pleased to meet you."}
-      ]
-    }
-  ],
   "writing": [
     {
       "key": "the-topic-particle",

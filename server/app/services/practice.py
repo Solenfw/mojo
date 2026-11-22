@@ -1,6 +1,6 @@
 """
-Grading shared by the practices: multiple choice (reading and listening questions share the
-question/option shape) and typed answers to blanks (listening dictation, writing exercises).
+Grading shared by the practices: multiple choice (reading questions), typed answers to blanks (writing
+exercises) and listening, which combines both: questions by option index and a fill-in task's blanks.
 """
 
 import unicodedata
@@ -158,3 +158,30 @@ def grade_blanks(keys: Sequence[AnswerKey], given: Mapping[str, str], options: M
     correct = {key.blank_id: matches_any(given.get(key.blank_id, ""), key.accepted, options) for key in keys}
     score = round(100 * sum(correct.values()) / len(correct), 2) if correct else 0.0
     return BlankGrade(correct, score, bool(correct) and score >= PASS_MARK)
+
+
+@dataclass(frozen=True)
+class ChoiceKey:
+    question_id: str
+    answer: int  # index of the correct option
+
+
+@dataclass(frozen=True)
+class ListeningGrade:
+    choices: dict[str, bool]  # question id -> answered correctly
+    blanks: dict[str, bool]  # blank id -> answered correctly
+    score: float  # percent of questions and blanks together; each counts once, unanswered ones as wrong
+    passed: bool
+
+
+def grade_listening(
+    questions: Sequence[ChoiceKey], chosen: Mapping[str, int], blanks: Sequence[AnswerKey], typed: Mapping[str, str]
+) -> ListeningGrade:
+    """`chosen` maps question id -> option index; `typed` maps blank id -> typed answer."""
+    if unknown := set(chosen) - {question.question_id for question in questions}:
+        raise UnknownQuestionError(sorted(unknown))
+    blank_grade = grade_blanks(blanks, typed, LISTENING_MATCH)
+    choices = {question.question_id: chosen.get(question.question_id) == question.answer for question in questions}
+    items = [*choices.values(), *blank_grade.correct.values()]
+    score = round(100 * sum(items) / len(items), 2) if items else 0.0
+    return ListeningGrade(choices, blank_grade.correct, score, bool(items) and score >= PASS_MARK)

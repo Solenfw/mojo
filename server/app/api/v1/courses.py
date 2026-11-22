@@ -6,7 +6,7 @@ Courses are listed at every level (to show what is ahead); a level's lessons ope
 from typing import Annotated
 
 from fastapi import APIRouter, Query
-from sqlalchemy import false, func, select
+from sqlalchemy import func, select
 
 from app.api.access import require_lesson_open, require_level_open
 from app.api.deps import CurrentUser, DbSession
@@ -16,7 +16,7 @@ from app.models import (
     Dialogue,
     KanjiPractice,
     Lesson,
-    ListeningPractice,
+    ListeningExercise,
     ProficiencyLevel,
     ReadingPassage,
     Vocabulary,
@@ -78,9 +78,8 @@ async def get_lesson(lesson_id: int, db: DbSession, current_user: CurrentUser) -
 
     passed_ids = progress.passed_ids(current_user)
 
-    async def refs(model: type[ReadingPassage | Dialogue | KanjiPractice | ListeningPractice]) -> list[PracticeRef]:
-        # The multiple-choice ListeningPractice has no "passed" rule (no page offers it), so it reports False.
-        passed = model.id.in_(passed_ids[model]) if model in passed_ids else false()
+    async def refs(model: type[ReadingPassage | Dialogue | KanjiPractice | ListeningExercise]) -> list[PracticeRef]:
+        passed = model.id.in_(passed_ids[model])
         rows = await db.execute(
             select(model.id, model.title, model.xp_reward, passed.label("passed"))
             .where(model.lesson_id == lesson_id)
@@ -96,6 +95,6 @@ async def get_lesson(lesson_id: int, db: DbSession, current_user: CurrentUser) -
             reading_passages=await refs(ReadingPassage),
             dialogues=await refs(Dialogue),
             kanji_practices=await refs(KanjiPractice),
-            listening_practices=await refs(ListeningPractice),
+            listening_exercises=await refs(ListeningExercise),
         )
     )
