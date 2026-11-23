@@ -10,7 +10,7 @@ from fastapi import APIRouter, Query, status
 from sqlalchemy import exists, select
 
 from app.api.access import require_lesson_open, require_level_open
-from app.api.deps import CurrentUser, DbSession, LocalTimezone
+from app.api.deps import CurrentUser, DbSession
 from app.api.errors import invalid, not_found
 from app.core.config import settings
 from app.models import Course, Lesson, ListeningExercise, ListeningExerciseAttempt
@@ -137,7 +137,7 @@ async def get_exercise(exercise_id: int, db: DbSession, current_user: CurrentUse
 
 @router.post("/attempts", response_model=SubmitListeningAttemptResponse, status_code=status.HTTP_201_CREATED)
 async def submit_attempt(
-    payload: SubmitListeningAttemptRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
+    payload: SubmitListeningAttemptRequest, db: DbSession, current_user: CurrentUser
 ) -> SubmitListeningAttemptResponse:
     exercise = await _load_exercise(db, payload.exercise_id)
     await require_lesson_open(db, current_user, exercise.lesson_id)
@@ -174,7 +174,7 @@ async def submit_attempt(
         completed_at=now,
     )
     db.add(attempt)
-    await award_xp(db, current_user, skill_code="listening", xp=xp, now=now, tz=tz)
+    await award_xp(db, current_user, skill_code="listening", xp=xp, now=now)
     if grade.passed:
         await progress.advance_if_complete(db, current_user)
     await db.commit()

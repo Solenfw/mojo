@@ -5,7 +5,7 @@ from datetime import UTC, date, datetime, timedelta
 from fastapi import APIRouter, Response, status
 from sqlalchemy import Date, cast, func, select
 
-from app.api.deps import AccessClaims, CurrentUser, DbSession, LocalTimezone
+from app.api.deps import AccessClaims, CurrentUser, DbSession
 from app.api.errors import invalid
 from app.models import ActivityLog, LearnerProfile, ProficiencyLevel, Skill, User
 from app.schemas import (
@@ -46,20 +46,18 @@ async def _level_name(db: DbSession, user: User) -> str | None:
 
 
 @router.get("/me", response_model=UserRead)
-async def read_users_me(current_user: CurrentUser, tz: LocalTimezone) -> UserRead:
+async def read_users_me(current_user: CurrentUser) -> UserRead:
     user = UserRead.model_validate(current_user)
-    user.streak = current_streak(current_user, datetime.now(tz).date())
+    user.streak = current_streak(current_user, datetime.now(UTC).date())
     return user
 
 
 @router.patch("/me", response_model=UserRead)
-async def update_me(
-    payload: UpdateAccountRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
-) -> UserRead:
+async def update_me(payload: UpdateAccountRequest, db: DbSession, current_user: CurrentUser) -> UserRead:
     """Change account details the learner may edit themselves (for now, their display name)."""
     current_user.full_name = payload.full_name
     await db.commit()
-    return await read_users_me(current_user, tz)
+    return await read_users_me(current_user)
 
 
 @router.post("/me/password", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
@@ -85,11 +83,11 @@ async def change_password(
 
 
 @router.get("/me/dashboard", response_model=DashboardResponse)
-async def get_dashboard(db: DbSession, current_user: CurrentUser, tz: LocalTimezone) -> DashboardResponse:
-    """XP per day (the learner's local days) over the last week and XP per skill, both from the activity log."""
-    today = datetime.now(tz).date()
+async def get_dashboard(db: DbSession, current_user: CurrentUser) -> DashboardResponse:
+    """XP per day (UTC days) over the last week and XP per skill, both from the activity log."""
+    today = datetime.now(UTC).date()
     first_day = today - timedelta(days=ACTIVITY_DAYS - 1)
-    day = cast(func.timezone(tz.key, ActivityLog.created_at), Date)
+    day = cast(func.timezone("UTC", ActivityLog.created_at), Date)
     xp_by_day: dict[date, int] = {
         row.day: row.xp
         for row in await db.execute(
@@ -125,11 +123,11 @@ async def get_dashboard(db: DbSession, current_user: CurrentUser, tz: LocalTimez
     )
 
 
-async def _profile(db: DbSession, user: User, tz: LocalTimezone) -> ProfileResponse:
+async def _profile(db: DbSession, user: User) -> ProfileResponse:
     profile = await db.scalar(select(LearnerProfile).where(LearnerProfile.user_id == user.id))
-    today = datetime.now(tz).date()
+    today = datetime.now(UTC).date()
     days = [today - timedelta(days=offset) for offset in reversed(range(ACTIVITY_DAYS))]
-    practices = await goals.practices_by_day(db, user, first_day=days[0], tz=tz)
+    practices = await goals.practices_by_day(db, user, first_day=days[0])
     return ProfileResponse(
         data=ProfileData(
             name=user.full_name or user.username,
@@ -150,15 +148,13 @@ async def _profile(db: DbSession, user: User, tz: LocalTimezone) -> ProfileRespo
 
 
 @router.get("/me/profile", response_model=ProfileResponse)
-async def get_profile(db: DbSession, current_user: CurrentUser, tz: LocalTimezone) -> ProfileResponse:
+async def get_profile(db: DbSession, current_user: CurrentUser) -> ProfileResponse:
     """Account details, learning goals, and practices per day this week against the daily goal."""
-    return await _profile(db, current_user, tz)
+    return await _profile(db, current_user)
 
 
 @router.patch("/me/profile", response_model=ProfileResponse)
-async def update_profile(
-    payload: UpdateProfileRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
-) -> ProfileResponse:
+async def update_profile(payload: UpdateProfileRequest, db: DbSession, current_user: CurrentUser) -> ProfileResponse:
     """Change learning goals: study reason, target level and daily study time."""
     profile = await db.scalar(select(LearnerProfile).where(LearnerProfile.user_id == current_user.id))
     if profile is None:  # skipped onboarding
@@ -172,7 +168,7 @@ async def update_profile(
         profile.daily_study_minutes = payload.daily_study_minutes
     profile.updated_at = datetime.now(UTC)
     await db.commit()
-    return await _profile(db, current_user, tz)
+    return await _profile(db, current_user)
 
 
 @router.get("/me/progress", response_model=ProgressResponse)

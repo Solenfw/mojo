@@ -5,7 +5,6 @@ doesn't measure time, so the goal and the progress towards it are counted in pra
 
 from collections import defaultdict
 from datetime import date
-from zoneinfo import ZoneInfo
 
 from sqlalchemy import Date, cast, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -21,12 +20,12 @@ def daily_goal(minutes: int | None) -> int | None:
     return max(1, minutes // MINUTES_PER_PRACTICE) if minutes else None
 
 
-async def practices_by_day(db: AsyncSession, user: User, *, first_day: date, tz: ZoneInfo) -> dict[date, int]:
+async def practices_by_day(db: AsyncSession, user: User, *, first_day: date) -> dict[date, int]:
     """
-    Finished practices per local day from `first_day` on, from the activity log (one row per practice,
+    Finished practices per UTC day from `first_day` on, from the activity log (one row per practice,
     with or without XP). Vocabulary counts one practice per VOCAB_REVIEWS_PER_PRACTICE cards that day.
     """
-    day = cast(func.timezone(tz.key, ActivityLog.created_at), Date).label("day")
+    day = cast(func.timezone("UTC", ActivityLog.created_at), Date).label("day")
     is_vocab = (Skill.code == "vocab").label("is_vocab")
     rows = await db.execute(
         select(day, is_vocab, func.count().label("practices"))

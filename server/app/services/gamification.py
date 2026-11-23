@@ -1,7 +1,6 @@
 """XP, streaks and hearts."""
 
-from datetime import date, datetime, timedelta
-from zoneinfo import ZoneInfo
+from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -21,13 +20,12 @@ class HeartsAlreadyFullError(Exception):
     pass
 
 
-async def award_xp(db: AsyncSession, user: User, *, skill_code: str, xp: int, now: datetime, tz: ZoneInfo) -> None:
+async def award_xp(db: AsyncSession, user: User, *, skill_code: str, xp: int, now: datetime) -> None:
     """
     Record a finished practice: it is logged and counts towards today's streak and daily goal whether or not
-    it earned XP, and any XP is added. `tz` is the learner's timezone, which decides what "today" is.
-    The caller commits.
+    it earned XP, and any XP is added. Days are UTC days. The caller commits.
     """
-    record_practice_day(user, now.astimezone(tz).date())
+    record_practice_day(user, now.astimezone(UTC).date())
     skill_id = await db.scalar(select(Skill.id).where(Skill.code == skill_code))
     db.add(ActivityLog(user_id=user.id, skill_id=skill_id, xp_earned=max(xp, 0), created_at=now))
     if xp > 0:
@@ -37,7 +35,7 @@ async def award_xp(db: AsyncSession, user: User, *, skill_code: str, xp: int, no
 def record_practice_day(user: User, today: date) -> None:
     """Practising on consecutive days adds to the streak; after a missed day it starts again at 1."""
     last = user.last_activity_date
-    if last is not None and last >= today:  # already counted (or a later day, after a timezone change)
+    if last is not None and last >= today:  # already counted today
         return
     user.streak = user.streak + 1 if last == today - timedelta(days=1) else 1
     user.last_activity_date = today

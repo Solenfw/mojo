@@ -4,7 +4,6 @@ import math
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
@@ -95,7 +94,7 @@ async def enqueue(db: AsyncSession, user: User, words: Iterable[Vocabulary], now
 
 
 async def review_card(
-    db: AsyncSession, user: User, vocabulary: Vocabulary, *, result: str, now: datetime, tz: ZoneInfo
+    db: AsyncSession, user: User, vocabulary: Vocabulary, *, result: str, now: datetime
 ) -> tuple[VocabularyReview, int]:
     """
     Record one review and schedule the next. A card seen for the first time enters the schedule here.
@@ -128,5 +127,5 @@ async def review_card(
     review.last_result = result
 
     xp = vocabulary.xp_reward if was_due and quality >= 3 else 0
-    await award_xp(db, user, skill_code="vocab", xp=xp, now=now, tz=tz)
+    await award_xp(db, user, skill_code="vocab", xp=xp, now=now)
     return review, xp

@@ -6,9 +6,8 @@ Request-scoped dependencies. Routes use the Annotated aliases:
 
 from collections.abc import AsyncIterator
 from typing import Annotated
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import Depends, Header
+from fastapi import Depends
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -29,24 +28,6 @@ async def get_db() -> AsyncIterator[AsyncSession]:
 
 
 DbSession = Annotated[AsyncSession, Depends(get_db)]
-
-
-def get_timezone(
-    x_timezone: Annotated[str | None, Header(max_length=64, description="The learner's IANA timezone")] = None,
-) -> ZoneInfo:
-    """
-    The learner's timezone (sent by the client as X-Timezone), so "a day" for streaks and daily activity
-    is their local day. Missing or unknown: UTC.
-    """
-    if x_timezone:
-        try:
-            return ZoneInfo(x_timezone)
-        except (ZoneInfoNotFoundError, ValueError):
-            pass
-    return ZoneInfo("UTC")
-
-
-LocalTimezone = Annotated[ZoneInfo, Depends(get_timezone)]
 
 
 def get_access_claims(token: Annotated[str | None, Depends(oauth2_scheme)]) -> AccessTokenClaims:

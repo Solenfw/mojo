@@ -14,7 +14,7 @@ from pydantic import TypeAdapter
 from sqlalchemy import exists, select
 
 from app.api.access import require_lesson_open, require_level_open
-from app.api.deps import CurrentUser, DbSession, LocalTimezone
+from app.api.deps import CurrentUser, DbSession
 from app.api.errors import invalid, not_found, unavailable
 from app.clients.vision import VisionClient
 from app.models import Course, KanjiPractice, KanjiPracticeAttempt, Lesson, WritingExercise, WritingExerciseAttempt
@@ -73,7 +73,7 @@ async def get_kanji_practice(practice_id: int, db: DbSession, current_user: Curr
 
 @router.post("/evaluations", response_model=EvaluateWritingResponse, status_code=status.HTTP_201_CREATED)
 async def evaluate(
-    payload: EvaluateWritingRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
+    payload: EvaluateWritingRequest, db: DbSession, current_user: CurrentUser
 ) -> EvaluateWritingResponse:
     """Rates the drawing against the practice's kanji (taken from the database, never from the client)."""
     practice = await db.get(KanjiPractice, payload.kanji_practice_id)
@@ -110,7 +110,7 @@ async def evaluate(
         completed_at=now,
     )
     db.add(attempt)
-    await award_xp(db, current_user, skill_code="writing", xp=xp, now=now, tz=tz)
+    await award_xp(db, current_user, skill_code="writing", xp=xp, now=now)
     if score >= KANJI_PASS_SCORE:
         await progress.advance_if_complete(db, current_user)
     await db.commit()
@@ -240,7 +240,7 @@ async def get_exercise(exercise_id: int, db: DbSession, current_user: CurrentUse
     "/exercise-attempts", response_model=SubmitWritingExerciseAttemptResponse, status_code=status.HTTP_201_CREATED
 )
 async def submit_exercise_attempt(
-    payload: SubmitExerciseAttemptRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
+    payload: SubmitExerciseAttemptRequest, db: DbSession, current_user: CurrentUser
 ) -> SubmitWritingExerciseAttemptResponse:
     """Grades fill-blank, ordering and paragraph-cloze. For an ordering, answer blank "sentence"."""
     exercise = await _load_exercise(db, payload.exercise_id)
@@ -276,7 +276,7 @@ async def submit_exercise_attempt(
         completed_at=now,
     )
     db.add(attempt)
-    await award_xp(db, current_user, skill_code="writing", xp=xp, now=now, tz=tz)
+    await award_xp(db, current_user, skill_code="writing", xp=xp, now=now)
     if grade.passed:
         await progress.advance_if_complete(db, current_user)
     await db.commit()

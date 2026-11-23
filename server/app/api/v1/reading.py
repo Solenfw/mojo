@@ -10,7 +10,7 @@ from sqlalchemy import exists, select
 from sqlalchemy.orm import selectinload
 
 from app.api.access import require_lesson_open
-from app.api.deps import CurrentUser, DbSession, LocalTimezone
+from app.api.deps import CurrentUser, DbSession
 from app.api.errors import invalid, not_found
 from app.models import ReadingAttempt, ReadingAttemptAnswer, ReadingPassage, ReadingQuestion, Vocabulary
 from app.schemas import (
@@ -49,7 +49,7 @@ async def get_passage(passage_id: int, db: DbSession, current_user: CurrentUser)
 
 @router.post("/attempts", response_model=SubmitReadingAttemptResponse, status_code=status.HTTP_201_CREATED)
 async def submit_attempt(
-    payload: SubmitReadingAttemptRequest, db: DbSession, current_user: CurrentUser, tz: LocalTimezone
+    payload: SubmitReadingAttemptRequest, db: DbSession, current_user: CurrentUser
 ) -> SubmitReadingAttemptResponse:
     passage = await _load_passage(db, payload.passage_id)
     await require_lesson_open(db, current_user, passage.lesson_id)
@@ -91,7 +91,7 @@ async def submit_attempt(
         )
         for answer in grade.answers
     )
-    await award_xp(db, current_user, skill_code="reading", xp=xp, now=now, tz=tz)
+    await award_xp(db, current_user, skill_code="reading", xp=xp, now=now)
     new_words: list[Vocabulary] = []
     if grade.passed:
         lesson_words = await db.scalars(

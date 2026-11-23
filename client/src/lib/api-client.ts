@@ -82,8 +82,6 @@ const sendWithAuth = async (request: Request): Promise<Response> => {
   const retry = request.clone(); // a request body can only be read once
   const send = (req: Request, token: string | null) => {
     if (token) req.headers.set('Authorization', `Bearer ${token}`);
-    // The server counts streaks and daily activity in the learner's local days.
-    req.headers.set('X-Timezone', Intl.DateTimeFormat().resolvedOptions().timeZone);
     return fetch(req);
   };
 

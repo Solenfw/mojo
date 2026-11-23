@@ -181,32 +181,6 @@
         ],
         "summary": "Read Users Me",
         "operationId": "read_users_me_api_v1_users_me_get",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -217,18 +191,13 @@
                 }
               }
             }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       },
       "patch": {
         "tags": [
@@ -237,41 +206,15 @@
         "summary": "Update Me",
         "description": "Change account details the learner may edit themselves (for now, their display name).",
         "operationId": "update_me_api_v1_users_me_patch",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateAccountRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -294,7 +237,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/users/me/password": {
@@ -343,34 +291,8 @@
           "users"
         ],
         "summary": "Get Dashboard",
-        "description": "XP per day (the learner's local days) over the last week and XP per skill, both from the activity log.",
+        "description": "XP per day (UTC days) over the last week and XP per skill, both from the activity log.",
         "operationId": "get_dashboard_api_v1_users_me_dashboard_get",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -381,18 +303,13 @@
                 }
               }
             }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/users/me/profile": {
@@ -403,32 +320,6 @@
         "summary": "Get Profile",
         "description": "Account details, learning goals, and practices per day this week against the daily goal.",
         "operationId": "get_profile_api_v1_users_me_profile_get",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -439,18 +330,13 @@
                 }
               }
             }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       },
       "patch": {
         "tags": [
@@ -459,41 +345,15 @@
         "summary": "Update Profile",
         "description": "Change learning goals: study reason, target level and daily study time.",
         "operationId": "update_profile_api_v1_users_me_profile_patch",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateProfileRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -516,7 +376,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/users/me/progress": {
@@ -851,41 +716,15 @@
         ],
         "summary": "Review",
         "operationId": "review_api_v1_vocabulary_reviews_post",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SRSReviewRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -908,7 +747,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/reading/passages/{passage_id}": {
@@ -965,41 +809,15 @@
         ],
         "summary": "Submit Attempt",
         "operationId": "submit_attempt_api_v1_reading_attempts_post",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SubmitReadingAttemptRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -1022,7 +840,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/listening/exercises": {
@@ -1129,41 +952,15 @@
         ],
         "summary": "Submit Attempt",
         "operationId": "submit_attempt_api_v1_listening_attempts_post",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SubmitListeningAttemptRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -1186,7 +983,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/speaking/dialogues/{dialogue_id}": {
@@ -1244,41 +1046,15 @@
         "summary": "Submit Attempt",
         "description": "Rates each transcript against the scripted line; the expected text always comes from the dialogue.\nThe score covers every line the learner speaks, so a skipped line counts as 0.",
         "operationId": "submit_attempt_api_v1_speaking_attempts_post",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SubmitDialogueAttemptRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -1301,7 +1077,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/speaking/pronunciation": {
@@ -1453,41 +1234,15 @@
         "summary": "Evaluate",
         "description": "Rates the drawing against the practice's kanji (taken from the database, never from the client).",
         "operationId": "evaluate_api_v1_writing_evaluations_post",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/EvaluateWritingRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -1510,7 +1265,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/writing/exercises": {
@@ -1631,41 +1391,15 @@
         "summary": "Submit Exercise Attempt",
         "description": "Grades fill-blank, ordering and paragraph-cloze. For an ordering, answer blank \"sentence\".",
         "operationId": "submit_exercise_attempt_api_v1_writing_exercise_attempts_post",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SubmitExerciseAttemptRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -1688,7 +1422,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/gamification/status": {
@@ -1698,32 +1437,6 @@
         ],
         "summary": "Get Status",
         "operationId": "get_status_api_v1_gamification_status_get",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1734,18 +1447,13 @@
                 }
               }
             }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/gamification/hearts/refill": {
@@ -1755,32 +1463,6 @@
         ],
         "summary": "Refill Hearts",
         "operationId": "refill_hearts_api_v1_gamification_hearts_refill_post",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-timezone",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The learner's IANA timezone",
-              "title": "X-Timezone"
-            },
-            "description": "The learner's IANA timezone"
-          }
-        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1791,18 +1473,13 @@
                 }
               }
             }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
           }
-        }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/v1/nlp/tokenize": {

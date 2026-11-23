@@ -1,5 +1,4 @@
 from datetime import UTC, date, datetime, timedelta
-from zoneinfo import ZoneInfo
 
 import pytest
 from sqlalchemy import select
@@ -422,22 +421,19 @@ async def test_practice_without_xp_keeps_the_streak_and_a_miss_reads_as_zero(api
     assert (me["streak"], status["streak"], status["xp"]) == (0, 0, 300)  # XP never resets
 
 
-async def test_the_day_follows_the_learners_timezone(api, headers, lesson):
-    # Tokyo is UTC+9: for part of every UTC day its date is already the next one. The dashboard's last day
-    # (and the XP logged on it) must be Tokyo's date, not the server's.
+async def test_days_are_utc_days(api, headers, lesson):
+    # One day boundary for everyone: the dashboard's last day (and the XP logged on it) is today's UTC date.
     answers = [
         {"questionId": lesson["q1"], "selectedOptionId": lesson["q1_right"]},
         {"questionId": lesson["q2"], "selectedOptionId": lesson["q2_right"]},
     ]
-    tokyo = {**headers, "X-Timezone": "Asia/Tokyo"}
-    await api.post("/api/v1/reading/attempts", json={"passageId": lesson["passage"], "answers": answers}, headers=tokyo)
+    await api.post(
+        "/api/v1/reading/attempts", json={"passageId": lesson["passage"], "answers": answers}, headers=headers
+    )
 
-    in_tokyo = (await api.get("/api/v1/users/me/dashboard", headers=tokyo)).json()["data"]
-    with_bad_zone = await api.get("/api/v1/users/me/dashboard", headers={**headers, "X-Timezone": "Mars/Base"})
+    dashboard = (await api.get("/api/v1/users/me/dashboard", headers=headers)).json()["data"]
 
-    assert in_tokyo["activity"][-1]["day"] == datetime.now(UTC).astimezone(ZoneInfo("Asia/Tokyo")).date().isoformat()
-    assert in_tokyo["activity"][-1]["xp"] == 10
-    assert with_bad_zone.status_code == 200  # unknown zones fall back to UTC
+    assert dashboard["activity"][-1] == {"day": datetime.now(UTC).date().isoformat(), "xp": 10}
 
 
 async def test_profile_shows_onboarding_answers(api, headers):
