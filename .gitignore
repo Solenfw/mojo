@@ -37,6 +37,9 @@ lerna-debug.log*
 # Vercel
 .vercel
 
+# Generated listening audio and scripts (make listening-audio); hosted on R2 when deployed
+client/public/listening/
+
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts

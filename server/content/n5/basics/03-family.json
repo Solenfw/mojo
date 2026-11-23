@@ -1,0 +1,149 @@
+{
+  "key": "n5-basics-family",
+  "title": "Family",
+  "summary": "Talk about your own family and ask about someone else's, using いる and ある.",
+  "order": 3,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "家族", "kana": "かぞく", "romaji": "kazoku", "meaning": "family", "example": "私の家族は四人です。", "exampleTranslation": "There are four people in my family."},
+    {"kanji": "父", "kana": "ちち", "romaji": "chichi", "meaning": "(my) father", "example": "父は会社員です。", "exampleTranslation": "My father is a company employee."},
+    {"kanji": "母", "kana": "はは", "romaji": "haha", "meaning": "(my) mother", "example": "母は料理が上手です。", "exampleTranslation": "My mother is good at cooking."},
+    {"kanji": "お父さん", "kana": "おとうさん", "romaji": "otousan", "meaning": "father (someone else's, or when talking to him)", "example": "お父さんはお元気ですか。", "exampleTranslation": "How is your father?"},
+    {"kanji": "お母さん", "kana": "おかあさん", "romaji": "okaasan", "meaning": "mother (someone else's, or when talking to her)", "example": "お母さんは先生ですか。", "exampleTranslation": "Is your mother a teacher?"},
+    {"kanji": "兄", "kana": "あに", "romaji": "ani", "meaning": "(my) older brother", "example": "兄は東京にいます。", "exampleTranslation": "My older brother is in Tokyo."},
+    {"kanji": "姉", "kana": "あね", "romaji": "ane", "meaning": "(my) older sister", "example": "姉が一人います。", "exampleTranslation": "I have one older sister."},
+    {"kanji": "弟", "kana": "おとうと", "romaji": "otouto", "meaning": "(my) younger brother", "example": "弟は十さいです。", "exampleTranslation": "My younger brother is ten."},
+    {"kanji": "妹", "kana": "いもうと", "romaji": "imouto", "meaning": "(my) younger sister", "example": "妹は高校生です。", "exampleTranslation": "My younger sister is a high school student."},
+    {"kanji": "子ども", "kana": "こども", "romaji": "kodomo", "meaning": "child", "example": "子どもが二人います。", "exampleTranslation": "I have two children."}
+  ],
+  "reading": [
+    {
+      "key": "my-family",
+      "title": "私の家族",
+      "paragraphs": [
+        "これは私の家族の写真です。私の家族は五人です。父と母と兄と妹と私です。",
+        "父は会社員です。母は小学校の先生です。兄は二十五さいで、東京にいます。妹は高校生です。",
+        "うちには犬もいます。名前はポチです。私の家は大きくないですが、家の前に大きい木があります。"
+      ],
+      "translation": [
+        "This is a photo of my family. There are five people in my family: my father, my mother, my older brother, my younger sister and me.",
+        "My father is a company employee. My mother is an elementary school teacher. My older brother is twenty-five and lives in Tokyo. My younger sister is a high school student.",
+        "We also have a dog at home. His name is Pochi. My house isn't big, but there is a big tree in front of it."
+      ],
+      "questions": [
+        {"question": "家族は何人ですか。", "options": ["三人", "四人", "五人", "六人"], "answer": "五人"},
+        {"question": "お母さんの仕事は何ですか。", "options": ["会社員", "先生", "医者", "学生"], "answer": "先生"},
+        {"question": "お兄さんはどこにいますか。", "options": ["東京", "大阪", "京都", "家"], "answer": "東京"},
+        {"question": "妹さんは何ですか。", "options": ["小学生", "中学生", "高校生", "大学生"], "answer": "高校生"},
+        {"question": "家の前に何がありますか。", "options": ["大きい木", "犬", "車", "学校"], "answer": "大きい木"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "family-photo",
+      "title": "A family photo",
+      "description": "A friend sees your family photo and asks about your family.",
+      "lines": [
+        {"speaker": "山田", "ja": "それは家族の写真ですか。", "romaji": "Sore wa kazoku no shashin desu ka.", "en": "Is that a photo of your family?"},
+        {"speaker": "You", "ja": "はい、そうです。私の家族です。", "romaji": "Hai, sou desu. Watashi no kazoku desu.", "en": "Yes, it is. It's my family."},
+        {"speaker": "山田", "ja": "この方はお父さんですか。", "romaji": "Kono kata wa otousan desu ka.", "en": "Is this your father?"},
+        {"speaker": "You", "ja": "はい、父です。父は会社員です。", "romaji": "Hai, chichi desu. Chichi wa kaishain desu.", "en": "Yes, that's my father. He's a company employee."},
+        {"speaker": "山田", "ja": "お兄さんか弟さんがいますか。", "romaji": "Oniisan ka otouto-san ga imasu ka.", "en": "Do you have an older or younger brother?"},
+        {"speaker": "You", "ja": "いいえ、いません。でも、姉が一人います。", "romaji": "Iie, imasen. Demo, ane ga hitori imasu.", "en": "No, I don't. But I have one older sister."},
+        {"speaker": "山田", "ja": "そうですか。いいですね。", "romaji": "Sou desu ka. Ii desu ne.", "en": "I see. That's nice."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "父", "kanji": "父", "meaning": "father", "difficulty": "easy"},
+    {"key": "母", "kanji": "母", "meaning": "mother", "difficulty": "easy"},
+    {"key": "子", "kanji": "子", "meaning": "child", "difficulty": "easy"},
+    {"key": "男", "kanji": "男", "meaning": "man; male", "difficulty": "medium"},
+    {"key": "女", "kanji": "女", "meaning": "woman; female", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "how-many",
+      "title": "How many in your family?",
+      "audio": "listening/n5/basics/family.mp3",
+      "script": "listening/n5/basics/family.txt",
+      "transcript": [
+        {"speaker": "佐藤", "text": "ジョンさんは何人家族ですか。"},
+        {"speaker": "ジョン", "text": "四人家族です。父と母と弟がいます。"},
+        {"speaker": "佐藤", "text": "弟さんは何さいですか。"},
+        {"speaker": "ジョン", "text": "十六さいです。高校生です。佐藤さんは？"},
+        {"speaker": "佐藤", "text": "わたしは六人家族です。兄が二人と、妹が一人います。"},
+        {"speaker": "ジョン", "text": "大きい家族ですね。犬もいますか。"},
+        {"speaker": "佐藤", "text": "いいえ、犬はいません。でも、ねこが一ぴきいます。"}
+      ],
+      "voices": {"佐藤": "Kore", "ジョン": "Puck"},
+      "questions": [
+        {"question": "ジョンさんの家族は何人ですか。", "options": ["三人", "四人", "六人"], "answer": "四人"},
+        {"question": "ジョンさんの弟さんは何さいですか。", "options": ["十さい", "十六さい", "十八さい"], "answer": "十六さい"},
+        {"question": "佐藤さんの家に何がいますか。", "options": ["犬", "ねこ", "鳥"], "answer": "ねこ"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about Sato's family.",
+        "lines": [
+          ["家族：", {"answer": "6", "accepted": ["六", "ろく"]}, "人"],
+          ["兄：", {"answer": "2", "accepted": ["二"]}, "人"],
+          ["妹：", {"answer": "1", "accepted": ["一"]}, "人"],
+          ["ペット：", {"answer": "ねこ", "accepted": ["猫"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "imasu",
+      "type": "fill-blank",
+      "title": "いる for people",
+      "instruction": "Fill in the verb.",
+      "text": ["私には姉が一人", {"answer": "います", "explanation": "People and animals take いる (います); things take ある (あります)."}, "。"],
+      "translation": "I have one older sister."
+    },
+    {
+      "key": "four-people",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["私の", "家族は", "四人", "です"],
+      "accepted": ["私の家族は四人です。"],
+      "explanation": "の links 私 to 家族; the topic 家族は comes first and です ends the sentence.",
+      "translation": "There are four people in my family."
+    },
+    {
+      "key": "my-family-cloze",
+      "type": "paragraph-cloze",
+      "title": "My family",
+      "focus": "と · で · います · あります",
+      "text": [
+        "私の家族は四人です。父",
+        {"answer": "と", "explanation": "と joins nouns in a list: \"my father and my mother and …\"."},
+        "母と姉と私です。姉は大学生",
+        {"answer": "で", "explanation": "で links two statements about the same person: \"is a university student and …\"."},
+        "、東京に",
+        {"answer": "います", "explanation": "A person is somewhere: いる (います)."},
+        "。家の前に大きい木が",
+        {"answer": "あります", "explanation": "A thing is somewhere: ある (あります)."},
+        "。"
+      ],
+      "wordBank": ["と", "で", "います", "あります", "を", "が"],
+      "translation": "There are four people in my family: my father, my mother, my older sister and me. My older sister is a university student and lives in Tokyo. There is a big tree in front of our house."
+    },
+    {
+      "key": "about-my-family",
+      "type": "guided-writing",
+      "title": "About my family",
+      "prompt": "あなたの家族について書いてください。何人家族か、だれがいるか、仕事は何かを書いてください。",
+      "promptTranslation": "Write about your family: how many people, who they are, and what they do.",
+      "requirements": [
+        {"key": "nin", "kind": "grammar", "label": "〜人です", "detect": ["人です", "人家族"]},
+        {"key": "imasu", "kind": "grammar", "label": "〜がいます", "detect": ["います"]},
+        {"key": "family-word", "kind": "vocabulary", "label": "父・母・兄・姉・弟・妹", "detect": ["父", "母", "兄", "姉", "弟", "妹"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私の家族は四人です。父と母と兄と私です。父は会社員です。母は先生です。兄は東京にいます。"
+    }
+  ]
+}

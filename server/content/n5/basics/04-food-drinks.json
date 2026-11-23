@@ -1,0 +1,149 @@
+{
+  "key": "n5-basics-food-drinks",
+  "title": "Food & Drinks",
+  "summary": "Name everyday food and drinks, say what you eat and drink, and ask for things with 〜をください.",
+  "order": 4,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "水", "kana": "みず", "romaji": "mizu", "meaning": "water", "example": "水をください。", "exampleTranslation": "Water, please."},
+    {"kanji": "お茶", "kana": "おちゃ", "romaji": "ocha", "meaning": "tea; green tea", "example": "毎朝お茶を飲みます。", "exampleTranslation": "I drink tea every morning."},
+    {"kanji": "肉", "kana": "にく", "romaji": "niku", "meaning": "meat", "example": "肉と野菜を買います。", "exampleTranslation": "I'll buy meat and vegetables."},
+    {"kanji": "魚", "kana": "さかな", "romaji": "sakana", "meaning": "fish", "example": "日本の魚はおいしいです。", "exampleTranslation": "Japanese fish is delicious."},
+    {"kanji": "野菜", "kana": "やさい", "romaji": "yasai", "meaning": "vegetables", "example": "野菜をたくさん食べます。", "exampleTranslation": "I eat a lot of vegetables."},
+    {"kanji": "果物", "kana": "くだもの", "romaji": "kudamono", "meaning": "fruit", "example": "果物が好きです。", "exampleTranslation": "I like fruit."},
+    {"kanji": "ご飯", "kana": "ごはん", "romaji": "gohan", "meaning": "cooked rice; meal", "example": "朝ご飯を食べましたか。", "exampleTranslation": "Did you eat breakfast?"},
+    {"kana": "パン", "romaji": "pan", "meaning": "bread", "example": "このパンをください。", "exampleTranslation": "This bread, please."},
+    {"kanji": "牛乳", "kana": "ぎゅうにゅう", "romaji": "gyuunyuu", "meaning": "milk", "example": "牛乳を一本ください。", "exampleTranslation": "One bottle of milk, please."},
+    {"kanji": "卵", "kana": "たまご", "romaji": "tamago", "meaning": "egg", "example": "卵を二つ食べます。", "exampleTranslation": "I eat two eggs."}
+  ],
+  "reading": [
+    {
+      "key": "breakfast",
+      "title": "私の朝ご飯",
+      "paragraphs": [
+        "私は毎朝、パンを食べます。そして、牛乳を飲みます。日曜日は時間がありますから、ご飯と魚と野菜を食べます。",
+        "今日はスーパーへ行きます。卵と肉と果物を買います。スーパーの果物は安くて、おいしいです。",
+        "私はお茶が好きです。でも、コーヒーは飲みません。水もたくさん飲みます。"
+      ],
+      "translation": [
+        "Every morning I eat bread. And I drink milk. On Sundays I have time, so I eat rice, fish and vegetables.",
+        "Today I'm going to the supermarket. I'll buy eggs, meat and fruit. The supermarket's fruit is cheap and tasty.",
+        "I like tea. But I don't drink coffee. I also drink a lot of water."
+      ],
+      "questions": [
+        {"question": "毎朝、何を食べますか。", "options": ["ご飯", "パン", "魚", "卵"], "answer": "パン"},
+        {"question": "毎朝、何を飲みますか。", "options": ["お茶", "コーヒー", "牛乳", "水"], "answer": "牛乳"},
+        {"question": "日曜日の朝ご飯は何ですか。", "options": ["パンと牛乳", "ご飯と魚と野菜", "肉と卵", "果物とお茶"], "answer": "ご飯と魚と野菜"},
+        {"question": "今日、スーパーで何を買いますか。", "options": ["卵と肉と果物", "パンと牛乳", "魚と野菜", "お茶と水"], "answer": "卵と肉と果物"},
+        {"question": "この人が飲まないものは何ですか。", "options": ["お茶", "水", "牛乳", "コーヒー"], "answer": "コーヒー"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "bakery",
+      "title": "At the bakery",
+      "description": "Buy bread and a drink at a bakery counter.",
+      "lines": [
+        {"speaker": "店員", "ja": "いらっしゃいませ。", "romaji": "Irasshaimase.", "en": "Welcome."},
+        {"speaker": "You", "ja": "すみません、このパンを二つください。", "romaji": "Sumimasen, kono pan o futatsu kudasai.", "en": "Excuse me, two of this bread, please."},
+        {"speaker": "店員", "ja": "はい。お飲み物はいかがですか。", "romaji": "Hai. Onomimono wa ikaga desu ka.", "en": "Certainly. Would you like something to drink?"},
+        {"speaker": "You", "ja": "じゃあ、お茶をください。", "romaji": "Jaa, ocha o kudasai.", "en": "Then tea, please."},
+        {"speaker": "店員", "ja": "パン二つとお茶ですね。四百五十円です。", "romaji": "Pan futatsu to ocha desu ne. Yonhyaku gojuu en desu.", "en": "Two breads and a tea. That's 450 yen."},
+        {"speaker": "You", "ja": "はい、どうぞ。", "romaji": "Hai, douzo.", "en": "Here you are."},
+        {"speaker": "店員", "ja": "ありがとうございました。", "romaji": "Arigatou gozaimashita.", "en": "Thank you very much."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "食", "kanji": "食", "meaning": "eat; food", "difficulty": "medium"},
+    {"key": "飲", "kanji": "飲", "meaning": "drink", "difficulty": "hard"},
+    {"key": "水", "kanji": "水", "meaning": "water", "difficulty": "easy"},
+    {"key": "茶", "kanji": "茶", "meaning": "tea", "difficulty": "medium"},
+    {"key": "肉", "kanji": "肉", "meaning": "meat", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "cafe-order",
+      "title": "Ordering at a café",
+      "audio": "listening/n5/basics/food-drinks.mp3",
+      "script": "listening/n5/basics/food-drinks.txt",
+      "transcript": [
+        {"speaker": "店員", "text": "いらっしゃいませ。何にしますか。"},
+        {"speaker": "客", "text": "サンドイッチを一つと、コーヒーを二つください。"},
+        {"speaker": "店員", "text": "コーヒーはホットですか、アイスですか。"},
+        {"speaker": "客", "text": "ホットをおねがいします。あ、それから、卵のサンドイッチはありますか。"},
+        {"speaker": "店員", "text": "すみません、卵のサンドイッチは今ありません。肉のサンドイッチはあります。"},
+        {"speaker": "客", "text": "じゃあ、肉のサンドイッチをください。"},
+        {"speaker": "店員", "text": "はい。ぜんぶで千二百円です。"}
+      ],
+      "voices": {"店員": "Kore", "客": "Puck"},
+      "questions": [
+        {"question": "ここはどこですか。", "options": ["カフェ", "駅", "スーパー"], "answer": "カフェ"},
+        {"question": "卵のサンドイッチはありますか。", "options": ["はい、あります", "いいえ、ありません", "わかりません"], "answer": "いいえ、ありません"},
+        {"question": "客は何を飲みますか。", "options": ["お茶", "コーヒー", "水"], "answer": "コーヒー"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the order slip.",
+        "lines": [
+          ["サンドイッチ：", {"answer": "肉", "accepted": ["にく"]}, "のサンドイッチ　1つ"],
+          "コーヒー：{{ホット}}",
+          ["コーヒーの数：", {"answer": "2", "accepted": ["二"]}, "つ"],
+          ["ぜんぶで：", {"answer": "1200", "accepted": ["千二百"]}, "円"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "wo-kudasai",
+      "type": "fill-blank",
+      "title": "Asking for something",
+      "instruction": "Fill in the particle.",
+      "text": ["すみません、水", {"answer": "を", "explanation": "を marks what you're asking for: 〜をください."}, "ください。"],
+      "translation": "Excuse me, water please."
+    },
+    {
+      "key": "bread-and-tea",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["この", "パンと", "お茶を", "ください"],
+      "accepted": ["このパンとお茶をください。"],
+      "explanation": "と joins the two things, を marks them as what you want, and ください comes last.",
+      "translation": "This bread and tea, please."
+    },
+    {
+      "key": "eat-and-drink",
+      "type": "paragraph-cloze",
+      "title": "What I eat and drink",
+      "focus": "と · を · 食べます · 飲みます",
+      "text": [
+        "私は朝、パン",
+        {"answer": "と", "explanation": "と joins two nouns: \"bread and eggs\"."},
+        "卵を",
+        {"answer": "食べます", "explanation": "Food is eaten: 食べます."},
+        "。それから、牛乳を",
+        {"answer": "飲みます", "explanation": "Drinks are drunk: 飲みます."},
+        "。昼はご飯",
+        {"answer": "を", "explanation": "を marks the object of 食べます."},
+        "食べます。"
+      ],
+      "wordBank": ["と", "を", "食べます", "飲みます", "が", "買います"],
+      "translation": "In the morning I eat bread and eggs. Then I drink milk. At lunch I eat rice."
+    },
+    {
+      "key": "my-breakfast",
+      "type": "guided-writing",
+      "title": "My breakfast",
+      "prompt": "あなたの朝ご飯について書いてください。何を食べますか。何を飲みますか。",
+      "promptTranslation": "Write about your breakfast. What do you eat? What do you drink?",
+      "requirements": [
+        {"key": "tabemasu", "kind": "grammar", "label": "〜を食べます", "detect": ["食べます", "たべます"]},
+        {"key": "nomimasu", "kind": "grammar", "label": "〜を飲みます", "detect": ["飲みます", "のみます"]},
+        {"key": "food", "kind": "vocabulary", "label": "a food word (パン・ご飯・卵…)", "detect": ["パン", "ご飯", "ごはん", "卵", "たまご", "果物", "野菜", "肉", "魚"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私は毎朝七時に朝ご飯を食べます。パンと卵を食べます。牛乳を飲みます。日曜日はご飯と魚を食べます。"
+    }
+  ]
+}

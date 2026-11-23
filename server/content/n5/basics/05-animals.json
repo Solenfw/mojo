@@ -1,0 +1,144 @@
+{
+  "key": "n5-basics-animals",
+  "title": "Animals",
+  "summary": "Name pets and zoo animals and describe them with い-adjectives like 大きい and かわいい.",
+  "order": 5,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "動物", "kana": "どうぶつ", "romaji": "doubutsu", "meaning": "animal", "example": "どんな動物が好きですか。", "exampleTranslation": "What kind of animals do you like?"},
+    {"kanji": "動物園", "kana": "どうぶつえん", "romaji": "doubutsuen", "meaning": "zoo", "example": "日曜日に動物園へ行きます。", "exampleTranslation": "I'm going to the zoo on Sunday."},
+    {"kanji": "犬", "kana": "いぬ", "romaji": "inu", "meaning": "dog", "example": "うちに犬がいます。", "exampleTranslation": "We have a dog at home."},
+    {"kana": "ねこ", "romaji": "neko", "meaning": "cat", "example": "ねこが二ひきいます。", "exampleTranslation": "There are two cats."},
+    {"kanji": "鳥", "kana": "とり", "romaji": "tori", "meaning": "bird", "example": "木の上に鳥がいます。", "exampleTranslation": "There's a bird in the tree."},
+    {"kana": "ぞう", "romaji": "zou", "meaning": "elephant", "example": "ぞうはとても大きいです。", "exampleTranslation": "Elephants are very big."},
+    {"kanji": "大きい", "kana": "おおきい", "romaji": "ookii", "meaning": "big", "example": "大きい犬ですね。", "exampleTranslation": "What a big dog."},
+    {"kanji": "小さい", "kana": "ちいさい", "romaji": "chiisai", "meaning": "small", "example": "この鳥は小さいです。", "exampleTranslation": "This bird is small."},
+    {"kana": "かわいい", "romaji": "kawaii", "meaning": "cute", "example": "このねこはかわいいです。", "exampleTranslation": "This cat is cute."},
+    {"kanji": "長い", "kana": "ながい", "romaji": "nagai", "meaning": "long", "example": "ぞうの鼻は長いです。", "exampleTranslation": "An elephant's trunk is long."}
+  ],
+  "reading": [
+    {
+      "key": "my-dog-and-the-zoo",
+      "title": "犬と動物園",
+      "paragraphs": [
+        "私は動物が好きです。家に小さい犬が一ぴきいます。名前はハナです。ハナはとてもかわいいです。",
+        "日曜日に、友だちと動物園へ行きます。動物園には、大きいぞうや、きれいな鳥がいます。ぞうの鼻はとても長いです。",
+        "私はぞうがいちばん好きです。友だちはねこが好きですが、動物園にねこはいません。"
+      ],
+      "translation": [
+        "I like animals. I have a small dog at home. Her name is Hana. Hana is very cute.",
+        "On Sunday I'm going to the zoo with a friend. At the zoo there are big elephants, pretty birds and so on. An elephant's trunk is very long.",
+        "I like elephants best. My friend likes cats, but there are no cats at the zoo."
+      ],
+      "questions": [
+        {"question": "家に何がいますか。", "options": ["大きい犬", "小さい犬", "小さいねこ", "鳥"], "answer": "小さい犬"},
+        {"question": "犬の名前は何ですか。", "options": ["ポチ", "ハナ", "タマ", "モモ"], "answer": "ハナ"},
+        {"question": "日曜日にどこへ行きますか。", "options": ["公園", "動物園", "学校", "駅"], "answer": "動物園"},
+        {"question": "この人がいちばん好きな動物は何ですか。", "options": ["犬", "ねこ", "ぞう", "鳥"], "answer": "ぞう"},
+        {"question": "友だちが好きな動物は何ですか。", "options": ["犬", "ねこ", "ぞう", "鳥"], "answer": "ねこ"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "cute-dog",
+      "title": "A cute dog",
+      "description": "A friend meets your dog. Talk about it and about her pets.",
+      "lines": [
+        {"speaker": "さき", "ja": "わあ、かわいい犬ですね。", "romaji": "Waa, kawaii inu desu ne.", "en": "Wow, what a cute dog."},
+        {"speaker": "You", "ja": "ありがとうございます。名前はハナです。", "romaji": "Arigatou gozaimasu. Namae wa Hana desu.", "en": "Thank you. Her name is Hana."},
+        {"speaker": "さき", "ja": "何さいですか。", "romaji": "Nansai desu ka.", "en": "How old is she?"},
+        {"speaker": "You", "ja": "二さいです。まだ小さいです。", "romaji": "Nisai desu. Mada chiisai desu.", "en": "She's two. She's still small."},
+        {"speaker": "さき", "ja": "わたしの家にはねこが二ひきいます。", "romaji": "Watashi no ie ni wa neko ga nihiki imasu.", "en": "There are two cats at my house."},
+        {"speaker": "You", "ja": "いいですね。わたしもねこが好きです。", "romaji": "Ii desu ne. Watashi mo neko ga suki desu.", "en": "That's nice. I like cats too."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "犬", "kanji": "犬", "meaning": "dog", "difficulty": "easy"},
+    {"key": "鳥", "kanji": "鳥", "meaning": "bird", "difficulty": "hard"},
+    {"key": "魚", "kanji": "魚", "meaning": "fish", "difficulty": "hard"},
+    {"key": "大", "kanji": "大", "meaning": "big", "difficulty": "easy"},
+    {"key": "小", "kanji": "小", "meaning": "small", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "zoo-announcement",
+      "title": "An announcement at the zoo",
+      "audio": "listening/n5/basics/animals.mp3",
+      "script": "listening/n5/basics/animals.txt",
+      "transcript": [
+        {"speaker": "アナウンス", "text": "みなさん、こんにちは。さくら動物園へようこそ。"},
+        {"speaker": "アナウンス", "text": "今日は、午前十一時から、ぞうのショーがあります。ばしょは、動物園の北です。"},
+        {"speaker": "アナウンス", "text": "午後二時は、ペンギンのご飯の時間です。ペンギンはとても小さくて、かわいいです。"},
+        {"speaker": "アナウンス", "text": "動物園は午後五時までです。どうぞ、ゆっくり見てください。"}
+      ],
+      "voices": {"アナウンス": "Aoede"},
+      "questions": [
+        {"question": "ここはどこですか。", "options": ["学校", "動物園", "駅"], "answer": "動物園"},
+        {"question": "ぞうのショーは何時からですか。", "options": ["午前十時", "午前十一時", "午後二時"], "answer": "午前十一時"},
+        {"question": "ペンギンはどんな動物ですか。", "options": ["大きくて、こわい", "小さくて、かわいい", "長くて、きれい"], "answer": "小さくて、かわいい"}
+      ],
+      "fillIn": {
+        "instruction": "Complete your notes from the announcement.",
+        "lines": [
+          ["ぞうのショーのばしょ：動物園の", {"answer": "北", "accepted": ["きた"]}],
+          ["ペンギンのご飯：午後", {"answer": "2", "accepted": ["二"]}, "時"],
+          ["動物園：午後", {"answer": "5", "accepted": ["五"]}, "時まで"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "small-dog",
+      "type": "fill-blank",
+      "title": "い-adjectives",
+      "instruction": "Fill in the adjective that matches the English.",
+      "text": ["この犬は", {"answer": "小さい", "accepted": ["ちいさい"], "explanation": "小さい (small) is an い-adjective; before です it keeps its い."}, "です。"],
+      "translation": "This dog is small."
+    },
+    {
+      "key": "long-trunk",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["ぞうの", "鼻は", "とても", "長いです"],
+      "accepted": ["ぞうの鼻はとても長いです。"],
+      "explanation": "とても comes right before the adjective it strengthens.",
+      "translation": "An elephant's trunk is very long."
+    },
+    {
+      "key": "pets-cloze",
+      "type": "paragraph-cloze",
+      "title": "Pets and the zoo",
+      "focus": "が · いません · い-adjectives",
+      "text": [
+        "私の家に犬",
+        {"answer": "が", "explanation": "が marks who is there: 犬がいます."},
+        "います。犬はとても",
+        {"answer": "かわいい", "explanation": "かわいい (cute) is an い-adjective."},
+        "です。でも、ねこは",
+        {"answer": "いません", "explanation": "Animals take いる; \"there isn't\" is いません."},
+        "。動物園には",
+        {"answer": "大きい", "explanation": "大きい (big) describes the elephants."},
+        "ぞうがいます。"
+      ],
+      "wordBank": ["が", "かわいい", "いません", "大きい", "ありません", "を"],
+      "translation": "We have a dog at home. The dog is very cute. But we don't have a cat. At the zoo there are big elephants."
+    },
+    {
+      "key": "favorite-animal",
+      "type": "guided-writing",
+      "title": "My favourite animal",
+      "prompt": "好きな動物について書いてください。どんな動物ですか。",
+      "promptTranslation": "Write about an animal you like. What is it like?",
+      "requirements": [
+        {"key": "suki", "kind": "grammar", "label": "〜が好きです", "detect": ["好きです", "すきです"]},
+        {"key": "i-adjective", "kind": "grammar", "label": "い-adjective + です", "detect": ["いです"]},
+        {"key": "animal", "kind": "vocabulary", "label": "an animal (犬・ねこ・鳥…)", "detect": ["犬", "いぬ", "ねこ", "鳥", "とり", "ぞう", "パンダ", "うさぎ"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私は犬が好きです。犬はかわいいです。私の家に小さい犬がいます。名前はハナです。"
+    }
+  ]
+}

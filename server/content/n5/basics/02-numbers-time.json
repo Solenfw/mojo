@@ -1,0 +1,150 @@
+{
+  "key": "n5-basics-numbers-time",
+  "title": "Numbers & Time",
+  "summary": "Count, say your age, tell the time and name the days of the week.",
+  "order": 2,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "今", "kana": "いま", "romaji": "ima", "meaning": "now", "example": "今、何時ですか。", "exampleTranslation": "What time is it now?"},
+    {"kanji": "何時", "kana": "なんじ", "romaji": "nanji", "meaning": "what time", "example": "クラスは何時からですか。", "exampleTranslation": "What time does the class start?"},
+    {"kanji": "午前", "kana": "ごぜん", "romaji": "gozen", "meaning": "a.m.; morning", "example": "午前九時に会いましょう。", "exampleTranslation": "Let's meet at 9 a.m."},
+    {"kanji": "午後", "kana": "ごご", "romaji": "gogo", "meaning": "p.m.; afternoon", "example": "午後三時です。", "exampleTranslation": "It's 3 p.m."},
+    {"kanji": "半", "kana": "はん", "romaji": "han", "meaning": "half; half past", "example": "今、七時半です。", "exampleTranslation": "It's half past seven now."},
+    {"kanji": "時間", "kana": "じかん", "romaji": "jikan", "meaning": "time; hours", "example": "日本語のクラスは二時間です。", "exampleTranslation": "The Japanese class is two hours long."},
+    {"kanji": "今日", "kana": "きょう", "romaji": "kyou", "meaning": "today", "example": "今日は月曜日です。", "exampleTranslation": "Today is Monday."},
+    {"kanji": "明日", "kana": "あした", "romaji": "ashita", "meaning": "tomorrow", "example": "明日は休みです。", "exampleTranslation": "Tomorrow is a day off."},
+    {"kanji": "曜日", "kana": "ようび", "romaji": "youbi", "meaning": "day of the week", "example": "今日は何曜日ですか。", "exampleTranslation": "What day of the week is it today?"},
+    {"kanji": "毎日", "kana": "まいにち", "romaji": "mainichi", "meaning": "every day", "example": "毎日、日本語を勉強します。", "exampleTranslation": "I study Japanese every day."}
+  ],
+  "reading": [
+    {
+      "key": "kim-day",
+      "title": "キムさんの火曜日",
+      "paragraphs": [
+        "こんにちは。私はキムです。二十二さいです。今日は火曜日です。今、午後三時です。",
+        "私は毎日、午前九時から日本語を勉強します。日本語の時間は三時間です。午後一時に昼ごはんを食べます。",
+        "明日は水曜日です。明日の午後四時半に、友だちと会います。友だちは二十さいです。"
+      ],
+      "translation": [
+        "Hello. I'm Kim. I'm twenty-two years old. Today is Tuesday. It's 3 p.m. now.",
+        "Every day I study Japanese from 9 a.m. Japanese class is three hours long. I eat lunch at 1 p.m.",
+        "Tomorrow is Wednesday. Tomorrow at 4:30 p.m. I'm meeting a friend. My friend is twenty."
+      ],
+      "questions": [
+        {"question": "今日は何曜日ですか。", "options": ["月曜日", "火曜日", "水曜日", "木曜日"], "answer": "火曜日"},
+        {"question": "キムさんは何さいですか。", "options": ["二十さい", "二十一さい", "二十二さい", "二十三さい"], "answer": "二十二さい"},
+        {"question": "日本語の時間は何時間ですか。", "options": ["一時間", "二時間", "三時間", "四時間"], "answer": "三時間"},
+        {"question": "キムさんは何時に昼ごはんを食べますか。", "options": ["午前九時", "午後一時", "午後三時", "午後四時半"], "answer": "午後一時"},
+        {"question": "明日、キムさんは何時に友だちと会いますか。", "options": ["午後三時", "午後四時", "午後四時半", "午後五時半"], "answer": "午後四時半"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "what-time",
+      "title": "What time is it?",
+      "description": "A classmate asks you the time and about tomorrow's class.",
+      "lines": [
+        {"speaker": "ミン", "ja": "すみません、今、何時ですか。", "romaji": "Sumimasen, ima nanji desu ka.", "en": "Excuse me, what time is it now?"},
+        {"speaker": "You", "ja": "十時半です。", "romaji": "Juuji han desu.", "en": "It's half past ten."},
+        {"speaker": "ミン", "ja": "ありがとうございます。日本語のクラスは何時からですか。", "romaji": "Arigatou gozaimasu. Nihongo no kurasu wa nanji kara desu ka.", "en": "Thank you. What time does the Japanese class start?"},
+        {"speaker": "You", "ja": "十一時からです。", "romaji": "Juuichiji kara desu.", "en": "It starts at eleven."},
+        {"speaker": "ミン", "ja": "そうですか。明日もクラスがありますか。", "romaji": "Sou desu ka. Ashita mo kurasu ga arimasu ka.", "en": "I see. Is there a class tomorrow too?"},
+        {"speaker": "You", "ja": "いいえ、明日は土曜日です。クラスはありません。", "romaji": "Iie, ashita wa doyoubi desu. Kurasu wa arimasen.", "en": "No, tomorrow is Saturday. There's no class."},
+        {"speaker": "ミン", "ja": "わかりました。じゃ、また月曜日に。", "romaji": "Wakarimashita. Ja, mata getsuyoubi ni.", "en": "Got it. See you on Monday, then."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "一", "kanji": "一", "meaning": "one", "difficulty": "easy"},
+    {"key": "二", "kanji": "二", "meaning": "two", "difficulty": "easy"},
+    {"key": "三", "kanji": "三", "meaning": "three", "difficulty": "easy"},
+    {"key": "時", "kanji": "時", "meaning": "time; o'clock", "difficulty": "medium"},
+    {"key": "分", "kanji": "分", "meaning": "minute; part", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "movie-plan",
+      "title": "Plans for Sunday",
+      "audio": "listening/n5/basics/numbers-time.mp3",
+      "script": "listening/n5/basics/numbers-time.txt",
+      "transcript": [
+        {"speaker": "マリア", "text": "ケンさん、日曜日にいっしょに映画を見ませんか。"},
+        {"speaker": "ケン", "text": "いいですね。何時からですか。"},
+        {"speaker": "マリア", "text": "午後一時半からです。"},
+        {"speaker": "ケン", "text": "一時半ですね。どこで会いますか。"},
+        {"speaker": "マリア", "text": "駅の前で会いましょう。一時十五分はどうですか。"},
+        {"speaker": "ケン", "text": "はい、いいですよ。ゆりさんも来ますか。"},
+        {"speaker": "マリア", "text": "はい、ゆりさんも来ます。三人で行きましょう。"},
+        {"speaker": "ケン", "text": "わかりました。じゃ、日曜日に。"}
+      ],
+      "voices": {"マリア": "Kore", "ケン": "Puck"},
+      "questions": [
+        {"question": "二人はいつ映画を見ますか。", "options": ["土曜日", "日曜日", "月曜日"], "answer": "日曜日"},
+        {"question": "映画は何時からですか。", "options": ["午後一時", "午後一時十五分", "午後一時半"], "answer": "午後一時半"},
+        {"question": "何人で映画を見ますか。", "options": ["二人", "三人", "四人"], "answer": "三人"}
+      ],
+      "fillIn": {
+        "instruction": "Complete Ken's memo.",
+        "lines": [
+          ["日：", {"answer": "日曜日", "accepted": ["にちようび"]}],
+          ["会う時間：午後", {"answer": "1時15分", "accepted": ["一時十五分", "いちじじゅうごふん"]}],
+          ["会う場所：", {"answer": "駅", "accepted": ["えき"]}, "の前"],
+          "いっしょに行く人：{{ゆり}}さん"
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "half-past",
+      "type": "fill-blank",
+      "title": "Half past",
+      "instruction": "Fill in the word for \"half past\".",
+      "text": ["今、七時", {"answer": "半", "accepted": ["はん"], "explanation": "半 means \"half\": 七時半 is 7:30."}, "です。"],
+      "translation": "It's 7:30 now."
+    },
+    {
+      "key": "class-time",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["明日の", "クラスは", "午前十時", "からです"],
+      "accepted": ["明日のクラスは午前十時からです。"],
+      "explanation": "Start with the topic (明日のクラスは); the time with から comes before です.",
+      "translation": "Tomorrow's class starts at 10 a.m."
+    },
+    {
+      "key": "time-and-age",
+      "type": "paragraph-cloze",
+      "title": "Today, the time and my age",
+      "focus": "曜日 · 時 · 分 · さい",
+      "text": [
+        "今日は月",
+        {"answer": "曜日", "explanation": "月曜日 is Monday: the day name is followed by 曜日."},
+        "です。今、午後四",
+        {"answer": "時", "explanation": "時 follows the hour: 四時 is four o'clock."},
+        "十五",
+        {"answer": "分", "explanation": "分 follows the minutes: 十五分 is fifteen minutes."},
+        "です。私は十九",
+        {"answer": "さい", "explanation": "さい follows a number to give an age."},
+        "です。"
+      ],
+      "wordBank": ["曜日", "時", "分", "さい", "月", "人"],
+      "translation": "Today is Monday. It's 4:15 p.m. now. I'm nineteen years old."
+    },
+    {
+      "key": "my-day-times",
+      "type": "guided-writing",
+      "title": "My day in times",
+      "prompt": "今日のことを書いてください。何曜日か、今何時か、何時に何をするかを書いてください。",
+      "promptTranslation": "Write about today: what day it is, what time it is now, and what you do at what time.",
+      "requirements": [
+        {"key": "youbi", "kind": "vocabulary", "label": "〜曜日", "detect": ["曜日"]},
+        {"key": "ima", "kind": "vocabulary", "label": "今（いま）", "detect": ["今", "いま"]},
+        {"key": "ji-ni", "kind": "grammar", "label": "〜時に〜ます", "detect": ["時に"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "今日は金曜日です。今、午前十時です。私は午後一時に昼ごはんを食べます。午後六時にうちへ帰ります。"
+    }
+  ]
+}
