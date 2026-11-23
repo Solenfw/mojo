@@ -15,7 +15,7 @@ COMPOSE := docker compose --env-file $(ENV_FILE)
 
 .DEFAULT_GOAL := help
 .PHONY: help check-env dev api db-up db-down migrate migration downgrade db-current \
-	seed seed-reset content-check content-import test-db test-db-down test lint format typecheck check hooks api-types \
+	seed seed-reset content-check content-import listening-audio test-db test-db-down test lint format typecheck check hooks api-types \
 	client-install client-dev client-build client-typecheck
 
 help: ## List the available commands
@@ -64,6 +64,9 @@ content-check: check-env ## Validate the content files (server/content); writes 
 
 content-import: check-env ## Validate, then create/update content by key; learners' progress is kept
 	$(RUN) python -m scripts.content import --media-dir ../client/public
+
+listening-audio: check-env ## Voice listening transcripts with Gemini: make listening-audio ARGS="--only n5-basics"
+	$(RUN) python -m scripts.listening_audio $(ARGS)
 
 # ── Tests ─────────────────────────────────────────────────────
 

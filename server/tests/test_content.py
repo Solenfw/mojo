@@ -201,6 +201,23 @@ def test_listening_without_three_questions_is_a_warning(tmp_path):
     assert "n5/basics/01-greetings.json: listening[0]: 2 questions; the norm is 3" in content.warnings
 
 
+def test_a_transcript_has_at_most_two_speakers_and_real_voices(tmp_path):
+    lesson = copy.deepcopy(LESSON)
+    lesson["listening"][0]["transcript"] = [
+        {"speaker": "A", "text": "おはよう。"},
+        {"speaker": "B", "text": "おはよう。"},
+        {"speaker": "C", "text": "おはよう。"},
+    ]
+    lesson["listening"][0]["voices"] = {"A": "Kore", "B": "Bob", "D": "Puck"}
+
+    errors = load(write(tmp_path, lesson)).errors
+
+    file = "n5/basics/01-greetings.json"
+    assert f"{file}: listening[0].transcript: 3 speakers; Gemini voices at most 2 at once" in errors
+    assert any(error.startswith(f"{file}: listening[0].voices: 'Bob' isn't a Gemini voice") for error in errors)
+    assert f"{file}: listening[0].voices: 'D' speaks no line of the transcript" in errors
+
+
 def test_missing_media_is_a_warning_when_a_media_folder_is_given(tmp_path):
     media = tmp_path / "media"
     media.mkdir()

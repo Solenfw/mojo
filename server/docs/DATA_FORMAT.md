@@ -178,7 +178,7 @@ the script.
   "key": "restaurant-booking",
   "title": "Booking a table",
   "audio": "listening/n5/restaurant-booking.mp3",
-  "script": "listening/n5/restaurant-booking.pdf",
+  "script": "listening/n5/restaurant-booking.txt",
   "questions": [
     { "question": "何人で行きますか。", "options": ["二人", "三人", "四人"], "answer": "四人" },
     { "question": "何時に行きますか。", "options": ["六時", "七時", "八時"], "answer": "七時",
@@ -199,9 +199,12 @@ the script.
 | Field       | Required | Notes |
 |-------------|----------|-------|
 | `audio`     | yes      | Path in the media bucket (see "Media"). MP3 or M4A. |
-| `script`    | no       | Path to the script (e.g. the source's PDF). Offered as a download only after the attempt. |
+| `script`    | no       | Path to the script file, offered as a download only after the attempt. A `.txt` path is written by `make listening-audio` from the transcript. |
 | `questions` | yes      | Multiple choice, as in `reading`: 2–6 distinct `options`, `answer` is the text of the correct one. Optional `explanation`, shown after the attempt. **Three per audio is the norm**; the check warns otherwise. |
 | `fillIn`    | yes      | `instruction` (optional, English) and `lines`: one entry per line of the form or notes. |
+| `transcript`| no       | What is said, for generating the audio (see below): `[{ "speaker": "田中", "text": "…" }, …]`. Never shown to learners. |
+| `voices`    | no       | Gemini voice per speaker, e.g. `{ "田中": "Kore", "リー": "Puck" }`. Default: Kore for the first speaker, Puck for the second. |
+| `style`     | no       | How it is read, in English, e.g. `"speaking slowly and clearly"`. Default: by level, slow at N5, natural from N3. |
 | `xp`        | no       | Default 10. |
 
 - Write questions and options in Japanese, as in the JLPT.
@@ -214,6 +217,21 @@ the script.
 - Matching ignores width (ｺｰﾋｰ = コーヒー, ４ = 4), katakana vs hiragana, spaces and all punctuation.
 - **Scoring:** every question and every blank counts once; unanswered ones count as wrong. Passed at 70%
   (3 questions and 3 blanks: one mistake still passes).
+
+**Generating the audio.** Recordings are voiced from their `transcript` with Gemini text-to-speech:
+
+```bash
+make listening-audio ARGS="--only n5-foundation-greetings"   # one lesson (matches lesson or item keys)
+make listening-audio                                         # every item whose audio doesn't exist yet
+make listening-audio ARGS="--only self-intro --force"        # voice an item again after editing it
+```
+
+- It writes `audio` under the media folder (`client/public` for now): `.wav` as is, `.mp3`/`.m4a` through
+  ffmpeg (`brew install ffmpeg`). When `script` ends in `.txt`, it also writes the script learners download
+  (the title, then one `speaker：text` line per turn).
+- A transcript has one or two speakers (Gemini's limit for one recording). Write kana for words the voice
+  might misread (今日 → きょう, names, counters), and listen to every recording once before importing it.
+- It needs `GEMINI_API_KEY` from the secrets file. The model is `gemini-3.8-flash-tts` (`--model` to change it).
 
 ### `writing`
 
@@ -283,7 +301,8 @@ Errors stop the import; warnings are reported and the import goes ahead.
   number of entries than `paragraphs`.
 - Dialogue: fewer than two speakers; a `learner` who speaks no line.
 - Listening: an `answer` that isn't one of its `options`; duplicate options; a fill-in task with no
-  blanks.
+  blanks; a transcript with more than two speakers; a `voices` entry for a speaker with no line, or a
+  voice name Gemini doesn't have.
 - Writing: an exercise with no blanks (`fill-blank`, `paragraph-cloze`); a word bank missing an answer;
   `accepted[0]` of an `ordering` exercise that isn't its tiles in order.
 - Removing something learners have already practised (see "Updating content").
@@ -324,13 +343,13 @@ Moving to another host later means changing that setting, not the content. A ful
 file is used as it is.
 
 - Bucket layout: `listening/<level>/…`, with each audio file's script next to it under the same name
-  (`restaurant-booking.mp3`, `restaurant-booking.pdf`).
+  (`restaurant-booking.mp3`, `restaurant-booking.txt`).
 - Files are uploaded with any S3-compatible tool (e.g. `rclone`) before the content that uses them is
   imported. `make content-check` only checks files in a local folder (`client/public` for now); checking
   the bucket itself is not built yet.
 - Use MP3 or M4A for audio, so every browser can play it.
-- Only use media you have the rights to publish. Record the source and licence of every file next to it in
-  the bucket (`listening/n5/restaurant-booking.mp3.txt`), so it can be checked or replaced later.
+- Recordings are generated from our own transcripts (see `listening`), so there is no outside licence to
+  track. If outside media is ever added, record its source and licence next to it in the bucket.
 
 Until the bucket exists, files can go under `client/public/` with `MEDIA_BASE_URL` left empty (the
 default), so paths are served from the site root (`listening/x.mp3` → `/listening/x.mp3`). The demo
@@ -368,5 +387,7 @@ A fresh database: `make migrate`, `make content-import`, then `make seed` for th
 4. **No drafts.** Whatever is imported is live for learners; content is reviewed in the files (and with
    `make content-check`) before it is imported.
 5. **Listening is audio only:** three multiple-choice questions and one fill-in task per recording (like
-   IELTS Listening Part 1), scored together. The script is not stored as text; the source's file (e.g. a
-   PDF) is offered as a download once the learner has a score. Video and line-by-line dictation were dropped.
+   IELTS Listening Part 1), scored together. The script file is offered as a download once the learner has
+   a score. Video and line-by-line dictation were dropped.
+6. **Listening audio is generated**, not sourced: each recording is voiced from its transcript with Gemini
+   text-to-speech (`make listening-audio`), so recordings match their lesson exactly.

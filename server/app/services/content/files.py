@@ -16,6 +16,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import ConfigDict, Field, ValidationError
 
+from app.clients.speech import MAX_SPEAKERS, VOICES
 from app.schemas.base import CamelModel
 from app.schemas.listening import FillInContent, ListeningContent, ListeningQuestionContent
 from app.schemas.practice import BlankContent, BlankSegmentContent, SegmentContent, TextSegmentContent, blanks_in
@@ -135,6 +136,11 @@ class FillInFile(FileModel):
     lines: list[FillInLine] = Field(min_length=1)
 
 
+class TranscriptLineFile(FileModel):
+    speaker: Text
+    text: Text
+
+
 class ListeningFile(FileModel):
     key: ItemKey
     title: Text
@@ -142,6 +148,10 @@ class ListeningFile(FileModel):
     script: str | None = None  # downloadable after the attempt, e.g. a PDF
     questions: list[ListeningQuestionFile] = Field(min_length=1)
     fill_in: FillInFile
+    # What scripts/listening_audio.py voices into `audio` (and writes to `script`); never shown to learners.
+    transcript: list[TranscriptLineFile] = []
+    voices: dict[str, str] = {}  # speaker -> Gemini prebuilt voice
+    style: str | None = None  # how it's read, e.g. "speaking slowly and clearly"
     xp: Xp | None = None
 
 
@@ -499,6 +509,14 @@ def _check_lesson(lesson: LoadedLesson, root: Path, media_dir: Path | None, cont
             warning(where, f"{len(item.questions)} questions; the norm is {LISTENING_QUESTIONS}")
         if not any(blanks_in(line) for line in fill_in_lines(item.fill_in)):
             error(f"{where}.fillIn", "has no blanks to fill")
+        speakers = {line.speaker for line in item.transcript}
+        if len(speakers) > MAX_SPEAKERS:
+            error(f"{where}.transcript", f"{len(speakers)} speakers; Gemini voices at most {MAX_SPEAKERS} at once")
+        for speaker, voice in item.voices.items():
+            if speaker not in speakers:
+                error(f"{where}.voices", f"{speaker!r} speaks no line of the transcript")
+            if voice not in VOICES:
+                error(f"{where}.voices", f"{voice!r} isn't a Gemini voice ({', '.join(sorted(VOICES))})")
 
     for index, exercise in enumerate(file.writing):
         where = f"writing[{index}]"
