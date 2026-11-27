@@ -221,9 +221,10 @@ the script.
 **Generating the audio.** Recordings are voiced from their `transcript` with Gemini text-to-speech:
 
 ```bash
-make listening-audio ARGS="--only n5-foundation-greetings"   # one lesson (matches lesson or item keys)
+make listening-audio ARGS="--only n5-basics-greetings"       # one lesson (matches lesson or item keys)
 make listening-audio                                         # every item whose audio doesn't exist yet
 make listening-audio ARGS="--only self-intro --force"        # voice an item again after editing it
+make listening-audio ARGS="--key-var GEMINI_API_KEY_2 --key-var GEMINI_API_KEY_3"  # use other keys in turn
 ```
 
 - It writes `audio` under the media folder (`client/public` for now): `.wav` as is, `.mp3`/`.m4a` through
@@ -232,6 +233,9 @@ make listening-audio ARGS="--only self-intro --force"        # voice an item aga
 - A transcript has one or two speakers (Gemini's limit for one recording). Write kana for words the voice
   might misread (今日 → きょう, names, counters), and listen to every recording once before importing it.
 - It needs `GEMINI_API_KEY` from the secrets file. The model is `gemini-3.8-flash-tts` (`--model` to change it).
+- A free-tier key voices 10 recordings a day. When a key's daily quota runs out, the run moves on to the next
+  `--key-var` (each names a variable in the secrets file), and stops once every key is used up; what's left
+  is voiced by the next run, since existing audio is skipped.
 
 ### `writing`
 

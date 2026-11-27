@@ -89,12 +89,19 @@ def to_wav(pcm: bytes) -> bytes:
     return buffer.getvalue()
 
 
+class QuotaExhaustedError(RuntimeError):
+    """The key's daily quota is used up; retrying before it resets is pointless."""
+
+
 class SpeechClient:
     def __init__(self, api_key: str, model: str = DEFAULT_MODEL, retries: int = 3) -> None:
         self.api_key, self.model, self.retries = api_key, model, retries
 
     def synthesize(self, turns: Sequence[Turn], voices: Mapping[str, str], style: str) -> bytes:
-        """A WAV file of the transcript. Rate limits (429) and server errors are retried with a backoff."""
+        """
+        A WAV file of the transcript. Rate limits (429) and server errors are retried with a backoff, except a
+        used-up daily quota, which raises QuotaExhaustedError at once.
+        """
         body = json.dumps(build_request(turns, voices, style, self.model)).encode()
         for attempt in range(self.retries + 1):
             request = urllib.request.Request(
@@ -107,8 +114,11 @@ class SpeechClient:
                 with urllib.request.urlopen(request, timeout=180) as response:
                     return to_wav(extract_pcm(json.loads(response.read().decode())))
             except urllib.error.HTTPError as exc:
+                detail = exc.read().decode()[:500]
+                if exc.code == 429 and "per day" in detail:
+                    raise QuotaExhaustedError(f"Gemini error 429: {detail}") from exc
                 if (exc.code == 429 or exc.code >= 500) and attempt < self.retries:
                     time.sleep(10 * 2**attempt)
                     continue
-                raise RuntimeError(f"Gemini error {exc.code}: {exc.read().decode()[:500]}") from exc
+                raise RuntimeError(f"Gemini error {exc.code}: {detail}") from exc
         raise AssertionError("unreachable")
