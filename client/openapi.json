@@ -95,6 +95,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -1528,6 +1538,295 @@
         ]
       }
     },
+    "/api/v1/admin/overview": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get Overview",
+        "description": "Accounts, activity over the last week (learners only; admins' own practice is left out) and levels.",
+        "operationId": "get_overview_api_v1_admin_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOverviewResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "List Users",
+        "description": "Every account (learners and admins), newest first.",
+        "operationId": "list_users_api_v1_admin_users_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "part of a name, username or email",
+              "title": "Search"
+            },
+            "description": "part of a name, username or email"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Pagesize"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserListResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{user_id}": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get User",
+        "description": "One account: learning goals, sessions, last week's XP and progress at every level.",
+        "operationId": "get_user_api_v1_admin_users__user_id__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserDetailResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Update User",
+        "description": "Change an account's level or role, or disable it (signing it out everywhere) and enable it again.",
+        "operationId": "update_user_api_v1_admin_users__user_id__patch",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "User Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserDetailResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/content": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get Content",
+        "description": "What has been imported: each level's topics with their lesson and practice counts.",
+        "operationId": "get_content_api_v1_admin_content_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminContentResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
     "/healthz": {
       "get": {
         "tags": [
@@ -1586,6 +1885,668 @@
         ],
         "title": "AccessTokenData",
         "description": "The refresh token is never in the body; it is set as an httpOnly cookie."
+      },
+      "AdminContentCourse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "lessons": {
+            "type": "integer",
+            "title": "Lessons"
+          },
+          "vocabulary": {
+            "type": "integer",
+            "title": "Vocabulary"
+          },
+          "kanji": {
+            "type": "integer",
+            "title": "Kanji"
+          },
+          "reading": {
+            "type": "integer",
+            "title": "Reading"
+          },
+          "dialogues": {
+            "type": "integer",
+            "title": "Dialogues"
+          },
+          "listening": {
+            "type": "integer",
+            "title": "Listening"
+          },
+          "writing": {
+            "type": "integer",
+            "title": "Writing"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "lessons",
+          "vocabulary",
+          "kanji",
+          "reading",
+          "dialogues",
+          "listening",
+          "writing"
+        ],
+        "title": "AdminContentCourse"
+      },
+      "AdminContentData": {
+        "properties": {
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/AdminContentLevel"
+            },
+            "type": "array",
+            "title": "Levels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "levels"
+        ],
+        "title": "AdminContentData"
+      },
+      "AdminContentLevel": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "courses": {
+            "items": {
+              "$ref": "#/components/schemas/AdminContentCourse"
+            },
+            "type": "array",
+            "title": "Courses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "courses"
+        ],
+        "title": "AdminContentLevel"
+      },
+      "AdminContentResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AdminContentData"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "AdminContentResponse"
+      },
+      "AdminDailyActivity": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "activeLearners": {
+            "type": "integer",
+            "title": "Activelearners"
+          },
+          "practices": {
+            "type": "integer",
+            "title": "Practices"
+          },
+          "xp": {
+            "type": "integer",
+            "title": "Xp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "activeLearners",
+          "practices",
+          "xp"
+        ],
+        "title": "AdminDailyActivity"
+      },
+      "AdminLevelCount": {
+        "properties": {
+          "levelId": {
+            "type": "integer",
+            "title": "Levelid"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "learners": {
+            "type": "integer",
+            "title": "Learners"
+          },
+          "lessons": {
+            "type": "integer",
+            "title": "Lessons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "levelId",
+          "level",
+          "learners",
+          "lessons"
+        ],
+        "title": "AdminLevelCount"
+      },
+      "AdminOverviewData": {
+        "properties": {
+          "learners": {
+            "type": "integer",
+            "title": "Learners"
+          },
+          "admins": {
+            "type": "integer",
+            "title": "Admins"
+          },
+          "disabled": {
+            "type": "integer",
+            "title": "Disabled"
+          },
+          "newThisWeek": {
+            "type": "integer",
+            "title": "Newthisweek"
+          },
+          "activeToday": {
+            "type": "integer",
+            "title": "Activetoday"
+          },
+          "activeThisWeek": {
+            "type": "integer",
+            "title": "Activethisweek"
+          },
+          "practicesToday": {
+            "type": "integer",
+            "title": "Practicestoday"
+          },
+          "activity": {
+            "items": {
+              "$ref": "#/components/schemas/AdminDailyActivity"
+            },
+            "type": "array",
+            "title": "Activity"
+          },
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/AdminLevelCount"
+            },
+            "type": "array",
+            "title": "Levels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "learners",
+          "admins",
+          "disabled",
+          "newThisWeek",
+          "activeToday",
+          "activeThisWeek",
+          "practicesToday",
+          "activity",
+          "levels"
+        ],
+        "title": "AdminOverviewData"
+      },
+      "AdminOverviewResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AdminOverviewData"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "AdminOverviewResponse"
+      },
+      "AdminUserDetail": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "fullName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fullname"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "learner",
+              "admin"
+            ],
+            "title": "Role"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "xp": {
+            "type": "integer",
+            "title": "Xp"
+          },
+          "streak": {
+            "type": "integer",
+            "title": "Streak"
+          },
+          "lastLoginAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastloginat"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "disabled": {
+            "type": "boolean",
+            "title": "Disabled"
+          },
+          "isOnboarded": {
+            "type": "boolean",
+            "title": "Isonboarded"
+          },
+          "levelId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Levelid"
+          },
+          "targetLevel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetlevel"
+          },
+          "studyIntention": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Studyintention"
+          },
+          "dailyStudyMinutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dailystudyminutes"
+          },
+          "lastActivityDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastactivitydate"
+          },
+          "disabledAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disabledat"
+          },
+          "activeSessions": {
+            "type": "integer",
+            "title": "Activesessions"
+          },
+          "activity": {
+            "items": {
+              "$ref": "#/components/schemas/DailyActivity"
+            },
+            "type": "array",
+            "title": "Activity"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/ProgressData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "email",
+          "fullName",
+          "role",
+          "level",
+          "xp",
+          "streak",
+          "lastLoginAt",
+          "createdAt",
+          "disabled",
+          "isOnboarded",
+          "levelId",
+          "targetLevel",
+          "studyIntention",
+          "dailyStudyMinutes",
+          "lastActivityDate",
+          "disabledAt",
+          "activeSessions",
+          "activity",
+          "progress"
+        ],
+        "title": "AdminUserDetail"
+      },
+      "AdminUserDetailResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AdminUserDetail"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "AdminUserDetailResponse"
+      },
+      "AdminUserListData": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AdminUserSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "pageSize": {
+            "type": "integer",
+            "title": "Pagesize"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ],
+        "title": "AdminUserListData"
+      },
+      "AdminUserListResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AdminUserListData"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "AdminUserListResponse"
+      },
+      "AdminUserSummary": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "fullName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fullname"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "learner",
+              "admin"
+            ],
+            "title": "Role"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "xp": {
+            "type": "integer",
+            "title": "Xp"
+          },
+          "streak": {
+            "type": "integer",
+            "title": "Streak"
+          },
+          "lastLoginAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastloginat"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "disabled": {
+            "type": "boolean",
+            "title": "Disabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "email",
+          "fullName",
+          "role",
+          "level",
+          "xp",
+          "streak",
+          "lastLoginAt",
+          "createdAt",
+          "disabled"
+        ],
+        "title": "AdminUserSummary"
       },
       "BlankAnswerSubmission": {
         "properties": {
@@ -5014,6 +5975,51 @@
         "title": "UpdateProfileRequest",
         "description": "Change learning goals (the onboarding answers). Fields left out, or null, stay as they are."
       },
+      "UpdateUserRequest": {
+        "properties": {
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "learner",
+                  "admin"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "levelId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Levelid"
+          },
+          "disabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disabled"
+          }
+        },
+        "type": "object",
+        "title": "UpdateUserRequest",
+        "description": "Fields left out, or null, stay as they are. Admins can't change their own role or disable themselves."
+      },
       "UserRead": {
         "properties": {
           "id": {
@@ -5042,6 +6048,14 @@
           "isOnboarded": {
             "type": "boolean",
             "title": "Isonboarded"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "learner",
+              "admin"
+            ],
+            "title": "Role"
           },
           "currentLevelId": {
             "anyOf": [
@@ -5114,6 +6128,7 @@
           "email",
           "fullName",
           "isOnboarded",
+          "role",
           "currentLevelId",
           "lastLoginAt",
           "xp",

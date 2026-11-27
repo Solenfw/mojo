@@ -1,7 +1,7 @@
 """
-Demo users for prototype presentations: one onboarded learner with a week of history, and one fresh
-account for the onboarding flow. Content is not created here: it comes from the lesson files
-(`make content-import`), and levels (N5-N1) from the migrations.
+Demo users for prototype presentations: one onboarded learner with a week of history, one fresh
+account for the onboarding flow, and an admin for the admin portal (/admin). Content is not created
+here: it comes from the lesson files (`make content-import`), and levels (N5-N1) from the migrations.
 
     make seed            # refuses to run twice
     make seed-reset      # deletes every user and their progress, then seeds again (content is kept)
@@ -53,6 +53,19 @@ USERS = [
         "streak": 0,
         "gems": 0,
     },
+    # Administrator: opens /admin after signing in (and can still use the learner app).
+    {
+        "username": "admin",
+        "email": "admin@mojo.io",
+        "full_name": "Mojo Admin",
+        "password": "password123",
+        "onboarded": True,
+        "level": None,
+        "xp": 0,
+        "streak": 0,
+        "gems": 0,
+        "role": "admin",
+    },
 ]
 
 REVIEW_WORDS = 16  # the demo learner has SRS state for the first N5 words
@@ -92,6 +105,7 @@ async def seed(reset: bool) -> None:
                 full_name=data["full_name"],
                 hashed_password=get_password_hash(data["password"]),
                 is_onboarded=data["onboarded"],
+                role=data.get("role", "learner"),
                 current_level=levels[data["level"] or "N5"],  # every account has a level; N5 is the entry level
                 xp=data["xp"],
                 streak=data["streak"],

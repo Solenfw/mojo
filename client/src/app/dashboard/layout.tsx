@@ -18,6 +18,7 @@ import {
   Mic,
   Headphones,
   Menu,
+  ShieldCheck,
   X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -31,11 +32,14 @@ import type { UserRead } from '@/types/api.generated';
 const Sidebar = ({
   onSignOut,
   onNavigate,
+  isAdmin = false,
   className = '',
 }: {
   onSignOut: () => void;
   /** Called when a link is followed, so the phone menu can close. */
   onNavigate?: () => void;
+  /** Admins also get a link back to the admin portal. */
+  isAdmin?: boolean;
   className?: string;
 }) => {
   const pathname = usePathname();
@@ -95,6 +99,12 @@ const Sidebar = ({
 
         <div className="space-y-1 py-4">
           <p className="px-3 text-[10px] uppercase tracking-widest font-bold text-muted-foreground mb-2">Support</p>
+          {isAdmin && (
+            <Link href="/admin" onClick={onNavigate} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-primary transition-all cursor-pointer">
+              <ShieldCheck className="w-4 h-4" />
+              Admin
+            </Link>
+          )}
           <Link href="/dashboard/settings" onClick={onNavigate} className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-primary transition-all cursor-pointer">
             <Settings className="w-4 h-4" />
             Settings
@@ -175,13 +185,21 @@ export default function DashboardLayout({
     <AuthGuard>
       <div className="flex min-h-screen bg-background font-sans">
         {/* <Mask /> */}
-        <Sidebar onSignOut={handleSignOut} className="hidden lg:flex sticky top-0 shrink-0" />
+        <Sidebar
+          onSignOut={handleSignOut}
+          isAdmin={user.role === 'admin'}
+          className="hidden lg:flex sticky top-0 shrink-0"
+        />
         {/* Phones and tablets: the same sidebar as a slide-in menu. */}
         {menuOpen && (
           <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
             <div className="absolute inset-0 bg-black/30" onClick={() => setMenuOpen(false)} />
             <div className="absolute inset-y-0 left-0 shadow-2xl">
-              <Sidebar onSignOut={handleSignOut} onNavigate={() => setMenuOpen(false)} />
+              <Sidebar
+                onSignOut={handleSignOut}
+                onNavigate={() => setMenuOpen(false)}
+                isAdmin={user.role === 'admin'}
+              />
               <Button
                 variant="ghost"
                 size="icon"

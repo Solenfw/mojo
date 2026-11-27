@@ -15,6 +15,7 @@ make client-dev                 # Next.js on :3000, NEXT_PUBLIC_API_URL from API
 make migration m="..."          # autogenerate; review the file in server/migrations/versions/ before applying
 make content-import             # lesson files in server/content -> database (server/docs/DATA_FORMAT.md)
 make seed / make seed-reset     # demo users (scripts/seed_demo.py); run after content-import
+make make-admin email=...       # give an account the admin role (ARGS=--revoke to undo)
 make lint / make format         # ruff (server only)
 make typecheck                  # mypy on server + tsc on client
 make check                      # lint + typecheck + test

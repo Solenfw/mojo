@@ -11,7 +11,7 @@ client/
 │   │   ├── (auth)/            # login, signup, forgot-password (shared auth layout)
 │   │   ├── onboarding/        # first-run questionnaire, behind AuthGuard
 │   │   ├── dashboard/         # the signed-in app, behind AuthGuard (one folder per screen)
-│   │   └── admin/             # admin dashboard mockup (development only)
+│   │   └── admin/             # admin portal (overview, learners, content); admins only
 │   ├── features/              # one folder per domain: <name>-view.tsx (UI) + api.ts (calls)
 │   │   └── auth/              # session.ts (login/register/logout), auth-guard.tsx
 │   ├── components/ui/         # shared primitives (button, card, dialog, tabs, ...)
@@ -37,9 +37,9 @@ Domains match the server's: `features/reading/api.ts` calls `/api/v1/reading/*`,
 - **Configuration.** The only setting is `NEXT_PUBLIC_API_URL` (default `http://localhost:8000`). It is inlined at build time, so a production build has to be made against the API it will talk to.
 - **Style.** Prettier (single quotes, 2-space indent, 100 columns) and ESLint with `eslint-config-next`.
 
-## Status
+## Admin portal
 
-- `admin/` is UI-only, a mockup on placeholder data. The server has no admin role yet, so the page returns 404 in production builds and only renders in development.
+`/admin` is for accounts with the admin role (`UserRead.role`); everyone else is sent to `/dashboard`, and the server answers 403 on its routes. Admins land there after signing in and can still use the learner app. Make an account admin with `make make-admin email=...`; `make seed` creates `admin@mojo.io`.
 
 ## Commands
 

@@ -5,11 +5,13 @@ from app.schemas import ErrorDetail, ErrorResponse
 
 BUSINESS_INVALID = "LMS-RESP-INVALID_INPUT"
 BUSINESS_UNAUTHORIZED = "LMS-RESP-UNAUTHORIZED"
+BUSINESS_FORBIDDEN = "LMS-RESP-FORBIDDEN"
 BUSINESS_NOT_FOUND = "LMS-RESP-NOT_FOUND"
 BUSINESS_LEVEL_LOCKED = "LMS-RESP-LEVEL_LOCKED"
 BUSINESS_UNAVAILABLE = "LMS-RESP-UNAVAILABLE"
 AUTH_REGISTER_DUPLICATE = "LMS-AUTH-REGISTER-INVALID_INPUT"
 AUTH_LOGIN_UNAUTHORIZED = "LMS-AUTH-LOGIN-UNAUTHORIZED"
+AUTH_LOGIN_DISABLED = "LMS-AUTH-LOGIN-DISABLED"
 AUTH_SESSION_INVALID = "LMS-AUTH-SESSION-INVALID"
 
 
@@ -40,6 +42,10 @@ def unauthorized(message: str = "Unauthorized access.", business_code: str = BUS
         message,
         headers={"WWW-Authenticate": "Bearer"},
     )
+
+
+def forbidden(message: str = "You don't have access to this.", business_code: str = BUSINESS_FORBIDDEN) -> ApiError:
+    return ApiError(status.HTTP_403_FORBIDDEN, business_code, message)
 
 
 def not_found(message: str = "Resource not found.") -> ApiError:

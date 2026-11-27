@@ -643,6 +643,90 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Overview
+         * @description Accounts, activity over the last week (learners only; admins' own practice is left out) and levels.
+         */
+        get: operations["get_overview_api_v1_admin_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Users
+         * @description Every account (learners and admins), newest first.
+         */
+        get: operations["list_users_api_v1_admin_users_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get User
+         * @description One account: learning goals, sessions, last week's XP and progress at every level.
+         */
+        get: operations["get_user_api_v1_admin_users__user_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update User
+         * @description Change an account's level or role, or disable it (signing it out everywhere) and enable it again.
+         */
+        patch: operations["update_user_api_v1_admin_users__user_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Content
+         * @description What has been imported: each level's topics with their lesson and practice counts.
+         */
+        get: operations["get_content_api_v1_admin_content_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/healthz": {
         parameters: {
             query?: never;
@@ -681,6 +765,275 @@ export interface components {
             tokenType: "bearer";
             /** Expiresin */
             expiresIn: number;
+        };
+        /** AdminContentCourse */
+        AdminContentCourse: {
+            /** Id */
+            id: number;
+            /** Title */
+            title: string;
+            /** Lessons */
+            lessons: number;
+            /** Vocabulary */
+            vocabulary: number;
+            /** Kanji */
+            kanji: number;
+            /** Reading */
+            reading: number;
+            /** Dialogues */
+            dialogues: number;
+            /** Listening */
+            listening: number;
+            /** Writing */
+            writing: number;
+        };
+        /** AdminContentData */
+        AdminContentData: {
+            /** Levels */
+            levels: components["schemas"]["AdminContentLevel"][];
+        };
+        /** AdminContentLevel */
+        AdminContentLevel: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Courses */
+            courses: components["schemas"]["AdminContentCourse"][];
+        };
+        /** AdminContentResponse */
+        AdminContentResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Businesscode
+             * @default LMS-RESP-SUCCESS
+             */
+            businessCode: string;
+            /**
+             * Message
+             * @default Request completed successfully.
+             */
+            message: string;
+            data: components["schemas"]["AdminContentData"];
+            /**
+             * Timestamp
+             * Format: date-time
+             */
+            timestamp: string;
+        };
+        /** AdminDailyActivity */
+        AdminDailyActivity: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Activelearners */
+            activeLearners: number;
+            /** Practices */
+            practices: number;
+            /** Xp */
+            xp: number;
+        };
+        /** AdminLevelCount */
+        AdminLevelCount: {
+            /** Levelid */
+            levelId: number;
+            /** Level */
+            level: string;
+            /** Learners */
+            learners: number;
+            /** Lessons */
+            lessons: number;
+        };
+        /** AdminOverviewData */
+        AdminOverviewData: {
+            /** Learners */
+            learners: number;
+            /** Admins */
+            admins: number;
+            /** Disabled */
+            disabled: number;
+            /** Newthisweek */
+            newThisWeek: number;
+            /** Activetoday */
+            activeToday: number;
+            /** Activethisweek */
+            activeThisWeek: number;
+            /** Practicestoday */
+            practicesToday: number;
+            /** Activity */
+            activity: components["schemas"]["AdminDailyActivity"][];
+            /** Levels */
+            levels: components["schemas"]["AdminLevelCount"][];
+        };
+        /** AdminOverviewResponse */
+        AdminOverviewResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Businesscode
+             * @default LMS-RESP-SUCCESS
+             */
+            businessCode: string;
+            /**
+             * Message
+             * @default Request completed successfully.
+             */
+            message: string;
+            data: components["schemas"]["AdminOverviewData"];
+            /**
+             * Timestamp
+             * Format: date-time
+             */
+            timestamp: string;
+        };
+        /** AdminUserDetail */
+        AdminUserDetail: {
+            /** Id */
+            id: number;
+            /** Username */
+            username: string;
+            /** Email */
+            email: string;
+            /** Fullname */
+            fullName: string | null;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "learner" | "admin";
+            /** Level */
+            level: string | null;
+            /** Xp */
+            xp: number;
+            /** Streak */
+            streak: number;
+            /** Lastloginat */
+            lastLoginAt: string | null;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Disabled */
+            disabled: boolean;
+            /** Isonboarded */
+            isOnboarded: boolean;
+            /** Levelid */
+            levelId: number | null;
+            /** Targetlevel */
+            targetLevel: string | null;
+            /** Studyintention */
+            studyIntention: string | null;
+            /** Dailystudyminutes */
+            dailyStudyMinutes: number | null;
+            /** Lastactivitydate */
+            lastActivityDate: string | null;
+            /** Disabledat */
+            disabledAt: string | null;
+            /** Activesessions */
+            activeSessions: number;
+            /** Activity */
+            activity: components["schemas"]["DailyActivity"][];
+            progress: components["schemas"]["ProgressData"];
+        };
+        /** AdminUserDetailResponse */
+        AdminUserDetailResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Businesscode
+             * @default LMS-RESP-SUCCESS
+             */
+            businessCode: string;
+            /**
+             * Message
+             * @default Request completed successfully.
+             */
+            message: string;
+            data: components["schemas"]["AdminUserDetail"];
+            /**
+             * Timestamp
+             * Format: date-time
+             */
+            timestamp: string;
+        };
+        /** AdminUserListData */
+        AdminUserListData: {
+            /** Items */
+            items: components["schemas"]["AdminUserSummary"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Pagesize */
+            pageSize: number;
+        };
+        /** AdminUserListResponse */
+        AdminUserListResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Businesscode
+             * @default LMS-RESP-SUCCESS
+             */
+            businessCode: string;
+            /**
+             * Message
+             * @default Request completed successfully.
+             */
+            message: string;
+            data: components["schemas"]["AdminUserListData"];
+            /**
+             * Timestamp
+             * Format: date-time
+             */
+            timestamp: string;
+        };
+        /** AdminUserSummary */
+        AdminUserSummary: {
+            /** Id */
+            id: number;
+            /** Username */
+            username: string;
+            /** Email */
+            email: string;
+            /** Fullname */
+            fullName: string | null;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "learner" | "admin";
+            /** Level */
+            level: string | null;
+            /** Xp */
+            xp: number;
+            /** Streak */
+            streak: number;
+            /** Lastloginat */
+            lastLoginAt: string | null;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Disabled */
+            disabled: boolean;
         };
         /** BlankAnswerSubmission */
         BlankAnswerSubmission: {
@@ -2167,6 +2520,18 @@ export interface components {
             /** Dailystudyminutes */
             dailyStudyMinutes?: (10 | 20 | 30 | 60) | null;
         };
+        /**
+         * UpdateUserRequest
+         * @description Fields left out, or null, stay as they are. Admins can't change their own role or disable themselves.
+         */
+        UpdateUserRequest: {
+            /** Role */
+            role?: ("learner" | "admin") | null;
+            /** Levelid */
+            levelId?: number | null;
+            /** Disabled */
+            disabled?: boolean | null;
+        };
         /** UserRead */
         UserRead: {
             /** Id */
@@ -2179,6 +2544,11 @@ export interface components {
             fullName: string | null;
             /** Isonboarded */
             isOnboarded: boolean;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "learner" | "admin";
             /** Currentlevelid */
             currentLevelId: number | null;
             /** Lastloginat */
@@ -2361,6 +2731,19 @@ export interface components {
     pathItems: never;
 }
 export type AccessTokenData = components['schemas']['AccessTokenData'];
+export type AdminContentCourse = components['schemas']['AdminContentCourse'];
+export type AdminContentData = components['schemas']['AdminContentData'];
+export type AdminContentLevel = components['schemas']['AdminContentLevel'];
+export type AdminContentResponse = components['schemas']['AdminContentResponse'];
+export type AdminDailyActivity = components['schemas']['AdminDailyActivity'];
+export type AdminLevelCount = components['schemas']['AdminLevelCount'];
+export type AdminOverviewData = components['schemas']['AdminOverviewData'];
+export type AdminOverviewResponse = components['schemas']['AdminOverviewResponse'];
+export type AdminUserDetail = components['schemas']['AdminUserDetail'];
+export type AdminUserDetailResponse = components['schemas']['AdminUserDetailResponse'];
+export type AdminUserListData = components['schemas']['AdminUserListData'];
+export type AdminUserListResponse = components['schemas']['AdminUserListResponse'];
+export type AdminUserSummary = components['schemas']['AdminUserSummary'];
 export type BlankAnswerSubmission = components['schemas']['BlankAnswerSubmission'];
 export type BlankRead = components['schemas']['BlankRead'];
 export type BlankResult = components['schemas']['BlankResult'];
@@ -2456,6 +2839,7 @@ export type TokenizeRequest = components['schemas']['TokenizeRequest'];
 export type TokenizeResponse = components['schemas']['TokenizeResponse'];
 export type UpdateAccountRequest = components['schemas']['UpdateAccountRequest'];
 export type UpdateProfileRequest = components['schemas']['UpdateProfileRequest'];
+export type UpdateUserRequest = components['schemas']['UpdateUserRequest'];
 export type UserRead = components['schemas']['UserRead'];
 export type ValidationError = components['schemas']['ValidationError'];
 export type VocabQueueResponse = components['schemas']['VocabQueueResponse'];
@@ -2532,6 +2916,15 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3540,6 +3933,191 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_overview_api_v1_admin_overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOverviewResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_users_api_v1_admin_users_get: {
+        parameters: {
+            query?: {
+                /** @description part of a name, username or email */
+                search?: string | null;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUserListResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_user_api_v1_admin_users__user_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUserDetailResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_user_api_v1_admin_users__user_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateUserRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUserDetailResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_content_api_v1_admin_content_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminContentResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

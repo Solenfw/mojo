@@ -24,10 +24,12 @@ export default function LoginPage() {
     try {
       await login(email, password);
       
-      // Fetch the user to check if they have completed onboarding
+      // Admins go to the admin portal; learners to onboarding until they've completed it.
       const user = await getCurrentUser();
-      
-      if (user?.isOnboarded) {
+
+      if (user?.role === 'admin') {
+        router.push('/admin');
+      } else if (user?.isOnboarded) {
         router.push('/dashboard');
       } else {
         router.push('/onboarding');

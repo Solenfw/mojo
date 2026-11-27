@@ -41,6 +41,10 @@ class InvalidCredentialsError(Exception):
     pass
 
 
+class AccountDisabledError(Exception):
+    """The password is right, but an admin has disabled the account."""
+
+
 class InvalidRefreshTokenError(Exception):
     pass
 
@@ -102,6 +106,8 @@ async def authenticate(db: AsyncSession, *, email: str, password: str) -> User:
         raise InvalidCredentialsError
     if not await anyio.to_thread.run_sync(verify_password, password, user.hashed_password):
         raise InvalidCredentialsError
+    if user.disabled_at is not None:  # only after the password checks out, so it doesn't reveal the account
+        raise AccountDisabledError
     return user
 
 
@@ -190,13 +196,23 @@ async def change_password(
     )
 
 
+async def revoke_all_sessions(db: AsyncSession, user: User) -> None:
+    """Sign the user out on every device (their access tokens stop working at once). The caller commits."""
+    await db.execute(
+        update(AuthSession)
+        .where(AuthSession.user_id == user.id, AuthSession.revoked_at.is_(None))
+        .values(revoked_at=_utcnow())
+    )
+
+
 async def load_session_user(db: AsyncSession, claims: AccessTokenClaims) -> User | None:
-    """The token's user, provided its session is still active."""
+    """The token's user, provided its session is still active and the account isn't disabled."""
     return await db.scalar(
         select(User)
         .join(AuthSession, AuthSession.user_id == User.id)
         .where(
             User.id == claims.user_id,
+            User.disabled_at.is_(None),
             AuthSession.id == claims.session_id,
             AuthSession.revoked_at.is_(None),
             AuthSession.expires_at > func.now(),

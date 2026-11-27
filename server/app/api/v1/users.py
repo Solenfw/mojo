@@ -177,31 +177,33 @@ async def get_progress(db: DbSession, current_user: CurrentUser) -> ProgressResp
     Every level with the learner's completion per skill: the single source for the curriculum
     pentagon, the dashboard's total progress and which level each skill page shows.
     """
-    levels = await progress.progress(db, current_user)
+    return ProgressResponse(data=progress_data(await progress.progress(db, current_user)))
+
+
+def progress_data(levels: list[progress.LevelProgress]) -> ProgressData:
+    """The wire form of a learner's level progress (also shown to admins)."""
     unlocked = [entry for entry in levels if entry.unlocked]
     current = unlocked[-1].level.id if unlocked else None
-    return ProgressResponse(
-        data=ProgressData(
-            current_level_id=current,
-            levels=[
-                LevelProgressRead(
-                    id=entry.level.id,
-                    name=entry.level.name,
-                    sort_order=entry.level.sort_order,
-                    unlocked=entry.unlocked,
-                    current=entry.level.id == current,
-                    percent=entry.percent,
-                    skills=[
-                        SkillCompletionRead(
-                            skill=skill.skill,
-                            completed=skill.completed,
-                            total=skill.total,
-                            percent=skill.percent,
-                        )
-                        for skill in entry.skills
-                    ],
-                )
-                for entry in levels
-            ],
-        )
+    return ProgressData(
+        current_level_id=current,
+        levels=[
+            LevelProgressRead(
+                id=entry.level.id,
+                name=entry.level.name,
+                sort_order=entry.level.sort_order,
+                unlocked=entry.unlocked,
+                current=entry.level.id == current,
+                percent=entry.percent,
+                skills=[
+                    SkillCompletionRead(
+                        skill=skill.skill,
+                        completed=skill.completed,
+                        total=skill.total,
+                        percent=skill.percent,
+                    )
+                    for skill in entry.skills
+                ],
+            )
+            for entry in levels
+        ],
     )

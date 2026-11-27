@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+from typing import Literal
 
 from pydantic import Field, field_validator
 
 from app.schemas.base import ApiResponse, CamelModel
 from app.schemas.lookup import SkillCode
 from app.schemas.onboarding import DailyStudyMinutes, StudyReason, TargetLevel
+
+Role = Literal["learner", "admin"]
 
 
 class UserRead(CamelModel):
@@ -15,6 +18,7 @@ class UserRead(CamelModel):
     email: str
     full_name: str | None = None
     is_onboarded: bool
+    role: Role
     current_level_id: int | None = None
     last_login_at: datetime | None = None
     xp: int

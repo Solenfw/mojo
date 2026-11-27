@@ -5,6 +5,22 @@ Import from the package:
     from app.schemas import LoginRequest, UserRead
 """
 
+from app.schemas.admin import (
+    AdminContentCourse,
+    AdminContentData,
+    AdminContentLevel,
+    AdminContentResponse,
+    AdminDailyActivity,
+    AdminLevelCount,
+    AdminOverviewData,
+    AdminOverviewResponse,
+    AdminUserDetail,
+    AdminUserDetailResponse,
+    AdminUserListData,
+    AdminUserListResponse,
+    AdminUserSummary,
+    UpdateUserRequest,
+)
 from app.schemas.auth import (
     AccessTokenData,
     ChangePasswordRequest,
@@ -114,6 +130,7 @@ from app.schemas.user import (
     ProfileResponse,
     ProgressData,
     ProgressResponse,
+    Role,
     SkillCompletionRead,
     SkillProgress,
     UpdateAccountRequest,
@@ -145,6 +162,19 @@ from app.schemas.writing import (
 
 __all__ = [
     "AccessTokenData",
+    "AdminContentCourse",
+    "AdminContentData",
+    "AdminContentLevel",
+    "AdminContentResponse",
+    "AdminDailyActivity",
+    "AdminLevelCount",
+    "AdminOverviewData",
+    "AdminOverviewResponse",
+    "AdminUserDetail",
+    "AdminUserDetailResponse",
+    "AdminUserListData",
+    "AdminUserListResponse",
+    "AdminUserSummary",
     "ApiResponse",
     "BUSINESS_SUCCESS",
     "BlankAnswerSubmission",
@@ -220,6 +250,7 @@ __all__ = [
     "RegisterRequest",
     "RegisterResponse",
     "ReviewResult",
+    "Role",
     "SRSReviewData",
     "SRSReviewRequest",
     "SRSReviewResponse",
@@ -244,6 +275,7 @@ __all__ = [
     "TokenizeResponse",
     "UpdateAccountRequest",
     "UpdateProfileRequest",
+    "UpdateUserRequest",
     "UserRead",
     "VocabQueueResponse",
     "VocabularyListResponse",

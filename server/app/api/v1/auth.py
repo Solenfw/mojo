@@ -12,10 +12,12 @@ from fastapi.security import OAuth2PasswordRequestForm
 
 from app.api.deps import DbSession
 from app.api.errors import (
+    AUTH_LOGIN_DISABLED,
     AUTH_LOGIN_UNAUTHORIZED,
     AUTH_REGISTER_DUPLICATE,
     AUTH_SESSION_INVALID,
     ApiError,
+    forbidden,
     unauthorized,
 )
 from app.api.v1 import API_PREFIX
@@ -34,6 +36,7 @@ from app.schemas import (
 )
 from app.services import auth as auth_service
 from app.services.auth import (
+    AccountDisabledError,
     DuplicateAccountError,
     InvalidCredentialsError,
     InvalidRefreshTokenError,
@@ -91,6 +94,8 @@ async def _sign_in(db: DbSession, request: Request, response: Response, *, email
         user = await auth_service.authenticate(db, email=email, password=password)
     except InvalidCredentialsError:
         raise unauthorized("Incorrect email or password.", AUTH_LOGIN_UNAUTHORIZED) from None
+    except AccountDisabledError:
+        raise forbidden("This account has been disabled. Contact an administrator.", AUTH_LOGIN_DISABLED) from None
     tokens = await auth_service.start_session(db, user, user_agent=request.headers.get("user-agent"))
     _set_refresh_cookie(response, tokens)
     return tokens
@@ -124,7 +129,11 @@ async def register(payload: RegisterRequest, db: DbSession) -> RegisterResponse:
     )
 
 
-@router.post("/login", response_model=LoginResponse, responses=UNAUTHORIZED_RESPONSE)
+@router.post(
+    "/login",
+    response_model=LoginResponse,
+    responses={**UNAUTHORIZED_RESPONSE, status.HTTP_403_FORBIDDEN: {"model": ErrorResponse}},
+)
 async def login(payload: LoginRequest, db: DbSession, request: Request, response: Response) -> LoginResponse:
     tokens = await _sign_in(db, request, response, email=payload.email, password=payload.password)
     return LoginResponse(

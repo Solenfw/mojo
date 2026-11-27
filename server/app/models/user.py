@@ -24,6 +24,8 @@ class User(Base):
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
 
     is_onboarded: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    role: Mapped[str] = mapped_column(String(20), nullable=False, server_default=text("'learner'"))  # learner | admin
+    disabled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # set: can't sign in
 
     current_level_id: Mapped[int | None] = mapped_column(ForeignKey("proficiency_level.id"))
 

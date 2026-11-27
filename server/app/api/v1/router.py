@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from app.api.v1 import (
+    admin,
     auth,
     courses,
     gamification,
@@ -17,5 +18,18 @@ from app.api.v1 import (
 )
 
 api_router = APIRouter()
-for module in (auth, users, onboarding, courses, vocabulary, reading, listening, speaking, writing, gamification, nlp):
+for module in (
+    auth,
+    users,
+    onboarding,
+    courses,
+    vocabulary,
+    reading,
+    listening,
+    speaking,
+    writing,
+    gamification,
+    nlp,
+    admin,
+):
     api_router.include_router(module.router)

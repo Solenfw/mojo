@@ -15,7 +15,7 @@ COMPOSE := docker compose --env-file $(ENV_FILE)
 
 .DEFAULT_GOAL := help
 .PHONY: help check-env dev api db-up db-down migrate migration downgrade db-current \
-	seed seed-reset content-check content-import listening-audio test-db test-db-down test lint format typecheck check hooks api-types \
+	seed seed-reset make-admin content-check content-import listening-audio test-db test-db-down test lint format typecheck check hooks api-types \
 	client-install client-dev client-build client-typecheck
 
 help: ## List the available commands
@@ -58,6 +58,9 @@ seed: check-env ## Add the demo users (run after content-import)
 
 seed-reset: check-env ## Delete every user and their progress, then add the demo users again (content is kept)
 	$(RUN) python -m scripts.seed_demo --reset
+
+make-admin: check-env ## Give an account the admin role: make make-admin email=you@example.com (ARGS=--revoke to undo)
+	$(RUN) python -m scripts.make_admin $(email) $(ARGS)
 
 content-check: check-env ## Validate the content files (server/content); writes nothing
 	$(RUN) python -m scripts.content check --media-dir ../client/public

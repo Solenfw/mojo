@@ -12,7 +12,7 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import models
-from app.api.errors import AUTH_SESSION_INVALID, unauthorized
+from app.api.errors import AUTH_SESSION_INVALID, forbidden, unauthorized
 from app.api.v1 import API_PREFIX
 from app.core.security import AccessTokenClaims, InvalidTokenError, decode_access_token
 from app.db.database import SessionLocal
@@ -50,3 +50,12 @@ async def get_current_user(claims: AccessClaims, db: DbSession) -> models.User:
 
 
 CurrentUser = Annotated[models.User, Depends(get_current_user)]
+
+
+def get_admin_user(user: CurrentUser) -> models.User:
+    if user.role != "admin":
+        raise forbidden("Only administrators can do this.")
+    return user
+
+
+AdminUser = Annotated[models.User, Depends(get_admin_user)]
