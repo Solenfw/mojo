@@ -1,0 +1,148 @@
+{
+  "key": "n4-school-work-customer-service",
+  "title": "Customer Service Basics",
+  "summary": "Welcome and serve customers with set 敬語 phrases, and apologise properly.",
+  "order": 2,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "お客様", "kana": "おきゃくさま", "romaji": "okyakusama", "meaning": "customer (polite)", "example": "お客様、こちらへどうぞ。", "exampleTranslation": "This way, please (to a customer)."},
+    {"kanji": "敬語", "kana": "けいご", "romaji": "keigo", "meaning": "honorific language", "example": "仕事では敬語を使う。", "exampleTranslation": "You use keigo at work."},
+    {"kanji": "申し訳ございません", "kana": "もうしわけございません", "romaji": "moushiwake gozaimasen", "meaning": "I'm terribly sorry (very polite)", "example": "お待たせして、申し訳ございません。", "exampleTranslation": "I'm terribly sorry to keep you waiting."},
+    {"kana": "かしこまりました", "romaji": "kashikomarimashita", "meaning": "certainly (very polite \"understood\")", "example": "はい、かしこまりました。", "exampleTranslation": "Yes, certainly."},
+    {"kanji": "少々", "kana": "しょうしょう", "romaji": "shoushou", "meaning": "a moment, a little (polite)", "example": "少々お待ちください。", "exampleTranslation": "Just a moment, please."},
+    {"kanji": "待つ", "kana": "まつ", "romaji": "matsu", "meaning": "to wait", "example": "駅で友だちを待っている。", "exampleTranslation": "I'm waiting for a friend at the station."},
+    {"kanji": "持つ", "kana": "もつ", "romaji": "motsu", "meaning": "to hold, carry, have", "example": "荷物をお持ちしましょうか。", "exampleTranslation": "Shall I carry your bags?"},
+    {"kanji": "説明", "kana": "せつめい", "romaji": "setsumei", "meaning": "explanation", "example": "使い方を説明してください。", "exampleTranslation": "Please explain how to use it."},
+    {"kanji": "食堂", "kana": "しょくどう", "romaji": "shokudou", "meaning": "cafeteria, canteen", "example": "大学の食堂は安い。", "exampleTranslation": "The university canteen is cheap."},
+    {"kanji": "店長", "kana": "てんちょう", "romaji": "tenchou", "meaning": "store manager", "example": "店長に相談した。", "exampleTranslation": "I talked to the manager."}
+  ],
+  "reading": [
+    {
+      "key": "keigo-at-work",
+      "title": "アルバイトと敬語",
+      "paragraphs": [
+        "私は大学の食堂でアルバイトをしている。最初の日、店長に敬語の使い方を説明してもらった。",
+        "お客様には「いらっしゃいませ」「少々お待ちください」「かしこまりました」と言わなければならない。友だちと話すときのように「ちょっと待って」と言ってはいけない。",
+        "先週、料理を間違えて、お客様に怒られてしまった。すぐに「申し訳ございません」と謝って、新しい料理を持っていった。お客様は最後に「ありがとう」と言ってくれた。敬語はむずかしいが、少しずつ慣れてきた。"
+      ],
+      "translation": [
+        "I work part-time at the university canteen. On my first day, the manager explained how to use keigo.",
+        "To customers you have to say \"Irasshaimase\", \"Shoushou omachi kudasai\" and \"Kashikomarimashita\". You mustn't say \"Chotto matte\" like you would to a friend.",
+        "Last week I got someone's order wrong and the customer got angry with me. I apologised right away with \"Moushiwake gozaimasen\" and brought a new dish. In the end the customer said thank you. Keigo is hard, but I'm slowly getting used to it."
+      ],
+      "questions": [
+        {"question": "この人はどこでアルバイトをしていますか。", "options": ["大学の食堂", "駅のカフェ", "コンビニ", "ホテル"], "answer": "大学の食堂"},
+        {"question": "だれが敬語の使い方を説明してくれましたか。", "options": ["店長", "大学の先生", "お客様", "友だち"], "answer": "店長"},
+        {"question": "お客様に言ってはいけない言葉はどれですか。", "options": ["ちょっと待って", "少々お待ちください", "かしこまりました", "いらっしゃいませ"], "answer": "ちょっと待って"},
+        {"question": "先週、何がありましたか。", "options": ["料理を間違えて、お客様に怒られた", "店長にほめられた", "お客様が料理を間違えた", "食堂が休みだった"], "answer": "料理を間違えて、お客様に怒られた"},
+        {"question": "そのあと、この人はどうしましたか。", "options": ["謝って、新しい料理を持っていった", "店長を呼んだ", "お金を返した", "何もしなかった"], "answer": "謝って、新しい料理を持っていった"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "cafe-staff",
+      "title": "Serving a customer",
+      "description": "You work at a café. Take a customer's order using polite service phrases.",
+      "lines": [
+        {"speaker": "お客様", "ja": "すみません、注文してもいいですか。", "romaji": "Sumimasen, chuumon shite mo ii desu ka.", "en": "Excuse me, can I order?"},
+        {"speaker": "You", "ja": "はい、お待たせしました。ご注文をどうぞ。", "romaji": "Hai, omatase shimashita. Go-chuumon o douzo.", "en": "Yes, sorry to keep you waiting. What would you like?"},
+        {"speaker": "お客様", "ja": "コーヒーとケーキをお願いします。", "romaji": "Koohii to keeki o onegai shimasu.", "en": "A coffee and a cake, please."},
+        {"speaker": "You", "ja": "かしこまりました。ホットとアイス、どちらになさいますか。", "romaji": "Kashikomarimashita. Hotto to aisu, dochira ni nasaimasu ka.", "en": "Certainly. Would you like it hot or iced?"},
+        {"speaker": "お客様", "ja": "ホットで。あと、トイレはどこですか。", "romaji": "Hotto de. Ato, toire wa doko desu ka.", "en": "Hot. Also, where's the toilet?"},
+        {"speaker": "You", "ja": "あちらの奥でございます。", "romaji": "Achira no oku de gozaimasu.", "en": "It's at the back, over there."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "待", "kanji": "待", "meaning": "wait", "difficulty": "medium"},
+    {"key": "堂", "kanji": "堂", "meaning": "hall", "difficulty": "hard"},
+    {"key": "持", "kanji": "持", "meaning": "hold, have", "difficulty": "medium"},
+    {"key": "主", "kanji": "主", "meaning": "master; main", "difficulty": "easy"},
+    {"key": "説", "kanji": "説", "meaning": "explain; theory", "difficulty": "hard"}
+  ],
+  "listening": [
+    {
+      "key": "forgotten-umbrella",
+      "title": "A call about a forgotten umbrella",
+      "audio": "listening/n4/school-work/customer-service.mp3",
+      "script": "listening/n4/school-work/customer-service.txt",
+      "transcript": [
+        {"speaker": "店員", "text": "お電話ありがとうございます。レストランさくらでございます。"},
+        {"speaker": "客", "text": "あの、さっきそちらで食事をした者なんですが、かさを忘れてしまったみたいで。"},
+        {"speaker": "店員", "text": "さようでございますか。どのようなかさでしょうか。"},
+        {"speaker": "客", "text": "青い、長いかさです。窓のそばの席にすわっていました。"},
+        {"speaker": "店員", "text": "少々お待ちください。…お客様、ございました。こちらでお預かりしております。"},
+        {"speaker": "客", "text": "よかった。明日の昼に取りに行ってもいいですか。"},
+        {"speaker": "店員", "text": "はい、かしこまりました。十一時から開いておりますので、お待ちしております。"}
+      ],
+      "voices": {"店員": "Zephyr", "客": "Charon"},
+      "questions": [
+        {"question": "客は何を忘れましたか。", "options": ["かさ", "財布", "けいたい"], "answer": "かさ"},
+        {"question": "客はどこにすわっていましたか。", "options": ["窓のそばの席", "入口の近く", "カウンター"], "answer": "窓のそばの席"},
+        {"question": "客はいつ取りに行きますか。", "options": ["明日の昼", "今日の夜", "明日の朝"], "answer": "明日の昼"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the lost-property note.",
+        "lines": [
+          ["忘れ物：", {"answer": "青い", "accepted": ["あおい", "青"]}, "、長いかさ"],
+          ["席：", {"answer": "窓", "accepted": ["まど"]}, "のそば"],
+          ["取りに来る日：", {"answer": "明日", "accepted": ["あした"]}, "の昼"],
+          ["店が開く時間：", {"answer": "11", "accepted": ["十一"]}, "時"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "shoushou",
+      "type": "fill-blank",
+      "title": "Please wait a moment",
+      "instruction": "Fill in the polite word for \"a moment\".",
+      "text": [{"answer": "少々", "accepted": ["しょうしょう"], "explanation": "少々 is the polite version of ちょっと."}, "お待ちください。"],
+      "translation": "Just a moment, please."
+    },
+    {
+      "key": "wait-here",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["お客様、", "こちらで", "少々", "お待ちください"],
+      "accepted": ["お客様、こちらで少々お待ちください。"],
+      "explanation": "Address the customer first, then where (こちらで) and the polite request.",
+      "translation": "Please wait here a moment, sir/madam."
+    },
+    {
+      "key": "keigo-cloze",
+      "type": "paragraph-cloze",
+      "title": "At the restaurant door",
+      "focus": "お客様 · かしこまりました · 少々 · 申し訳ございません",
+      "text": [
+        "いらっしゃいませ。",
+        {"answer": "お客様", "explanation": "Staff address customers as お客様."},
+        "、何名様ですか。…二名様ですね。",
+        {"answer": "かしこまりました", "explanation": "The keigo way to say わかりました."},
+        "。",
+        {"answer": "少々", "explanation": "Polite ちょっと."},
+        "お待ちください。…お待たせして、",
+        {"answer": "申し訳ございません", "explanation": "The most polite apology."},
+        "。"
+      ],
+      "wordBank": ["お客様", "かしこまりました", "少々", "申し訳ございません", "ちょっと", "わかった"],
+      "translation": "Welcome. How many are you? ... Two. Certainly. Just a moment, please. ... I'm very sorry to have kept you waiting."
+    },
+    {
+      "key": "service-script",
+      "type": "guided-writing",
+      "title": "Serving a customer",
+      "prompt": "あなたはレストランの店員です。お客様との会話を書いてください。",
+      "promptTranslation": "You work at a restaurant. Write a conversation with a customer.",
+      "requirements": [
+        {"key": "keigo", "kind": "grammar", "label": "set phrases (かしこまりました・少々お待ちください…)", "detect": ["かしこまりました", "少々", "お待ちください", "ございます"]},
+        {"key": "apology", "kind": "vocabulary", "label": "申し訳ございません・すみません", "detect": ["申し訳", "すみません"]},
+        {"key": "customer", "kind": "vocabulary", "label": "お客様", "detect": ["お客様", "お客さま"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "店員：いらっしゃいませ。お客様、何名様ですか。客：一人です。店員：かしこまりました。こちらへどうぞ。客：すみません、水をください。店員：少々お待ちください。お待たせして、申し訳ございません。"
+    }
+  ]
+}

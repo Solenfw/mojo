@@ -1,0 +1,149 @@
+{
+  "key": "n4-social-life-giving-receiving",
+  "title": "Giving & Receiving Favors",
+  "summary": "Talk about gifts and favours with あげる・くれる・もらう and 〜てあげる・〜てくれる・〜てもらう, and say thank you.",
+  "order": 2,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kana": "あげる", "romaji": "ageru", "meaning": "to give (to someone else)", "example": "妹に本をあげた。", "exampleTranslation": "I gave my younger sister a book."},
+    {"kana": "くれる", "romaji": "kureru", "meaning": "to give (to me or my group)", "example": "友だちがお土産をくれた。", "exampleTranslation": "A friend gave me a souvenir."},
+    {"kana": "もらう", "romaji": "morau", "meaning": "to receive, get", "example": "先生に手紙をもらった。", "exampleTranslation": "I got a letter from my teacher."},
+    {"kanji": "貸す", "kana": "かす", "romaji": "kasu", "meaning": "to lend", "example": "かさを貸してくれませんか。", "exampleTranslation": "Could you lend me an umbrella?"},
+    {"kanji": "借りる", "kana": "かりる", "romaji": "kariru", "meaning": "to borrow", "example": "図書館で本を借りた。", "exampleTranslation": "I borrowed a book from the library."},
+    {"kanji": "送る", "kana": "おくる", "romaji": "okuru", "meaning": "to send; to take (someone somewhere)", "example": "母が荷物を送ってくれた。", "exampleTranslation": "My mother sent me a parcel."},
+    {"kana": "プレゼント", "romaji": "purezento", "meaning": "present, gift", "example": "誕生日のプレゼントをもらった。", "exampleTranslation": "I got a birthday present."},
+    {"kanji": "お礼", "kana": "おれい", "romaji": "orei", "meaning": "thanks; a thank-you (gift)", "example": "お礼に晩ご飯をごちそうした。", "exampleTranslation": "I treated them to dinner as thanks."},
+    {"kanji": "親切", "kana": "しんせつ", "romaji": "shinsetsu", "meaning": "kind", "example": "となりの人はとても親切だ。", "exampleTranslation": "My neighbour is very kind."},
+    {"kanji": "助かる", "kana": "たすかる", "romaji": "tasukaru", "meaning": "to be a help, be saved (trouble)", "example": "手伝ってくれて、本当に助かった。", "exampleTranslation": "Thanks for helping, it really saved me."}
+  ],
+  "reading": [
+    {
+      "key": "moving-day",
+      "title": "引っ越しの日",
+      "paragraphs": [
+        "先週、引っ越しをした。荷物が多くて、一人ではたいへんだったが、友だちのマイクが手伝ってくれた。マイクは車を持っているので、大きい荷物を新しいアパートまで運んでくれた。",
+        "引っ越しのあと、となりの山田さんがタオルをくれた。日本では、引っ越しのときにとなりの人にあいさつをするそうだ。私は何も用意していなかったので、次の日、山田さんにおかしをあげた。",
+        "マイクには、お礼に晩ご飯をごちそうした。マイクは「いつでも手伝うよ」と言ってくれた。親切な友だちがいて、本当に助かった。"
+      ],
+      "translation": [
+        "Last week I moved house. I had a lot of stuff and it was hard on my own, but my friend Mike helped me. Mike has a car, so he carried the big things to my new apartment.",
+        "After the move, my neighbour Mr Yamada gave me a towel. Apparently in Japan, when you move you go and greet your neighbours. I hadn't prepared anything, so the next day I gave Mr Yamada some sweets.",
+        "To thank Mike, I treated him to dinner. Mike said, \"I'll help any time.\" I'm really lucky to have such a kind friend."
+      ],
+      "questions": [
+        {"question": "引っ越しを手伝ってくれたのはだれですか。", "options": ["マイク", "山田さん", "家族", "だれも手伝わなかった"], "answer": "マイク"},
+        {"question": "マイクは何をしてくれましたか。", "options": ["車で大きい荷物を運んでくれた", "タオルをくれた", "おかしを買ってくれた", "晩ご飯を作ってくれた"], "answer": "車で大きい荷物を運んでくれた"},
+        {"question": "山田さんは何をくれましたか。", "options": ["タオル", "おかし", "花", "本"], "answer": "タオル"},
+        {"question": "この人は山田さんに何をあげましたか。", "options": ["おかし", "タオル", "晩ご飯", "お金"], "answer": "おかし"},
+        {"question": "マイクにはどんなお礼をしましたか。", "options": ["晩ご飯をごちそうした", "プレゼントをあげた", "車を貸した", "手紙を書いた"], "answer": "晩ご飯をごちそうした"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "borrow-notes",
+      "title": "Borrowing a classmate's notes",
+      "description": "You missed class yesterday. Ask to borrow a classmate's notes and thank them.",
+      "lines": [
+        {"speaker": "クラスメート", "ja": "昨日、授業を休みましたね。大丈夫ですか。", "romaji": "Kinou, jugyou o yasumimashita ne. Daijoubu desu ka.", "en": "You missed class yesterday. Are you OK?"},
+        {"speaker": "You", "ja": "はい、もう大丈夫です。すみませんが、ノートを貸してもらえませんか。", "romaji": "Hai, mou daijoubu desu. Sumimasen ga, nooto o kashite moraemasen ka.", "en": "Yes, I'm fine now. Sorry, but could I borrow your notes?"},
+        {"speaker": "クラスメート", "ja": "いいですよ。どうぞ。", "romaji": "Ii desu yo. Douzo.", "en": "Sure. Here you go."},
+        {"speaker": "You", "ja": "ありがとうございます。本当に助かります。明日返しますね。", "romaji": "Arigatou gozaimasu. Hontou ni tasukarimasu. Ashita kaeshimasu ne.", "en": "Thank you. That really helps. I'll give them back tomorrow."},
+        {"speaker": "クラスメート", "ja": "急がなくていいですよ。", "romaji": "Isoganakute ii desu yo.", "en": "No rush."},
+        {"speaker": "You", "ja": "じゃあ、お礼に今度コーヒーをごちそうします。", "romaji": "Jaa, orei ni kondo koohii o gochisou shimasu.", "en": "Then I'll buy you a coffee next time to say thanks."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "貸", "kanji": "貸", "meaning": "lend", "difficulty": "hard"},
+    {"key": "借", "kanji": "借", "meaning": "borrow", "difficulty": "hard"},
+    {"key": "送", "kanji": "送", "meaning": "send", "difficulty": "medium"},
+    {"key": "物", "kanji": "物", "meaning": "thing", "difficulty": "medium"},
+    {"key": "親", "kanji": "親", "meaning": "parent; intimate", "difficulty": "hard"}
+  ],
+  "listening": [
+    {
+      "key": "birthday-presents",
+      "title": "Birthday presents",
+      "audio": "listening/n4/social-life/giving-receiving.mp3",
+      "script": "listening/n4/social-life/giving-receiving.txt",
+      "transcript": [
+        {"speaker": "なな", "text": "ゆうと、誕生日おめでとう！これ、プレゼント。"},
+        {"speaker": "ゆうと", "text": "えっ、ありがとう！開けてもいい？"},
+        {"speaker": "なな", "text": "うん、どうぞ。"},
+        {"speaker": "ゆうと", "text": "わあ、マフラーだ。あたたかそう。"},
+        {"speaker": "なな", "text": "よかった。ほかに何かもらった？"},
+        {"speaker": "ゆうと", "text": "姉が本をくれたよ。それから、父に時計を買ってもらった。"},
+        {"speaker": "なな", "text": "いいなあ。私の誕生日にも何かくれる？"},
+        {"speaker": "ゆうと", "text": "もちろん。ななの誕生日は来月だよね。"}
+      ],
+      "voices": {"なな": "Kore", "ゆうと": "Puck"},
+      "questions": [
+        {"question": "ななさんはゆうとさんに何をあげましたか。", "options": ["マフラー", "本", "時計"], "answer": "マフラー"},
+        {"question": "ゆうとさんのお姉さんは何をくれましたか。", "options": ["マフラー", "本", "時計"], "answer": "本"},
+        {"question": "ななさんの誕生日はいつですか。", "options": ["来週", "来月", "今日"], "answer": "来月"}
+      ],
+      "fillIn": {
+        "instruction": "Note who gave Yuto what.",
+        "lines": [
+          ["なな → ゆうと：", {"answer": "マフラー"}],
+          ["姉 → ゆうと：", {"answer": "本", "accepted": ["ほん"]}],
+          ["父 → ゆうと：", {"answer": "時計", "accepted": ["とけい"]}],
+          ["ななの誕生日：", {"answer": "来月", "accepted": ["らいげつ"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "te-kureta",
+      "type": "fill-blank",
+      "title": "Someone did it for me",
+      "instruction": "Fill in the verb: a friend helped me.",
+      "text": ["友だちが宿題を手伝って", {"answer": "くれました", "accepted": ["くれた"], "explanation": "〜てくれる: someone does something for me (the speaker)."}, "。"],
+      "translation": "A friend helped me with my homework."
+    },
+    {
+      "key": "te-moratta",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["母に", "セーターを", "送って", "もらいました"],
+      "accepted": ["母にセーターを送ってもらいました。"],
+      "explanation": "〜てもらう: I receive a favour; the person who does it takes に (母に).",
+      "translation": "My mother sent me a sweater (I had her send it)."
+    },
+    {
+      "key": "giving-cloze",
+      "type": "paragraph-cloze",
+      "title": "My birthday",
+      "focus": "あげる · くれる · もらう",
+      "text": [
+        "誕生日に、友だちが私に花を",
+        {"answer": "くれました", "explanation": "Someone gives to me: くれる."},
+        "。私は友だちにケーキを",
+        {"answer": "あげました", "explanation": "I give to someone else: あげる."},
+        "。それから、兄に駅まで車で送って",
+        {"answer": "もらいました", "explanation": "I received the favour from my brother: 〜てもらう."},
+        "。本当に",
+        {"answer": "助かりました", "explanation": "助かる: it was a real help."},
+        "。"
+      ],
+      "wordBank": ["くれました", "あげました", "もらいました", "助かりました", "貸しました", "借りました"],
+      "translation": "On my birthday a friend gave me flowers. I gave my friend some cake. Then my older brother drove me to the station. It was a real help."
+    },
+    {
+      "key": "a-kind-favour",
+      "type": "guided-writing",
+      "title": "A favour someone did for me",
+      "prompt": "だれかに何かをしてもらった経験について書いてください。あなたはどんなお礼をしましたか。",
+      "promptTranslation": "Write about a time someone did something for you. How did you thank them?",
+      "requirements": [
+        {"key": "te-kureru", "kind": "grammar", "label": "〜てくれる／〜てもらう", "detect": ["てくれ", "でくれ", "てもら", "でもら"]},
+        {"key": "thanks", "kind": "vocabulary", "label": "お礼・ありがとう・助かる", "detect": ["お礼", "ありがとう", "助か"]},
+        {"key": "give-lend", "kind": "vocabulary", "label": "プレゼント・貸す・借りる・送る", "detect": ["プレゼント", "貸", "借", "送", "あげ"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "先月、かぜをひいて、一週間学校を休みました。そのとき、同じクラスのアンナさんがノートを貸してくれました。アンナさんのおかげで、試験も大丈夫でした。お礼に、アンナさんにケーキをあげました。"
+    }
+  ]
+}

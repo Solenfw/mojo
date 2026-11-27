@@ -1,0 +1,145 @@
+{
+  "key": "n4-travel-culture-describing-change",
+  "title": "Describing Change",
+  "summary": "Describe how towns, seasons and people change with 〜くなる and 〜になる.",
+  "order": 5,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "変わる", "kana": "かわる", "romaji": "kawaru", "meaning": "to change", "example": "町の様子が変わった。", "exampleTranslation": "The town has changed."},
+    {"kanji": "建てる", "kana": "たてる", "romaji": "tateru", "meaning": "to build", "example": "駅の前にビルを建てている。", "exampleTranslation": "They're building a tower in front of the station."},
+    {"kanji": "建物", "kana": "たてもの", "romaji": "tatemono", "meaning": "building", "example": "あの古い建物は図書館だ。", "exampleTranslation": "That old building is a library."},
+    {"kanji": "工場", "kana": "こうじょう", "romaji": "koujou", "meaning": "factory", "example": "父は車の工場で働いている。", "exampleTranslation": "My father works at a car factory."},
+    {"kanji": "昔", "kana": "むかし", "romaji": "mukashi", "meaning": "long ago, the old days", "example": "昔、ここは海だった。", "exampleTranslation": "Long ago, this was the sea."},
+    {"kanji": "増える", "kana": "ふえる", "romaji": "fueru", "meaning": "to increase", "example": "外国人の観光客が増えた。", "exampleTranslation": "Foreign tourists have increased."},
+    {"kanji": "減る", "kana": "へる", "romaji": "heru", "meaning": "to decrease", "example": "子どもの数が減っている。", "exampleTranslation": "The number of children is falling."},
+    {"kanji": "人口", "kana": "じんこう", "romaji": "jinkou", "meaning": "population", "example": "この町の人口は五万人だ。", "exampleTranslation": "This town has a population of 50,000."},
+    {"kana": "にぎやか", "romaji": "nigiyaka", "meaning": "lively, bustling", "example": "駅の前はにぎやかだ。", "exampleTranslation": "It's lively in front of the station."},
+    {"kanji": "低い", "kana": "ひくい", "romaji": "hikui", "meaning": "low; short (height)", "example": "昔は建物が低かった。", "exampleTranslation": "The buildings used to be low."}
+  ],
+  "reading": [
+    {
+      "key": "hometown",
+      "title": "変わった町",
+      "paragraphs": [
+        "私が生まれた町は、この二十年で大きく変わった。昔は小さくて静かな町で、建物も低く、まわりには田んぼがたくさんあった。",
+        "十年前、町に大きい工場が建てられた。それから、働く人が増えて、新しい家やマンションがたくさん建った。人口は二倍になった。駅の前にはデパートもできて、町はとてもにぎやかになった。",
+        "でも、変わったことはいいことばかりではない。道が車で混むようになったし、空気も前よりきれいじゃなくなった。祖母は「昔の町のほうが好きだった」と言う。それでも私は、元気になったこの町が好きだ。"
+      ],
+      "translation": [
+        "The town where I was born has changed a lot in the last twenty years. It used to be a small, quiet town with low buildings, surrounded by rice fields.",
+        "Ten years ago a big factory was built there. After that, more people came to work, and lots of new houses and flats went up. The population doubled. A department store opened in front of the station, and the town became very lively.",
+        "But not all the changes are good. The roads have got congested with cars, and the air isn't as clean as it was. My grandmother says she liked the old town better. Even so, I like this town now that it's full of life."
+      ],
+      "questions": [
+        {"question": "昔、この町はどんな町でしたか。", "options": ["小さくて静かな町", "大きくてにぎやかな町", "工場が多い町", "海の近くの町"], "answer": "小さくて静かな町"},
+        {"question": "十年前、町に何が建てられましたか。", "options": ["大きい工場", "デパート", "新しい駅", "学校"], "answer": "大きい工場"},
+        {"question": "人口はどうなりましたか。", "options": ["二倍になった", "半分になった", "変わらなかった", "少し減った"], "answer": "二倍になった"},
+        {"question": "悪くなったことは何ですか。", "options": ["道が混んで、空気がきれいじゃなくなった", "店が少なくなった", "静かになった", "人が減った"], "answer": "道が混んで、空気がきれいじゃなくなった"},
+        {"question": "祖母は何と言っていますか。", "options": ["昔の町のほうが好きだった", "今の町のほうが好きだ", "引っ越したい", "工場で働きたい"], "answer": "昔の町のほうが好きだった"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "back-home",
+      "title": "Back in my hometown",
+      "description": "You meet an old friend after five years and talk casually about how the town has changed.",
+      "lines": [
+        {"speaker": "昔の友だち", "ja": "久しぶり！五年ぶりだね。町、ずいぶん変わったでしょう。", "romaji": "Hisashiburi! Gonen buri da ne. Machi, zuibun kawatta deshou.", "en": "Long time no see! It's been five years. The town's changed a lot, right?"},
+        {"speaker": "You", "ja": "うん、本当に。駅がすごくきれいになったね。", "romaji": "Un, hontou ni. Eki ga sugoku kirei ni natta ne.", "en": "Yeah, really. The station's got really nice."},
+        {"speaker": "昔の友だち", "ja": "去年、新しいビルが建ったんだよ。店も増えたし。", "romaji": "Kyonen, atarashii biru ga tatta n da yo. Mise mo fueta shi.", "en": "A new building went up last year. There are more shops too."},
+        {"speaker": "You", "ja": "そうなんだ。前は夜になると暗くて静かだったのに、にぎやかになったね。", "romaji": "Sou nan da. Mae wa yoru ni naru to kurakute shizuka datta noni, nigiyaka ni natta ne.", "en": "I see. It used to be dark and quiet at night, but now it's lively."},
+        {"speaker": "昔の友だち", "ja": "うん。でも、家賃も高くなったよ。", "romaji": "Un. Demo, yachin mo takaku natta yo.", "en": "Yeah. But the rent's gone up too."},
+        {"speaker": "You", "ja": "そうか。いいことばかりじゃないんだね。", "romaji": "Sou ka. Ii koto bakari ja nai n da ne.", "en": "I see. So it's not all good."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "町", "kanji": "町", "meaning": "town", "difficulty": "easy"},
+    {"key": "建", "kanji": "建", "meaning": "build", "difficulty": "hard"},
+    {"key": "工", "kanji": "工", "meaning": "craft, construction", "difficulty": "easy"},
+    {"key": "元", "kanji": "元", "meaning": "origin; former", "difficulty": "easy"},
+    {"key": "低", "kanji": "低", "meaning": "low", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "old-shop",
+      "title": "An interview at an old shop",
+      "audio": "listening/n4/travel-culture/describing-change.mp3",
+      "script": "listening/n4/travel-culture/describing-change.txt",
+      "transcript": [
+        {"speaker": "レポーター", "text": "こちらのお店は、いつからあるんですか。"},
+        {"speaker": "主人", "text": "父が五十年前に始めた店です。"},
+        {"speaker": "レポーター", "text": "この商店街は、昔とくらべて変わりましたか。"},
+        {"speaker": "主人", "text": "ええ、ずいぶん変わりましたね。昔はお客さんがたくさんいて、とてもにぎやかでした。でも、駅の向こうに大きいスーパーができてから、お客さんが減ってしまいました。"},
+        {"speaker": "レポーター", "text": "そうですか。"},
+        {"speaker": "主人", "text": "でも、最近は外国の観光客が増えて、また少しにぎやかになってきました。英語のメニューも作ったんですよ。"}
+      ],
+      "voices": {"レポーター": "Zephyr", "主人": "Orus"},
+      "questions": [
+        {"question": "この店は何年前からありますか。", "options": ["三十年前", "五十年前", "百年前"], "answer": "五十年前"},
+        {"question": "お客さんが減ったのはどうしてですか。", "options": ["大きいスーパーができたから", "駅がなくなったから", "値段が高くなったから"], "answer": "大きいスーパーができたから"},
+        {"question": "最近、だれが増えましたか。", "options": ["外国の観光客", "近所の子ども", "お年寄り"], "answer": "外国の観光客"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the reporter's notes.",
+        "lines": [
+          ["店を始めた人：主人の", {"answer": "父", "accepted": ["ちち", "お父さん"]}, "（", {"answer": "50", "accepted": ["五十"]}, "年前）"],
+          ["お客さんが減った理由：大きい", {"answer": "スーパー"}, "ができた"],
+          ["最近増えた人：外国の", {"answer": "観光客", "accepted": ["かんこうきゃく"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "ku-naru",
+      "type": "fill-blank",
+      "title": "Getting colder",
+      "instruction": "Fill in the ending that turns 寒い into \"became cold\".",
+      "text": ["十一月になって、寒", {"answer": "くなりました", "accepted": ["くなった"], "explanation": "い-adjective: drop い, add くなる: 寒い → 寒くなる."}, "。"],
+      "translation": "It's got cold now that it's November."
+    },
+    {
+      "key": "ni-naru",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["駅の前が", "とても", "にぎやかに", "なりました"],
+      "accepted": ["駅の前がとてもにぎやかになりました。"],
+      "explanation": "な-adjectives and nouns take に before なる: にぎやか → にぎやかになる.",
+      "translation": "The area in front of the station has become very lively."
+    },
+    {
+      "key": "change-cloze",
+      "type": "paragraph-cloze",
+      "title": "My town then and now",
+      "focus": "昔 · 増える · 〜になる · 〜くなる",
+      "text": [
+        {"answer": "昔", "explanation": "昔: in the old days."},
+        "はこの町に店が少なかったです。でも、今は店が",
+        {"answer": "増えて", "explanation": "増える: increase."},
+        "、便利",
+        {"answer": "に", "explanation": "な-adjective + になる: 便利になる."},
+        "なりました。家賃も高",
+        {"answer": "く", "explanation": "い-adjective → く + なる: 高くなる."},
+        "なりました。"
+      ],
+      "wordBank": ["昔", "増えて", "に", "く", "減って", "で"],
+      "translation": "In the old days there weren't many shops in this town. But now there are more, and it's become convenient. The rent has gone up too."
+    },
+    {
+      "key": "then-and-now",
+      "type": "guided-writing",
+      "title": "How my town has changed",
+      "prompt": "あなたの町や国が、昔とくらべてどう変わったか書いてください。",
+      "promptTranslation": "Write about how your town or country has changed compared with the past.",
+      "requirements": [
+        {"key": "naru", "kind": "grammar", "label": "〜くなる／〜になる", "detect": ["くなっ", "になっ", "くなり", "になり"]},
+        {"key": "past", "kind": "vocabulary", "label": "昔・前は", "detect": ["昔", "むかし", "前は"]},
+        {"key": "change", "kind": "vocabulary", "label": "増える・減る・変わる・建つ", "detect": ["増え", "減", "変わ", "建"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "私の町は、昔はとても静かでした。でも、五年前に大きいショッピングセンターが建って、にぎやかになりました。若い人が増えて、新しいカフェもできました。でも、家賃は高くなりました。"
+    }
+  ]
+}

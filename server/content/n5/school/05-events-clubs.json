@@ -1,0 +1,148 @@
+{
+  "key": "n5-school-events-clubs",
+  "title": "School Events & Clubs",
+  "summary": "Talk about exams, sports day and club activities, with dates in 〜月〜日.",
+  "order": 5,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "試験", "kana": "しけん", "romaji": "shiken", "meaning": "exam", "example": "七月に試験があります。", "exampleTranslation": "There are exams in July."},
+    {"kanji": "運動会", "kana": "うんどうかい", "romaji": "undoukai", "meaning": "sports day", "example": "運動会は五月です。", "exampleTranslation": "Sports day is in May."},
+    {"kanji": "文化祭", "kana": "ぶんかさい", "romaji": "bunkasai", "meaning": "school festival", "example": "文化祭でおかしを売ります。", "exampleTranslation": "We sell sweets at the school festival."},
+    {"kana": "クラブ", "romaji": "kurabu", "meaning": "club", "example": "テニスのクラブに入っています。", "exampleTranslation": "I'm in the tennis club."},
+    {"kanji": "練習", "kana": "れんしゅう", "romaji": "renshuu", "meaning": "practice", "example": "毎日練習します。", "exampleTranslation": "I practise every day."},
+    {"kanji": "試合", "kana": "しあい", "romaji": "shiai", "meaning": "match, game", "example": "土曜日に試合があります。", "exampleTranslation": "There's a match on Saturday."},
+    {"kanji": "夏休み", "kana": "なつやすみ", "romaji": "natsuyasumi", "meaning": "summer holidays", "example": "夏休みは八月までです。", "exampleTranslation": "The summer holidays last until August."},
+    {"kanji": "去年", "kana": "きょねん", "romaji": "kyonen", "meaning": "last year", "example": "去年、日本へ行きました。", "exampleTranslation": "I went to Japan last year."},
+    {"kanji": "来年", "kana": "らいねん", "romaji": "rainen", "meaning": "next year", "example": "来年は三年生です。", "exampleTranslation": "Next year I'll be a third-year."},
+    {"kana": "がんばる", "romaji": "ganbaru", "meaning": "to do your best", "example": "試験をがんばります。", "exampleTranslation": "I'll do my best in the exam."}
+  ],
+  "reading": [
+    {
+      "key": "school-year",
+      "title": "学校の一年",
+      "paragraphs": [
+        "私の学校には、一年にいろいろなイベントがあります。四月に入学式があって、五月に運動会があります。",
+        "七月には試験があります。試験のあとは夏休みです。夏休みは七月二十日から八月三十一日までです。",
+        "私はテニスのクラブに入っています。毎日、授業のあとで練習します。去年の試合では二番でした。今年は一番になりたいです。十月の文化祭では、クラブのみんなでおかしを売ります。"
+      ],
+      "translation": [
+        "My school has lots of events in a year. In April there's the entrance ceremony, and in May there's sports day.",
+        "In July there are exams. After the exams come the summer holidays. They run from 20 July to 31 August.",
+        "I'm in the tennis club. Every day I practise after class. In last year's tournament I came second. This year I want to come first. At the school festival in October, everyone in the club will sell sweets."
+      ],
+      "questions": [
+        {"question": "運動会は何月ですか。", "options": ["四月", "五月", "七月", "十月"], "answer": "五月"},
+        {"question": "夏休みはいつからですか。", "options": ["七月二十日", "七月三十一日", "八月一日", "八月二十日"], "answer": "七月二十日"},
+        {"question": "この人は何のクラブに入っていますか。", "options": ["テニス", "サッカー", "音楽", "料理"], "answer": "テニス"},
+        {"question": "去年の試合では何番でしたか。", "options": ["一番", "二番", "三番", "四番"], "answer": "二番"},
+        {"question": "文化祭でクラブのみんなは何をしますか。", "options": ["おかしを売ります", "歌を歌います", "試合をします", "写真をとります"], "answer": "おかしを売ります"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "join-the-club",
+      "title": "Joining the tennis club",
+      "description": "An older student invites you to the tennis club.",
+      "lines": [
+        {"speaker": "先輩", "ja": "こんにちは。テニスは好きですか。", "romaji": "Konnichiwa. Tenisu wa suki desu ka.", "en": "Hi. Do you like tennis?"},
+        {"speaker": "You", "ja": "はい、好きです。でも、あまり上手じゃないです。", "romaji": "Hai, suki desu. Demo, amari jouzu ja nai desu.", "en": "Yes, I do. But I'm not very good."},
+        {"speaker": "先輩", "ja": "だいじょうぶですよ。練習は月曜日と木曜日です。", "romaji": "Daijoubu desu yo. Renshuu wa getsuyoubi to mokuyoubi desu.", "en": "That's fine. Practice is on Mondays and Thursdays."},
+        {"speaker": "You", "ja": "何時からですか。", "romaji": "Nanji kara desu ka.", "en": "What time does it start?"},
+        {"speaker": "先輩", "ja": "四時から六時までです。来週の土曜日に試合がありますよ。見に来ませんか。", "romaji": "Yoji kara rokuji made desu. Raishuu no doyoubi ni shiai ga arimasu yo. Mi ni kimasen ka.", "en": "From four to six. There's a match next Saturday. Why don't you come and watch?"},
+        {"speaker": "You", "ja": "はい、ぜひ行きます。", "romaji": "Hai, zehi ikimasu.", "en": "Yes, I'd love to come."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "年", "kanji": "年", "meaning": "year", "difficulty": "medium"},
+    {"key": "月", "kanji": "月", "meaning": "month; moon", "difficulty": "easy"},
+    {"key": "日", "kanji": "日", "meaning": "day; sun", "difficulty": "easy"},
+    {"key": "会", "kanji": "会", "meaning": "meet; meeting", "difficulty": "medium"},
+    {"key": "休", "kanji": "休", "meaning": "rest", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "sports-day",
+      "title": "When is sports day?",
+      "audio": "listening/n5/school/events-clubs.mp3",
+      "script": "listening/n5/school/events-clubs.txt",
+      "transcript": [
+        {"speaker": "まい", "text": "ジョンさん、運動会はいつですか。"},
+        {"speaker": "ジョン", "text": "五月十八日の土曜日です。"},
+        {"speaker": "まい", "text": "雨の時はどうしますか。"},
+        {"speaker": "ジョン", "text": "雨の時は、次の日曜日です。"},
+        {"speaker": "まい", "text": "何時からですか。"},
+        {"speaker": "ジョン", "text": "朝九時からです。お弁当と水を持ってきてください。"},
+        {"speaker": "まい", "text": "わかりました。ジョンさんは何に出ますか。"},
+        {"speaker": "ジョン", "text": "リレーに出ます。毎日練習していますよ。"}
+      ],
+      "voices": {"まい": "Kore", "ジョン": "Puck"},
+      "questions": [
+        {"question": "運動会は何曜日ですか。", "options": ["金曜日", "土曜日", "日曜日"], "answer": "土曜日"},
+        {"question": "雨の時、運動会はいつですか。", "options": ["次の土曜日", "次の日曜日", "次の月曜日"], "answer": "次の日曜日"},
+        {"question": "ジョンさんは何に出ますか。", "options": ["リレー", "サッカー", "ダンス"], "answer": "リレー"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the sports day notice.",
+        "lines": [
+          ["運動会：", {"answer": "5", "accepted": ["五"]}, "月", {"answer": "18", "accepted": ["十八"]}, "日"],
+          ["時間：朝", {"answer": "9", "accepted": ["九"]}, "時から"],
+          ["持ってくるもの：お弁当と", {"answer": "水", "accepted": ["みず"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "may-ni",
+      "type": "fill-blank",
+      "title": "When it happens",
+      "instruction": "Fill in the particle.",
+      "text": ["運動会は五月", {"answer": "に", "explanation": "に marks a month or date when something happens."}, "あります。"],
+      "translation": "Sports day is in May."
+    },
+    {
+      "key": "tennis-club",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["私は", "テニスの", "クラブに", "入っています"],
+      "accepted": ["私はテニスのクラブに入っています。"],
+      "explanation": "テニスの describes which club; に marks the club you belong to, and 入っています means \"am a member\".",
+      "translation": "I'm in the tennis club."
+    },
+    {
+      "key": "events-cloze",
+      "type": "paragraph-cloze",
+      "title": "My school calendar",
+      "focus": "から · まで · は · 練習",
+      "text": [
+        "試験は七月十日",
+        {"answer": "から", "explanation": "から marks the first day."},
+        "十四日",
+        {"answer": "まで", "explanation": "まで marks the last day."},
+        "です。夏休み",
+        {"answer": "は", "explanation": "は marks the new topic: the summer holidays."},
+        "七月二十日からです。私は毎日クラブで",
+        {"answer": "練習", "explanation": "練習します: practise."},
+        "します。"
+      ],
+      "wordBank": ["から", "まで", "は", "練習", "に", "を"],
+      "translation": "Exams are from 10 to 14 July. The summer holidays start on 20 July. I practise at my club every day."
+    },
+    {
+      "key": "school-events",
+      "type": "guided-writing",
+      "title": "Events at my school",
+      "prompt": "あなたの学校のイベントやクラブについて書いてください。それはいつですか。",
+      "promptTranslation": "Write about events or clubs at your school. When are they?",
+      "requirements": [
+        {"key": "date", "kind": "grammar", "label": "〜月 (a month)", "detect": ["月"]},
+        {"key": "event", "kind": "vocabulary", "label": "an event (運動会・文化祭・試験…)", "detect": ["運動会", "文化祭", "試験", "試合", "テスト", "しけん"]},
+        {"key": "club", "kind": "vocabulary", "label": "クラブ・練習", "detect": ["クラブ", "練習", "れんしゅう"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私の学校の運動会は十月です。七月に試験があります。私はサッカーのクラブに入っています。毎週三回練習します。"
+    }
+  ]
+}

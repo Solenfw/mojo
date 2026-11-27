@@ -1,0 +1,148 @@
+{
+  "key": "n5-everyday-life-restaurant",
+  "title": "At a Restaurant",
+  "summary": "Order food, say what you like and dislike, and ask for the bill.",
+  "order": 3,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kana": "レストラン", "romaji": "resutoran", "meaning": "restaurant", "example": "駅の前のレストランへ行きましょう。", "exampleTranslation": "Let's go to the restaurant in front of the station."},
+    {"kana": "メニュー", "romaji": "menyuu", "meaning": "menu", "example": "メニューをください。", "exampleTranslation": "The menu, please."},
+    {"kanji": "料理", "kana": "りょうり", "romaji": "ryouri", "meaning": "cooking; dish, food", "example": "日本の料理が好きです。", "exampleTranslation": "I like Japanese food."},
+    {"kanji": "注文", "kana": "ちゅうもん", "romaji": "chuumon", "meaning": "order (food)", "example": "ラーメンを注文しました。", "exampleTranslation": "I ordered ramen."},
+    {"kanji": "お会計", "kana": "おかいけい", "romaji": "okaikei", "meaning": "the bill, check", "example": "すみません、お会計をおねがいします。", "exampleTranslation": "Excuse me, the bill please."},
+    {"kanji": "好き", "kana": "すき", "romaji": "suki", "meaning": "liked; to like", "example": "私はすしが好きです。", "exampleTranslation": "I like sushi."},
+    {"kana": "きらい", "romaji": "kirai", "meaning": "disliked; to dislike", "example": "私は辛い料理がきらいです。", "exampleTranslation": "I don't like spicy food."},
+    {"kanji": "辛い", "kana": "からい", "romaji": "karai", "meaning": "spicy, hot", "example": "このカレーは辛いです。", "exampleTranslation": "This curry is spicy."},
+    {"kanji": "甘い", "kana": "あまい", "romaji": "amai", "meaning": "sweet", "example": "このケーキはとても甘いです。", "exampleTranslation": "This cake is very sweet."},
+    {"kana": "おいしい", "romaji": "oishii", "meaning": "delicious", "example": "この店のラーメンはおいしいです。", "exampleTranslation": "This shop's ramen is delicious."}
+  ],
+  "reading": [
+    {
+      "key": "dinner-out",
+      "title": "友だちとレストランへ",
+      "paragraphs": [
+        "きのう、友だちと駅の前のレストランへ行きました。この店は料理がおいしくて、安いです。ですから、いつも人が多いです。",
+        "私はカレーを注文しました。友だちは辛い料理がきらいですから、ハンバーグを注文しました。カレーは少し辛かったですが、とてもおいしかったです。",
+        "食べたあとで、甘いケーキも食べました。お会計は二人で三千円でした。"
+      ],
+      "translation": [
+        "Yesterday I went to the restaurant in front of the station with a friend. The food there is tasty and cheap, so it's always busy.",
+        "I ordered curry. My friend doesn't like spicy food, so she ordered a hamburger steak. The curry was a little spicy, but very good.",
+        "After eating, we also had a sweet cake. The bill was 3,000 yen for the two of us."
+      ],
+      "questions": [
+        {"question": "だれとレストランへ行きましたか。", "options": ["友だち", "家族", "先生", "一人で行きました"], "answer": "友だち"},
+        {"question": "この店はどんな店ですか。", "options": ["料理がおいしくて、安い", "料理が高くて、人が少ない", "安いですが、おいしくない", "静かで、人が少ない"], "answer": "料理がおいしくて、安い"},
+        {"question": "友だちは何を注文しましたか。", "options": ["カレー", "ハンバーグ", "ケーキ", "ラーメン"], "answer": "ハンバーグ"},
+        {"question": "友だちはどうしてカレーを食べませんでしたか。", "options": ["辛い料理がきらいだから", "甘いものが好きだから", "カレーが高いから", "おなかがいっぱいだから"], "answer": "辛い料理がきらいだから"},
+        {"question": "お会計はいくらでしたか。", "options": ["二千円", "三千円", "四千円", "五千円"], "answer": "三千円"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "ramen-shop",
+      "title": "At a ramen shop",
+      "description": "Get a table, order, and ask for the bill.",
+      "lines": [
+        {"speaker": "店員", "ja": "いらっしゃいませ。何名さまですか。", "romaji": "Irasshaimase. Nanmei-sama desu ka.", "en": "Welcome. How many people?"},
+        {"speaker": "You", "ja": "二人です。", "romaji": "Futari desu.", "en": "Two."},
+        {"speaker": "店員", "ja": "こちらへどうぞ。ご注文は？", "romaji": "Kochira e douzo. Go-chuumon wa?", "en": "This way, please. What would you like?"},
+        {"speaker": "You", "ja": "ラーメンを二つおねがいします。", "romaji": "Raamen o futatsu onegai shimasu.", "en": "Two ramen, please."},
+        {"speaker": "店員", "ja": "かしこまりました。", "romaji": "Kashikomarimashita.", "en": "Certainly."},
+        {"speaker": "You", "ja": "すみません、お会計をおねがいします。", "romaji": "Sumimasen, okaikei o onegai shimasu.", "en": "Excuse me, the bill please."},
+        {"speaker": "店員", "ja": "はい、千六百円です。", "romaji": "Hai, sen roppyaku en desu.", "en": "Yes, that's 1,600 yen."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "店", "kanji": "店", "meaning": "shop, store", "difficulty": "medium"},
+    {"key": "何", "kanji": "何", "meaning": "what", "difficulty": "medium"},
+    {"key": "少", "kanji": "少", "meaning": "few; a little", "difficulty": "easy"},
+    {"key": "多", "kanji": "多", "meaning": "many, much", "difficulty": "easy"},
+    {"key": "料", "kanji": "料", "meaning": "fee; materials", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "what-to-order",
+      "title": "Deciding what to order",
+      "audio": "listening/n5/everyday-life/restaurant.mp3",
+      "script": "listening/n5/everyday-life/restaurant.txt",
+      "transcript": [
+        {"speaker": "エミ", "text": "ダニエルさん、何を食べますか。"},
+        {"speaker": "ダニエル", "text": "そうですね。すしが好きですが、この店はすしがありませんね。"},
+        {"speaker": "エミ", "text": "カレーはどうですか。この店のカレーはおいしいですよ。"},
+        {"speaker": "ダニエル", "text": "うーん、ぼくは辛い料理があまり好きじゃないです。"},
+        {"speaker": "エミ", "text": "じゃあ、オムライスは？甘くて、おいしいですよ。"},
+        {"speaker": "ダニエル", "text": "いいですね。オムライスにします。エミさんは？"},
+        {"speaker": "エミ", "text": "私はカレーにします。飲み物はオレンジジュースです。"},
+        {"speaker": "ダニエル", "text": "ぼくはコーヒーをおねがいします。"}
+      ],
+      "voices": {"エミ": "Aoede", "ダニエル": "Fenrir"},
+      "questions": [
+        {"question": "ダニエルさんは何を食べますか。", "options": ["すし", "カレー", "オムライス"], "answer": "オムライス"},
+        {"question": "ダニエルさんはどうしてカレーを食べませんか。", "options": ["辛い料理があまり好きじゃないから", "カレーが高いから", "店にカレーがないから"], "answer": "辛い料理があまり好きじゃないから"},
+        {"question": "エミさんは何を飲みますか。", "options": ["コーヒー", "オレンジジュース", "水"], "answer": "オレンジジュース"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the order slip.",
+        "lines": [
+          ["エミ：", {"answer": "カレー"}, "と", {"answer": "オレンジジュース"}],
+          ["ダニエル：", {"answer": "オムライス"}, "と", {"answer": "コーヒー"}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "ga-kirai",
+      "type": "fill-blank",
+      "title": "Likes and dislikes",
+      "instruction": "Fill in the particle.",
+      "text": ["私は辛い料理", {"answer": "が", "explanation": "好き and きらい take が for the thing you like or dislike."}, "きらいです。"],
+      "translation": "I don't like spicy food."
+    },
+    {
+      "key": "the-bill",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["すみません、", "お会計を", "おねがい", "します"],
+      "accepted": ["すみません、お会計をおねがいします。"],
+      "explanation": "Get attention with すみません, then name what you want with を and finish with おねがいします.",
+      "translation": "Excuse me, the bill please."
+    },
+    {
+      "key": "likes-cloze",
+      "type": "paragraph-cloze",
+      "title": "What I like to eat",
+      "focus": "が好き · きらい · を · past い-adjectives",
+      "text": [
+        "私はすし",
+        {"answer": "が", "explanation": "が marks what you like: すしが好きです."},
+        "好きです。でも、辛い料理は",
+        {"answer": "きらい", "explanation": "きらい (dislike) is the opposite of 好き."},
+        "です。きのうはレストランでラーメン",
+        {"answer": "を", "explanation": "を marks what you ate."},
+        "食べました。とても",
+        {"answer": "おいしかった", "explanation": "Past of おいしい: おいしかったです."},
+        "です。"
+      ],
+      "wordBank": ["が", "きらい", "を", "おいしかった", "おいしい", "に"],
+      "translation": "I like sushi. But I don't like spicy food. Yesterday I ate ramen at a restaurant. It was very good."
+    },
+    {
+      "key": "food-i-like",
+      "type": "guided-writing",
+      "title": "Food I like and don't like",
+      "prompt": "好きな料理ときらいな料理について書いてください。",
+      "promptTranslation": "Write about food you like and food you don't like.",
+      "requirements": [
+        {"key": "suki", "kind": "grammar", "label": "〜が好きです", "detect": ["好き", "すき"]},
+        {"key": "kirai", "kind": "grammar", "label": "〜がきらいです", "detect": ["きらい", "嫌い", "好きじゃない", "すきじゃない"]},
+        {"key": "taste", "kind": "vocabulary", "label": "a taste word (辛い・甘い・おいしい)", "detect": ["辛", "甘", "おいし", "からい", "あまい"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私はラーメンが好きです。ラーメンはおいしくて、安いです。でも、辛い料理はきらいです。甘いケーキも好きです。"
+    }
+  ]
+}

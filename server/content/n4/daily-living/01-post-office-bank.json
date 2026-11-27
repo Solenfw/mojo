@@ -1,0 +1,149 @@
+{
+  "key": "n4-daily-living-post-office-bank",
+  "title": "At the Post Office & Bank",
+  "summary": "Send parcels, open a bank account, and say what you do in advance with 〜ておく.",
+  "order": 1,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "郵便局", "kana": "ゆうびんきょく", "romaji": "yuubinkyoku", "meaning": "post office", "example": "郵便局で切手を買った。", "exampleTranslation": "I bought stamps at the post office."},
+    {"kanji": "銀行", "kana": "ぎんこう", "romaji": "ginkou", "meaning": "bank", "example": "銀行は三時に閉まる。", "exampleTranslation": "The bank closes at three."},
+    {"kanji": "荷物", "kana": "にもつ", "romaji": "nimotsu", "meaning": "parcel; luggage", "example": "国の家族に荷物を送った。", "exampleTranslation": "I sent a parcel to my family back home."},
+    {"kanji": "手紙", "kana": "てがみ", "romaji": "tegami", "meaning": "letter", "example": "祖母に手紙を書いた。", "exampleTranslation": "I wrote a letter to my grandmother."},
+    {"kanji": "切手", "kana": "きって", "romaji": "kitte", "meaning": "postage stamp", "example": "百十円の切手をください。", "exampleTranslation": "A 110-yen stamp, please."},
+    {"kanji": "口座", "kana": "こうざ", "romaji": "kouza", "meaning": "bank account", "example": "銀行で口座を作った。", "exampleTranslation": "I opened an account at the bank."},
+    {"kanji": "払う", "kana": "はらう", "romaji": "harau", "meaning": "to pay", "example": "カードで払えますか。", "exampleTranslation": "Can I pay by card?"},
+    {"kanji": "届く", "kana": "とどく", "romaji": "todoku", "meaning": "to arrive, be delivered", "example": "荷物は三日で届く。", "exampleTranslation": "The parcel will arrive in three days."},
+    {"kanji": "窓口", "kana": "まどぐち", "romaji": "madoguchi", "meaning": "service counter, window", "example": "二番の窓口へどうぞ。", "exampleTranslation": "Please go to counter number two."},
+    {"kanji": "合計", "kana": "ごうけい", "romaji": "goukei", "meaning": "total", "example": "合計で三千円です。", "exampleTranslation": "That's 3,000 yen in total."}
+  ],
+  "reading": [
+    {
+      "key": "errands",
+      "title": "郵便局と銀行",
+      "paragraphs": [
+        "来月、国にいる母の誕生日があるので、今日、郵便局へプレゼントを送りに行った。荷物は二キロで、送料は三千二百円だった。窓口の人に「船便だと一か月、航空便だと一週間ぐらいで届きます」と言われたので、航空便にした。",
+        "そのあと、銀行に行った。来週から日本でアルバイトを始めるので、口座を作っておかなければならない。在留カードとはんこを持って行ったが、書類を書くのに時間がかかった。",
+        "家に帰ってから、来週払う家賃を封筒に入れておいた。忘れないように、カレンダーにも書いておいた。"
+      ],
+      "translation": [
+        "Next month is my mother's birthday back home, so today I went to the post office to send her a present. The parcel weighed two kilos and postage was 3,200 yen. The clerk said, \"By sea it takes a month, by air about a week,\" so I chose airmail.",
+        "After that I went to the bank. I'm starting a part-time job in Japan next week, so I need to open an account beforehand. I took my residence card and my seal, but filling in the forms took a long time.",
+        "When I got home, I put next week's rent in an envelope ahead of time. So I wouldn't forget, I also wrote it on the calendar."
+      ],
+      "questions": [
+        {"question": "この人はどうして郵便局へ行きましたか。", "options": ["母にプレゼントを送るため", "切手を買うため", "手紙をもらうため", "アルバイトをするため"], "answer": "母にプレゼントを送るため"},
+        {"question": "送料はいくらでしたか。", "options": ["二千円", "三千円", "三千二百円", "三千五百円"], "answer": "三千二百円"},
+        {"question": "航空便だと、どのぐらいで届きますか。", "options": ["三日ぐらい", "一週間ぐらい", "二週間ぐらい", "一か月ぐらい"], "answer": "一週間ぐらい"},
+        {"question": "どうして銀行の口座を作りますか。", "options": ["アルバイトを始めるから", "家賃を払うから", "国にお金を送るから", "カードがほしいから"], "answer": "アルバイトを始めるから"},
+        {"question": "家に帰ってから、何をしましたか。", "options": ["家賃を封筒に入れておいた", "母に電話した", "書類を書いた", "荷物を送った"], "answer": "家賃を封筒に入れておいた"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "sending-a-parcel",
+      "title": "Sending a parcel abroad",
+      "description": "Send a parcel to the US at the post office counter.",
+      "lines": [
+        {"speaker": "局員", "ja": "次の方、どうぞ。", "romaji": "Tsugi no kata, douzo.", "en": "Next, please."},
+        {"speaker": "You", "ja": "この荷物をアメリカに送りたいんですが。", "romaji": "Kono nimotsu o Amerika ni okuritai n desu ga.", "en": "I'd like to send this parcel to the US."},
+        {"speaker": "局員", "ja": "航空便と船便がありますが、どちらにしますか。", "romaji": "Koukuubin to funabin ga arimasu ga, dochira ni shimasu ka.", "en": "There's airmail and sea mail. Which would you like?"},
+        {"speaker": "You", "ja": "航空便でお願いします。何日ぐらいで届きますか。", "romaji": "Koukuubin de onegai shimasu. Nannichi gurai de todokimasu ka.", "en": "Airmail, please. How many days will it take?"},
+        {"speaker": "局員", "ja": "一週間ぐらいです。合計で二千五百円です。", "romaji": "Isshuukan gurai desu. Goukei de nisen gohyaku en desu.", "en": "About a week. That's 2,500 yen in total."},
+        {"speaker": "You", "ja": "じゃあ、それでお願いします。カードで払えますか。", "romaji": "Jaa, sore de onegai shimasu. Kaado de haraemasu ka.", "en": "Then that's fine. Can I pay by card?"},
+        {"speaker": "局員", "ja": "はい、大丈夫です。", "romaji": "Hai, daijoubu desu.", "en": "Yes, that's fine."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "銀", "kanji": "銀", "meaning": "silver", "difficulty": "hard"},
+    {"key": "紙", "kanji": "紙", "meaning": "paper", "difficulty": "medium"},
+    {"key": "便", "kanji": "便", "meaning": "convenience; mail", "difficulty": "medium"},
+    {"key": "払", "kanji": "払", "meaning": "pay", "difficulty": "medium"},
+    {"key": "計", "kanji": "計", "meaning": "measure, total", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "opening-an-account",
+      "title": "Opening a bank account",
+      "audio": "listening/n4/daily-living/post-office-bank.mp3",
+      "script": "listening/n4/daily-living/post-office-bank.txt",
+      "transcript": [
+        {"speaker": "銀行員", "text": "いらっしゃいませ。今日はどのようなご用件でしょうか。"},
+        {"speaker": "客", "text": "口座を作りたいんですが。"},
+        {"speaker": "銀行員", "text": "かしこまりました。在留カードとはんこをお持ちですか。"},
+        {"speaker": "客", "text": "在留カードはありますが、はんこを忘れてしまいました。"},
+        {"speaker": "銀行員", "text": "では、サインでも大丈夫です。こちらの書類に、お名前と住所と電話番号を書いておいてください。"},
+        {"speaker": "客", "text": "はい。キャッシュカードはいつもらえますか。"},
+        {"speaker": "銀行員", "text": "一週間ぐらいで、ご自宅に届きます。"}
+      ],
+      "voices": {"銀行員": "Leda", "客": "Puck"},
+      "questions": [
+        {"question": "客は何をしに来ましたか。", "options": ["口座を作りに", "お金を送りに", "カードを返しに"], "answer": "口座を作りに"},
+        {"question": "客は何を忘れましたか。", "options": ["はんこ", "在留カード", "書類"], "answer": "はんこ"},
+        {"question": "キャッシュカードはどうなりますか。", "options": ["一週間ぐらいで家に届く", "今日もらえる", "来月銀行でもらう"], "answer": "一週間ぐらいで家に届く"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes from the bank.",
+        "lines": [
+          ["持ってきたもの：", {"answer": "在留カード", "accepted": ["ざいりゅうカード"]}],
+          ["はんこのかわりに：", {"answer": "サイン"}],
+          ["書類に書くもの：名前・", {"answer": "住所", "accepted": ["じゅうしょ"]}, "・電話番号"],
+          ["キャッシュカード：", {"answer": "1", "accepted": ["一"]}, "週間ぐらいで家に届く"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "te-oku",
+      "type": "fill-blank",
+      "title": "Doing something in advance",
+      "instruction": "Fill in the ending that means \"in advance\".",
+      "text": ["旅行の前に、ホテルを予約して", {"answer": "おきます", "accepted": ["おく"], "explanation": "〜ておく: do something ahead of time, to be ready."}, "。"],
+      "translation": "I'll book a hotel before the trip."
+    },
+    {
+      "key": "send-this",
+      "type": "ordering",
+      "title": "Build the request",
+      "tiles": ["この", "荷物を", "送りたい", "んですが"],
+      "accepted": ["この荷物を送りたいんですが。"],
+      "explanation": "〜たいんですが states what you want and invites the clerk to help.",
+      "translation": "I'd like to send this parcel."
+    },
+    {
+      "key": "post-office-cloze",
+      "type": "paragraph-cloze",
+      "title": "At the post office",
+      "focus": "窓口 · 払う · 届く · 〜ておく",
+      "text": [
+        "郵便局の",
+        {"answer": "窓口", "explanation": "窓口: the service counter."},
+        "で荷物を出しました。送料はカードで",
+        {"answer": "払いました", "explanation": "払う: pay."},
+        "。荷物は一週間で",
+        {"answer": "届く", "explanation": "届く: arrive (the parcel arrives by itself)."},
+        "そうです。家族にメールを書いて",
+        {"answer": "おきます", "explanation": "〜ておく: do it now so they're ready."},
+        "。"
+      ],
+      "wordBank": ["窓口", "払いました", "届く", "おきます", "あります", "届ける"],
+      "translation": "I sent a parcel at the post office counter. I paid the postage by card. It'll apparently arrive in a week. I'll email my family to let them know."
+    },
+    {
+      "key": "errand-day",
+      "type": "guided-writing",
+      "title": "A day of errands",
+      "prompt": "郵便局か銀行に行ったときのことを書いてください。前に何をしておきましたか。",
+      "promptTranslation": "Write about a time you went to the post office or bank. What did you prepare in advance?",
+      "requirements": [
+        {"key": "te-oku", "kind": "grammar", "label": "〜ておく", "detect": ["ておき", "でおき", "ておく", "でおく", "ておい", "でおい"]},
+        {"key": "place", "kind": "vocabulary", "label": "郵便局・銀行", "detect": ["郵便局", "銀行"]},
+        {"key": "verb", "kind": "vocabulary", "label": "送る・払う・届く", "detect": ["送", "払", "届"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "先週、銀行で口座を作りました。行く前に、在留カードとはんこを用意しておきました。書類を書くのに三十分かかりました。キャッシュカードは一週間後に家に届きました。"
+    }
+  ]
+}

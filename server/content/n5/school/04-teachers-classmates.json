@@ -1,0 +1,147 @@
+{
+  "key": "n5-school-teachers-classmates",
+  "title": "Teachers & Classmates",
+  "summary": "Describe people with 〜は〜が〜です, and notice when to speak politely and when casually.",
+  "order": 4,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "友だち", "kana": "ともだち", "romaji": "tomodachi", "meaning": "friend", "example": "友だちと昼ご飯を食べます。", "exampleTranslation": "I have lunch with my friends."},
+    {"kana": "クラスメート", "romaji": "kurasumeeto", "meaning": "classmate", "example": "クラスメートは十五人です。", "exampleTranslation": "There are fifteen classmates."},
+    {"kanji": "背", "kana": "せ", "romaji": "se", "meaning": "height (of a person)", "example": "兄は背が高いです。", "exampleTranslation": "My older brother is tall."},
+    {"kanji": "高い", "kana": "たかい", "romaji": "takai", "meaning": "tall, high; expensive", "example": "あの人は背が高いですね。", "exampleTranslation": "That person is tall, isn't he?"},
+    {"kanji": "髪", "kana": "かみ", "romaji": "kami", "meaning": "hair (on the head)", "example": "リンさんは髪が長いです。", "exampleTranslation": "Lin has long hair."},
+    {"kana": "めがね", "romaji": "megane", "meaning": "glasses", "example": "先生はめがねをかけています。", "exampleTranslation": "The teacher wears glasses."},
+    {"kana": "やさしい", "romaji": "yasashii", "meaning": "kind, gentle", "example": "山本先生はやさしいです。", "exampleTranslation": "Ms Yamamoto is kind."},
+    {"kanji": "元気", "kana": "げんき", "romaji": "genki", "meaning": "lively, energetic; well", "example": "アリさんはいつも元気です。", "exampleTranslation": "Ali is always full of energy."},
+    {"kanji": "静か", "kana": "しずか", "romaji": "shizuka", "meaning": "quiet", "example": "図書館では静かにしてください。", "exampleTranslation": "Please be quiet in the library."},
+    {"kana": "うん", "romaji": "un", "meaning": "yeah (casual yes)", "example": "うん、わかった。", "exampleTranslation": "Yeah, got it."}
+  ],
+  "reading": [
+    {
+      "key": "teacher-and-friend",
+      "title": "先生と友だち",
+      "paragraphs": [
+        "私の日本語の先生は山本先生です。先生は背が高くて、めがねをかけています。とてもやさしい先生です。",
+        "私の友だちのアリさんは、同じクラスです。アリさんは髪が長くて、いつも元気です。でも、授業の時はとても静かです。",
+        "アリさんと私は友だちですから、「おはよう」「うん、また明日」と話します。でも、先生には「おはようございます」と言います。"
+      ],
+      "translation": [
+        "My Japanese teacher is Ms Yamamoto. She's tall and wears glasses. She's a very kind teacher.",
+        "My friend Ali is in the same class. Ali has long hair and is always full of energy. But in class she's very quiet.",
+        "Ali and I are friends, so we talk like \"Morning!\" and \"Yeah, see you tomorrow.\" But to the teacher I say \"Good morning\" politely."
+      ],
+      "questions": [
+        {"question": "山本先生はどんな人ですか。", "options": ["背が高くて、めがねをかけています", "背が低くて、髪が長いです", "髪が短くて、めがねをかけています", "背が高くて、髪が長いです"], "answer": "背が高くて、めがねをかけています"},
+        {"question": "山本先生はどんな先生ですか。", "options": ["やさしい先生", "こわい先生", "静かな先生", "若い先生"], "answer": "やさしい先生"},
+        {"question": "アリさんの髪はどうですか。", "options": ["長いです", "短いです", "白いです", "ありません"], "answer": "長いです"},
+        {"question": "授業の時、アリさんはどうですか。", "options": ["とても静かです", "とても元気です", "よく話します", "寝ています"], "answer": "とても静かです"},
+        {"question": "この人は先生に何と言いますか。", "options": ["おはようございます", "おはよう", "うん", "また明日"], "answer": "おはようございます"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "new-classmate",
+      "title": "Telling a new classmate about the class",
+      "description": "A new student asks you about the teacher and the other students.",
+      "lines": [
+        {"speaker": "新しい学生", "ja": "日本語の先生はどんな人ですか。", "romaji": "Nihongo no sensei wa donna hito desu ka.", "en": "What's the Japanese teacher like?"},
+        {"speaker": "You", "ja": "背が高くて、やさしい先生です。", "romaji": "Se ga takakute, yasashii sensei desu.", "en": "She's tall and kind."},
+        {"speaker": "新しい学生", "ja": "そうですか。授業はおもしろいですか。", "romaji": "Sou desu ka. Jugyou wa omoshiroi desu ka.", "en": "I see. Are the classes interesting?"},
+        {"speaker": "You", "ja": "はい、とてもおもしろいです。", "romaji": "Hai, totemo omoshiroi desu.", "en": "Yes, very interesting."},
+        {"speaker": "新しい学生", "ja": "あの髪が長い人はだれですか。", "romaji": "Ano kami ga nagai hito wa dare desu ka.", "en": "Who's that person with long hair?"},
+        {"speaker": "You", "ja": "アリさんです。私の友だちです。とても元気な人ですよ。", "romaji": "Ari-san desu. Watashi no tomodachi desu. Totemo genki na hito desu yo.", "en": "That's Ali. She's my friend. She's really lively."},
+        {"speaker": "新しい学生", "ja": "そうですか。あとで話してみます。", "romaji": "Sou desu ka. Ato de hanashite mimasu.", "en": "Really? I'll try talking to her later."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "友", "kanji": "友", "meaning": "friend", "difficulty": "easy"},
+    {"key": "高", "kanji": "高", "meaning": "tall, high; expensive", "difficulty": "medium"},
+    {"key": "長", "kanji": "長", "meaning": "long; leader", "difficulty": "medium"},
+    {"key": "校", "kanji": "校", "meaning": "school", "difficulty": "medium"},
+    {"key": "言", "kanji": "言", "meaning": "say", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "school-photo",
+      "title": "Who's in the photo?",
+      "audio": "listening/n5/school/teachers-classmates.mp3",
+      "script": "listening/n5/school/teachers-classmates.txt",
+      "transcript": [
+        {"speaker": "ゆみ", "text": "これは学校の写真ですね。ケンさんの先生はどの人ですか。"},
+        {"speaker": "ケン", "text": "この背が高い人です。めがねをかけています。"},
+        {"speaker": "ゆみ", "text": "やさしい先生ですか。"},
+        {"speaker": "ケン", "text": "はい、とてもやさしいです。となりの髪が短い人は、ぼくの友だちのトムです。"},
+        {"speaker": "ゆみ", "text": "トムさんはどんな人ですか。"},
+        {"speaker": "ケン", "text": "とても元気で、おもしろい人です。サッカーが上手ですよ。"},
+        {"speaker": "ゆみ", "text": "そうですか。いい友だちですね。"}
+      ],
+      "voices": {"ゆみ": "Kore", "ケン": "Puck"},
+      "questions": [
+        {"question": "ケンさんの先生はどんな人ですか。", "options": ["背が高くて、めがねをかけています", "背が低くて、髪が長いです", "髪が短くて、元気です"], "answer": "背が高くて、めがねをかけています"},
+        {"question": "トムさんの髪はどうですか。", "options": ["長いです", "短いです", "白いです"], "answer": "短いです"},
+        {"question": "トムさんは何が上手ですか。", "options": ["サッカー", "野球", "テニス"], "answer": "サッカー"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about the people in the photo.",
+        "lines": [
+          ["先生：背が", {"answer": "高い", "accepted": ["たかい"]}, "・", {"answer": "めがね", "accepted": ["眼鏡"]}, "をかけています"],
+          ["トム：髪が", {"answer": "短い", "accepted": ["みじかい"]}, "・", {"answer": "サッカー"}, "が上手"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "se-ga-takai",
+      "type": "fill-blank",
+      "title": "Describing people",
+      "instruction": "Fill in the particle.",
+      "text": ["先生は背", {"answer": "が", "explanation": "〜は〜が〜です: the person takes は, the feature takes が (背が高い = tall)."}, "高いです。"],
+      "translation": "The teacher is tall."
+    },
+    {
+      "key": "long-hair",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["アリさんは", "髪が", "長くて", "元気です"],
+      "accepted": ["アリさんは髪が長くて元気です。", "アリさんは髪が長くて、元気です。"],
+      "explanation": "長い becomes 長くて to join the next description.",
+      "translation": "Ali has long hair and is full of energy."
+    },
+    {
+      "key": "describe-cloze",
+      "type": "paragraph-cloze",
+      "title": "My friend Lee",
+      "focus": "は · くて · で · 言います",
+      "text": [
+        "私の友だちのリーさん",
+        {"answer": "は", "explanation": "は marks the person you're describing."},
+        "背が高",
+        {"answer": "くて", "explanation": "い-adjectives join with くて: 高い → 高くて."},
+        "、髪が短いです。リーさんはとても静か",
+        {"answer": "で", "explanation": "な-adjectives join with で: 静か → 静かで."},
+        "、やさしい人です。先生にはいつも「おはようございます」と",
+        {"answer": "言います", "explanation": "〜と言います: say \"…\"."},
+        "。"
+      ],
+      "wordBank": ["は", "くて", "で", "言います", "を", "な"],
+      "translation": "My friend Lee is tall and has short hair. Lee is very quiet and kind. Lee always says \"Good morning\" to the teacher."
+    },
+    {
+      "key": "someone-i-know",
+      "type": "guided-writing",
+      "title": "A friend or a teacher",
+      "prompt": "あなたの友だちか先生について書いてください。どんな人ですか。",
+      "promptTranslation": "Write about a friend or a teacher of yours. What are they like?",
+      "requirements": [
+        {"key": "ha-ga", "kind": "grammar", "label": "〜は〜が〜です (背が・髪が)", "detect": ["背が", "髪が", "せが", "かみが"]},
+        {"key": "kute", "kind": "grammar", "label": "〜くて to join descriptions", "detect": ["くて"]},
+        {"key": "person", "kind": "vocabulary", "label": "友だち・先生", "detect": ["友だち", "ともだち", "先生", "せんせい", "クラスメート"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私の友だちはサラさんです。サラさんは背が高くて、髪が長いです。とても元気な人です。私たちは毎日いっしょに勉強します。"
+    }
+  ]
+}

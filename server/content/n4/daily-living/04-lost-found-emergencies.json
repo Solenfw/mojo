@@ -1,0 +1,148 @@
+{
+  "key": "n4-daily-living-lost-found-emergencies",
+  "title": "Lost & Found / Emergencies",
+  "summary": "Report a lost item or an accident, and describe what happened to you with the passive 〜られる.",
+  "order": 4,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "財布", "kana": "さいふ", "romaji": "saifu", "meaning": "wallet, purse", "example": "財布をなくしてしまった。", "exampleTranslation": "I've lost my wallet."},
+    {"kanji": "落とす", "kana": "おとす", "romaji": "otosu", "meaning": "to drop, lose", "example": "駅でかぎを落とした。", "exampleTranslation": "I dropped my keys at the station."},
+    {"kanji": "忘れ物", "kana": "わすれもの", "romaji": "wasuremono", "meaning": "something left behind", "example": "電車に忘れ物をした。", "exampleTranslation": "I left something on the train."},
+    {"kanji": "交番", "kana": "こうばん", "romaji": "kouban", "meaning": "police box", "example": "交番で道を聞いた。", "exampleTranslation": "I asked for directions at the police box."},
+    {"kanji": "警察", "kana": "けいさつ", "romaji": "keisatsu", "meaning": "police", "example": "すぐ警察に電話してください。", "exampleTranslation": "Call the police right away."},
+    {"kanji": "事故", "kana": "じこ", "romaji": "jiko", "meaning": "accident", "example": "交差点で事故があった。", "exampleTranslation": "There was an accident at the crossing."},
+    {"kanji": "自転車", "kana": "じてんしゃ", "romaji": "jitensha", "meaning": "bicycle", "example": "自転車で学校へ行く。", "exampleTranslation": "I go to school by bike."},
+    {"kanji": "盗む", "kana": "ぬすむ", "romaji": "nusumu", "meaning": "to steal", "example": "かばんを盗まれた。", "exampleTranslation": "My bag was stolen."},
+    {"kana": "けが", "romaji": "kega", "meaning": "injury", "example": "事故でけがをした。", "exampleTranslation": "I was injured in an accident."},
+    {"kanji": "救急車", "kana": "きゅうきゅうしゃ", "romaji": "kyuukyuusha", "meaning": "ambulance", "example": "救急車を呼んでください。", "exampleTranslation": "Please call an ambulance."}
+  ],
+  "reading": [
+    {
+      "key": "a-long-day",
+      "title": "たいへんな一日",
+      "paragraphs": [
+        "昨日はたいへんな一日だった。朝、駅で財布を落としてしまった。中にはお金とカードが入っていた。すぐに駅の忘れ物センターに行ったが、財布はなかった。",
+        "そのあと、近くの交番に行って、警察の人に話した。名前と電話番号と、財布の色を聞かれた。夕方、警察から電話があって、財布が見つかったと言われた。お金もカードもそのままだった。",
+        "帰り道、交差点で自転車の事故を見た。若い男の人が車にぶつけられて、けがをしていた。私はすぐに119番に電話して、救急車を呼んだ。"
+      ],
+      "translation": [
+        "Yesterday was a rough day. In the morning I dropped my wallet at the station. It had money and cards in it. I went straight to the station's lost property office, but it wasn't there.",
+        "After that I went to the nearby police box and told the officer. I was asked my name, phone number and the colour of the wallet. In the evening the police called and told me my wallet had been found. The money and cards were all still there.",
+        "On the way home I saw a bicycle accident at a crossing. A young man had been hit by a car and was hurt. I called 119 straight away and got an ambulance."
+      ],
+      "questions": [
+        {"question": "この人は朝どこで財布を落としましたか。", "options": ["駅", "交番", "交差点", "家"], "answer": "駅"},
+        {"question": "交番で何を聞かれましたか。", "options": ["名前と電話番号と財布の色", "住所と仕事", "財布の値段", "何も聞かれなかった"], "answer": "名前と電話番号と財布の色"},
+        {"question": "財布はどうなりましたか。", "options": ["見つかって、お金もカードもそのままだった", "見つからなかった", "見つかったが、お金がなかった", "盗まれた"], "answer": "見つかって、お金もカードもそのままだった"},
+        {"question": "帰り道で何を見ましたか。", "options": ["自転車の事故", "火事", "けんか", "有名人"], "answer": "自転車の事故"},
+        {"question": "この人は何をしましたか。", "options": ["救急車を呼んだ", "交番に行った", "けがをした男の人を家に送った", "何もしなかった"], "answer": "救急車を呼んだ"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "left-on-the-train",
+      "title": "At the police box",
+      "description": "You left your bag on a train. Report it to the police officer.",
+      "lines": [
+        {"speaker": "警察官", "ja": "どうしましたか。", "romaji": "Dou shimashita ka.", "en": "What's the matter?"},
+        {"speaker": "You", "ja": "すみません、電車の中にかばんを忘れてしまったんです。", "romaji": "Sumimasen, densha no naka ni kaban o wasurete shimatta n desu.", "en": "Excuse me, I left my bag on the train."},
+        {"speaker": "警察官", "ja": "何時ごろの電車ですか。", "romaji": "Nanji goro no densha desu ka.", "en": "About what time was the train?"},
+        {"speaker": "You", "ja": "九時ごろの電車です。黒いかばんで、中にパソコンが入っています。", "romaji": "Kuji goro no densha desu. Kuroi kaban de, naka ni pasokon ga haitte imasu.", "en": "Around nine o'clock. It's a black bag with a computer inside."},
+        {"speaker": "警察官", "ja": "わかりました。お名前と電話番号をここに書いてください。見つかったら連絡します。", "romaji": "Wakarimashita. Onamae to denwa bangou o koko ni kaite kudasai. Mitsukattara renraku shimasu.", "en": "I see. Please write your name and phone number here. We'll contact you if it's found."},
+        {"speaker": "You", "ja": "よろしくお願いします。", "romaji": "Yoroshiku onegai shimasu.", "en": "Thank you very much."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "通", "kanji": "通", "meaning": "pass through; commute", "difficulty": "medium"},
+    {"key": "転", "kanji": "転", "meaning": "turn, roll", "difficulty": "medium"},
+    {"key": "自", "kanji": "自", "meaning": "oneself", "difficulty": "easy"},
+    {"key": "有", "kanji": "有", "meaning": "have, exist", "difficulty": "medium"},
+    {"key": "場", "kanji": "場", "meaning": "place", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "stolen-bike",
+      "title": "My bike was stolen",
+      "audio": "listening/n4/daily-living/lost-found-emergencies.mp3",
+      "script": "listening/n4/daily-living/lost-found-emergencies.txt",
+      "transcript": [
+        {"speaker": "たくや", "text": "もしもし、みか？ちょっと聞いて。自転車を盗まれちゃった。"},
+        {"speaker": "みか", "text": "えっ、どこで？"},
+        {"speaker": "たくや", "text": "駅の前の自転車置き場。ちゃんとかぎをかけておいたのに。"},
+        {"speaker": "みか", "text": "ひどいね。警察には言った？"},
+        {"speaker": "たくや", "text": "うん、さっき交番に行ってきた。自転車の色と番号を聞かれたよ。"},
+        {"speaker": "みか", "text": "見つかるといいね。明日、学校はどうやって行くの？"},
+        {"speaker": "たくや", "text": "バスで行くよ。三十分かかるけど。"}
+      ],
+      "voices": {"たくや": "Puck", "みか": "Kore"},
+      "questions": [
+        {"question": "たくやさんは何を盗まれましたか。", "options": ["自転車", "財布", "かばん"], "answer": "自転車"},
+        {"question": "どこで盗まれましたか。", "options": ["駅の前の自転車置き場", "学校", "家の前"], "answer": "駅の前の自転車置き場"},
+        {"question": "明日、たくやさんは何で学校へ行きますか。", "options": ["バス", "電車", "歩いて"], "answer": "バス"}
+      ],
+      "fillIn": {
+        "instruction": "Complete Takuya's report.",
+        "lines": [
+          ["盗まれたもの：", {"answer": "自転車", "accepted": ["じてんしゃ"]}],
+          ["場所：", {"answer": "駅", "accepted": ["えき"]}, "の前の自転車置き場"],
+          ["交番で聞かれたこと：自転車の色と", {"answer": "番号", "accepted": ["ばんごう"]}],
+          ["明日：", {"answer": "バス"}, "で学校へ（", {"answer": "30", "accepted": ["三十"]}, "分）"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "passive-stepped",
+      "type": "fill-blank",
+      "title": "Something happened to me",
+      "instruction": "Fill in the passive form of 踏む (step on).",
+      "text": ["電車の中で足を", {"answer": "踏まれました", "accepted": ["ふまれました"], "explanation": "Passive 〜られる/〜れる shows something was done to you: 踏む → 踏まれる."}, "。"],
+      "translation": "Someone stepped on my foot on the train."
+    },
+    {
+      "key": "passive-called",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["私は", "先生に", "名前を", "呼ばれました"],
+      "accepted": ["私は先生に名前を呼ばれました。"],
+      "explanation": "In the passive, the person who did it takes に: 先生に呼ばれた (I was called by the teacher).",
+      "translation": "My name was called by the teacher."
+    },
+    {
+      "key": "lost-wallet-cloze",
+      "type": "paragraph-cloze",
+      "title": "My lost wallet",
+      "focus": "落とす · 交番 · passive · 見つかる",
+      "text": [
+        "駅で財布を",
+        {"answer": "落として", "explanation": "落としてしまいました: dropped it (and regret it)."},
+        "しまいました。すぐに",
+        {"answer": "交番", "explanation": "交番: the local police box."},
+        "に行きました。警察の人に名前と電話番号を",
+        {"answer": "聞かれました", "explanation": "Passive: I was asked (by the officer)."},
+        "。夕方、財布が",
+        {"answer": "見つかりました", "explanation": "見つかる: be found (it turns up)."},
+        "。"
+      ],
+      "wordBank": ["落として", "交番", "聞かれました", "見つかりました", "聞きました", "見つけました"],
+      "translation": "I dropped my wallet at the station. I went straight to the police box. The officer asked my name and phone number. In the evening my wallet was found."
+    },
+    {
+      "key": "bad-luck",
+      "type": "guided-writing",
+      "title": "When something went wrong",
+      "prompt": "何かをなくしたり、困ったことがあったりした経験について書いてください。",
+      "promptTranslation": "Write about a time you lost something or had a problem.",
+      "requirements": [
+        {"key": "passive", "kind": "grammar", "label": "passive 〜られる／〜れる", "detect": ["られ", "まれ", "かれ", "われ", "された"]},
+        {"key": "lost-item", "kind": "vocabulary", "label": "財布・かばん・かぎ…", "detect": ["財布", "さいふ", "かばん", "かぎ", "けいたい", "落と", "忘れ"]},
+        {"key": "help", "kind": "vocabulary", "label": "交番・警察・駅", "detect": ["交番", "警察", "駅"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "去年、電車の中でかさを忘れてしまいました。駅の人に色と形を聞かれました。次の日、駅から電話があって、かさが見つかったと言われました。それから、忘れ物をしないように気をつけています。"
+    }
+  ]
+}

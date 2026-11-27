@@ -1,0 +1,148 @@
+{
+  "key": "n4-daily-living-moving-renting",
+  "title": "Moving & Renting an Apartment",
+  "summary": "Look at apartments, ask about rent and rules, and describe how things have changed with 〜ようになる.",
+  "order": 5,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "引っ越す", "kana": "ひっこす", "romaji": "hikkosu", "meaning": "to move house", "example": "来月、大阪に引っ越す。", "exampleTranslation": "I'm moving to Osaka next month."},
+    {"kanji": "家賃", "kana": "やちん", "romaji": "yachin", "meaning": "rent", "example": "家賃は月六万円です。", "exampleTranslation": "The rent is 60,000 yen a month."},
+    {"kanji": "大家さん", "kana": "おおやさん", "romaji": "ooya-san", "meaning": "landlord, landlady", "example": "大家さんはとても親切だ。", "exampleTranslation": "My landlady is very kind."},
+    {"kanji": "近所", "kana": "きんじょ", "romaji": "kinjo", "meaning": "neighbourhood", "example": "近所にスーパーがある。", "exampleTranslation": "There's a supermarket in the neighbourhood."},
+    {"kanji": "住む", "kana": "すむ", "romaji": "sumu", "meaning": "to live (somewhere)", "example": "東京に住んでいます。", "exampleTranslation": "I live in Tokyo."},
+    {"kanji": "広い", "kana": "ひろい", "romaji": "hiroi", "meaning": "spacious, wide", "example": "この部屋は広くて明るい。", "exampleTranslation": "This room is spacious and bright."},
+    {"kanji": "狭い", "kana": "せまい", "romaji": "semai", "meaning": "cramped, narrow", "example": "台所が少し狭い。", "exampleTranslation": "The kitchen is a bit cramped."},
+    {"kanji": "便利", "kana": "べんり", "romaji": "benri", "meaning": "convenient", "example": "駅が近くて便利だ。", "exampleTranslation": "The station is close, which is convenient."},
+    {"kanji": "不便", "kana": "ふべん", "romaji": "fuben", "meaning": "inconvenient", "example": "バスが少なくて不便だ。", "exampleTranslation": "There are few buses, which is inconvenient."},
+    {"kanji": "慣れる", "kana": "なれる", "romaji": "nareru", "meaning": "to get used to", "example": "日本の生活に慣れた。", "exampleTranslation": "I've got used to life in Japan."}
+  ],
+  "reading": [
+    {
+      "key": "new-apartment",
+      "title": "新しいアパート",
+      "paragraphs": [
+        "三か月前に、大学の近くのアパートに引っ越した。前の部屋は広かったが、駅から遠くて不便だった。今の部屋は少し狭いが、家賃が安くて、駅も近い。",
+        "引っ越したばかりのころは、ごみの出し方がわからなかった。でも、大家さんがていねいに教えてくれたので、今はちゃんと出せるようになった。",
+        "近所の人ともあいさつをするようになった。となりのおばあさんは、ときどき野菜をくれる。最初は日本の生活に慣れなかったが、だんだん慣れて、この町が好きになった。"
+      ],
+      "translation": [
+        "Three months ago I moved to an apartment near my university. My old room was spacious, but it was far from the station and inconvenient. My current room is a bit small, but the rent is cheap and the station is close.",
+        "Right after moving, I didn't know how to put out the rubbish. But my landlady explained it carefully, so now I can do it properly.",
+        "I've also started saying hello to my neighbours. The elderly lady next door sometimes gives me vegetables. At first I couldn't get used to life in Japan, but little by little I have, and I've come to like this town."
+      ],
+      "questions": [
+        {"question": "前の部屋はどうでしたか。", "options": ["広かったが、駅から遠くて不便だった", "狭くて、家賃が高かった", "駅に近くて便利だった", "新しくてきれいだった"], "answer": "広かったが、駅から遠くて不便だった"},
+        {"question": "今の部屋の家賃はどうですか。", "options": ["安い", "高い", "前と同じ", "わからない"], "answer": "安い"},
+        {"question": "ごみの出し方はだれが教えてくれましたか。", "options": ["大家さん", "となりのおばあさん", "大学の先生", "友だち"], "answer": "大家さん"},
+        {"question": "となりのおばあさんはときどき何をくれますか。", "options": ["野菜", "おかし", "花", "手紙"], "answer": "野菜"},
+        {"question": "この人は今、この町についてどう思っていますか。", "options": ["好きになった", "まだ慣れない", "引っ越したい", "不便だと思う"], "answer": "好きになった"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "viewing-a-flat",
+      "title": "Viewing an apartment",
+      "description": "An estate agent shows you a flat. Ask about the rent, the station and pets.",
+      "lines": [
+        {"speaker": "不動産屋", "ja": "こちらのお部屋はいかがですか。", "romaji": "Kochira no oheya wa ikaga desu ka.", "en": "What do you think of this room?"},
+        {"speaker": "You", "ja": "明るくていいですね。家賃はいくらですか。", "romaji": "Akarukute ii desu ne. Yachin wa ikura desu ka.", "en": "It's nice and bright. How much is the rent?"},
+        {"speaker": "不動産屋", "ja": "月六万五千円です。ガスと水道は別です。", "romaji": "Tsuki rokuman gosen en desu. Gasu to suidou wa betsu desu.", "en": "65,000 yen a month. Gas and water are extra."},
+        {"speaker": "You", "ja": "駅からどのぐらいかかりますか。", "romaji": "Eki kara dono gurai kakarimasu ka.", "en": "How long does it take from the station?"},
+        {"speaker": "不動産屋", "ja": "歩いて八分です。近くにスーパーもありますよ。", "romaji": "Aruite happun desu. Chikaku ni suupaa mo arimasu yo.", "en": "Eight minutes on foot. There's a supermarket nearby too."},
+        {"speaker": "You", "ja": "便利ですね。ペットを飼ってもいいですか。", "romaji": "Benri desu ne. Petto o katte mo ii desu ka.", "en": "That's convenient. Are pets allowed?"},
+        {"speaker": "不動産屋", "ja": "すみません、ペットはだめなんです。", "romaji": "Sumimasen, petto wa dame nan desu.", "en": "I'm sorry, pets aren't allowed."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "住", "kanji": "住", "meaning": "live, reside", "difficulty": "medium"},
+    {"key": "引", "kanji": "引", "meaning": "pull", "difficulty": "easy"},
+    {"key": "屋", "kanji": "屋", "meaning": "roof; shop", "difficulty": "medium"},
+    {"key": "広", "kanji": "広", "meaning": "wide", "difficulty": "medium"},
+    {"key": "近", "kanji": "近", "meaning": "near", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "new-neighbour",
+      "title": "Meeting the neighbour",
+      "audio": "listening/n4/daily-living/moving-renting.mp3",
+      "script": "listening/n4/daily-living/moving-renting.txt",
+      "transcript": [
+        {"speaker": "キム", "text": "はじめまして。となりに引っ越してきたキムです。よろしくお願いします。"},
+        {"speaker": "山本", "text": "あら、ご丁寧に。山本です。こちらこそよろしくね。"},
+        {"speaker": "キム", "text": "あの、ごみはいつ出したらいいですか。"},
+        {"speaker": "山本", "text": "燃えるごみは火曜日と金曜日。びんとかんは水曜日よ。"},
+        {"speaker": "キム", "text": "わかりました。近くにスーパーはありますか。"},
+        {"speaker": "山本", "text": "駅の反対側に大きいスーパーがあるわ。夜十時まで開いているから便利よ。"},
+        {"speaker": "キム", "text": "ありがとうございます。助かります。"}
+      ],
+      "voices": {"キム": "Fenrir", "山本": "Leda"},
+      "questions": [
+        {"question": "キムさんは何をしに来ましたか。", "options": ["引っ越しのあいさつ", "道を聞きに", "荷物を届けに"], "answer": "引っ越しのあいさつ"},
+        {"question": "びんとかんは何曜日に出しますか。", "options": ["火曜日", "水曜日", "金曜日"], "answer": "水曜日"},
+        {"question": "スーパーは何時まで開いていますか。", "options": ["八時", "九時", "十時"], "answer": "十時"}
+      ],
+      "fillIn": {
+        "instruction": "Complete Kim's notes about the neighbourhood.",
+        "lines": [
+          ["燃えるごみ：", {"answer": "火曜日", "accepted": ["かようび", "火曜"]}, "と", {"answer": "金曜日", "accepted": ["きんようび", "金曜"]}],
+          ["びん・かん：", {"answer": "水曜日", "accepted": ["すいようび", "水曜"]}],
+          ["スーパー：駅の", {"answer": "反対側", "accepted": ["はんたいがわ"]}, "、夜", {"answer": "10", "accepted": ["十"]}, "時まで"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "you-ni-naru",
+      "type": "fill-blank",
+      "title": "Now I can …",
+      "instruction": "Fill in the word that shows a change.",
+      "text": ["日本に来て、さしみが食べられる", {"answer": "ように", "explanation": "〜ようになる: come to be able to / start doing something."}, "なりました。"],
+      "translation": "Since coming to Japan, I've become able to eat sashimi."
+    },
+    {
+      "key": "early-riser",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["毎朝", "早く", "起きられる", "ようになった"],
+      "accepted": ["毎朝早く起きられるようになった。"],
+      "explanation": "Potential form + ようになった: you can now do something you couldn't before.",
+      "translation": "I've become able to get up early every morning."
+    },
+    {
+      "key": "moving-cloze",
+      "type": "paragraph-cloze",
+      "title": "My new place",
+      "focus": "引っ越す · 便利 · 〜ようになる · 慣れる",
+      "text": [
+        "先月、駅の近くに",
+        {"answer": "引っ越しました", "explanation": "引っ越す: move house."},
+        "。前の家より",
+        {"answer": "便利", "explanation": "便利: convenient (the station is close)."},
+        "です。最初は一人で料理ができませんでしたが、今は少しできる",
+        {"answer": "ように", "explanation": "〜ようになる shows a change over time."},
+        "なりました。この町にもだんだん",
+        {"answer": "慣れて", "explanation": "慣れてきました: I've been getting used to it."},
+        "きました。"
+      ],
+      "wordBank": ["引っ越しました", "便利", "ように", "慣れて", "不便", "ために"],
+      "translation": "Last month I moved near the station. It's more convenient than my old place. At first I couldn't cook for myself, but now I can do a little. I'm gradually getting used to this town too."
+    },
+    {
+      "key": "now-i-can",
+      "type": "guided-writing",
+      "title": "Living somewhere new",
+      "prompt": "新しい場所に住んで、できるようになったことや変わったことを書いてください。",
+      "promptTranslation": "Write about things you can now do, or things that changed, after moving somewhere new.",
+      "requirements": [
+        {"key": "you-ni-natta", "kind": "grammar", "label": "〜ようになった", "detect": ["ようになっ", "ようになり"]},
+        {"key": "live-move", "kind": "vocabulary", "label": "住む・引っ越す", "detect": ["住", "引っ越"]},
+        {"key": "describe", "kind": "vocabulary", "label": "便利・不便・慣れる", "detect": ["便利", "不便", "慣れ"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "去年、日本に引っ越しました。最初は電車の乗り方がわかりませんでしたが、今は一人で乗れるようになりました。近所の人とも話すようになりました。日本の生活にもだいぶ慣れました。"
+    }
+  ]
+}

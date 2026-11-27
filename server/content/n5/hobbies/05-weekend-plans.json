@@ -1,0 +1,148 @@
+{
+  "key": "n5-hobbies-weekend-plans",
+  "title": "Weekend Plans",
+  "summary": "Say what you did last weekend with 〜ました and make plans with 〜ましょう.",
+  "order": 5,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "週末", "kana": "しゅうまつ", "romaji": "shuumatsu", "meaning": "weekend", "example": "週末は何をしますか。", "exampleTranslation": "What are you doing at the weekend?"},
+    {"kanji": "金曜日", "kana": "きんようび", "romaji": "kin'youbi", "meaning": "Friday", "example": "金曜日の夜はひまです。", "exampleTranslation": "I'm free on Friday night."},
+    {"kanji": "土曜日", "kana": "どようび", "romaji": "doyoubi", "meaning": "Saturday", "example": "土曜日に買い物をしました。", "exampleTranslation": "I went shopping on Saturday."},
+    {"kanji": "日曜日", "kana": "にちようび", "romaji": "nichiyoubi", "meaning": "Sunday", "example": "日曜日は家で休みます。", "exampleTranslation": "I rest at home on Sundays."},
+    {"kanji": "買い物", "kana": "かいもの", "romaji": "kaimono", "meaning": "shopping", "example": "デパートで買い物をします。", "exampleTranslation": "I go shopping at the department store."},
+    {"kanji": "公園", "kana": "こうえん", "romaji": "kouen", "meaning": "park", "example": "公園へ行きましょう。", "exampleTranslation": "Let's go to the park."},
+    {"kanji": "散歩", "kana": "さんぽ", "romaji": "sanpo", "meaning": "walk, stroll", "example": "犬と散歩します。", "exampleTranslation": "I go for a walk with my dog."},
+    {"kana": "ひま", "romaji": "hima", "meaning": "free (time), not busy", "example": "明日はひまですか。", "exampleTranslation": "Are you free tomorrow?"},
+    {"kanji": "会う", "kana": "あう", "romaji": "au", "meaning": "to meet", "example": "駅で友だちに会います。", "exampleTranslation": "I'll meet a friend at the station."},
+    {"kanji": "楽しい", "kana": "たのしい", "romaji": "tanoshii", "meaning": "fun, enjoyable", "example": "週末はとても楽しかったです。", "exampleTranslation": "The weekend was really fun."}
+  ],
+  "reading": [
+    {
+      "key": "last-and-next-weekend",
+      "title": "先週の週末と今週の週末",
+      "paragraphs": [
+        "先週の週末はとても楽しかったです。土曜日は友だちと公園へ行って、散歩しました。それから、デパートで買い物をしました。",
+        "日曜日は、家でゆっくり休みました。本を読んで、映画を見ました。",
+        "今週の金曜日の夜は、会社の人たちと晩ご飯を食べます。土曜日はひまですから、友だちに会いたいです。友だちに「いっしょに山へ行きましょう」とメールを書きました。"
+      ],
+      "translation": [
+        "Last weekend was really fun. On Saturday I went to the park with a friend and we went for a walk. Then we went shopping at a department store.",
+        "On Sunday I relaxed at home. I read a book and watched a film.",
+        "This Friday evening I'm having dinner with people from work. I'm free on Saturday, so I want to see a friend. I emailed my friend: \"Let's go to the mountains together.\""
+      ],
+      "questions": [
+        {"question": "先週の土曜日、何をしましたか。", "options": ["公園で散歩して、買い物をしました", "家で休みました", "山へ行きました", "映画を見ました"], "answer": "公園で散歩して、買い物をしました"},
+        {"question": "どこで買い物をしましたか。", "options": ["デパート", "コンビニ", "スーパー", "駅"], "answer": "デパート"},
+        {"question": "日曜日は何をしましたか。", "options": ["本を読んで、映画を見ました", "友だちに会いました", "公園で散歩しました", "仕事をしました"], "answer": "本を読んで、映画を見ました"},
+        {"question": "今週の金曜日の夜、何をしますか。", "options": ["会社の人たちと晩ご飯を食べます", "友だちと山へ行きます", "家で休みます", "買い物をします"], "answer": "会社の人たちと晩ご飯を食べます"},
+        {"question": "この人は友だちに何と書きましたか。", "options": ["いっしょに山へ行きましょう", "いっしょに買い物をしましょう", "いっしょに映画を見ましょう", "いっしょに晩ご飯を食べましょう"], "answer": "いっしょに山へ行きましょう"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "how-was-your-weekend",
+      "title": "How was your weekend?",
+      "description": "Tell a friend about last weekend and make plans for the next one.",
+      "lines": [
+        {"speaker": "友だち", "ja": "週末は何をしましたか。", "romaji": "Shuumatsu wa nani o shimashita ka.", "en": "What did you do at the weekend?"},
+        {"speaker": "You", "ja": "土曜日に友だちと買い物をしました。", "romaji": "Doyoubi ni tomodachi to kaimono o shimashita.", "en": "I went shopping with a friend on Saturday."},
+        {"speaker": "友だち", "ja": "いいですね。日曜日は？", "romaji": "Ii desu ne. Nichiyoubi wa?", "en": "Nice. And on Sunday?"},
+        {"speaker": "You", "ja": "日曜日は家で休みました。", "romaji": "Nichiyoubi wa ie de yasumimashita.", "en": "On Sunday I rested at home."},
+        {"speaker": "友だち", "ja": "今度の土曜日はひまですか。", "romaji": "Kondo no doyoubi wa hima desu ka.", "en": "Are you free this coming Saturday?"},
+        {"speaker": "You", "ja": "はい、ひまです。いっしょに公園へ行きましょう。", "romaji": "Hai, hima desu. Issho ni kouen e ikimashou.", "en": "Yes, I'm free. Let's go to the park together."},
+        {"speaker": "友だち", "ja": "いいですね。そうしましょう。", "romaji": "Ii desu ne. Sou shimashou.", "en": "Sounds good. Let's do that."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "火", "kanji": "火", "meaning": "fire", "difficulty": "easy"},
+    {"key": "木", "kanji": "木", "meaning": "tree, wood", "difficulty": "easy"},
+    {"key": "金", "kanji": "金", "meaning": "gold; money", "difficulty": "medium"},
+    {"key": "土", "kanji": "土", "meaning": "earth, soil", "difficulty": "easy"},
+    {"key": "行", "kanji": "行", "meaning": "go", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "next-saturday",
+      "title": "Plans for next Saturday",
+      "audio": "listening/n5/hobbies/weekend-plans.mp3",
+      "script": "listening/n5/hobbies/weekend-plans.txt",
+      "transcript": [
+        {"speaker": "リョウ", "text": "カナさん、週末はどうでしたか。"},
+        {"speaker": "カナ", "text": "楽しかったです。土曜日に海へ行きました。リョウさんは？"},
+        {"speaker": "リョウ", "text": "ぼくは金曜日から日曜日まで、ずっとアルバイトでした。"},
+        {"speaker": "カナ", "text": "たいへんでしたね。来週の週末はひまですか。"},
+        {"speaker": "リョウ", "text": "土曜日はひまです。"},
+        {"speaker": "カナ", "text": "じゃあ、土曜日にいっしょに映画を見ましょう。十時に駅で会いましょう。"},
+        {"speaker": "リョウ", "text": "いいですね。そうしましょう。"}
+      ],
+      "voices": {"リョウ": "Puck", "カナ": "Kore"},
+      "questions": [
+        {"question": "カナさんは土曜日にどこへ行きましたか。", "options": ["海", "山", "映画館"], "answer": "海"},
+        {"question": "リョウさんは週末、何をしましたか。", "options": ["アルバイト", "旅行", "勉強"], "answer": "アルバイト"},
+        {"question": "来週の土曜日、二人は何をしますか。", "options": ["映画を見ます", "海へ行きます", "アルバイトをします"], "answer": "映画を見ます"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the plan.",
+        "lines": [
+          ["カナの先週の土曜日：", {"answer": "海", "accepted": ["うみ"]}, "へ行きました"],
+          ["リョウ：", {"answer": "金曜日", "accepted": ["きんようび", "金曜"]}, "から日曜日までアルバイト"],
+          ["来週の土曜日：", {"answer": "10", "accepted": ["十"]}, "時に", {"answer": "駅", "accepted": ["えき"]}, "で会う"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "lets-go",
+      "type": "fill-blank",
+      "title": "Let's …",
+      "instruction": "Fill in \"let's go\".",
+      "text": ["日曜日にいっしょに公園へ", {"answer": "行きましょう", "accepted": ["いきましょう"], "explanation": "Verb stem + ましょう suggests doing something together: 行きましょう (let's go)."}, "。"],
+      "translation": "Let's go to the park together on Sunday."
+    },
+    {
+      "key": "went-shopping",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["先週の", "土曜日に", "買い物を", "しました"],
+      "accepted": ["先週の土曜日に買い物をしました。"],
+      "explanation": "Time first (先週の土曜日に), then what you did; 〜ました is the polite past.",
+      "translation": "I went shopping last Saturday."
+    },
+    {
+      "key": "weekend-cloze",
+      "type": "paragraph-cloze",
+      "title": "Last weekend, next weekend",
+      "focus": "に · と · 〜ました · 〜ましょう",
+      "text": [
+        "先週の日曜日",
+        {"answer": "に", "explanation": "に marks the day something happened."},
+        "公園へ行きました。友だち",
+        {"answer": "と", "explanation": "と: with someone."},
+        "散歩",
+        {"answer": "しました", "explanation": "It already happened, so past: しました."},
+        "。とても楽しかったです。来週もいっしょに",
+        {"answer": "行きましょう", "explanation": "〜ましょう: let's (a suggestion)."},
+        "。"
+      ],
+      "wordBank": ["に", "と", "しました", "行きましょう", "します", "を"],
+      "translation": "Last Sunday I went to the park. I went for a walk with a friend. It was really fun. Let's go together next week too."
+    },
+    {
+      "key": "my-weekends",
+      "type": "guided-writing",
+      "title": "Last weekend and next weekend",
+      "prompt": "先週の週末に何をしましたか。来週の週末は何をしたいですか。友だちをさそってください。",
+      "promptTranslation": "What did you do last weekend? What do you want to do next weekend? Invite a friend.",
+      "requirements": [
+        {"key": "mashita", "kind": "grammar", "label": "〜ました (past)", "detect": ["ました"]},
+        {"key": "mashou", "kind": "grammar", "label": "〜ましょう", "detect": ["ましょう"]},
+        {"key": "day", "kind": "vocabulary", "label": "週末・土曜日・日曜日", "detect": ["週末", "土曜日", "日曜日", "金曜日"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "先週の土曜日に友だちと映画を見ました。とても楽しかったです。日曜日は家で休みました。来週の日曜日はいっしょに公園へ行きましょう。"
+    }
+  ]
+}

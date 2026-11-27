@@ -1,0 +1,147 @@
+{
+  "key": "n4-health-feelings-regret-relief",
+  "title": "Expressing Regret & Relief",
+  "summary": "Say what you should have done with 〜ばよかった, and express relief with 〜てよかった.",
+  "order": 3,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "後悔", "kana": "こうかい", "romaji": "koukai", "meaning": "regret", "example": "言わなければよかったと後悔した。", "exampleTranslation": "I regretted saying it."},
+    {"kanji": "安心", "kana": "あんしん", "romaji": "anshin", "meaning": "relief, peace of mind", "example": "家族が無事で安心した。", "exampleTranslation": "I was relieved my family was safe."},
+    {"kanji": "無理", "kana": "むり", "romaji": "muri", "meaning": "impossible, unreasonable", "example": "無理をしないでください。", "exampleTranslation": "Please don't overdo it."},
+    {"kanji": "間に合う", "kana": "まにあう", "romaji": "maniau", "meaning": "to be in time", "example": "走ったので、電車に間に合った。", "exampleTranslation": "I ran, so I made the train."},
+    {"kanji": "失敗", "kana": "しっぱい", "romaji": "shippai", "meaning": "failure, mistake", "example": "失敗から学ぶことは多い。", "exampleTranslation": "You learn a lot from failure."},
+    {"kanji": "別れる", "kana": "わかれる", "romaji": "wakareru", "meaning": "to part, break up", "example": "駅で友だちと別れた。", "exampleTranslation": "I parted from my friend at the station."},
+    {"kanji": "開ける", "kana": "あける", "romaji": "akeru", "meaning": "to open", "example": "窓を開けてもいいですか。", "exampleTranslation": "May I open the window?"},
+    {"kanji": "不安", "kana": "ふあん", "romaji": "fuan", "meaning": "anxiety, uneasy", "example": "試験の前は不安になる。", "exampleTranslation": "I get anxious before exams."},
+    {"kana": "ほっとする", "romaji": "hotto suru", "meaning": "to feel relieved", "example": "財布が見つかって、ほっとした。", "exampleTranslation": "I was relieved when my wallet turned up."},
+    {"kanji": "落ちる", "kana": "おちる", "romaji": "ochiru", "meaning": "to fall; fail (an exam)", "example": "試験に落ちてしまった。", "exampleTranslation": "I failed the exam."}
+  ],
+  "reading": [
+    {
+      "key": "exam-results",
+      "title": "試験の結果",
+      "paragraphs": [
+        "先月、大切な試験があった。私は前の日まであまり勉強しないで、友だちと遊んでしまった。試験の日、問題がむずかしくて、半分しか答えられなかった。もっと早く勉強を始めればよかったと、とても後悔した。",
+        "結果が届く日は、一日中不安だった。封筒を開けるのがこわかったが、思い切って開けてみると、「合格」と書いてあった。本当にほっとした。最後まであきらめないでよかったと思った。",
+        "この失敗から、無理な計画を立てないで、毎日少しずつ勉強することが大切だとわかった。次の試験は、もっと早くから準備するつもりだ。"
+      ],
+      "translation": [
+        "Last month I had an important exam. Right up to the day before, I hardly studied and hung out with friends. On the day, the questions were hard and I could only answer half of them. I bitterly regretted not starting to study earlier.",
+        "On the day the results were due, I was anxious all day. I was scared to open the envelope, but when I finally did, it said \"Passed\". I was so relieved. I was glad I hadn't given up until the end.",
+        "From this mistake I learned that it's important not to make unrealistic plans, and to study a little every day. For the next exam I'll start preparing much earlier."
+      ],
+      "questions": [
+        {"question": "この人は試験の前に何をしてしまいましたか。", "options": ["友だちと遊んでしまった", "かぜをひいてしまった", "寝坊してしまった", "教科書をなくしてしまった"], "answer": "友だちと遊んでしまった"},
+        {"question": "試験の日はどうでしたか。", "options": ["半分しか答えられなかった", "全部答えられた", "試験に間に合わなかった", "問題が簡単だった"], "answer": "半分しか答えられなかった"},
+        {"question": "この人は何を後悔しましたか。", "options": ["もっと早く勉強を始めなかったこと", "試験を受けたこと", "友だちに会わなかったこと", "封筒を開けたこと"], "answer": "もっと早く勉強を始めなかったこと"},
+        {"question": "結果はどうでしたか。", "options": ["合格だった", "落ちた", "まだわからない", "もう一度受ける"], "answer": "合格だった"},
+        {"question": "この経験から何がわかりましたか。", "options": ["毎日少しずつ勉強することが大切だ", "試験は簡単だ", "友だちと遊ばないほうがいい", "結果は気にしなくていい"], "answer": "毎日少しずつ勉強することが大切だ"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "nearly-late",
+      "title": "Just in time",
+      "description": "A colleague notices you look shaken. Explain what happened this morning.",
+      "lines": [
+        {"speaker": "同僚", "ja": "大丈夫ですか。顔色が悪いですよ。", "romaji": "Daijoubu desu ka. Kaoiro ga warui desu yo.", "en": "Are you OK? You look pale."},
+        {"speaker": "You", "ja": "実は、朝寝坊して、大事な会議に遅れそうだったんです。", "romaji": "Jitsu wa, asanebou shite, daiji na kaigi ni okuresou datta n desu.", "en": "Actually, I overslept and nearly missed an important meeting."},
+        {"speaker": "同僚", "ja": "えっ、間に合いましたか。", "romaji": "E, maniaimashita ka.", "en": "What? Did you make it?"},
+        {"speaker": "You", "ja": "はい、タクシーに乗ったので、なんとか間に合いました。本当によかったです。", "romaji": "Hai, takushii ni notta node, nantoka maniaimashita. Hontou ni yokatta desu.", "en": "Yes, I took a taxi, so I just made it. I'm so relieved."},
+        {"speaker": "同僚", "ja": "それはよかったですね。", "romaji": "Sore wa yokatta desu ne.", "en": "Thank goodness for that."},
+        {"speaker": "You", "ja": "でも、昨日もっと早く寝ればよかったと思いました。", "romaji": "Demo, kinou motto hayaku nereba yokatta to omoimashita.", "en": "But I thought I should have gone to bed earlier last night."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "不", "kanji": "不", "meaning": "not, un-", "difficulty": "easy"},
+    {"key": "別", "kanji": "別", "meaning": "separate; another", "difficulty": "medium"},
+    {"key": "帰", "kanji": "帰", "meaning": "return home", "difficulty": "medium"},
+    {"key": "開", "kanji": "開", "meaning": "open", "difficulty": "medium"},
+    {"key": "理", "kanji": "理", "meaning": "reason, logic", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "sold-out",
+      "title": "I should have bought it sooner",
+      "audio": "listening/n4/health-feelings/regret-relief.mp3",
+      "script": "listening/n4/health-feelings/regret-relief.txt",
+      "transcript": [
+        {"speaker": "ゆか", "text": "けん、昨日のコンサート、どうだった？"},
+        {"speaker": "けん", "text": "最高だったよ！ゆかも来ればよかったのに。"},
+        {"speaker": "ゆか", "text": "そうだよね。チケットを買おうと思ったときには、もう売り切れだったんだ。もっと早く買えばよかった。"},
+        {"speaker": "けん", "text": "残念だったね。でも、来年もまた日本に来るらしいよ。"},
+        {"speaker": "ゆか", "text": "本当？じゃあ、今度は絶対に早く買う。"},
+        {"speaker": "けん", "text": "あ、そういえば、なくしたって言ってた財布、見つかった？"},
+        {"speaker": "ゆか", "text": "うん、交番に届いてた。お金もそのままで、本当に安心した。"}
+      ],
+      "voices": {"ゆか": "Kore", "けん": "Puck"},
+      "questions": [
+        {"question": "ゆかさんはどうしてコンサートに行きませんでしたか。", "options": ["チケットが売り切れだったから", "かぜをひいたから", "アルバイトがあったから"], "answer": "チケットが売り切れだったから"},
+        {"question": "歌手は来年どうするらしいですか。", "options": ["また日本に来る", "引退する", "新しい歌を出す"], "answer": "また日本に来る"},
+        {"question": "ゆかさんの財布はどうなりましたか。", "options": ["交番に届いていた", "まだ見つからない", "お金がなくなっていた"], "answer": "交番に届いていた"}
+      ],
+      "fillIn": {
+        "instruction": "Complete Yuka's notes.",
+        "lines": [
+          ["コンサートのチケット：", {"answer": "売り切れ", "accepted": ["うりきれ"]}, "だった"],
+          ["歌手：", {"answer": "来年", "accepted": ["らいねん"]}, "また日本に来る"],
+          ["財布：", {"answer": "交番", "accepted": ["こうばん"]}, "に届いていた"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "ba-yokatta",
+      "type": "fill-blank",
+      "title": "I should have …",
+      "instruction": "Fill in the conditional ending.",
+      "text": ["もっと早く家を出れ", {"answer": "ば", "explanation": "〜ばよかった: I wish I had… (regret about the past)."}, "よかった。"],
+      "translation": "I should have left home earlier."
+    },
+    {
+      "key": "te-yokatta",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["試験に", "合格して", "本当に", "よかったです"],
+      "accepted": ["試験に合格して本当によかったです。", "試験に合格して、本当によかったです。"],
+      "explanation": "〜てよかった: I'm glad that… (relief about what happened).",
+      "translation": "I'm really glad I passed the exam."
+    },
+    {
+      "key": "regret-cloze",
+      "type": "paragraph-cloze",
+      "title": "Regret and relief",
+      "focus": "〜ばよかった · 〜てよかった · 後悔 · 安心",
+      "text": [
+        "試験の前にもっと勉強すれ",
+        {"answer": "ば", "explanation": "すれば + よかった: I should have studied."},
+        "よかったと",
+        {"answer": "後悔", "explanation": "後悔する: regret."},
+        "しました。でも、合格し",
+        {"answer": "て", "explanation": "〜てよかった: glad that it happened."},
+        "よかったです。結果を見て、",
+        {"answer": "安心", "explanation": "安心する: feel relieved."},
+        "しました。"
+      ],
+      "wordBank": ["ば", "後悔", "て", "安心", "たら", "不安"],
+      "translation": "I regretted not studying more before the exam. But I'm glad I passed. Seeing the result was a relief."
+    },
+    {
+      "key": "regret-and-relief",
+      "type": "guided-writing",
+      "title": "A regret and a relief",
+      "prompt": "後悔したことと、「よかった」と思ったことについて書いてください。",
+      "promptTranslation": "Write about something you regretted, and something you were glad about.",
+      "requirements": [
+        {"key": "ba-yokatta", "kind": "grammar", "label": "〜ばよかった", "detect": ["ばよかった"]},
+        {"key": "te-yokatta", "kind": "grammar", "label": "〜てよかった", "detect": ["てよかった", "でよかった"]},
+        {"key": "feelings", "kind": "vocabulary", "label": "後悔・安心・不安・ほっとする", "detect": ["後悔", "安心", "不安", "ほっと"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "先週、かさを持たないで出かけて、雨にぬれてしまいました。天気予報を見ればよかったと後悔しました。でも、次の日、熱が出なくて安心しました。早く寝てよかったと思いました。"
+    }
+  ]
+}

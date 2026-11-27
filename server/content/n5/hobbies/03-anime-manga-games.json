@@ -1,0 +1,150 @@
+{
+  "key": "n5-hobbies-anime-manga-games",
+  "title": "Anime, Manga & Games",
+  "summary": "Talk about your favourite anime, manga and games with 〜が好きです and いちばん.",
+  "order": 3,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kana": "アニメ", "romaji": "anime", "meaning": "anime, animation", "example": "毎週アニメを見ます。", "exampleTranslation": "I watch anime every week."},
+    {"kana": "まんが", "romaji": "manga", "meaning": "manga, comics", "example": "電車でまんがを読みます。", "exampleTranslation": "I read manga on the train."},
+    {"kana": "ゲーム", "romaji": "geemu", "meaning": "game, video game", "example": "弟はゲームが好きです。", "exampleTranslation": "My younger brother likes games."},
+    {"kanji": "見る", "kana": "みる", "romaji": "miru", "meaning": "to watch, look at", "example": "夜、アニメを見ます。", "exampleTranslation": "I watch anime at night."},
+    {"kanji": "読む", "kana": "よむ", "romaji": "yomu", "meaning": "to read", "example": "まんがを読むのが好きです。", "exampleTranslation": "I like reading manga."},
+    {"kana": "キャラクター", "romaji": "kyarakutaa", "meaning": "character", "example": "このキャラクターはかわいいです。", "exampleTranslation": "This character is cute."},
+    {"kanji": "大好き", "kana": "だいすき", "romaji": "daisuki", "meaning": "really like, love", "example": "アニメが大好きです。", "exampleTranslation": "I love anime."},
+    {"kanji": "会社", "kana": "かいしゃ", "romaji": "kaisha", "meaning": "company", "example": "このゲームは日本の会社が作りました。", "exampleTranslation": "A Japanese company made this game."},
+    {"kanji": "新しい", "kana": "あたらしい", "romaji": "atarashii", "meaning": "new", "example": "新しいゲームを買いました。", "exampleTranslation": "I bought a new game."},
+    {"kana": "つまらない", "romaji": "tsumaranai", "meaning": "boring", "example": "このまんがはつまらないです。", "exampleTranslation": "This manga is boring."}
+  ],
+  "reading": [
+    {
+      "key": "anime-fan",
+      "title": "アニメとまんが",
+      "paragraphs": [
+        "私はアニメとまんがが大好きです。毎週月曜日の夜七時から、テレビでアニメを見ます。",
+        "いちばん好きなアニメは「スター・キッズ」です。キャラクターがとてもおもしろいです。このアニメは、日本のゲーム会社が作りました。",
+        "まんがは本屋で買います。古いまんがは安いですから、よく古本屋へ行きます。一さつ百円です。きのうは四さつ買いました。でも、ゲームはあまりしません。ゲームは少しつまらないです。"
+      ],
+      "translation": [
+        "I love anime and manga. Every Monday night from seven I watch anime on TV.",
+        "My favourite anime is \"Star Kids\". The characters are really funny. A Japanese game company made it.",
+        "I buy manga at bookshops. Old manga are cheap, so I often go to second-hand bookshops. They're 100 yen each. Yesterday I bought four. But I don't play games much. Games are a bit boring to me."
+      ],
+      "questions": [
+        {"question": "何時からアニメを見ますか。", "options": ["六時", "七時", "八時", "九時"], "answer": "七時"},
+        {"question": "いちばん好きなアニメは何ですか。", "options": ["スター・キッズ", "ドラゴン・ワールド", "ブルースカイ", "さくらの町"], "answer": "スター・キッズ"},
+        {"question": "そのアニメはだれが作りましたか。", "options": ["日本のゲーム会社", "アメリカの会社", "この人の友だち", "学校の先生"], "answer": "日本のゲーム会社"},
+        {"question": "きのう、まんがを何さつ買いましたか。", "options": ["一さつ", "二さつ", "四さつ", "七さつ"], "answer": "四さつ"},
+        {"question": "この人にとって、ゲームはどうですか。", "options": ["少しつまらないです", "とてもおもしろいです", "高いです", "むずかしいです"], "answer": "少しつまらないです"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "favourite-anime",
+      "title": "Do you like anime?",
+      "description": "A friend asks about the anime and manga you like.",
+      "lines": [
+        {"speaker": "友だち", "ja": "アニメが好きですか。", "romaji": "Anime ga suki desu ka.", "en": "Do you like anime?"},
+        {"speaker": "You", "ja": "はい、大好きです。毎週見ます。", "romaji": "Hai, daisuki desu. Maishuu mimasu.", "en": "Yes, I love it. I watch it every week."},
+        {"speaker": "友だち", "ja": "どんなアニメが好きですか。", "romaji": "Donna anime ga suki desu ka.", "en": "What kind of anime do you like?"},
+        {"speaker": "You", "ja": "スポーツのアニメが好きです。とてもおもしろいですよ。", "romaji": "Supootsu no anime ga suki desu. Totemo omoshiroi desu yo.", "en": "I like sports anime. They're really fun."},
+        {"speaker": "友だち", "ja": "まんがも読みますか。", "romaji": "Manga mo yomimasu ka.", "en": "Do you read manga too?"},
+        {"speaker": "You", "ja": "はい、毎晩寝る前に読みます。", "romaji": "Hai, maiban neru mae ni yomimasu.", "en": "Yes, I read some every night before bed."},
+        {"speaker": "友だち", "ja": "じゃあ、今度私のまんがをかしますね。", "romaji": "Jaa, kondo watashi no manga o kashimasu ne.", "en": "Then I'll lend you some of my manga next time."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "見", "kanji": "見", "meaning": "see, look", "difficulty": "easy"},
+    {"key": "社", "kanji": "社", "meaning": "company; shrine", "difficulty": "medium"},
+    {"key": "安", "kanji": "安", "meaning": "cheap; peaceful", "difficulty": "medium"},
+    {"key": "四", "kanji": "四", "meaning": "four", "difficulty": "easy"},
+    {"key": "七", "kanji": "七", "meaning": "seven", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "game-shop",
+      "title": "At the game shop",
+      "audio": "listening/n5/hobbies/anime-manga-games.mp3",
+      "script": "listening/n5/hobbies/anime-manga-games.txt",
+      "transcript": [
+        {"speaker": "客", "text": "すみません、新しい「ドラゴン・ワールド」のゲームはありますか。"},
+        {"speaker": "店員", "text": "はい、ありますよ。こちらです。"},
+        {"speaker": "客", "text": "いくらですか。"},
+        {"speaker": "店員", "text": "七千円です。"},
+        {"speaker": "客", "text": "ちょっと高いですね。安いのはありますか。"},
+        {"speaker": "店員", "text": "前のゲームの「ドラゴン・ワールド3」は四千円です。"},
+        {"speaker": "客", "text": "うーん。じゃあ、新しいのをください。弟の誕生日のプレゼントですから。"},
+        {"speaker": "店員", "text": "ありがとうございます。"}
+      ],
+      "voices": {"客": "Zephyr", "店員": "Charon"},
+      "questions": [
+        {"question": "客は何を買いに来ましたか。", "options": ["ゲーム", "まんが", "アニメのDVD"], "answer": "ゲーム"},
+        {"question": "新しいゲームはいくらですか。", "options": ["四千円", "七千円", "一万円"], "answer": "七千円"},
+        {"question": "客はどちらを買いますか。", "options": ["新しいゲーム", "前のゲーム", "何も買いません"], "answer": "新しいゲーム"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes from the game shop.",
+        "lines": [
+          ["新しいゲーム：", {"answer": "7000", "accepted": ["七千", "7,000"]}, "円"],
+          ["前のゲーム：「ドラゴン・ワールド", {"answer": "3", "accepted": ["三"]}, "」"],
+          ["前のゲーム：", {"answer": "4000", "accepted": ["四千", "4,000"]}, "円"],
+          ["弟の誕生日の", {"answer": "プレゼント"}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "read-manga",
+      "type": "fill-blank",
+      "title": "Watch or read?",
+      "instruction": "Fill in the verb for manga.",
+      "text": ["毎晩まんがを", {"answer": "読みます", "accepted": ["よみます"], "explanation": "Anime is watched (見る); manga is read (読む)."}, "。"],
+      "translation": "I read manga every night."
+    },
+    {
+      "key": "favourite",
+      "type": "ordering",
+      "title": "Build the question",
+      "tiles": ["いちばん", "好きな", "アニメは", "何ですか"],
+      "accepted": ["いちばん好きなアニメは何ですか。"],
+      "explanation": "いちばん好きな describes the noun after it: \"your most-liked anime\".",
+      "translation": "What's your favourite anime?"
+    },
+    {
+      "key": "games-cloze",
+      "type": "paragraph-cloze",
+      "title": "Games, anime and manga",
+      "focus": "が大好き · 見ます · 読みます",
+      "text": [
+        "私はゲーム",
+        {"answer": "が", "explanation": "が marks what you love: ゲームが大好きです."},
+        "大好きです。毎週アニメも",
+        {"answer": "見ます", "explanation": "Anime is watched: 見ます."},
+        "。まんがも",
+        {"answer": "読みます", "explanation": "Manga is read: 読みます."},
+        "。でも、古いゲームは少し",
+        {"answer": "つまらない", "explanation": "つまらない: boring."},
+        "です。"
+      ],
+      "wordBank": ["が", "見ます", "読みます", "つまらない", "食べます", "を"],
+      "translation": "I love games. I also watch anime every week. I read manga too. But old games are a bit boring."
+    },
+    {
+      "key": "my-favourites",
+      "type": "guided-writing",
+      "title": "My favourite anime, manga or game",
+      "prompt": "好きなアニメ、まんが、ゲームについて書いてください。どうして好きですか。",
+      "promptTranslation": "Write about an anime, manga or game you like. Why do you like it?",
+      "requirements": [
+        {"key": "suki", "kind": "grammar", "label": "〜が好きです／大好きです", "detect": ["好き", "すき"]},
+        {"key": "media", "kind": "vocabulary", "label": "アニメ・まんが・ゲーム", "detect": ["アニメ", "まんが", "漫画", "ゲーム"]},
+        {"key": "verb", "kind": "grammar", "label": "見ます・読みます・します", "detect": ["見ます", "読みます", "みます", "よみます", "します"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私はまんがが大好きです。いちばん好きなまんがは「ワンピース」です。キャラクターがおもしろいです。毎晩寝る前に読みます。"
+    }
+  ]
+}

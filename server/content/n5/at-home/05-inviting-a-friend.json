@@ -1,0 +1,148 @@
+{
+  "key": "n5-at-home-inviting-a-friend",
+  "title": "Inviting a Friend Over",
+  "summary": "Invite a friend with 〜ませんか, welcome a guest, and offer tea and snacks with どうぞ.",
+  "order": 5,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kana": "どうぞ", "romaji": "douzo", "meaning": "please; here you are", "example": "どうぞ、入ってください。", "exampleTranslation": "Please come in."},
+    {"kana": "いらっしゃい", "romaji": "irasshai", "meaning": "welcome (to my home)", "example": "いらっしゃい。どうぞ。", "exampleTranslation": "Welcome. Come in."},
+    {"kana": "おじゃまします", "romaji": "ojama shimasu", "meaning": "sorry to intrude (said entering someone's home)", "example": "こんにちは。おじゃまします。", "exampleTranslation": "Hello. Thank you for having me."},
+    {"kanji": "来る", "kana": "くる", "romaji": "kuru", "meaning": "to come", "example": "土曜日に友だちが来ます。", "exampleTranslation": "A friend is coming on Saturday."},
+    {"kanji": "遊ぶ", "kana": "あそぶ", "romaji": "asobu", "meaning": "to play; hang out", "example": "家へ遊びに来ませんか。", "exampleTranslation": "Why don't you come over to my place?"},
+    {"kana": "おかし", "romaji": "okashi", "meaning": "sweets, snacks", "example": "おかしをどうぞ。", "exampleTranslation": "Have some snacks."},
+    {"kanji": "飲み物", "kana": "のみもの", "romaji": "nomimono", "meaning": "drink", "example": "飲み物は何がいいですか。", "exampleTranslation": "What would you like to drink?"},
+    {"kanji": "花", "kana": "はな", "romaji": "hana", "meaning": "flower", "example": "きれいな花ですね。", "exampleTranslation": "What pretty flowers."},
+    {"kanji": "東", "kana": "ひがし", "romaji": "higashi", "meaning": "east", "example": "私の家は駅の東です。", "exampleTranslation": "My house is east of the station."},
+    {"kanji": "西", "kana": "にし", "romaji": "nishi", "meaning": "west", "example": "公園は町の西にあります。", "exampleTranslation": "The park is on the west side of town."}
+  ],
+  "reading": [
+    {
+      "key": "tanaka-visits",
+      "title": "田中さんが来ました",
+      "paragraphs": [
+        "日曜日に、友だちの田中さんが私の家へ遊びに来ました。私の家は駅の西にあります。",
+        "田中さんは「おじゃまします」と言って、家に入りました。きれいな花を持ってきました。私は「どうぞ」と言って、お茶とおかしを出しました。",
+        "二人で写真を見て、たくさん話しました。田中さんは五時ごろ帰りました。来週は、私が田中さんの家へ行きます。田中さんの家は駅の東です。"
+      ],
+      "translation": [
+        "On Sunday my friend Tanaka came over to my place. My house is west of the station.",
+        "Tanaka said \"Ojama shimasu\" and came in. She brought some pretty flowers. I said \"Please\" and served tea and snacks.",
+        "We looked at photos together and talked a lot. Tanaka went home around five. Next week I'll go to Tanaka's house. It's east of the station."
+      ],
+      "questions": [
+        {"question": "田中さんはいつ来ましたか。", "options": ["金曜日", "土曜日", "日曜日", "月曜日"], "answer": "日曜日"},
+        {"question": "この人の家はどこにありますか。", "options": ["駅の西", "駅の東", "駅の北", "駅の南"], "answer": "駅の西"},
+        {"question": "田中さんは何を持ってきましたか。", "options": ["花", "おかし", "ケーキ", "飲み物"], "answer": "花"},
+        {"question": "二人は何をしましたか。", "options": ["写真を見て、話しました", "ゲームをしました", "映画を見ました", "料理を作りました"], "answer": "写真を見て、話しました"},
+        {"question": "来週、この人はどこへ行きますか。", "options": ["田中さんの家", "駅", "公園", "学校"], "answer": "田中さんの家"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "welcome",
+      "title": "Welcoming a guest",
+      "description": "A friend arrives at your home. Welcome them and offer a drink.",
+      "lines": [
+        {"speaker": "友だち", "ja": "こんにちは。", "romaji": "Konnichiwa.", "en": "Hello."},
+        {"speaker": "You", "ja": "いらっしゃい。どうぞ、入ってください。", "romaji": "Irasshai. Douzo, haitte kudasai.", "en": "Welcome. Please come in."},
+        {"speaker": "友だち", "ja": "おじゃまします。これ、どうぞ。ケーキです。", "romaji": "Ojama shimasu. Kore, douzo. Keeki desu.", "en": "Thank you for having me. This is for you. It's cake."},
+        {"speaker": "You", "ja": "わあ、ありがとうございます。飲み物は何がいいですか。", "romaji": "Waa, arigatou gozaimasu. Nomimono wa nani ga ii desu ka.", "en": "Oh, thank you. What would you like to drink?"},
+        {"speaker": "友だち", "ja": "じゃあ、お茶をおねがいします。", "romaji": "Jaa, ocha o onegai shimasu.", "en": "Tea, please."},
+        {"speaker": "You", "ja": "はい。どうぞ、すわってください。", "romaji": "Hai. Douzo, suwatte kudasai.", "en": "Sure. Please have a seat."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "来", "kanji": "来", "meaning": "come", "difficulty": "medium"},
+    {"key": "花", "kanji": "花", "meaning": "flower", "difficulty": "medium"},
+    {"key": "東", "kanji": "東", "meaning": "east", "difficulty": "medium"},
+    {"key": "西", "kanji": "西", "meaning": "west", "difficulty": "medium"},
+    {"key": "田", "kanji": "田", "meaning": "rice field", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "come-over",
+      "title": "Come over on Saturday",
+      "audio": "listening/n5/at-home/inviting-a-friend.mp3",
+      "script": "listening/n5/at-home/inviting-a-friend.txt",
+      "transcript": [
+        {"speaker": "エレナ", "text": "もしもし、ひろしさん。土曜日、私の家へ遊びに来ませんか。"},
+        {"speaker": "ひろし", "text": "いいですね。何時ごろがいいですか。"},
+        {"speaker": "エレナ", "text": "二時ごろはどうですか。いっしょにケーキを食べましょう。"},
+        {"speaker": "ひろし", "text": "はい。エレナさんの家はどこですか。"},
+        {"speaker": "エレナ", "text": "みどり駅の東口を出て、まっすぐ来てください。花屋のとなりの白いアパートです。"},
+        {"speaker": "ひろし", "text": "花屋のとなりですね。何か持っていきましょうか。"},
+        {"speaker": "エレナ", "text": "じゃあ、飲み物をおねがいします。"}
+      ],
+      "voices": {"エレナ": "Kore", "ひろし": "Puck"},
+      "questions": [
+        {"question": "ひろしさんはいつエレナさんの家へ行きますか。", "options": ["金曜日", "土曜日", "日曜日"], "answer": "土曜日"},
+        {"question": "エレナさんの家はどんな家ですか。", "options": ["白いアパート", "赤いアパート", "大きい家"], "answer": "白いアパート"},
+        {"question": "ひろしさんは何を持っていきますか。", "options": ["ケーキ", "飲み物", "花"], "answer": "飲み物"}
+      ],
+      "fillIn": {
+        "instruction": "Complete Hiroshi's notes.",
+        "lines": [
+          ["土曜日　", {"answer": "2", "accepted": ["二"]}, "時ごろ"],
+          ["みどり駅の", {"answer": "東", "accepted": ["ひがし"]}, "口"],
+          "{{花屋}}のとなりの白いアパート",
+          ["持っていくもの：", {"answer": "飲み物", "accepted": ["のみもの"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "come-in",
+      "type": "fill-blank",
+      "title": "Please come in",
+      "instruction": "Fill in the て-form of 入る.",
+      "text": ["どうぞ、", {"answer": "入って", "accepted": ["はいって"], "explanation": "入る is a u-verb (like 帰る), so its て-form is 入って."}, "ください。"],
+      "translation": "Please come in."
+    },
+    {
+      "key": "invite",
+      "type": "ordering",
+      "title": "Build the invitation",
+      "tiles": ["土曜日に", "私の家へ", "遊びに", "来ませんか"],
+      "accepted": ["土曜日に私の家へ遊びに来ませんか。"],
+      "explanation": "遊びに来る means \"come over to hang out\"; 〜ませんか turns it into an invitation.",
+      "translation": "Why don't you come over to my place on Saturday?"
+    },
+    {
+      "key": "guest-cloze",
+      "type": "paragraph-cloze",
+      "title": "A guest at my home",
+      "focus": "に (purpose) · おじゃまします · どうぞ · を",
+      "text": [
+        "友だちが家へ遊び",
+        {"answer": "に", "explanation": "verb stem + に + 来る: come in order to do something."},
+        "来ました。友だちは「",
+        {"answer": "おじゃまします", "explanation": "Guests say おじゃまします when entering someone's home."},
+        "」と言いました。私は「",
+        {"answer": "どうぞ", "explanation": "どうぞ offers something: please, go ahead."},
+        "」と言って、おかし",
+        {"answer": "を", "explanation": "を marks what you serve."},
+        "出しました。"
+      ],
+      "wordBank": ["に", "おじゃまします", "どうぞ", "を", "いらっしゃいませ", "で"],
+      "translation": "A friend came over to my place. My friend said \"Ojama shimasu.\" I said \"Please\" and served some snacks."
+    },
+    {
+      "key": "invitation-message",
+      "type": "guided-writing",
+      "title": "An invitation",
+      "prompt": "友だちを家に呼ぶメッセージを書いてください。いつ、何をしますか。",
+      "promptTranslation": "Write a message inviting a friend to your home. When is it, and what will you do?",
+      "requirements": [
+        {"key": "masenka", "kind": "grammar", "label": "〜ませんか", "detect": ["ませんか"]},
+        {"key": "day", "kind": "vocabulary", "label": "a day or time (〜曜日・〜時)", "detect": ["曜日", "時"]},
+        {"key": "snack", "kind": "vocabulary", "label": "food or drink (おかし・お茶・ケーキ…)", "detect": ["おかし", "お茶", "飲み物", "ケーキ", "ジュース", "コーヒー"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "日曜日に私の家へ遊びに来ませんか。三時ごろはどうですか。いっしょにケーキを食べましょう。私の家は駅の西です。"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "key": "n4-travel-culture-cooking-recipes",
+  "title": "Cooking & Recipes",
+  "summary": "Follow and give step-by-step instructions, and tell transitive verbs (沸かす) from intransitive ones (沸く).",
+  "order": 4,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "材料", "kana": "ざいりょう", "romaji": "zairyou", "meaning": "ingredients", "example": "材料をスーパーで買った。", "exampleTranslation": "I bought the ingredients at the supermarket."},
+    {"kanji": "味", "kana": "あじ", "romaji": "aji", "meaning": "taste, flavour", "example": "このスープは味が薄い。", "exampleTranslation": "This soup is bland."},
+    {"kanji": "切る", "kana": "きる", "romaji": "kiru", "meaning": "to cut", "example": "野菜を小さく切る。", "exampleTranslation": "Cut the vegetables small."},
+    {"kanji": "焼く", "kana": "やく", "romaji": "yaku", "meaning": "to grill, bake, fry", "example": "肉を焼いてください。", "exampleTranslation": "Please grill the meat."},
+    {"kanji": "混ぜる", "kana": "まぜる", "romaji": "mazeru", "meaning": "to mix", "example": "卵とさとうを混ぜる。", "exampleTranslation": "Mix the eggs and sugar."},
+    {"kanji": "入れる", "kana": "いれる", "romaji": "ireru", "meaning": "to put in", "example": "なべに水を入れる。", "exampleTranslation": "Put water in the pot."},
+    {"kanji": "沸かす", "kana": "わかす", "romaji": "wakasu", "meaning": "to boil (something)", "example": "お湯を沸かしてください。", "exampleTranslation": "Please boil some water."},
+    {"kanji": "沸く", "kana": "わく", "romaji": "waku", "meaning": "to come to the boil", "example": "お湯が沸いた。", "exampleTranslation": "The water has boiled."},
+    {"kanji": "牛肉", "kana": "ぎゅうにく", "romaji": "gyuuniku", "meaning": "beef", "example": "牛肉を三百グラム買った。", "exampleTranslation": "I bought 300 grams of beef."},
+    {"kanji": "作り方", "kana": "つくりかた", "romaji": "tsukurikata", "meaning": "how to make, recipe", "example": "カレーの作り方を教えてください。", "exampleTranslation": "Please teach me how to make curry."}
+  ],
+  "reading": [
+    {
+      "key": "gyudon",
+      "title": "牛丼の作り方",
+      "paragraphs": [
+        "今日は、私の好きな牛丼の作り方を紹介する。材料は、牛肉、玉ねぎ、ご飯、しょうゆ、さとう、水だ。",
+        "まず、玉ねぎを切る。次に、なべに水を入れて、火にかける。お湯が沸いたら、しょうゆとさとうを入れて、よく混ぜる。そこに玉ねぎと牛肉を入れて、十分ぐらい煮る。",
+        "最後に、温かいご飯の上にのせたら、できあがりだ。味が薄かったら、しょうゆを少し足すといい。簡単で、三十分ぐらいで作れるので、ぜひ作ってみてほしい。"
+      ],
+      "translation": [
+        "Today I'll show you how to make my favourite dish, gyudon (beef bowl). The ingredients are beef, an onion, rice, soy sauce, sugar and water.",
+        "First, cut the onion. Next, put water in a pot and put it on the heat. When the water boils, add the soy sauce and sugar and mix well. Add the onion and beef and simmer for about ten minutes.",
+        "Finally, put it on top of warm rice and it's done. If it tastes bland, add a little more soy sauce. It's easy and takes about thirty minutes, so do give it a try."
+      ],
+      "questions": [
+        {"question": "まず、何をしますか。", "options": ["玉ねぎを切る", "お湯を沸かす", "牛肉を焼く", "ご飯を作る"], "answer": "玉ねぎを切る"},
+        {"question": "お湯が沸いたら、何を入れますか。", "options": ["しょうゆとさとう", "玉ねぎと牛肉", "ご飯", "水"], "answer": "しょうゆとさとう"},
+        {"question": "玉ねぎと牛肉を何分ぐらい煮ますか。", "options": ["五分ぐらい", "十分ぐらい", "二十分ぐらい", "三十分ぐらい"], "answer": "十分ぐらい"},
+        {"question": "味が薄かったら、どうしますか。", "options": ["しょうゆを少し足す", "さとうを足す", "水を足す", "もう一度煮る"], "answer": "しょうゆを少し足す"},
+        {"question": "牛丼はどのぐらいで作れますか。", "options": ["十分ぐらい", "二十分ぐらい", "三十分ぐらい", "一時間ぐらい"], "answer": "三十分ぐらい"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "making-curry",
+      "title": "Making curry together",
+      "description": "A friend teaches you how to make curry, step by step.",
+      "lines": [
+        {"speaker": "友だち", "ja": "じゃあ、いっしょにカレーを作りましょう。まず、野菜を切ってください。", "romaji": "Jaa, issho ni karee o tsukurimashou. Mazu, yasai o kitte kudasai.", "en": "OK, let's make curry together. First, please cut the vegetables."},
+        {"speaker": "You", "ja": "はい。にんじんはどのぐらいの大きさに切ったらいいですか。", "romaji": "Hai. Ninjin wa dono gurai no ookisa ni kittara ii desu ka.", "en": "OK. How big should I cut the carrots?"},
+        {"speaker": "友だち", "ja": "一口ぐらいの大きさでいいですよ。", "romaji": "Hitokuchi gurai no ookisa de ii desu yo.", "en": "About bite-sized is fine."},
+        {"speaker": "You", "ja": "切りました。次は何をしますか。", "romaji": "Kirimashita. Tsugi wa nani o shimasu ka.", "en": "Done. What's next?"},
+        {"speaker": "友だち", "ja": "なべに油を入れて、肉を焼いてください。", "romaji": "Nabe ni abura o irete, niku o yaite kudasai.", "en": "Put some oil in the pot and fry the meat."},
+        {"speaker": "You", "ja": "わかりました。いいにおいがしてきましたね。", "romaji": "Wakarimashita. Ii nioi ga shite kimashita ne.", "en": "Got it. It's starting to smell good."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "味", "kanji": "味", "meaning": "taste", "difficulty": "medium"},
+    {"key": "飯", "kanji": "飯", "meaning": "cooked rice, meal", "difficulty": "hard"},
+    {"key": "牛", "kanji": "牛", "meaning": "cow", "difficulty": "easy"},
+    {"key": "切", "kanji": "切", "meaning": "cut", "difficulty": "easy"},
+    {"key": "洋", "kanji": "洋", "meaning": "ocean; Western", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "tamagoyaki",
+      "title": "A cooking show: rolled omelette",
+      "audio": "listening/n4/travel-culture/cooking-recipes.mp3",
+      "script": "listening/n4/travel-culture/cooking-recipes.txt",
+      "transcript": [
+        {"speaker": "料理の先生", "text": "みなさん、こんにちは。今日は簡単な卵焼きを作ります。材料は、卵三つ、さとう大さじ一、それからしょうゆを少しです。"},
+        {"speaker": "料理の先生", "text": "まず、ボウルに卵を割って、さとうとしょうゆを入れて、よく混ぜてください。"},
+        {"speaker": "料理の先生", "text": "次に、フライパンに油を入れて、火をつけます。フライパンが温まったら、卵を少し入れます。"},
+        {"speaker": "料理の先生", "text": "卵が焼けたら、くるくる巻いて、また卵を入れます。これを三回くり返したら、できあがりです。"}
+      ],
+      "voices": {"料理の先生": "Aoede"},
+      "questions": [
+        {"question": "今日は何を作りますか。", "options": ["卵焼き", "オムライス", "目玉焼き"], "answer": "卵焼き"},
+        {"question": "卵はいくつ使いますか。", "options": ["二つ", "三つ", "四つ"], "answer": "三つ"},
+        {"question": "何回くり返しますか。", "options": ["二回", "三回", "四回"], "answer": "三回"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the recipe card.",
+        "lines": [
+          ["卵：", {"answer": "3", "accepted": ["三"]}, "つ"],
+          ["さとう：大さじ", {"answer": "1", "accepted": ["一"]}],
+          ["そのほか：", {"answer": "しょうゆ", "accepted": ["醤油"]}, "少し"],
+          ["くり返す：", {"answer": "3", "accepted": ["三"]}, "回"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "waku-wakasu",
+      "type": "fill-blank",
+      "title": "沸く or 沸かす?",
+      "instruction": "Fill in the verb: the water comes to the boil by itself.",
+      "text": ["お湯が", {"answer": "沸いたら", "accepted": ["わいたら"], "explanation": "お湯が沸く (intransitive, takes が); お湯を沸かす (transitive, takes を)."}, "、めんを入れてください。"],
+      "translation": "When the water boils, put the noodles in."
+    },
+    {
+      "key": "cut-onion",
+      "type": "ordering",
+      "title": "Build the step",
+      "tiles": ["まず", "玉ねぎを", "小さく", "切ります"],
+      "accepted": ["まず玉ねぎを小さく切ります。", "まず、玉ねぎを小さく切ります。"],
+      "explanation": "まず (first) opens the steps; 小さく (adverb from 小さい) says how you cut.",
+      "translation": "First, cut the onion into small pieces."
+    },
+    {
+      "key": "transitive-cloze",
+      "type": "paragraph-cloze",
+      "title": "Boiling and adding",
+      "focus": "transitive を vs intransitive が",
+      "text": [
+        "なべで水を",
+        {"answer": "沸かします", "explanation": "水を (object) → transitive 沸かす."},
+        "。お湯が",
+        {"answer": "沸いたら", "explanation": "お湯が (subject) → intransitive 沸く."},
+        "、野菜を",
+        {"answer": "入れます", "explanation": "野菜を → transitive 入れる."},
+        "。最後に塩で",
+        {"answer": "味", "explanation": "味をつける: season."},
+        "をつけます。"
+      ],
+      "wordBank": ["沸かします", "沸いたら", "入れます", "味", "沸きます", "入ります"],
+      "translation": "Boil water in a pot. When the water boils, add the vegetables. Finally, season with salt."
+    },
+    {
+      "key": "my-recipe",
+      "type": "guided-writing",
+      "title": "How to make my favourite dish",
+      "prompt": "あなたの好きな料理の作り方を書いてください。材料と、作る順番を説明してください。",
+      "promptTranslation": "Write how to make a dish you like. Explain the ingredients and the steps in order.",
+      "requirements": [
+        {"key": "sequence", "kind": "grammar", "label": "まず・次に・最後に", "detect": ["まず", "次に", "最後に", "それから"]},
+        {"key": "cooking-verb", "kind": "vocabulary", "label": "切る・焼く・混ぜる・入れる", "detect": ["切", "焼", "混ぜ", "入れ", "煮"]},
+        {"key": "ingredients", "kind": "vocabulary", "label": "材料", "detect": ["材料"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "私の国のスープの作り方を書きます。材料は、鶏肉、野菜、水、塩です。まず、野菜と肉を切ります。次に、なべでお湯を沸かして、材料を全部入れます。最後に、塩で味をつけたら、できあがりです。"
+    }
+  ]
+}

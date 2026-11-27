@@ -1,0 +1,146 @@
+{
+  "key": "n5-school-class-schedule",
+  "title": "Class Schedule",
+  "summary": "Talk about periods, start and end times, and weeks with 〜から〜まで.",
+  "order": 3,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "時間割", "kana": "じかんわり", "romaji": "jikanwari", "meaning": "class timetable", "example": "時間割を見てください。", "exampleTranslation": "Please look at the timetable."},
+    {"kanji": "授業", "kana": "じゅぎょう", "romaji": "jugyou", "meaning": "class, lesson", "example": "授業は九時からです。", "exampleTranslation": "Class starts at nine."},
+    {"kanji": "一時間目", "kana": "いちじかんめ", "romaji": "ichijikanme", "meaning": "first period", "example": "一時間目は数学です。", "exampleTranslation": "First period is maths."},
+    {"kanji": "昼休み", "kana": "ひるやすみ", "romaji": "hiruyasumi", "meaning": "lunch break", "example": "昼休みにお弁当を食べます。", "exampleTranslation": "I eat my bento at lunch break."},
+    {"kanji": "始まる", "kana": "はじまる", "romaji": "hajimaru", "meaning": "to start, begin", "example": "授業は八時半に始まります。", "exampleTranslation": "Class starts at 8:30."},
+    {"kanji": "終わる", "kana": "おわる", "romaji": "owaru", "meaning": "to end, finish", "example": "学校は三時に終わります。", "exampleTranslation": "School finishes at three."},
+    {"kanji": "先週", "kana": "せんしゅう", "romaji": "senshuu", "meaning": "last week", "example": "先週、テストがありました。", "exampleTranslation": "We had a test last week."},
+    {"kanji": "今週", "kana": "こんしゅう", "romaji": "konshuu", "meaning": "this week", "example": "今週は宿題が多いです。", "exampleTranslation": "There's a lot of homework this week."},
+    {"kanji": "来週", "kana": "らいしゅう", "romaji": "raishuu", "meaning": "next week", "example": "来週から夏休みです。", "exampleTranslation": "Summer holidays start next week."},
+    {"kanji": "毎週", "kana": "まいしゅう", "romaji": "maishuu", "meaning": "every week", "example": "毎週月曜日に英語の授業があります。", "exampleTranslation": "There's an English class every Monday."}
+  ],
+  "reading": [
+    {
+      "key": "my-timetable",
+      "title": "私の時間割",
+      "paragraphs": [
+        "私の学校の授業は、朝八時半に始まります。一時間目は八時半から九時二十分までです。授業は一日に六時間あります。",
+        "昼休みは十二時半から一時十五分までです。私はいつも友だちと教室でお弁当を食べます。",
+        "授業は午後三時半に終わります。毎週水曜日は授業が午前だけですから、午後は図書館で勉強します。来週からテストがあります。"
+      ],
+      "translation": [
+        "Classes at my school start at 8:30 in the morning. First period is from 8:30 to 9:20. There are six periods a day.",
+        "Lunch break is from 12:30 to 1:15. I always eat my bento in the classroom with my friends.",
+        "Classes end at 3:30 p.m. Every Wednesday there are only morning classes, so in the afternoon I study at the library. Tests start next week."
+      ],
+      "questions": [
+        {"question": "授業は何時に始まりますか。", "options": ["八時", "八時半", "九時", "九時二十分"], "answer": "八時半"},
+        {"question": "授業は一日に何時間ありますか。", "options": ["四時間", "五時間", "六時間", "七時間"], "answer": "六時間"},
+        {"question": "昼休みは何時までですか。", "options": ["十二時半", "一時", "一時十五分", "一時半"], "answer": "一時十五分"},
+        {"question": "水曜日の午後、この人は何をしますか。", "options": ["図書館で勉強します", "授業があります", "家へ帰って寝ます", "友だちと遊びます"], "answer": "図書館で勉強します"},
+        {"question": "来週から何がありますか。", "options": ["テスト", "休み", "旅行", "新しい授業"], "answer": "テスト"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "tomorrows-classes",
+      "title": "Tomorrow's classes",
+      "description": "A classmate asks about tomorrow's timetable and invites you to the library.",
+      "lines": [
+        {"speaker": "クラスメート", "ja": "明日の一時間目は何ですか。", "romaji": "Ashita no ichijikanme wa nan desu ka.", "en": "What's first period tomorrow?"},
+        {"speaker": "You", "ja": "数学です。八時半からです。", "romaji": "Suugaku desu. Hachiji han kara desu.", "en": "Maths. It starts at 8:30."},
+        {"speaker": "クラスメート", "ja": "授業は何時に終わりますか。", "romaji": "Jugyou wa nanji ni owarimasu ka.", "en": "What time do classes finish?"},
+        {"speaker": "You", "ja": "三時に終わります。", "romaji": "Sanji ni owarimasu.", "en": "They finish at three."},
+        {"speaker": "クラスメート", "ja": "じゃあ、授業のあとでいっしょに図書館へ行きませんか。", "romaji": "Jaa, jugyou no ato de issho ni toshokan e ikimasen ka.", "en": "Then shall we go to the library together after class?"},
+        {"speaker": "You", "ja": "いいですね。行きましょう。", "romaji": "Ii desu ne. Ikimashou.", "en": "Sounds good. Let's go."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "午", "kanji": "午", "meaning": "noon", "difficulty": "easy"},
+    {"key": "前", "kanji": "前", "meaning": "before; front", "difficulty": "medium"},
+    {"key": "後", "kanji": "後", "meaning": "after; behind", "difficulty": "medium"},
+    {"key": "週", "kanji": "週", "meaning": "week", "difficulty": "hard"},
+    {"key": "間", "kanji": "間", "meaning": "interval; between", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "next-weeks-timetable",
+      "title": "Changes to next week's timetable",
+      "audio": "listening/n5/school/class-schedule.mp3",
+      "script": "listening/n5/school/class-schedule.txt",
+      "transcript": [
+        {"speaker": "先生", "text": "みなさん、来週の時間割について話します。"},
+        {"speaker": "先生", "text": "月曜日は休みです。授業はありません。"},
+        {"speaker": "先生", "text": "火曜日は、一時間目の英語が十時から始まります。"},
+        {"speaker": "先生", "text": "水曜日の昼休みは、十二時から十二時四十五分までです。"},
+        {"speaker": "先生", "text": "金曜日は、授業は午前だけです。午後は、みんなで教室のそうじをします。"}
+      ],
+      "voices": {"先生": "Charon"},
+      "questions": [
+        {"question": "来週の月曜日はどうですか。", "options": ["休みです", "授業は午前だけです", "英語のテストがあります"], "answer": "休みです"},
+        {"question": "火曜日の英語は何時に始まりますか。", "options": ["九時", "十時", "十一時"], "answer": "十時"},
+        {"question": "金曜日の午後、何をしますか。", "options": ["授業", "そうじ", "テスト"], "answer": "そうじ"}
+      ],
+      "fillIn": {
+        "instruction": "Complete next week's timetable notes.",
+        "lines": [
+          ["月曜日：", {"answer": "休み", "accepted": ["やすみ"]}],
+          ["火曜日：英語　", {"answer": "10", "accepted": ["十"]}, "時から"],
+          ["水曜日：昼休み　12時から12時", {"answer": "45", "accepted": ["四十五"]}, "分まで"],
+          ["金曜日：授業は", {"answer": "午前", "accepted": ["ごぜん"]}, "だけ"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "until",
+      "type": "fill-blank",
+      "title": "From … until …",
+      "instruction": "Fill in the particle.",
+      "text": ["授業は九時から三時", {"answer": "まで", "explanation": "〜から〜まで: from … until …."}, "です。"],
+      "translation": "Classes are from nine until three."
+    },
+    {
+      "key": "lunch-break",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["昼休みは", "十二時から", "一時まで", "です"],
+      "accepted": ["昼休みは十二時から一時までです。"],
+      "explanation": "The start time takes から, the end time takes まで, and です closes the sentence.",
+      "translation": "Lunch break is from twelve to one."
+    },
+    {
+      "key": "schedule-cloze",
+      "type": "paragraph-cloze",
+      "title": "My school day",
+      "focus": "に · から · まで · 終わります",
+      "text": [
+        "私の学校の授業は八時半",
+        {"answer": "に", "explanation": "に marks the clock time something happens."},
+        "始まります。昼休みは十二時",
+        {"answer": "から", "explanation": "から: from."},
+        "一時",
+        {"answer": "まで", "explanation": "まで: until."},
+        "です。授業は四時に",
+        {"answer": "終わります", "explanation": "終わります (finishes) is the opposite of 始まります."},
+        "。"
+      ],
+      "wordBank": ["に", "から", "まで", "終わります", "を", "始めます"],
+      "translation": "Classes at my school start at 8:30. Lunch break is from twelve until one. Classes finish at four."
+    },
+    {
+      "key": "my-school-day",
+      "type": "guided-writing",
+      "title": "My timetable",
+      "prompt": "あなたの学校（か仕事）の一日の時間割について書いてください。",
+      "promptTranslation": "Write about your daily timetable at school (or work).",
+      "requirements": [
+        {"key": "kara-made", "kind": "grammar", "label": "〜から〜まで", "detect": ["まで"]},
+        {"key": "start-end", "kind": "vocabulary", "label": "始まる・終わる", "detect": ["始まり", "終わり", "はじまり", "おわり"]},
+        {"key": "class", "kind": "vocabulary", "label": "授業・〜時間目・昼休み", "detect": ["授業", "じゅぎょう", "時間目", "昼休み"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私の授業は九時に始まります。一時間目は英語です。昼休みは十二時から一時までです。授業は四時に終わります。"
+    }
+  ]
+}

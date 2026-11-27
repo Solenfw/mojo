@@ -1,0 +1,148 @@
+{
+  "key": "n5-at-home-rooms-furniture",
+  "title": "Rooms & Furniture",
+  "summary": "Describe where things are at home with 〜の上に・下に・中に and ある／いる.",
+  "order": 1,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "部屋", "kana": "へや", "romaji": "heya", "meaning": "room", "example": "私の部屋は二階です。", "exampleTranslation": "My room is on the second floor."},
+    {"kanji": "台所", "kana": "だいどころ", "romaji": "daidokoro", "meaning": "kitchen", "example": "母は台所にいます。", "exampleTranslation": "My mother is in the kitchen."},
+    {"kana": "おふろ", "romaji": "ofuro", "meaning": "bath", "example": "毎晩おふろに入ります。", "exampleTranslation": "I take a bath every night."},
+    {"kana": "トイレ", "romaji": "toire", "meaning": "toilet", "example": "トイレはどこですか。", "exampleTranslation": "Where is the toilet?"},
+    {"kana": "ベッド", "romaji": "beddo", "meaning": "bed", "example": "ベッドの上にねこがいます。", "exampleTranslation": "There's a cat on the bed."},
+    {"kanji": "窓", "kana": "まど", "romaji": "mado", "meaning": "window", "example": "窓をあけてください。", "exampleTranslation": "Please open the window."},
+    {"kanji": "上", "kana": "うえ", "romaji": "ue", "meaning": "on, above", "example": "机の上に本があります。", "exampleTranslation": "There's a book on the desk."},
+    {"kanji": "下", "kana": "した", "romaji": "shita", "meaning": "under, below", "example": "いすの下にかばんがあります。", "exampleTranslation": "There's a bag under the chair."},
+    {"kanji": "中", "kana": "なか", "romaji": "naka", "meaning": "inside", "example": "箱の中に何がありますか。", "exampleTranslation": "What's inside the box?"},
+    {"kana": "となり", "romaji": "tonari", "meaning": "next to", "example": "台所のとなりはおふろです。", "exampleTranslation": "Next to the kitchen is the bathroom."}
+  ],
+  "reading": [
+    {
+      "key": "my-apartment",
+      "title": "私のアパート",
+      "paragraphs": [
+        "私のアパートは駅の近くにあります。部屋が二つと、台所があります。おふろとトイレもあります。",
+        "私の部屋にはベッドと机があります。ベッドは窓の下にあります。机の上にパソコンがあって、机の下にかばんがあります。",
+        "台所には大きい冷蔵庫があります。冷蔵庫の中には、いつも牛乳と卵があります。今、ねこはベッドの上にいます。"
+      ],
+      "translation": [
+        "My apartment is near the station. It has two rooms and a kitchen. There's also a bathroom and a toilet.",
+        "In my room there's a bed and a desk. The bed is under the window. There's a computer on the desk and a bag under it.",
+        "In the kitchen there's a big fridge. There's always milk and eggs in it. Right now the cat is on the bed."
+      ],
+      "questions": [
+        {"question": "アパートはどこにありますか。", "options": ["駅の近く", "学校の近く", "公園のとなり", "駅から遠いところ"], "answer": "駅の近く"},
+        {"question": "部屋はいくつありますか。", "options": ["一つ", "二つ", "三つ", "四つ"], "answer": "二つ"},
+        {"question": "ベッドはどこにありますか。", "options": ["窓の下", "机の上", "ドアのとなり", "台所"], "answer": "窓の下"},
+        {"question": "机の下に何がありますか。", "options": ["かばん", "パソコン", "ねこ", "本"], "answer": "かばん"},
+        {"question": "ねこは今どこにいますか。", "options": ["ベッドの上", "机の下", "冷蔵庫の中", "台所"], "answer": "ベッドの上"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "where-is-it",
+      "title": "Where did I put it?",
+      "description": "Your roommate is looking for things. Tell them where they are.",
+      "lines": [
+        {"speaker": "ルームメート", "ja": "すみません、私のかさはどこにありますか。", "romaji": "Sumimasen, watashi no kasa wa doko ni arimasu ka.", "en": "Excuse me, where's my umbrella?"},
+        {"speaker": "You", "ja": "ドアのとなりにありますよ。", "romaji": "Doa no tonari ni arimasu yo.", "en": "It's next to the door."},
+        {"speaker": "ルームメート", "ja": "ありがとう。じゃあ、かぎは？", "romaji": "Arigatou. Jaa, kagi wa?", "en": "Thanks. And my keys?"},
+        {"speaker": "You", "ja": "かぎは机の上にあります。", "romaji": "Kagi wa tsukue no ue ni arimasu.", "en": "Your keys are on the desk."},
+        {"speaker": "ルームメート", "ja": "あ、ありました。ねこはどこにいますか。", "romaji": "A, arimashita. Neko wa doko ni imasu ka.", "en": "Oh, found them. Where's the cat?"},
+        {"speaker": "You", "ja": "ベッドの下にいます。", "romaji": "Beddo no shita ni imasu.", "en": "It's under the bed."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "上", "kanji": "上", "meaning": "up, above", "difficulty": "easy"},
+    {"key": "下", "kanji": "下", "meaning": "down, below", "difficulty": "easy"},
+    {"key": "中", "kanji": "中", "meaning": "middle, inside", "difficulty": "easy"},
+    {"key": "外", "kanji": "外", "meaning": "outside", "difficulty": "medium"},
+    {"key": "家", "kanji": "家", "meaning": "house, home", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "room-viewing",
+      "title": "Looking at a new apartment",
+      "audio": "listening/n5/at-home/rooms-furniture.mp3",
+      "script": "listening/n5/at-home/rooms-furniture.txt",
+      "transcript": [
+        {"speaker": "店の人", "text": "こちらがお部屋です。部屋は二つあります。"},
+        {"speaker": "客", "text": "広いですね。台所はどこですか。"},
+        {"speaker": "店の人", "text": "入口の右です。おふろとトイレは、入口の左にあります。"},
+        {"speaker": "客", "text": "窓が大きいですね。エアコンはありますか。"},
+        {"speaker": "店の人", "text": "はい、二つの部屋にあります。"},
+        {"speaker": "客", "text": "一か月いくらですか。"},
+        {"speaker": "店の人", "text": "一か月六万円です。"},
+        {"speaker": "客", "text": "そうですか。いいですね。"}
+      ],
+      "voices": {"店の人": "Charon", "客": "Kore"},
+      "questions": [
+        {"question": "部屋はいくつありますか。", "options": ["一つ", "二つ", "三つ"], "answer": "二つ"},
+        {"question": "台所はどこにありますか。", "options": ["入口の右", "入口の左", "部屋の中"], "answer": "入口の右"},
+        {"question": "エアコンはありますか。", "options": ["二つの部屋にあります", "一つの部屋だけにあります", "ありません"], "answer": "二つの部屋にあります"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about the apartment.",
+        "lines": [
+          ["部屋：", {"answer": "2", "accepted": ["二"]}, "つ"],
+          ["おふろとトイレ：入口の", {"answer": "左", "accepted": ["ひだり"]}],
+          ["一か月：", {"answer": "6", "accepted": ["六"]}, "万円"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "imasu-arimasu",
+      "type": "fill-blank",
+      "title": "いる or ある?",
+      "instruction": "Fill in the verb.",
+      "text": ["ねこはベッドの上に", {"answer": "います", "explanation": "Living things (people, animals) take いる: ねこがいます. Things take ある."}, "。"],
+      "translation": "The cat is on the bed."
+    },
+    {
+      "key": "on-the-desk",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["机の", "上に", "パソコンが", "あります"],
+      "accepted": ["机の上にパソコンがあります。"],
+      "explanation": "Place first (机の上に), then the thing with が, then あります.",
+      "translation": "There's a computer on the desk."
+    },
+    {
+      "key": "my-room-cloze",
+      "type": "paragraph-cloze",
+      "title": "My room",
+      "focus": "に · 上 · います · あります",
+      "text": [
+        "私の部屋",
+        {"answer": "に", "explanation": "に marks the place where something is."},
+        "ベッドがあります。ベッドの",
+        {"answer": "上", "explanation": "上 (on top): the cat is on the bed."},
+        "にねこが",
+        {"answer": "います", "explanation": "A cat is alive, so いる: います."},
+        "。机の中には本が",
+        {"answer": "あります", "explanation": "Books are things, so ある: あります."},
+        "。"
+      ],
+      "wordBank": ["に", "上", "います", "あります", "を", "が"],
+      "translation": "There's a bed in my room. There's a cat on the bed. There are books in the desk."
+    },
+    {
+      "key": "describe-my-room",
+      "type": "guided-writing",
+      "title": "My room",
+      "prompt": "あなたの部屋について書いてください。何がどこにありますか。",
+      "promptTranslation": "Write about your room. What is where?",
+      "requirements": [
+        {"key": "arimasu", "kind": "grammar", "label": "〜に〜があります", "detect": ["あります", "います"]},
+        {"key": "position", "kind": "vocabulary", "label": "上・下・中・となり", "detect": ["上", "下", "中", "となり", "うえ", "した", "なか"]},
+        {"key": "furniture", "kind": "vocabulary", "label": "furniture (ベッド・机・窓…)", "detect": ["ベッド", "机", "つくえ", "窓", "まど", "いす", "部屋"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私の部屋は小さいです。窓のとなりにベッドがあります。机の上にパソコンがあります。ベッドの下にねこがいます。"
+    }
+  ]
+}

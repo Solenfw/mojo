@@ -1,0 +1,148 @@
+{
+  "key": "n4-daily-living-rules-prohibitions",
+  "title": "Rules & Prohibitions",
+  "summary": "Understand public signs and house rules with 〜てはいけない and 〜なければいけない.",
+  "order": 3,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "規則", "kana": "きそく", "romaji": "kisoku", "meaning": "rule, regulation", "example": "学校の規則を守ってください。", "exampleTranslation": "Please follow the school rules."},
+    {"kanji": "禁止", "kana": "きんし", "romaji": "kinshi", "meaning": "prohibition, banned", "example": "ここは駐車禁止です。", "exampleTranslation": "Parking is prohibited here."},
+    {"kanji": "注意", "kana": "ちゅうい", "romaji": "chuui", "meaning": "caution; warning", "example": "車に注意してください。", "exampleTranslation": "Watch out for cars."},
+    {"kanji": "守る", "kana": "まもる", "romaji": "mamoru", "meaning": "to keep, follow (rules); protect", "example": "約束を守る。", "exampleTranslation": "I keep my promises."},
+    {"kanji": "使う", "kana": "つかう", "romaji": "tsukau", "meaning": "to use", "example": "ここでパソコンを使ってもいいですか。", "exampleTranslation": "May I use a computer here?"},
+    {"kanji": "止める", "kana": "とめる", "romaji": "tomeru", "meaning": "to stop; park", "example": "ここに自転車を止めてはいけない。", "exampleTranslation": "You mustn't park bikes here."},
+    {"kanji": "正しい", "kana": "ただしい", "romaji": "tadashii", "meaning": "correct, right", "example": "正しい答えを選んでください。", "exampleTranslation": "Choose the correct answer."},
+    {"kanji": "捨てる", "kana": "すてる", "romaji": "suteru", "meaning": "to throw away", "example": "ごみをここに捨てないでください。", "exampleTranslation": "Please don't throw rubbish here."},
+    {"kana": "たばこ", "romaji": "tabako", "meaning": "cigarette, tobacco", "example": "ここでたばこを吸ってはいけません。", "exampleTranslation": "You mustn't smoke here."},
+    {"kana": "けいたい", "romaji": "keitai", "meaning": "mobile phone", "example": "電車の中でけいたいで話してはいけない。", "exampleTranslation": "You mustn't talk on your phone on the train."}
+  ],
+  "reading": [
+    {
+      "key": "rules-in-japan",
+      "title": "日本の規則",
+      "paragraphs": [
+        "日本に来て、いろいろな規則があることに驚いた。たとえば、電車の中ではけいたいで話してはいけない。駅のホームでたばこを吸ってもいけない。「禁止」と書いてある紙をよく見る。",
+        "ごみの捨て方もむずかしい。燃えるごみと燃えないごみを分けなければいけない。正しい日に出さないと、ごみを持っていってもらえない。",
+        "アパートにも規則がある。夜十時からは、大きい音で音楽を聞いてはいけない。最初はたいへんだったが、みんなが規則を守っているから、町がきれいで静かなのだと思う。"
+      ],
+      "translation": [
+        "When I came to Japan, I was surprised at how many rules there are. For example, you mustn't talk on your phone on the train. You mustn't smoke on station platforms either. You often see signs that say 禁止 (prohibited).",
+        "Throwing away rubbish is hard too. You have to separate burnable and non-burnable rubbish. If you don't put it out on the right day, it won't be collected.",
+        "My apartment has rules too. From 10 p.m. you mustn't play music loudly. It was hard at first, but I think the town is clean and quiet because everyone follows the rules."
+      ],
+      "questions": [
+        {"question": "電車の中で何をしてはいけませんか。", "options": ["けいたいで話す", "本を読む", "音楽を聞く", "すわる"], "answer": "けいたいで話す"},
+        {"question": "駅のホームで何をしてはいけませんか。", "options": ["たばこを吸う", "電車を待つ", "水を飲む", "写真をとる"], "answer": "たばこを吸う"},
+        {"question": "ごみはどうしなければいけませんか。", "options": ["燃えるごみと燃えないごみを分ける", "毎日出す", "駅に捨てる", "大家さんに渡す"], "answer": "燃えるごみと燃えないごみを分ける"},
+        {"question": "アパートでは夜十時から何をしてはいけませんか。", "options": ["大きい音で音楽を聞く", "料理をする", "シャワーを浴びる", "電話をする"], "answer": "大きい音で音楽を聞く"},
+        {"question": "この人は、町がきれいで静かなのはどうしてだと思っていますか。", "options": ["みんなが規則を守っているから", "人が少ないから", "ごみがないから", "電車が多いから"], "answer": "みんなが規則を守っているから"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "library-rules",
+      "title": "In the library",
+      "description": "A librarian tells you about a rule. Apologise and ask what's allowed.",
+      "lines": [
+        {"speaker": "図書館の人", "ja": "すみません、ここで食べ物を食べてはいけませんよ。", "romaji": "Sumimasen, koko de tabemono o tabete wa ikemasen yo.", "en": "Excuse me, you can't eat in here."},
+        {"speaker": "You", "ja": "あっ、すみません。知りませんでした。飲み物はいいですか。", "romaji": "A, sumimasen. Shirimasen deshita. Nomimono wa ii desu ka.", "en": "Oh, sorry. I didn't know. Are drinks OK?"},
+        {"speaker": "図書館の人", "ja": "ふたのある飲み物なら大丈夫です。", "romaji": "Futa no aru nomimono nara daijoubu desu.", "en": "Drinks with a lid are fine."},
+        {"speaker": "You", "ja": "わかりました。ここでけいたいを使ってもいいですか。", "romaji": "Wakarimashita. Koko de keitai o tsukatte mo ii desu ka.", "en": "I see. May I use my phone here?"},
+        {"speaker": "図書館の人", "ja": "電話はだめですが、メールならいいですよ。", "romaji": "Denwa wa dame desu ga, meeru nara ii desu yo.", "en": "Calls aren't allowed, but messages are fine."},
+        {"speaker": "You", "ja": "はい、気をつけます。", "romaji": "Hai, ki o tsukemasu.", "en": "OK, I'll be careful."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "止", "kanji": "止", "meaning": "stop", "difficulty": "easy"},
+    {"key": "使", "kanji": "使", "meaning": "use", "difficulty": "medium"},
+    {"key": "正", "kanji": "正", "meaning": "correct", "difficulty": "easy"},
+    {"key": "公", "kanji": "公", "meaning": "public", "difficulty": "easy"},
+    {"key": "注", "kanji": "注", "meaning": "pour; pay attention", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "dorm-rules",
+      "title": "The dormitory rules",
+      "audio": "listening/n4/daily-living/rules-prohibitions.mp3",
+      "script": "listening/n4/daily-living/rules-prohibitions.txt",
+      "transcript": [
+        {"speaker": "管理人", "text": "この寮の規則を説明しますね。まず、夜十一時までに帰らなければいけません。"},
+        {"speaker": "学生", "text": "十一時ですか。アルバイトで遅くなる日はどうしたらいいですか。"},
+        {"speaker": "管理人", "text": "その日は、前の日までに私に言っておいてください。"},
+        {"speaker": "学生", "text": "わかりました。部屋で料理をしてもいいですか。"},
+        {"speaker": "管理人", "text": "部屋で料理をしてはいけません。一階の台所を使ってください。"},
+        {"speaker": "学生", "text": "ごみはいつ出しますか。"},
+        {"speaker": "管理人", "text": "燃えるごみは月曜日と木曜日です。朝八時までに出さなければいけません。"}
+      ],
+      "voices": {"管理人": "Orus", "学生": "Kore"},
+      "questions": [
+        {"question": "夜何時までに帰らなければいけませんか。", "options": ["十時", "十一時", "十二時"], "answer": "十一時"},
+        {"question": "部屋で料理をしてもいいですか。", "options": ["いいえ、一階の台所を使う", "はい、してもいい", "週末だけしてもいい"], "answer": "いいえ、一階の台所を使う"},
+        {"question": "燃えるごみは何曜日に出しますか。", "options": ["月曜日と木曜日", "火曜日と金曜日", "毎日"], "answer": "月曜日と木曜日"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the list of dormitory rules.",
+        "lines": [
+          ["帰る時間：夜", {"answer": "11", "accepted": ["十一"]}, "時まで"],
+          ["料理：一階の", {"answer": "台所", "accepted": ["だいどころ"]}, "を使う"],
+          ["燃えるごみ：", {"answer": "月曜日", "accepted": ["げつようび", "月曜"]}, "と", {"answer": "木曜日", "accepted": ["もくようび", "木曜"]}],
+          ["ごみを出す時間：朝", {"answer": "8", "accepted": ["八"]}, "時まで"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "te-wa-ikenai",
+      "type": "fill-blank",
+      "title": "You mustn't …",
+      "instruction": "Fill in the ending that forbids something.",
+      "text": ["ここでたばこを吸って", {"answer": "はいけません", "accepted": ["はいけない", "はだめです"], "explanation": "〜てはいけません: you mustn't…"}, "。"],
+      "translation": "You mustn't smoke here."
+    },
+    {
+      "key": "nakereba",
+      "type": "ordering",
+      "title": "Build the rule",
+      "tiles": ["毎朝", "八時までに", "ごみを出さ", "なければいけません"],
+      "accepted": ["毎朝八時までにごみを出さなければいけません。"],
+      "explanation": "〜なければいけない (must) attaches to the ない-stem: 出さない → 出さなければ.",
+      "translation": "You must put the rubbish out by eight every morning."
+    },
+    {
+      "key": "house-rules-cloze",
+      "type": "paragraph-cloze",
+      "title": "Apartment rules",
+      "focus": "〜てはいけない · 〜なければいけない · 禁止 · 守る",
+      "text": [
+        "このアパートでは、ペットを飼って",
+        {"answer": "は", "explanation": "〜てはいけません: not allowed."},
+        "いけません。ごみは決まった日に出さ",
+        {"answer": "なければ", "explanation": "〜なければいけません: must."},
+        "いけません。ろうかでのたばこは",
+        {"answer": "禁止", "explanation": "禁止です: it's prohibited."},
+        "です。みんなで規則を",
+        {"answer": "守りましょう", "explanation": "規則を守る: follow the rules."},
+        "。"
+      ],
+      "wordBank": ["は", "なければ", "禁止", "守りましょう", "も", "使いましょう"],
+      "translation": "In this apartment you mustn't keep pets. Rubbish must be put out on the set days. Smoking in the corridor is prohibited. Let's all follow the rules."
+    },
+    {
+      "key": "rules-i-know",
+      "type": "guided-writing",
+      "title": "Rules where I live",
+      "prompt": "あなたの学校、会社、国の規則について書いてください。どう思いますか。",
+      "promptTranslation": "Write about rules at your school, workplace or in your country. What do you think of them?",
+      "requirements": [
+        {"key": "te-wa-ikenai", "kind": "grammar", "label": "〜てはいけない", "detect": ["てはいけ", "ではいけ", "てはだめ", "ちゃいけ"]},
+        {"key": "nakereba", "kind": "grammar", "label": "〜なければいけない", "detect": ["なければ", "なきゃ", "ないといけ"]},
+        {"key": "rule-words", "kind": "vocabulary", "label": "規則・禁止・守る", "detect": ["規則", "禁止", "守", "ルール"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "私の会社には規則がたくさんあります。毎朝九時までに来なければいけません。会社の中でたばこを吸ってはいけません。きびしいですが、みんなが規則を守っているので、仕事がしやすいと思います。"
+    }
+  ]
+}

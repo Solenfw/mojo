@@ -1,0 +1,146 @@
+{
+  "key": "n5-hobbies-travel-sightseeing",
+  "title": "Travel & Sightseeing",
+  "summary": "Talk about trips and places to visit, how you get there, and where you want to go with 〜に行きたいです.",
+  "order": 4,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "旅行", "kana": "りょこう", "romaji": "ryokou", "meaning": "trip, travel", "example": "夏休みに旅行します。", "exampleTranslation": "I'll travel during the summer holidays."},
+    {"kanji": "山", "kana": "やま", "romaji": "yama", "meaning": "mountain", "example": "富士山は日本でいちばん高い山です。", "exampleTranslation": "Mount Fuji is the highest mountain in Japan."},
+    {"kanji": "川", "kana": "かわ", "romaji": "kawa", "meaning": "river", "example": "この川の水はきれいです。", "exampleTranslation": "The water in this river is clean."},
+    {"kanji": "海", "kana": "うみ", "romaji": "umi", "meaning": "sea", "example": "海で泳ぎたいです。", "exampleTranslation": "I want to swim in the sea."},
+    {"kanji": "北", "kana": "きた", "romaji": "kita", "meaning": "north", "example": "北海道は日本の北にあります。", "exampleTranslation": "Hokkaido is in the north of Japan."},
+    {"kanji": "南", "kana": "みなみ", "romaji": "minami", "meaning": "south", "example": "沖縄は日本の南にあります。", "exampleTranslation": "Okinawa is in the south of Japan."},
+    {"kanji": "新幹線", "kana": "しんかんせん", "romaji": "shinkansen", "meaning": "bullet train", "example": "新幹線で京都へ行きます。", "exampleTranslation": "I'll go to Kyoto by bullet train."},
+    {"kanji": "写真", "kana": "しゃしん", "romaji": "shashin", "meaning": "photo", "example": "ここで写真をとりましょう。", "exampleTranslation": "Let's take a photo here."},
+    {"kana": "ホテル", "romaji": "hoteru", "meaning": "hotel", "example": "駅の近くのホテルにとまります。", "exampleTranslation": "I'll stay at a hotel near the station."},
+    {"kanji": "有名", "kana": "ゆうめい", "romaji": "yuumei", "meaning": "famous", "example": "京都はお寺が有名です。", "exampleTranslation": "Kyoto is famous for its temples."}
+  ],
+  "reading": [
+    {
+      "key": "trips",
+      "title": "私の旅行",
+      "paragraphs": [
+        "私は旅行が大好きです。去年の夏、家族と北海道へ行きました。北海道は日本の北にあります。",
+        "東京から新幹線と車で行きました。北海道の山はとても大きくて、川の水はきれいでした。写真をたくさんとりました。",
+        "来年は沖縄へ行きたいです。沖縄は日本の南にあります。海がとてもきれいで、有名です。沖縄の海で泳ぎたいです。"
+      ],
+      "translation": [
+        "I love travelling. Last summer I went to Hokkaido with my family. Hokkaido is in the north of Japan.",
+        "We went from Tokyo by bullet train and car. The mountains in Hokkaido were huge, and the river water was clean. I took lots of photos.",
+        "Next year I want to go to Okinawa. Okinawa is in the south of Japan. It's famous for its beautiful sea. I want to swim in the sea there."
+      ],
+      "questions": [
+        {"question": "去年の夏、どこへ行きましたか。", "options": ["北海道", "沖縄", "京都", "大阪"], "answer": "北海道"},
+        {"question": "北海道はどこにありますか。", "options": ["日本の北", "日本の南", "日本の東", "日本の西"], "answer": "日本の北"},
+        {"question": "何で北海道へ行きましたか。", "options": ["新幹線と車", "飛行機", "バス", "船"], "answer": "新幹線と車"},
+        {"question": "来年、どこへ行きたいですか。", "options": ["沖縄", "北海道", "京都", "東京"], "answer": "沖縄"},
+        {"question": "沖縄で何をしたいですか。", "options": ["海で泳ぎたい", "山に登りたい", "新幹線に乗りたい", "買い物をしたい"], "answer": "海で泳ぎたい"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "kyoto-trip",
+      "title": "Planning a trip to Kyoto",
+      "description": "A friend asks where you want to go in the summer holidays.",
+      "lines": [
+        {"speaker": "友だち", "ja": "夏休みに、どこへ行きたいですか。", "romaji": "Natsuyasumi ni, doko e ikitai desu ka.", "en": "Where do you want to go in the summer holidays?"},
+        {"speaker": "You", "ja": "京都へ行きたいです。古いお寺が見たいです。", "romaji": "Kyouto e ikitai desu. Furui otera ga mitai desu.", "en": "I want to go to Kyoto. I want to see the old temples."},
+        {"speaker": "友だち", "ja": "いいですね。何で行きますか。", "romaji": "Ii desu ne. Nan de ikimasu ka.", "en": "Nice. How will you get there?"},
+        {"speaker": "You", "ja": "新幹線で行きます。東京から二時間ぐらいです。", "romaji": "Shinkansen de ikimasu. Toukyou kara nijikan gurai desu.", "en": "By bullet train. It's about two hours from Tokyo."},
+        {"speaker": "友だち", "ja": "ホテルはどうしますか。", "romaji": "Hoteru wa dou shimasu ka.", "en": "What about a hotel?"},
+        {"speaker": "You", "ja": "駅の近くのホテルにとまりたいです。", "romaji": "Eki no chikaku no hoteru ni tomaritai desu.", "en": "I want to stay at a hotel near the station."},
+        {"speaker": "友だち", "ja": "私もいっしょに行きたいです。", "romaji": "Watashi mo issho ni ikitai desu.", "en": "I want to come with you."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "山", "kanji": "山", "meaning": "mountain", "difficulty": "easy"},
+    {"key": "川", "kanji": "川", "meaning": "river", "difficulty": "easy"},
+    {"key": "北", "kanji": "北", "meaning": "north", "difficulty": "medium"},
+    {"key": "南", "kanji": "南", "meaning": "south", "difficulty": "medium"},
+    {"key": "車", "kanji": "車", "meaning": "car, vehicle", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "bus-tour",
+      "title": "A day on a bus tour",
+      "audio": "listening/n5/hobbies/travel-sightseeing.mp3",
+      "script": "listening/n5/hobbies/travel-sightseeing.txt",
+      "transcript": [
+        {"speaker": "ガイド", "text": "みなさん、おはようございます。今日は富士山へ行きます。ここからバスで二時間ぐらいです。"},
+        {"speaker": "ガイド", "text": "十一時に、山の近くの川に着きます。そこで写真をとってください。"},
+        {"speaker": "ガイド", "text": "お昼ご飯は、十二時半からレストランで食べます。"},
+        {"speaker": "ガイド", "text": "午後は、南の町で買い物をします。バスは四時に東京へ帰ります。"}
+      ],
+      "voices": {"ガイド": "Zephyr"},
+      "questions": [
+        {"question": "今日はどこへ行きますか。", "options": ["富士山", "北海道", "京都"], "answer": "富士山"},
+        {"question": "お昼ご飯は何時からですか。", "options": ["十二時", "十二時半", "一時"], "answer": "十二時半"},
+        {"question": "午後は何をしますか。", "options": ["買い物", "写真をとります", "山に登ります"], "answer": "買い物"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the tour schedule.",
+        "lines": [
+          ["バスで", {"answer": "2", "accepted": ["二"]}, "時間ぐらい"],
+          ["11時：山の近くの", {"answer": "川", "accepted": ["かわ"]}, "で写真"],
+          ["午後：", {"answer": "南", "accepted": ["みなみ"]}, "の町で買い物"],
+          ["バスは", {"answer": "4", "accepted": ["四"]}, "時に東京へ帰ります"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "want-to-go",
+      "type": "fill-blank",
+      "title": "Where I want to go",
+      "instruction": "Fill in \"want to go\".",
+      "text": ["夏休みに沖縄へ", {"answer": "行きたい", "accepted": ["いきたい"], "explanation": "Verb stem + たい means \"want to\": 行きます → 行きたいです."}, "です。"],
+      "translation": "I want to go to Okinawa in the summer holidays."
+    },
+    {
+      "key": "to-hokkaido",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["私は", "北海道へ", "行きたい", "です"],
+      "accepted": ["私は北海道へ行きたいです。"],
+      "explanation": "The destination takes へ; 〜たい acts like an い-adjective, so です follows.",
+      "translation": "I want to go to Hokkaido."
+    },
+    {
+      "key": "kyoto-cloze",
+      "type": "paragraph-cloze",
+      "title": "A trip to Kyoto",
+      "focus": "へ · で · が有名 · 〜たいです",
+      "text": [
+        "来年、京都",
+        {"answer": "へ", "explanation": "へ marks where you're heading."},
+        "行きたいです。新幹線",
+        {"answer": "で", "explanation": "で marks how you travel."},
+        "行きます。京都は古いお寺",
+        {"answer": "が", "explanation": "〜は〜が有名です: a place is famous for something."},
+        "有名です。写真をたくさん",
+        {"answer": "とりたい", "explanation": "とります → とりたい: want to take."},
+        "です。"
+      ],
+      "wordBank": ["へ", "で", "が", "とりたい", "とります", "を"],
+      "translation": "Next year I want to go to Kyoto. I'll go by bullet train. Kyoto is famous for its old temples. I want to take lots of photos."
+    },
+    {
+      "key": "dream-trip",
+      "type": "guided-writing",
+      "title": "A place I want to visit",
+      "prompt": "行きたい場所について書いてください。何で行きますか。そこで何をしたいですか。",
+      "promptTranslation": "Write about a place you want to visit. How will you get there? What do you want to do there?",
+      "requirements": [
+        {"key": "ikitai", "kind": "grammar", "label": "〜へ行きたいです", "detect": ["行きたい", "いきたい"]},
+        {"key": "transport", "kind": "vocabulary", "label": "transport (新幹線・車・電車…)", "detect": ["新幹線", "車", "電車", "バス", "飛行機", "ひこうき"]},
+        {"key": "sightseeing", "kind": "vocabulary", "label": "写真・ホテル・山・海…", "detect": ["写真", "ホテル", "山", "海", "川", "有名"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私は北海道へ行きたいです。飛行機で行きます。北海道は山と川がきれいです。有名なラーメンも食べたいです。"
+    }
+  ]
+}

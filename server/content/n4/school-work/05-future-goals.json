@@ -1,0 +1,148 @@
+{
+  "key": "n4-school-work-future-goals",
+  "title": "Future Goals & Graduation",
+  "summary": "Talk about entrance exams, graduation and career plans with 〜つもりだ.",
+  "order": 5,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "将来", "kana": "しょうらい", "romaji": "shourai", "meaning": "the future", "example": "将来、何になりたいですか。", "exampleTranslation": "What do you want to be in the future?"},
+    {"kanji": "夢", "kana": "ゆめ", "romaji": "yume", "meaning": "dream", "example": "私の夢は医者になることだ。", "exampleTranslation": "My dream is to become a doctor."},
+    {"kanji": "卒業", "kana": "そつぎょう", "romaji": "sotsugyou", "meaning": "graduation", "example": "来年、大学を卒業する。", "exampleTranslation": "I graduate from university next year."},
+    {"kanji": "入学試験", "kana": "にゅうがくしけん", "romaji": "nyuugaku shiken", "meaning": "entrance exam", "example": "入学試験は二月にある。", "exampleTranslation": "The entrance exam is in February."},
+    {"kanji": "就職", "kana": "しゅうしょく", "romaji": "shuushoku", "meaning": "getting a job", "example": "姉は銀行に就職した。", "exampleTranslation": "My older sister got a job at a bank."},
+    {"kanji": "目標", "kana": "もくひょう", "romaji": "mokuhyou", "meaning": "goal, target", "example": "今年の目標はN3に合格することだ。", "exampleTranslation": "My goal this year is to pass N3."},
+    {"kanji": "進学", "kana": "しんがく", "romaji": "shingaku", "meaning": "going on to further study", "example": "大学院に進学するつもりだ。", "exampleTranslation": "I intend to go on to graduate school."},
+    {"kanji": "合格", "kana": "ごうかく", "romaji": "goukaku", "meaning": "passing (an exam)", "example": "試験に合格した。", "exampleTranslation": "I passed the exam."},
+    {"kana": "つもり", "romaji": "tsumori", "meaning": "intention, plan", "example": "夏休みに国へ帰るつもりだ。", "exampleTranslation": "I intend to go home in the summer holidays."},
+    {"kanji": "留学", "kana": "りゅうがく", "romaji": "ryuugaku", "meaning": "studying abroad", "example": "日本に留学したい。", "exampleTranslation": "I want to study abroad in Japan."}
+  ],
+  "reading": [
+    {
+      "key": "my-dream",
+      "title": "私の夢",
+      "paragraphs": [
+        "私は来年の三月に高校を卒業する。卒業したら、東京の大学に進学するつもりだ。そのために、今は毎日四時間ぐらい勉強している。大学の入学試験は二月にある。",
+        "私の将来の夢は、小学校の先生になることだ。子どものころ、とてもやさしい先生に出会って、私もああいう先生になりたいと思った。",
+        "大学では、教育を勉強するつもりだ。それから、一年間アメリカに留学して、英語も上手になりたい。合格するまでは大変だが、目標があるから、がんばれると思う。"
+      ],
+      "translation": [
+        "I graduate from high school next March. After graduating, I intend to go on to a university in Tokyo. For that, I'm studying about four hours a day at the moment. The university entrance exam is in February.",
+        "My dream for the future is to become a primary school teacher. As a child I met a very kind teacher, and I thought I wanted to be a teacher like that too.",
+        "At university I intend to study education. Then I want to study in America for a year and get good at English too. It'll be tough until I pass, but because I have a goal, I think I can keep going."
+      ],
+      "questions": [
+        {"question": "この人はいつ高校を卒業しますか。", "options": ["来年の三月", "今年の三月", "来年の二月", "二年後"], "answer": "来年の三月"},
+        {"question": "今、毎日どのぐらい勉強していますか。", "options": ["二時間ぐらい", "三時間ぐらい", "四時間ぐらい", "六時間ぐらい"], "answer": "四時間ぐらい"},
+        {"question": "入学試験はいつありますか。", "options": ["一月", "二月", "三月", "四月"], "answer": "二月"},
+        {"question": "将来の夢は何ですか。", "options": ["小学校の先生になること", "アメリカで働くこと", "医者になること", "大学の先生になること"], "answer": "小学校の先生になること"},
+        {"question": "大学で何をするつもりですか。", "options": ["教育を勉強して、一年アメリカに留学する", "英語だけを勉強する", "すぐに就職する", "アルバイトをたくさんする"], "answer": "教育を勉強して、一年アメリカに留学する"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "after-graduation",
+      "title": "What will you do after graduating?",
+      "description": "Your teacher asks about your plans after graduation.",
+      "lines": [
+        {"speaker": "先生", "ja": "卒業したら、どうするつもりですか。", "romaji": "Sotsugyou shitara, dou suru tsumori desu ka.", "en": "What do you plan to do after you graduate?"},
+        {"speaker": "You", "ja": "日本の会社に就職するつもりです。", "romaji": "Nihon no kaisha ni shuushoku suru tsumori desu.", "en": "I intend to get a job at a Japanese company."},
+        {"speaker": "先生", "ja": "そうですか。どんな仕事がしたいですか。", "romaji": "Sou desu ka. Donna shigoto ga shitai desu ka.", "en": "I see. What kind of work do you want to do?"},
+        {"speaker": "You", "ja": "旅行会社で働きたいです。いろいろな国の人と話すのが好きですから。", "romaji": "Ryokou-gaisha de hatarakitai desu. Iroiro na kuni no hito to hanasu no ga suki desu kara.", "en": "I'd like to work for a travel company, because I like talking to people from different countries."},
+        {"speaker": "先生", "ja": "いいですね。そのために、何かしていますか。", "romaji": "Ii desu ne. Sono tame ni, nanika shite imasu ka.", "en": "Good. Are you doing anything towards that?"},
+        {"speaker": "You", "ja": "今、ホテルでアルバイトをしています。それから、N2の試験も受けるつもりです。", "romaji": "Ima, hoteru de arubaito o shite imasu. Sorekara, enu-tsuu no shiken mo ukeru tsumori desu.", "en": "I'm working part-time at a hotel now. And I'm going to take the N2 exam too."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "試", "kanji": "試", "meaning": "test, try", "difficulty": "medium"},
+    {"key": "験", "kanji": "験", "meaning": "test, verify", "difficulty": "hard"},
+    {"key": "勉", "kanji": "勉", "meaning": "exertion", "difficulty": "medium"},
+    {"key": "代", "kanji": "代", "meaning": "generation; fee; replace", "difficulty": "medium"},
+    {"key": "業", "kanji": "業", "meaning": "business; study", "difficulty": "hard"}
+  ],
+  "listening": [
+    {
+      "key": "plans-after-school",
+      "title": "Plans after graduation",
+      "audio": "listening/n4/school-work/future-goals.mp3",
+      "script": "listening/n4/school-work/future-goals.txt",
+      "transcript": [
+        {"speaker": "あおい", "text": "だいき、卒業したらどうするの？"},
+        {"speaker": "だいき", "text": "大学院に進学するつもり。もっと研究したいから。あおいは？"},
+        {"speaker": "あおい", "text": "私は銀行に就職が決まったよ。"},
+        {"speaker": "だいき", "text": "すごい！おめでとう。いつから働くの？"},
+        {"speaker": "あおい", "text": "四月から。最初の三か月は、大阪で研修があるんだ。"},
+        {"speaker": "だいき", "text": "そうなんだ。さびしくなるね。"},
+        {"speaker": "あおい", "text": "週末は東京に帰ってくるつもりだよ。"}
+      ],
+      "voices": {"あおい": "Kore", "だいき": "Puck"},
+      "questions": [
+        {"question": "だいきさんは卒業したら何をするつもりですか。", "options": ["大学院に進学する", "銀行に就職する", "留学する"], "answer": "大学院に進学する"},
+        {"question": "あおいさんはどこに就職しますか。", "options": ["銀行", "旅行会社", "大学"], "answer": "銀行"},
+        {"question": "あおいさんは最初の三か月、どこにいますか。", "options": ["大阪", "東京", "京都"], "answer": "大阪"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about their plans.",
+        "lines": [
+          ["だいき：", {"answer": "大学院", "accepted": ["だいがくいん"]}, "に進学"],
+          ["あおい：", {"answer": "銀行", "accepted": ["ぎんこう"]}, "に就職"],
+          ["働き始める月：", {"answer": "4", "accepted": ["四"]}, "月"],
+          ["研修：最初の", {"answer": "3", "accepted": ["三"]}, "か月、", {"answer": "大阪", "accepted": ["おおさか"]}, "で"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "tsumori",
+      "type": "fill-blank",
+      "title": "I intend to …",
+      "instruction": "Fill in the word for \"intend\".",
+      "text": ["来年、日本に留学する", {"answer": "つもり", "explanation": "Dictionary form + つもりです: something you intend to do."}, "です。"],
+      "translation": "I intend to study abroad in Japan next year."
+    },
+    {
+      "key": "after-graduating",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["大学を", "卒業したら", "就職する", "つもりです"],
+      "accepted": ["大学を卒業したら就職するつもりです。", "大学を卒業したら、就職するつもりです。"],
+      "explanation": "〜たら (when/after) sets the time; つもりです states the plan.",
+      "translation": "I intend to get a job after I graduate from university."
+    },
+    {
+      "key": "goals-cloze",
+      "type": "paragraph-cloze",
+      "title": "My goal",
+      "focus": "卒業 · 夢 · 合格 · つもり",
+      "text": [
+        "私は来年大学を",
+        {"answer": "卒業", "explanation": "卒業する: graduate."},
+        "します。将来の",
+        {"answer": "夢", "explanation": "夢: dream."},
+        "は医者になることです。そのために、医学部の試験に",
+        {"answer": "合格", "explanation": "試験に合格する: pass an exam."},
+        "したいです。毎日五時間勉強する",
+        {"answer": "つもり", "explanation": "〜つもりです: I intend to."},
+        "です。"
+      ],
+      "wordBank": ["卒業", "夢", "合格", "つもり", "入学", "目的"],
+      "translation": "I graduate from university next year. My dream is to become a doctor. For that I want to pass the medical school exam. I intend to study five hours a day."
+    },
+    {
+      "key": "my-future",
+      "type": "guided-writing",
+      "title": "My dreams and goals",
+      "prompt": "あなたの将来の夢や目標について書いてください。そのために、何をするつもりですか。",
+      "promptTranslation": "Write about your dreams and goals for the future. What do you intend to do to reach them?",
+      "requirements": [
+        {"key": "tsumori", "kind": "grammar", "label": "〜つもりだ／つもりです", "detect": ["つもり"]},
+        {"key": "future", "kind": "vocabulary", "label": "将来・夢・目標", "detect": ["将来", "夢", "目標"]},
+        {"key": "path", "kind": "vocabulary", "label": "卒業・就職・進学・留学", "detect": ["卒業", "就職", "進学", "留学"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "私の将来の夢は、日本で働くことです。そのために、今年N3に合格するつもりです。大学を卒業したら、日本のIT会社に就職したいです。目標があるので、毎日がんばっています。"
+    }
+  ]
+}

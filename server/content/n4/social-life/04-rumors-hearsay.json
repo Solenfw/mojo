@@ -1,0 +1,143 @@
+{
+  "key": "n4-social-life-rumors-hearsay",
+  "title": "Sharing Rumors & Hearsay",
+  "summary": "Pass on what you've heard with 〜そうだ, 〜らしい and 〜によると.",
+  "order": 4,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kana": "うわさ", "romaji": "uwasa", "meaning": "rumour, gossip", "example": "おもしろいうわさを聞いた。", "exampleTranslation": "I heard an interesting rumour."},
+    {"kanji": "知る", "kana": "しる", "romaji": "shiru", "meaning": "to know, find out", "example": "そのニュースを知っていますか。", "exampleTranslation": "Do you know about that news?"},
+    {"kanji": "本当", "kana": "ほんとう", "romaji": "hontou", "meaning": "true, real", "example": "それは本当の話ですか。", "exampleTranslation": "Is that a true story?"},
+    {"kanji": "結婚", "kana": "けっこん", "romaji": "kekkon", "meaning": "marriage", "example": "姉は来年結婚する。", "exampleTranslation": "My older sister is getting married next year."},
+    {"kanji": "世界", "kana": "せかい", "romaji": "sekai", "meaning": "the world", "example": "世界中から人が来る。", "exampleTranslation": "People come from all over the world."},
+    {"kanji": "特に", "kana": "とくに", "romaji": "toku ni", "meaning": "especially", "example": "特に夏が好きだ。", "exampleTranslation": "I especially like summer."},
+    {"kana": "ニュース", "romaji": "nyuusu", "meaning": "news", "example": "毎朝ニュースを見る。", "exampleTranslation": "I watch the news every morning."},
+    {"kanji": "新聞", "kana": "しんぶん", "romaji": "shinbun", "meaning": "newspaper", "example": "新聞によると、物の値段が上がるそうだ。", "exampleTranslation": "According to the paper, prices are going up."},
+    {"kanji": "有名人", "kana": "ゆうめいじん", "romaji": "yuumeijin", "meaning": "celebrity", "example": "駅で有名人を見たらしい。", "exampleTranslation": "Apparently someone saw a celebrity at the station."},
+    {"kanji": "驚く", "kana": "おどろく", "romaji": "odoroku", "meaning": "to be surprised", "example": "そのニュースにみんな驚いた。", "exampleTranslation": "Everyone was surprised by the news."}
+  ],
+  "reading": [
+    {
+      "key": "rumours",
+      "title": "最近のうわさ",
+      "paragraphs": [
+        "最近、クラスでおもしろいうわさを聞いた。英語の木村先生が来月結婚するそうだ。相手はアメリカ人らしい。でも、それが本当かどうか、だれも知らない。",
+        "また、新聞によると、来年、私たちの町に大きいショッピングモールができるそうだ。世界の有名な店がたくさん入るらしい。特に若い人たちが、とても楽しみにしている。",
+        "うわさを聞くのは楽しい。でも、うわさの中には本当じゃない話もあるので、すぐに信じないで、気をつけたほうがいいと思う。"
+      ],
+      "translation": [
+        "Recently I heard an interesting rumour in class. Apparently Mr Kimura, the English teacher, is getting married next month. It seems the other person is American. But no one knows if it's true.",
+        "Also, according to the newspaper, a big shopping mall is going to open in our town next year. It seems lots of famous shops from around the world will be in it. Young people especially are really looking forward to it.",
+        "Hearing rumours is fun. But some rumours aren't true, so I think it's better to be careful and not believe them straight away."
+      ],
+      "questions": [
+        {"question": "木村先生について、どんなうわさがありますか。", "options": ["来月結婚する", "学校をやめる", "アメリカへ帰る", "新しい先生が来る"], "answer": "来月結婚する"},
+        {"question": "相手はどこの人らしいですか。", "options": ["アメリカ人", "日本人", "イギリス人", "わからない"], "answer": "アメリカ人"},
+        {"question": "新聞によると、来年何ができますか。", "options": ["ショッピングモール", "新しい駅", "大きい公園", "新しい学校"], "answer": "ショッピングモール"},
+        {"question": "特にだれが楽しみにしていますか。", "options": ["若い人たち", "お年寄り", "先生たち", "子どもたち"], "answer": "若い人たち"},
+        {"question": "この人はうわさについてどう思っていますか。", "options": ["本当じゃない話もあるので、気をつけたほうがいい", "全部本当だ", "聞かないほうがいい", "新聞よりおもしろい"], "answer": "本当じゃない話もあるので、気をつけたほうがいい"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "ramen-shop-closing",
+      "title": "Did you hear?",
+      "description": "A friend shares some news about your favourite ramen shop. Talk casually.",
+      "lines": [
+        {"speaker": "友だち", "ja": "ねえ、聞いた？駅前のラーメン屋、閉まるらしいよ。", "romaji": "Nee, kiita? Ekimae no raamen-ya, shimaru rashii yo.", "en": "Hey, did you hear? Apparently the ramen place by the station is closing."},
+        {"speaker": "You", "ja": "えっ、本当？あそこ、すごくおいしいのに。", "romaji": "E, hontou? Asoko, sugoku oishii noni.", "en": "What, really? Even though it's so good."},
+        {"speaker": "友だち", "ja": "うん。店長が国に帰るそうだよ。", "romaji": "Un. Tenchou ga kuni ni kaeru sou da yo.", "en": "Yeah. They say the owner is going back to his country."},
+        {"speaker": "You", "ja": "そうなんだ。いつ閉まるの？", "romaji": "Sou nan da. Itsu shimaru no?", "en": "I see. When is it closing?"},
+        {"speaker": "友だち", "ja": "来月の終わりらしい。", "romaji": "Raigetsu no owari rashii.", "en": "The end of next month, apparently."},
+        {"speaker": "You", "ja": "じゃあ、その前にもう一回行こうよ。", "romaji": "Jaa, sono mae ni mou ikkai ikou yo.", "en": "Then let's go one more time before that."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "知", "kanji": "知", "meaning": "know", "difficulty": "medium"},
+    {"key": "世", "kanji": "世", "meaning": "world; generation", "difficulty": "medium"},
+    {"key": "界", "kanji": "界", "meaning": "world, boundary", "difficulty": "hard"},
+    {"key": "真", "kanji": "真", "meaning": "true, real", "difficulty": "medium"},
+    {"key": "特", "kanji": "特", "meaning": "special", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "evening-news",
+      "title": "The evening news",
+      "audio": "listening/n4/social-life/rumors-hearsay.mp3",
+      "script": "listening/n4/social-life/rumors-hearsay.txt",
+      "transcript": [
+        {"speaker": "アナウンサー", "text": "次のニュースです。天気予報によると、今年の夏は去年より暑くなるそうです。特に、七月と八月は雨が少ないらしいです。"},
+        {"speaker": "アナウンサー", "text": "また、来月、東京で世界のおかしのイベントがあるそうです。三十か国のおかしが食べられるということです。"},
+        {"speaker": "アナウンサー", "text": "イベントは十日から十五日までで、入場料は五百円だそうです。"}
+      ],
+      "voices": {"アナウンサー": "Leda"},
+      "questions": [
+        {"question": "今年の夏はどうなるそうですか。", "options": ["去年より暑くなる", "去年より涼しくなる", "雨が多くなる"], "answer": "去年より暑くなる"},
+        {"question": "雨が少ないのは何月ですか。", "options": ["六月と七月", "七月と八月", "八月と九月"], "answer": "七月と八月"},
+        {"question": "イベントでは何ができますか。", "options": ["世界のおかしが食べられる", "有名人に会える", "おかしの作り方を習える"], "answer": "世界のおかしが食べられる"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about the event.",
+        "lines": [
+          ["イベント：", {"answer": "30", "accepted": ["三十"]}, "か国のおかし"],
+          ["日にち：来月", {"answer": "10", "accepted": ["十"]}, "日から", {"answer": "15", "accepted": ["十五"]}, "日まで"],
+          ["入場料：", {"answer": "500", "accepted": ["五百"]}, "円"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "sou-desu",
+      "type": "fill-blank",
+      "title": "Passing on information",
+      "instruction": "Fill in the hearsay ending.",
+      "text": ["天気予報によると、明日は雨が降る", {"answer": "そうです", "accepted": ["そうだ"], "explanation": "Plain form + そうです: \"I hear that…\" (you're passing on what you heard)."}, "。"],
+      "translation": "According to the forecast, it's going to rain tomorrow."
+    },
+    {
+      "key": "rashii",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["あの店は", "来月", "閉まる", "らしい"],
+      "accepted": ["あの店は来月閉まるらしい。"],
+      "explanation": "らしい follows the plain form and means \"it seems / apparently\".",
+      "translation": "Apparently that shop is closing next month."
+    },
+    {
+      "key": "hearsay-cloze",
+      "type": "paragraph-cloze",
+      "title": "News about our town",
+      "focus": "によると · そうです · らしい · 本当",
+      "text": [
+        "ニュース",
+        {"answer": "によると", "explanation": "〜によると: according to …"},
+        "、来年新しい駅ができる",
+        {"answer": "そうです", "explanation": "そうです passes on what the news said."},
+        "。駅の前には大きい公園もできる",
+        {"answer": "らしい", "explanation": "らしい: it seems, apparently."},
+        "です。",
+        {"answer": "本当", "explanation": "本当かどうか: whether it's true or not."},
+        "かどうか、まだわかりません。"
+      ],
+      "wordBank": ["によると", "そうです", "らしい", "本当", "について", "ように"],
+      "translation": "According to the news, a new station is going to be built next year. Apparently there'll be a big park in front of it too. We don't know yet if it's true."
+    },
+    {
+      "key": "heard-recently",
+      "type": "guided-writing",
+      "title": "Something I heard",
+      "prompt": "最近聞いたうわさやニュースについて書いてください。あなたはそれについてどう思いますか。",
+      "promptTranslation": "Write about a rumour or some news you heard recently. What do you think about it?",
+      "requirements": [
+        {"key": "souda", "kind": "grammar", "label": "〜そうだ／〜そうです", "detect": ["そうだ", "そうです"]},
+        {"key": "rashii", "kind": "grammar", "label": "〜らしい", "detect": ["らしい"]},
+        {"key": "ni-yoru-to", "kind": "grammar", "label": "〜によると", "detect": ["によると"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "新聞によると、来年から電車の値段が上がるそうです。毎日電車に乗るので、ちょっと困ります。友だちの話では、バスも高くなるらしいです。自転車で学校に行こうと思います。"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "key": "n4-social-life-asking-advice",
+  "title": "Asking for Advice",
+  "summary": "Ask what you should do with 〜たらいいですか, and give suggestions with 〜たほうがいい and 〜たらどうですか.",
+  "order": 5,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "問題", "kana": "もんだい", "romaji": "mondai", "meaning": "problem; question", "example": "この問題はむずかしい。", "exampleTranslation": "This problem is difficult."},
+    {"kanji": "答え", "kana": "こたえ", "romaji": "kotae", "meaning": "answer", "example": "答えがわからない。", "exampleTranslation": "I don't know the answer."},
+    {"kanji": "相談", "kana": "そうだん", "romaji": "soudan", "meaning": "consultation, asking advice", "example": "先生に相談した。", "exampleTranslation": "I asked my teacher for advice."},
+    {"kanji": "心配", "kana": "しんぱい", "romaji": "shinpai", "meaning": "worry", "example": "母はいつも私のことを心配している。", "exampleTranslation": "My mother always worries about me."},
+    {"kanji": "方法", "kana": "ほうほう", "romaji": "houhou", "meaning": "method, way", "example": "いい勉強の方法を教えてください。", "exampleTranslation": "Please tell me a good way to study."},
+    {"kana": "アドバイス", "romaji": "adobaisu", "meaning": "advice", "example": "先輩にアドバイスをもらった。", "exampleTranslation": "I got some advice from a senior."},
+    {"kanji": "決める", "kana": "きめる", "romaji": "kimeru", "meaning": "to decide", "example": "旅行の日を決めた。", "exampleTranslation": "We decided the date of the trip."},
+    {"kanji": "悩む", "kana": "なやむ", "romaji": "nayamu", "meaning": "to worry about, be troubled", "example": "将来のことで悩んでいる。", "exampleTranslation": "I'm troubled about my future."},
+    {"kanji": "迷う", "kana": "まよう", "romaji": "mayou", "meaning": "to be unsure, hesitate; get lost", "example": "どちらにするか迷っている。", "exampleTranslation": "I can't decide which one to choose."},
+    {"kanji": "意見", "kana": "いけん", "romaji": "iken", "meaning": "opinion", "example": "みんなの意見を聞きたい。", "exampleTranslation": "I want to hear everyone's opinion."}
+  ],
+  "reading": [
+    {
+      "key": "which-university",
+      "title": "どちらの大学に行くか",
+      "paragraphs": [
+        "私は今、悩んでいることがある。来年、日本の大学に行くか、国の大学に行くか、まだ決めていない。両親は国の大学に行ったほうがいいと言う。でも、私は日本で勉強したい。",
+        "先週、日本語の先生に相談した。「どうしたらいいですか」と聞くと、先生は「両方の大学についてよく調べたほうがいいですよ。それから、もう一度ご両親と話したらどうですか」と答えてくれた。",
+        "先生の意見を聞いて、少し心配がなくなった。この問題の答えはまだわからないが、来月までに決めようと思う。"
+      ],
+      "translation": [
+        "There's something I'm worrying about at the moment. I still haven't decided whether to go to a university in Japan or in my own country next year. My parents say I should go to a university at home. But I want to study in Japan.",
+        "Last week I asked my Japanese teacher for advice. When I asked, \"What should I do?\", she answered, \"You should look into both universities carefully. Then why not talk to your parents again?\"",
+        "After hearing her opinion, I felt a little less worried. I still don't know the answer, but I'm going to decide by next month."
+      ],
+      "questions": [
+        {"question": "この人は何について悩んでいますか。", "options": ["どこの大学に行くか", "アルバイトをするか", "だれと結婚するか", "何を勉強するか"], "answer": "どこの大学に行くか"},
+        {"question": "両親はどう言っていますか。", "options": ["国の大学に行ったほうがいい", "日本の大学に行ったほうがいい", "大学に行かないほうがいい", "自分で決めたほうがいい"], "answer": "国の大学に行ったほうがいい"},
+        {"question": "この人はだれに相談しましたか。", "options": ["日本語の先生", "両親", "友だち", "先輩"], "answer": "日本語の先生"},
+        {"question": "先生はまず何をしたほうがいいと言いましたか。", "options": ["両方の大学についてよく調べる", "すぐに決める", "日本へ行ってみる", "友だちに相談する"], "answer": "両方の大学についてよく調べる"},
+        {"question": "この人はいつまでに決めますか。", "options": ["来月までに", "来週までに", "来年までに", "まだわからない"], "answer": "来月までに"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "kanji-trouble",
+      "title": "I can't remember kanji",
+      "description": "A friend notices you look down. Ask for advice about studying for the JLPT.",
+      "lines": [
+        {"speaker": "友だち", "ja": "元気がないですね。どうしたんですか。", "romaji": "Genki ga nai desu ne. Dou shita n desu ka.", "en": "You look down. What's wrong?"},
+        {"speaker": "You", "ja": "来月JLPTがあるんですが、漢字がなかなか覚えられないんです。", "romaji": "Raigetsu JLPT ga aru n desu ga, kanji ga nakanaka oboerarenai n desu.", "en": "The JLPT is next month, but I just can't remember kanji."},
+        {"speaker": "友だち", "ja": "そうですか。毎日少しずつ書いたほうがいいですよ。", "romaji": "Sou desu ka. Mainichi sukoshi zutsu kaita hou ga ii desu yo.", "en": "I see. You should write a few every day."},
+        {"speaker": "You", "ja": "一日にどのぐらい勉強したらいいですか。", "romaji": "Ichinichi ni dono gurai benkyou shitara ii desu ka.", "en": "How much should I study a day?"},
+        {"speaker": "友だち", "ja": "三十分ぐらいでいいと思います。アプリを使ったらどうですか。", "romaji": "Sanjuppun gurai de ii to omoimasu. Apuri o tsukattara dou desu ka.", "en": "I think about thirty minutes is enough. Why don't you use an app?"},
+        {"speaker": "You", "ja": "いいですね。今日からやってみます。", "romaji": "Ii desu ne. Kyou kara yatte mimasu.", "en": "Good idea. I'll try it from today."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "問", "kanji": "問", "meaning": "question", "difficulty": "medium"},
+    {"key": "題", "kanji": "題", "meaning": "topic, title", "difficulty": "hard"},
+    {"key": "答", "kanji": "答", "meaning": "answer", "difficulty": "medium"},
+    {"key": "方", "kanji": "方", "meaning": "direction; way; person", "difficulty": "easy"},
+    {"key": "心", "kanji": "心", "meaning": "heart, mind", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "radio-advice",
+      "title": "A radio advice programme",
+      "audio": "listening/n4/social-life/asking-advice.mp3",
+      "script": "listening/n4/social-life/asking-advice.txt",
+      "transcript": [
+        {"speaker": "カウンセラー", "text": "はい、次の相談です。どうぞ。"},
+        {"speaker": "リスナー", "text": "こんにちは。会社に入って三か月なんですが、なかなか同僚と話せないんです。どうしたらいいでしょうか。"},
+        {"speaker": "カウンセラー", "text": "そうですか。まず、昼ご飯をいっしょに食べたらどうですか。"},
+        {"speaker": "リスナー", "text": "でも、何を話したらいいかわからないんです。"},
+        {"speaker": "カウンセラー", "text": "最初は、週末のことや趣味のことを聞いたほうがいいですね。それから、自分から元気にあいさつすることも大切ですよ。"},
+        {"speaker": "リスナー", "text": "わかりました。やってみます。ありがとうございました。"}
+      ],
+      "voices": {"カウンセラー": "Orus", "リスナー": "Despina"},
+      "questions": [
+        {"question": "リスナーは会社に入ってどのぐらいですか。", "options": ["一か月", "三か月", "一年"], "answer": "三か月"},
+        {"question": "カウンセラーは、まず何をしたらいいと言いましたか。", "options": ["昼ご飯をいっしょに食べる", "会社をやめる", "上司に相談する"], "answer": "昼ご飯をいっしょに食べる"},
+        {"question": "最初は何について聞いたほうがいいですか。", "options": ["週末や趣味のこと", "仕事のこと", "給料のこと"], "answer": "週末や趣味のこと"}
+      ],
+      "fillIn": {
+        "instruction": "Note the counsellor's advice.",
+        "lines": [
+          ["会社に入って：", {"answer": "3", "accepted": ["三"]}, "か月"],
+          ["アドバイス①：", {"answer": "昼ご飯", "accepted": ["ひるごはん", "昼ごはん"]}, "をいっしょに食べる"],
+          ["アドバイス②：週末や", {"answer": "趣味", "accepted": ["しゅみ"]}, "のことを聞く"],
+          ["アドバイス③：自分から", {"answer": "あいさつ", "accepted": ["挨拶"]}, "する"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "hou-ga-ii",
+      "type": "fill-blank",
+      "title": "You'd better …",
+      "instruction": "Fill in the advice ending.",
+      "text": ["かぜのときは、早く寝た", {"answer": "ほうがいい", "accepted": ["方がいい"], "explanation": "Past form + ほうがいい gives strong advice: you'd better…"}, "ですよ。"],
+      "translation": "When you have a cold, you'd better go to bed early."
+    },
+    {
+      "key": "where-to-buy",
+      "type": "ordering",
+      "title": "Ask for advice",
+      "tiles": ["どこで", "買ったら", "いい", "ですか"],
+      "accepted": ["どこで買ったらいいですか。"],
+      "explanation": "Question word + 〜たらいいですか asks \"where/what/how should I…?\"",
+      "translation": "Where should I buy it?"
+    },
+    {
+      "key": "advice-cloze",
+      "type": "paragraph-cloze",
+      "title": "Asking my teacher",
+      "focus": "相談 · 〜たらいい · 〜たほうがいい · 心配",
+      "text": [
+        "日本語の勉強について、先生に",
+        {"answer": "相談", "explanation": "相談する: ask someone for advice."},
+        "しました。「毎日何を勉強し",
+        {"answer": "たら", "explanation": "〜たらいいですか: what should I…?"},
+        "いいですか」と聞くと、先生は「毎日ニュースを",
+        {"answer": "聞いた", "explanation": "ほうがいい follows the past form: 聞いたほうがいい."},
+        "ほうがいいですよ」と答えました。それで、少し",
+        {"answer": "心配", "explanation": "心配がなくなる: stop worrying."},
+        "がなくなりました。"
+      ],
+      "wordBank": ["相談", "たら", "聞いた", "心配", "聞く", "ば"],
+      "translation": "I asked my teacher for advice about studying Japanese. When I asked, \"What should I study every day?\", she answered, \"You should listen to the news every day.\" After that I felt a little less worried."
+    },
+    {
+      "key": "give-advice",
+      "type": "guided-writing",
+      "title": "Advice for a friend",
+      "prompt": "友だちが「日本語がもっと上手になりたい」と言っています。アドバイスを書いてください。",
+      "promptTranslation": "A friend says, \"I want to get better at Japanese.\" Write them some advice.",
+      "requirements": [
+        {"key": "hou-ga-ii", "kind": "grammar", "label": "〜たほうがいい", "detect": ["ほうがいい", "方がいい"]},
+        {"key": "tara-dou", "kind": "grammar", "label": "〜たらどうですか", "detect": ["たらどう", "だらどう"]},
+        {"key": "study", "kind": "vocabulary", "label": "study words (勉強・漢字・練習…)", "detect": ["勉強", "漢字", "練習", "ニュース", "毎日"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "毎日少しずつ勉強したほうがいいと思います。漢字は毎日五つ書いたほうがいいですよ。日本のドラマを見たらどうですか。それから、日本人の友だちと話す練習をしたほうがいいです。"
+    }
+  ]
+}

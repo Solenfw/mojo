@@ -1,0 +1,148 @@
+{
+  "key": "n4-health-feelings-stress-lifestyle",
+  "title": "Stress & Lifestyle Habits",
+  "summary": "Talk about exercise, diet and sleep, and the habits you keep with 〜ようにしている.",
+  "order": 2,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "運動", "kana": "うんどう", "romaji": "undou", "meaning": "exercise", "example": "毎日運動するようにしている。", "exampleTranslation": "I make a point of exercising every day."},
+    {"kanji": "健康", "kana": "けんこう", "romaji": "kenkou", "meaning": "health; healthy", "example": "健康のために野菜を食べる。", "exampleTranslation": "I eat vegetables for my health."},
+    {"kana": "ストレス", "romaji": "sutoresu", "meaning": "stress", "example": "仕事でストレスがたまった。", "exampleTranslation": "Stress from work built up."},
+    {"kanji": "生活", "kana": "せいかつ", "romaji": "seikatsu", "meaning": "life, lifestyle", "example": "日本の生活に慣れた。", "exampleTranslation": "I've got used to life in Japan."},
+    {"kanji": "睡眠", "kana": "すいみん", "romaji": "suimin", "meaning": "sleep", "example": "睡眠は七時間ぐらいとっている。", "exampleTranslation": "I get about seven hours of sleep."},
+    {"kanji": "体力", "kana": "たいりょく", "romaji": "tairyoku", "meaning": "stamina, physical strength", "example": "走って体力がついた。", "exampleTranslation": "Running built up my stamina."},
+    {"kanji": "太る", "kana": "ふとる", "romaji": "futoru", "meaning": "to put on weight", "example": "冬は少し太ってしまう。", "exampleTranslation": "I tend to put on a little weight in winter."},
+    {"kana": "やせる", "romaji": "yaseru", "meaning": "to lose weight", "example": "三キロやせた。", "exampleTranslation": "I lost three kilos."},
+    {"kanji": "続ける", "kana": "つづける", "romaji": "tsuzukeru", "meaning": "to continue, keep up", "example": "日本語の勉強を続けている。", "exampleTranslation": "I'm keeping up my Japanese studies."},
+    {"kanji": "早起き", "kana": "はやおき", "romaji": "hayaoki", "meaning": "getting up early", "example": "早起きは体にいい。", "exampleTranslation": "Getting up early is good for you."}
+  ],
+  "reading": [
+    {
+      "key": "new-habits",
+      "title": "生活を変えた",
+      "paragraphs": [
+        "去年、仕事が忙しくて、ストレスで体の調子が悪くなった。夜もよく眠れなかった。医者に「生活を変えたほうがいいですよ」と言われて、それから健康に気をつけるようにしている。",
+        "まず、毎朝六時に早起きして、三十分ジョギングをするようにしている。最初はつらかったが、続けているうちに体力がついた。食事は、野菜をたくさん食べて、甘いものはあまり食べないようにしている。",
+        "夜は十一時までに寝るようにしている。睡眠が十分とれるようになったので、仕事中も元気だ。半年で五キロやせて、ストレスも少なくなった。"
+      ],
+      "translation": [
+        "Last year work was so busy that the stress made me unwell. I couldn't sleep well at night either. The doctor told me I should change my lifestyle, and since then I've been looking after my health.",
+        "First, I make a point of getting up at six every morning and jogging for thirty minutes. It was hard at first, but as I kept it up, my stamina improved. As for food, I eat lots of vegetables and try not to eat many sweet things.",
+        "At night I make sure I'm in bed by eleven. Now that I get enough sleep, I'm full of energy at work. I lost five kilos in six months, and I'm less stressed too."
+      ],
+      "questions": [
+        {"question": "去年、どうして体の調子が悪くなりましたか。", "options": ["仕事が忙しくて、ストレスがあったから", "けがをしたから", "かぜをひいたから", "運動しすぎたから"], "answer": "仕事が忙しくて、ストレスがあったから"},
+        {"question": "医者に何と言われましたか。", "options": ["生活を変えたほうがいい", "会社をやめたほうがいい", "入院したほうがいい", "薬を飲んだほうがいい"], "answer": "生活を変えたほうがいい"},
+        {"question": "毎朝何をするようにしていますか。", "options": ["早起きしてジョギングをする", "ヨガをする", "野菜ジュースを飲む", "犬と散歩する"], "answer": "早起きしてジョギングをする"},
+        {"question": "夜は何時までに寝るようにしていますか。", "options": ["十時", "十時半", "十一時", "十二時"], "answer": "十一時"},
+        {"question": "半年でどうなりましたか。", "options": ["五キロやせて、ストレスが少なくなった", "五キロ太った", "仕事をやめた", "もっと忙しくなった"], "answer": "五キロやせて、ストレスが少なくなった"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "staying-healthy",
+      "title": "How do you stay healthy?",
+      "description": "A friend notices you look well and asks what you're doing.",
+      "lines": [
+        {"speaker": "友だち", "ja": "最近、元気そうですね。何かしているんですか。", "romaji": "Saikin, genkisou desu ne. Nanika shite iru n desu ka.", "en": "You've been looking well lately. Are you doing something?"},
+        {"speaker": "You", "ja": "毎日歩くようにしているんです。一つ前の駅でおりて、歩いています。", "romaji": "Mainichi aruku you ni shite iru n desu. Hitotsu mae no eki de orite, aruite imasu.", "en": "I make a point of walking every day. I get off one station early and walk."},
+        {"speaker": "友だち", "ja": "へえ、いいですね。食事はどうですか。", "romaji": "Hee, ii desu ne. Shokuji wa dou desu ka.", "en": "Oh, nice. What about food?"},
+        {"speaker": "You", "ja": "夜はあまり食べすぎないようにしています。", "romaji": "Yoru wa amari tabesuginai you ni shite imasu.", "en": "I try not to eat too much in the evening."},
+        {"speaker": "友だち", "ja": "私も運動したいんですが、なかなか続かないんです。", "romaji": "Watashi mo undou shitai n desu ga, nakanaka tsuzukanai n desu.", "en": "I want to exercise too, but I can never keep it up."},
+        {"speaker": "You", "ja": "最初は週に二回ぐらいから始めたらどうですか。", "romaji": "Saisho wa shuu ni nikai gurai kara hajimetara dou desu ka.", "en": "Why not start with about twice a week?"}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "運", "kanji": "運", "meaning": "carry; luck", "difficulty": "medium"},
+    {"key": "動", "kanji": "動", "meaning": "move", "difficulty": "medium"},
+    {"key": "起", "kanji": "起", "meaning": "wake up, rise", "difficulty": "medium"},
+    {"key": "力", "kanji": "力", "meaning": "power, strength", "difficulty": "easy"},
+    {"key": "野", "kanji": "野", "meaning": "field", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "checkup",
+      "title": "Health check results",
+      "audio": "listening/n4/health-feelings/stress-lifestyle.mp3",
+      "script": "listening/n4/health-feelings/stress-lifestyle.txt",
+      "transcript": [
+        {"speaker": "医者", "text": "検査の結果ですが、少し血圧が高いですね。"},
+        {"speaker": "患者", "text": "そうですか。何に気をつけたらいいですか。"},
+        {"speaker": "医者", "text": "まず、塩分を減らすようにしてください。ラーメンのスープは、全部飲まないほうがいいですよ。"},
+        {"speaker": "患者", "text": "わかりました。運動もしたほうがいいですか。"},
+        {"speaker": "医者", "text": "はい。一日三十分ぐらい歩くようにしてください。それから、たばこは吸いますか。"},
+        {"speaker": "患者", "text": "いいえ、吸いません。"},
+        {"speaker": "医者", "text": "それはいいですね。三か月後に、もう一度検査しましょう。"}
+      ],
+      "voices": {"医者": "Orus", "患者": "Despina"},
+      "questions": [
+        {"question": "検査の結果、何が高かったですか。", "options": ["血圧", "熱", "体重"], "answer": "血圧"},
+        {"question": "医者は何を減らすように言いましたか。", "options": ["塩分", "さとう", "肉"], "answer": "塩分"},
+        {"question": "次の検査はいつですか。", "options": ["一か月後", "三か月後", "半年後"], "answer": "三か月後"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the doctor's advice.",
+        "lines": [
+          ["問題：", {"answer": "血圧", "accepted": ["けつあつ"]}, "が少し高い"],
+          ["食事：", {"answer": "塩分", "accepted": ["えんぶん"]}, "を減らす"],
+          ["運動：一日", {"answer": "30", "accepted": ["三十"]}, "分歩く"],
+          ["次の検査：", {"answer": "3", "accepted": ["三"]}, "か月後"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "you-ni-shite-iru",
+      "type": "fill-blank",
+      "title": "A habit I keep",
+      "instruction": "Fill in the word that makes this a habit you keep.",
+      "text": ["毎日野菜を食べる", {"answer": "ように", "explanation": "〜ようにしている: make a point of doing something regularly."}, "しています。"],
+      "translation": "I make a point of eating vegetables every day."
+    },
+    {
+      "key": "bed-by-twelve",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["夜は", "十二時までに", "寝るように", "しています"],
+      "accepted": ["夜は十二時までに寝るようにしています。"],
+      "explanation": "までに marks a deadline; 寝るようにしています: I make sure I go to bed.",
+      "translation": "I make sure I'm in bed by midnight."
+    },
+    {
+      "key": "healthy-cloze",
+      "type": "paragraph-cloze",
+      "title": "Looking after myself",
+      "focus": "健康 · 〜ようにしている · ストレス · 続ける",
+      "text": [
+        "最近、",
+        {"answer": "健康", "explanation": "健康に気をつける: take care of your health."},
+        "に気をつけています。毎朝走る",
+        {"answer": "ように", "explanation": "〜ようにしている: a habit you keep up."},
+        "しています。運動すると",
+        {"answer": "ストレス", "explanation": "ストレス: stress."},
+        "がなくなります。これからも",
+        {"answer": "続け", "explanation": "続けたい: want to keep it up."},
+        "たいです。"
+      ],
+      "wordBank": ["健康", "ように", "ストレス", "続け", "ために", "生活"],
+      "translation": "Lately I've been taking care of my health. I make a point of running every morning. When I exercise, my stress goes away. I want to keep it up."
+    },
+    {
+      "key": "my-healthy-habits",
+      "type": "guided-writing",
+      "title": "My healthy habits",
+      "prompt": "健康のために、あなたが気をつけていることを書いてください。",
+      "promptTranslation": "Write about what you do to stay healthy.",
+      "requirements": [
+        {"key": "you-ni-shite-iru", "kind": "grammar", "label": "〜ようにしている", "detect": ["ようにして", "ようにし"]},
+        {"key": "health", "kind": "vocabulary", "label": "健康・運動・睡眠・生活", "detect": ["健康", "運動", "睡眠", "生活", "ストレス"]},
+        {"key": "habit", "kind": "vocabulary", "label": "food or exercise (野菜・歩く・走る…)", "detect": ["野菜", "歩", "走", "ジョギング", "寝"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "私は健康のために、毎日一万歩歩くようにしています。エレベーターはあまり使わないようにしています。夜はスマートフォンを見ないで、早く寝るようにしています。そのおかげで、前より元気になりました。"
+    }
+  ]
+}

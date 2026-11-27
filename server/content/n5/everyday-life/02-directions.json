@@ -1,0 +1,149 @@
+{
+  "key": "n5-everyday-life-directions",
+  "title": "Directions & Getting Around",
+  "summary": "Ask where places are, follow and give simple directions with right, left and straight, and take the train.",
+  "order": 2,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "右", "kana": "みぎ", "romaji": "migi", "meaning": "right", "example": "次の角を右に曲がってください。", "exampleTranslation": "Please turn right at the next corner."},
+    {"kanji": "左", "kana": "ひだり", "romaji": "hidari", "meaning": "left", "example": "銀行は左にあります。", "exampleTranslation": "The bank is on the left."},
+    {"kana": "まっすぐ", "romaji": "massugu", "meaning": "straight ahead", "example": "この道をまっすぐ行ってください。", "exampleTranslation": "Please go straight along this road."},
+    {"kanji": "駅", "kana": "えき", "romaji": "eki", "meaning": "station", "example": "駅はどこですか。", "exampleTranslation": "Where is the station?"},
+    {"kanji": "道", "kana": "みち", "romaji": "michi", "meaning": "road; way", "example": "この道は駅へ行きます。", "exampleTranslation": "This road goes to the station."},
+    {"kanji": "電車", "kana": "でんしゃ", "romaji": "densha", "meaning": "train", "example": "毎朝、電車で会社へ行きます。", "exampleTranslation": "I go to work by train every morning."},
+    {"kanji": "地図", "kana": "ちず", "romaji": "chizu", "meaning": "map", "example": "地図を見てください。", "exampleTranslation": "Please look at the map."},
+    {"kanji": "近い", "kana": "ちかい", "romaji": "chikai", "meaning": "near, close", "example": "学校は駅から近いです。", "exampleTranslation": "The school is close to the station."},
+    {"kanji": "遠い", "kana": "とおい", "romaji": "tooi", "meaning": "far", "example": "私の家は駅から遠いです。", "exampleTranslation": "My house is far from the station."},
+    {"kanji": "曲がる", "kana": "まがる", "romaji": "magaru", "meaning": "to turn (a corner)", "example": "あの角を左に曲がります。", "exampleTranslation": "I turn left at that corner."}
+  ],
+  "reading": [
+    {
+      "key": "way-to-school",
+      "title": "学校までの道",
+      "paragraphs": [
+        "私の学校は駅から近いです。駅から歩いて十分ぐらいです。",
+        "駅を出て、前の道をまっすぐ行きます。二つ目の角を右に曲がります。右に大きい本屋があります。本屋のとなりが私の学校です。",
+        "でも、私の家は学校から遠いです。ですから、毎朝電車で学校へ来ます。電車の中で、いつも日本語の本を読みます。"
+      ],
+      "translation": [
+        "My school is close to the station. It's about ten minutes' walk from the station.",
+        "Leave the station and go straight along the road in front. Turn right at the second corner. There's a big bookshop on the right. My school is next to the bookshop.",
+        "But my house is far from the school. So every morning I come to school by train. On the train I always read a Japanese book."
+      ],
+      "questions": [
+        {"question": "駅から学校まで歩いてどのぐらいですか。", "options": ["五分ぐらい", "十分ぐらい", "二十分ぐらい", "三十分ぐらい"], "answer": "十分ぐらい"},
+        {"question": "二つ目の角をどちらに曲がりますか。", "options": ["右", "左", "曲がりません", "わかりません"], "answer": "右"},
+        {"question": "学校のとなりに何がありますか。", "options": ["駅", "本屋", "銀行", "コンビニ"], "answer": "本屋"},
+        {"question": "この人は何で学校へ来ますか。", "options": ["バス", "電車", "自転車", "車"], "answer": "電車"},
+        {"question": "電車の中で何をしますか。", "options": ["日本語の本を読みます", "音楽を聞きます", "寝ます", "友だちと話します"], "answer": "日本語の本を読みます"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "where-is-the-station",
+      "title": "Where is the station?",
+      "description": "Someone is lost. Tell them how to get to the station.",
+      "lines": [
+        {"speaker": "女の人", "ja": "すみません、駅はどこですか。", "romaji": "Sumimasen, eki wa doko desu ka.", "en": "Excuse me, where is the station?"},
+        {"speaker": "You", "ja": "駅ですか。この道をまっすぐ行ってください。", "romaji": "Eki desu ka. Kono michi o massugu itte kudasai.", "en": "The station? Go straight along this road."},
+        {"speaker": "女の人", "ja": "まっすぐですね。それから？", "romaji": "Massugu desu ne. Sorekara?", "en": "Straight ahead. And then?"},
+        {"speaker": "You", "ja": "二つ目の角を左に曲がってください。駅は右にあります。", "romaji": "Futatsume no kado o hidari ni magatte kudasai. Eki wa migi ni arimasu.", "en": "Turn left at the second corner. The station is on the right."},
+        {"speaker": "女の人", "ja": "遠いですか。", "romaji": "Tooi desu ka.", "en": "Is it far?"},
+        {"speaker": "You", "ja": "いいえ、近いですよ。歩いて五分ぐらいです。", "romaji": "Iie, chikai desu yo. Aruite gofun gurai desu.", "en": "No, it's close. About five minutes on foot."},
+        {"speaker": "女の人", "ja": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "en": "Thank you."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "右", "kanji": "右", "meaning": "right", "difficulty": "easy"},
+    {"key": "左", "kanji": "左", "meaning": "left", "difficulty": "easy"},
+    {"key": "駅", "kanji": "駅", "meaning": "station", "difficulty": "hard"},
+    {"key": "道", "kanji": "道", "meaning": "road; way", "difficulty": "medium"},
+    {"key": "電", "kanji": "電", "meaning": "electricity", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "to-the-park",
+      "title": "Which train to the park?",
+      "audio": "listening/n5/everyday-life/directions.mp3",
+      "script": "listening/n5/everyday-life/directions.txt",
+      "transcript": [
+        {"speaker": "学生", "text": "すみません、さくら公園へ行きたいです。どの電車ですか。"},
+        {"speaker": "駅員", "text": "さくら公園ですね。三番線の電車に乗ってください。"},
+        {"speaker": "学生", "text": "三番線ですね。いくつ目の駅ですか。"},
+        {"speaker": "駅員", "text": "四つ目です。みどり駅でおりてください。"},
+        {"speaker": "学生", "text": "みどり駅ですね。駅から公園は近いですか。"},
+        {"speaker": "駅員", "text": "はい、近いです。駅を出て、左へ行ってください。歩いて五分です。"},
+        {"speaker": "学生", "text": "わかりました。ありがとうございます。"}
+      ],
+      "voices": {"学生": "Kore", "駅員": "Charon"},
+      "questions": [
+        {"question": "学生はどこへ行きますか。", "options": ["さくら公園", "みどり駅", "学校"], "answer": "さくら公園"},
+        {"question": "何番線の電車に乗りますか。", "options": ["二番線", "三番線", "四番線"], "answer": "三番線"},
+        {"question": "駅を出て、どちらへ行きますか。", "options": ["右", "左", "まっすぐ"], "answer": "左"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the student's notes.",
+        "lines": [
+          ["電車：", {"answer": "3", "accepted": ["三"]}, "番線"],
+          "おりる駅：{{みどり}}駅",
+          ["駅を出て：", {"answer": "左", "accepted": ["ひだり"]}, "へ"],
+          ["駅から公園まで：歩いて", {"answer": "5", "accepted": ["五"]}, "分"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "turn-right",
+      "type": "fill-blank",
+      "title": "Turning a corner",
+      "instruction": "Fill in the particle.",
+      "text": ["次の角を右", {"answer": "に", "explanation": "に marks the direction you turn: 右に曲がる."}, "曲がってください。"],
+      "translation": "Please turn right at the next corner."
+    },
+    {
+      "key": "go-straight",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["この道を", "まっすぐ", "行って", "ください"],
+      "accepted": ["この道をまっすぐ行ってください。"],
+      "explanation": "まっすぐ describes how you go, so it comes right before 行って; 〜てください makes it a polite request.",
+      "translation": "Please go straight along this road."
+    },
+    {
+      "key": "to-my-house",
+      "type": "paragraph-cloze",
+      "title": "The way to my house",
+      "focus": "から · に · 〜て、〜",
+      "text": [
+        "私の家は駅",
+        {"answer": "から", "explanation": "から marks the starting point: 駅から近い (close from the station)."},
+        "近いです。駅を出て、まっすぐ",
+        {"answer": "行って", "explanation": "The て-form links one step to the next: 行って、…曲がって."},
+        "、二つ目の角を左",
+        {"answer": "に", "explanation": "に marks the direction of the turn."},
+        "曲がってください。私の家は",
+        {"answer": "右", "explanation": "右 (right): the house is on the right."},
+        "にあります。"
+      ],
+      "wordBank": ["から", "行って", "に", "右", "を", "来て"],
+      "translation": "My house is close to the station. Leave the station, go straight and turn left at the second corner. My house is on the right."
+    },
+    {
+      "key": "my-way-home",
+      "type": "guided-writing",
+      "title": "From the station to my place",
+      "prompt": "駅からあなたの家（か学校）まで、道を説明してください。",
+      "promptTranslation": "Explain the way from the station to your home (or school).",
+      "requirements": [
+        {"key": "te-kudasai", "kind": "grammar", "label": "〜てください", "detect": ["てください", "でください"]},
+        {"key": "direction", "kind": "vocabulary", "label": "右・左・まっすぐ", "detect": ["右", "左", "みぎ", "ひだり", "まっすぐ"]},
+        {"key": "magaru", "kind": "grammar", "label": "〜に曲がる", "detect": ["曲がって", "曲がります", "まがって", "まがります"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "駅を出て、まっすぐ行ってください。一つ目の角を右に曲がってください。コンビニのとなりが私の家です。駅から歩いて五分ぐらいです。"
+    }
+  ]
+}

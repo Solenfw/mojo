@@ -1,0 +1,150 @@
+{
+  "key": "n4-travel-culture-booking",
+  "title": "Booking Hotels & Tickets",
+  "summary": "Make reservations, ask about rooms and trains, and talk about plans with 〜予定です.",
+  "order": 1,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "予約", "kana": "よやく", "romaji": "yoyaku", "meaning": "reservation, booking", "example": "レストランを予約した。", "exampleTranslation": "I booked a restaurant."},
+    {"kanji": "予定", "kana": "よてい", "romaji": "yotei", "meaning": "plan, schedule", "example": "週末は何か予定がありますか。", "exampleTranslation": "Do you have any plans for the weekend?"},
+    {"kanji": "旅館", "kana": "りょかん", "romaji": "ryokan", "meaning": "Japanese-style inn", "example": "温泉のある旅館に泊まりたい。", "exampleTranslation": "I want to stay at an inn with a hot spring."},
+    {"kanji": "泊まる", "kana": "とまる", "romaji": "tomaru", "meaning": "to stay (overnight)", "example": "駅の近くのホテルに泊まった。", "exampleTranslation": "I stayed at a hotel near the station."},
+    {"kanji": "空く", "kana": "あく", "romaji": "aku", "meaning": "to become free, vacant", "example": "その日は部屋が空いていますか。", "exampleTranslation": "Is there a room free that day?"},
+    {"kanji": "満室", "kana": "まんしつ", "romaji": "manshitsu", "meaning": "fully booked (rooms)", "example": "週末はどこのホテルも満室だ。", "exampleTranslation": "Every hotel is fully booked at the weekend."},
+    {"kanji": "片道", "kana": "かたみち", "romaji": "katamichi", "meaning": "one way (ticket)", "example": "大阪まで片道一枚ください。", "exampleTranslation": "One single to Osaka, please."},
+    {"kanji": "往復", "kana": "おうふく", "romaji": "oufuku", "meaning": "round trip, return", "example": "往復のチケットを買った。", "exampleTranslation": "I bought a return ticket."},
+    {"kanji": "出発", "kana": "しゅっぱつ", "romaji": "shuppatsu", "meaning": "departure", "example": "出発は朝八時です。", "exampleTranslation": "Departure is at 8 a.m."},
+    {"kanji": "到着", "kana": "とうちゃく", "romaji": "touchaku", "meaning": "arrival", "example": "十時に京都に到着する予定だ。", "exampleTranslation": "We're due to arrive in Kyoto at ten."}
+  ],
+  "reading": [
+    {
+      "key": "kyoto-trip-plans",
+      "title": "京都旅行の予定",
+      "paragraphs": [
+        "来月、友だちと三人で京都へ旅行する予定だ。今日は、ホテルと新幹線のチケットを予約した。",
+        "最初は有名な旅館に泊まりたかったが、電話したら、その日は満室だと言われた。それで、駅の近くのホテルを予約した。一泊八千円で、朝ご飯もついている。",
+        "新幹線は往復で買ったほうが少し安いので、往復のチケットを買った。出発は朝七時の新幹線で、京都には九時十五分に到着する予定だ。早く起きなければいけないが、今からとても楽しみだ。"
+      ],
+      "translation": [
+        "Next month I'm planning to go to Kyoto with two friends. Today I booked the hotel and the bullet train tickets.",
+        "At first I wanted to stay at a famous ryokan, but when I phoned they said it was fully booked that day. So I booked a hotel near the station. It's 8,000 yen a night, with breakfast included.",
+        "Bullet train tickets are a little cheaper as a return, so I bought return tickets. We leave on the 7 a.m. train and are due in Kyoto at 9:15. We'll have to get up early, but I'm already really looking forward to it."
+      ],
+      "questions": [
+        {"question": "何人で京都へ行きますか。", "options": ["二人", "三人", "四人", "一人"], "answer": "三人"},
+        {"question": "どうして旅館に泊まりませんか。", "options": ["満室だったから", "高すぎたから", "駅から遠かったから", "朝ご飯がないから"], "answer": "満室だったから"},
+        {"question": "ホテルは一泊いくらですか。", "options": ["六千円", "八千円", "一万円", "一万二千円"], "answer": "八千円"},
+        {"question": "どうして往復のチケットを買いましたか。", "options": ["少し安いから", "席がいいから", "早く着くから", "友だちがすすめたから"], "answer": "少し安いから"},
+        {"question": "京都には何時に到着する予定ですか。", "options": ["七時", "八時半", "九時十五分", "十時"], "answer": "九時十五分"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "phone-booking",
+      "title": "Booking a hotel by phone",
+      "description": "Call a hotel to book a room for two nights.",
+      "lines": [
+        {"speaker": "ホテルの人", "ja": "お電話ありがとうございます。さくらホテルでございます。", "romaji": "Odenwa arigatou gozaimasu. Sakura Hoteru de gozaimasu.", "en": "Thank you for calling. This is the Sakura Hotel."},
+        {"speaker": "You", "ja": "もしもし、予約をお願いしたいんですが。", "romaji": "Moshimoshi, yoyaku o onegai shitai n desu ga.", "en": "Hello, I'd like to make a reservation."},
+        {"speaker": "ホテルの人", "ja": "はい。ご予定はいつでしょうか。", "romaji": "Hai. Goyotei wa itsu deshou ka.", "en": "Certainly. When will you be staying?"},
+        {"speaker": "You", "ja": "来月の十日から二泊です。二人です。", "romaji": "Raigetsu no tooka kara nihaku desu. Futari desu.", "en": "Two nights from the 10th of next month. Two people."},
+        {"speaker": "ホテルの人", "ja": "少々お待ちください。…はい、ツインのお部屋が空いております。一泊一万二千円です。", "romaji": "Shoushou omachi kudasai. ... Hai, tsuin no oheya ga aite orimasu. Ippaku ichiman nisen en desu.", "en": "One moment, please. ... Yes, we have a twin room free. It's 12,000 yen a night."},
+        {"speaker": "You", "ja": "じゃあ、それでお願いします。朝ご飯はついていますか。", "romaji": "Jaa, sore de onegai shimasu. Asagohan wa tsuite imasu ka.", "en": "Then I'll take it. Is breakfast included?"},
+        {"speaker": "ホテルの人", "ja": "はい、ついております。", "romaji": "Hai, tsuite orimasu.", "en": "Yes, it is."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "予", "kanji": "予", "meaning": "beforehand", "difficulty": "easy"},
+    {"key": "約", "kanji": "約", "meaning": "promise; approximately", "difficulty": "medium"},
+    {"key": "館", "kanji": "館", "meaning": "building, hall", "difficulty": "hard"},
+    {"key": "旅", "kanji": "旅", "meaning": "trip, travel", "difficulty": "medium"},
+    {"key": "早", "kanji": "早", "meaning": "early", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "shinkansen-ticket",
+      "title": "Buying a bullet train ticket",
+      "audio": "listening/n4/travel-culture/booking.mp3",
+      "script": "listening/n4/travel-culture/booking.txt",
+      "transcript": [
+        {"speaker": "客", "text": "すみません、明日の大阪行きの新幹線のチケットがほしいんですが。"},
+        {"speaker": "駅員", "text": "何時ごろのご予定ですか。"},
+        {"speaker": "客", "text": "朝九時ごろに出発したいです。"},
+        {"speaker": "駅員", "text": "九時十分発の「のぞみ」がございます。大阪には十一時四十分に到着します。"},
+        {"speaker": "客", "text": "じゃあ、それをお願いします。片道で、指定席にしてください。"},
+        {"speaker": "駅員", "text": "窓側と通路側、どちらがよろしいですか。"},
+        {"speaker": "客", "text": "窓側でお願いします。"},
+        {"speaker": "駅員", "text": "はい。一万四千五百円です。"}
+      ],
+      "voices": {"客": "Kore", "駅員": "Charon"},
+      "questions": [
+        {"question": "客はどこへ行きますか。", "options": ["大阪", "京都", "東京"], "answer": "大阪"},
+        {"question": "新幹線は何時に出発しますか。", "options": ["九時", "九時十分", "十一時四十分"], "answer": "九時十分"},
+        {"question": "客はどんな席にしましたか。", "options": ["窓側の指定席", "通路側の指定席", "自由席"], "answer": "窓側の指定席"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the ticket details.",
+        "lines": [
+          ["行き先：", {"answer": "大阪", "accepted": ["おおさか"]}],
+          ["出発：", {"answer": "9", "accepted": ["九"]}, "時", {"answer": "10", "accepted": ["十"]}, "分"],
+          ["到着：", {"answer": "11", "accepted": ["十一"]}, "時", {"answer": "40", "accepted": ["四十"]}, "分"],
+          ["チケット：", {"answer": "片道", "accepted": ["かたみち"]}, "・窓側の指定席"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "yotei",
+      "type": "fill-blank",
+      "title": "What I'm planning",
+      "instruction": "Fill in the word for \"plan\".",
+      "text": ["来週、北海道へ行く", {"answer": "予定", "accepted": ["よてい"], "explanation": "Plain form + 予定です: something that's planned or scheduled."}, "です。"],
+      "translation": "I'm planning to go to Hokkaido next week."
+    },
+    {
+      "key": "two-nights",
+      "type": "ordering",
+      "title": "Build the request",
+      "tiles": ["来月の", "十日から", "二泊", "予約したいんですが"],
+      "accepted": ["来月の十日から二泊予約したいんですが。"],
+      "explanation": "Give the start date (〜から), then the number of nights (二泊), then the request.",
+      "translation": "I'd like to book two nights from the 10th of next month."
+    },
+    {
+      "key": "trip-cloze",
+      "type": "paragraph-cloze",
+      "title": "My summer trip",
+      "focus": "予定 · 予約 · 泊まる · 往復",
+      "text": [
+        "夏休みに沖縄へ行く",
+        {"answer": "予定", "explanation": "〜予定です: it's planned."},
+        "です。ホテルはもう",
+        {"answer": "予約", "explanation": "予約する: book, reserve."},
+        "しました。海の近くのホテルに三日",
+        {"answer": "泊まります", "explanation": "泊まる: stay overnight (not 止まる, stop)."},
+        "。飛行機のチケットは",
+        {"answer": "往復", "explanation": "往復: there and back."},
+        "で買いました。"
+      ],
+      "wordBank": ["予定", "予約", "泊まります", "往復", "到着", "止まります"],
+      "translation": "I'm planning to go to Okinawa in the summer holidays. I've already booked the hotel. I'll stay three nights at a hotel near the sea. I bought a return plane ticket."
+    },
+    {
+      "key": "my-travel-plans",
+      "type": "guided-writing",
+      "title": "My next trip",
+      "prompt": "次の旅行の予定について書いてください。どこに泊まりますか。何を予約しましたか。",
+      "promptTranslation": "Write about your next trip. Where will you stay? What have you booked?",
+      "requirements": [
+        {"key": "yotei", "kind": "grammar", "label": "〜予定です", "detect": ["予定"]},
+        {"key": "yoyaku", "kind": "vocabulary", "label": "予約", "detect": ["予約", "よやく"]},
+        {"key": "stay-travel", "kind": "vocabulary", "label": "泊まる・出発・到着", "detect": ["泊", "出発", "到着"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "来月、家族と大阪へ行く予定です。新幹線のチケットはもう予約しました。大阪では、駅の近くのホテルに二泊します。出発は金曜日の朝です。"
+    }
+  ]
+}

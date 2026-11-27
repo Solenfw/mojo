@@ -1,0 +1,148 @@
+{
+  "key": "n4-travel-culture-festivals-traditions",
+  "title": "Japanese Festivals & Traditions",
+  "summary": "Explain seasonal events and customs, listing activities with 〜たり〜たりする.",
+  "order": 3,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "祭り", "kana": "まつり", "romaji": "matsuri", "meaning": "festival", "example": "夏祭りに行った。", "exampleTranslation": "I went to a summer festival."},
+    {"kanji": "花火", "kana": "はなび", "romaji": "hanabi", "meaning": "fireworks", "example": "川で花火を見た。", "exampleTranslation": "We watched fireworks by the river."},
+    {"kanji": "花見", "kana": "はなみ", "romaji": "hanami", "meaning": "cherry-blossom viewing", "example": "公園で花見をした。", "exampleTranslation": "We had a cherry-blossom picnic in the park."},
+    {"kanji": "お正月", "kana": "おしょうがつ", "romaji": "oshougatsu", "meaning": "New Year", "example": "お正月は家族と過ごす。", "exampleTranslation": "I spend New Year with my family."},
+    {"kanji": "習慣", "kana": "しゅうかん", "romaji": "shuukan", "meaning": "custom, habit", "example": "日本の習慣を勉強した。", "exampleTranslation": "I studied Japanese customs."},
+    {"kanji": "伝統", "kana": "でんとう", "romaji": "dentou", "meaning": "tradition", "example": "この祭りには長い伝統がある。", "exampleTranslation": "This festival has a long tradition."},
+    {"kanji": "浴衣", "kana": "ゆかた", "romaji": "yukata", "meaning": "summer cotton kimono", "example": "浴衣を着て祭りに行く。", "exampleTranslation": "I wear a yukata to the festival."},
+    {"kanji": "屋台", "kana": "やたい", "romaji": "yatai", "meaning": "food stall", "example": "屋台でたこ焼きを買った。", "exampleTranslation": "I bought takoyaki at a stall."},
+    {"kanji": "お年玉", "kana": "おとしだま", "romaji": "otoshidama", "meaning": "New Year's gift money", "example": "子どもはお年玉をもらう。", "exampleTranslation": "Children get New Year's money."},
+    {"kanji": "夕方", "kana": "ゆうがた", "romaji": "yuugata", "meaning": "early evening", "example": "夕方から雨が降るそうだ。", "exampleTranslation": "Apparently it'll rain from early evening."}
+  ],
+  "reading": [
+    {
+      "key": "seasons-of-festivals",
+      "title": "季節の行事",
+      "paragraphs": [
+        "日本には、季節ごとにいろいろな行事がある。春には花見をする。桜の木の下で、家族や友だちとお弁当を食べたり、歌を歌ったりする。",
+        "夏には、あちこちで祭りがある。人々は浴衣を着て、屋台で焼きそばやかき氷を買う。夕方から花火を見るのも、夏の楽しみの一つだ。秋には、月を見る「お月見」という習慣もある。",
+        "冬のいちばん大きい行事はお正月だ。家族が集まって、特別な料理を食べる。子どもたちは大人からお年玉をもらう。日本の伝統的な習慣を知ると、日本の生活がもっとおもしろくなると思う。"
+      ],
+      "translation": [
+        "Japan has various events in each season. In spring people do hanami. Under the cherry trees they eat packed lunches with family and friends, sing songs and so on.",
+        "In summer there are festivals everywhere. People wear yukata and buy fried noodles and shaved ice at the stalls. Watching fireworks from early evening is one of the joys of summer. In autumn there's also a custom of moon-viewing called otsukimi.",
+        "Winter's biggest event is New Year. Families get together and eat special food. Children get gift money from adults. I think knowing Japan's traditional customs makes life in Japan more interesting."
+      ],
+      "questions": [
+        {"question": "春には何をしますか。", "options": ["花見", "花火", "お月見", "お年玉"], "answer": "花見"},
+        {"question": "夏祭りでは、人々は何を着ますか。", "options": ["浴衣", "着物", "コート", "スーツ"], "answer": "浴衣"},
+        {"question": "花火はいつから見ますか。", "options": ["夕方から", "朝から", "昼から", "夜中から"], "answer": "夕方から"},
+        {"question": "秋にはどんな習慣がありますか。", "options": ["月を見る", "花見をする", "お年玉をもらう", "浴衣を着る"], "answer": "月を見る"},
+        {"question": "お正月に子どもたちは何をもらいますか。", "options": ["お年玉", "浴衣", "花火", "お弁当"], "answer": "お年玉"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "summer-festival",
+      "title": "Going to a summer festival",
+      "description": "A friend invites you to a festival at the local shrine.",
+      "lines": [
+        {"speaker": "友だち", "ja": "今度の土曜日、近くの神社で夏祭りがあるんですよ。いっしょに行きませんか。", "romaji": "Kondo no doyoubi, chikaku no jinja de natsumatsuri ga aru n desu yo. Issho ni ikimasen ka.", "en": "There's a summer festival at the local shrine this Saturday. Want to go together?"},
+        {"speaker": "You", "ja": "いいですね。祭りでは何をするんですか。", "romaji": "Ii desu ne. Matsuri de wa nani o suru n desu ka.", "en": "Sounds great. What do you do at the festival?"},
+        {"speaker": "友だち", "ja": "屋台で食べ物を買ったり、花火を見たりします。", "romaji": "Yatai de tabemono o kattari, hanabi o mitari shimasu.", "en": "You buy food at the stalls, watch fireworks, that sort of thing."},
+        {"speaker": "You", "ja": "楽しそうですね。浴衣を着たほうがいいですか。", "romaji": "Tanoshisou desu ne. Yukata o kita hou ga ii desu ka.", "en": "Sounds fun. Should I wear a yukata?"},
+        {"speaker": "友だち", "ja": "浴衣を着る人が多いですよ。私のを貸してあげましょうか。", "romaji": "Yukata o kiru hito ga ooi desu yo. Watashi no o kashite agemashou ka.", "en": "Lots of people do. Shall I lend you mine?"},
+        {"speaker": "You", "ja": "本当ですか。ありがとうございます。ぜひお願いします。", "romaji": "Hontou desu ka. Arigatou gozaimasu. Zehi onegai shimasu.", "en": "Really? Thank you. Yes, please."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "春", "kanji": "春", "meaning": "spring", "difficulty": "medium"},
+    {"key": "夏", "kanji": "夏", "meaning": "summer", "difficulty": "medium"},
+    {"key": "秋", "kanji": "秋", "meaning": "autumn", "difficulty": "medium"},
+    {"key": "冬", "kanji": "冬", "meaning": "winter", "difficulty": "medium"},
+    {"key": "夕", "kanji": "夕", "meaning": "evening", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "new-year-customs",
+      "title": "What happens at New Year?",
+      "audio": "listening/n4/travel-culture/festivals-traditions.mp3",
+      "script": "listening/n4/travel-culture/festivals-traditions.txt",
+      "transcript": [
+        {"speaker": "エマ", "text": "はるとさん、日本のお正月は何をするんですか。"},
+        {"speaker": "はると", "text": "まず、十二月三十一日の夜に、年越しそばを食べるんだ。"},
+        {"speaker": "エマ", "text": "そばですか。どうしてですか。"},
+        {"speaker": "はると", "text": "そばは細くて長いから、長生きできるようにっていう意味があるんだよ。"},
+        {"speaker": "エマ", "text": "へえ。一月一日は？"},
+        {"speaker": "はると", "text": "朝、家族で「おせち」っていう特別な料理を食べて、それから神社にお参りに行くよ。"},
+        {"speaker": "エマ", "text": "お年玉ももらうんですよね。"},
+        {"speaker": "はると", "text": "うん。子どものときは毎年もらってたよ。"}
+      ],
+      "voices": {"エマ": "Zephyr", "はると": "Puck"},
+      "questions": [
+        {"question": "十二月三十一日の夜に何を食べますか。", "options": ["そば", "おせち", "もち"], "answer": "そば"},
+        {"question": "そばを食べるのはどうしてですか。", "options": ["長生きできるように", "おいしいから", "安いから"], "answer": "長生きできるように"},
+        {"question": "一月一日の朝、何をしますか。", "options": ["おせちを食べる", "そばを食べる", "花火を見る"], "answer": "おせちを食べる"}
+      ],
+      "fillIn": {
+        "instruction": "Complete Emma's notes on New Year.",
+        "lines": [
+          [{"answer": "12", "accepted": ["十二"]}, "月", {"answer": "31", "accepted": ["三十一"]}, "日の夜：年越し", {"answer": "そば", "accepted": ["蕎麦"]}],
+          ["意味：", {"answer": "長生き", "accepted": ["ながいき"]}, "できるように"],
+          ["一月一日：おせちを食べて、", {"answer": "神社", "accepted": ["じんじゃ"]}, "にお参り"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "tari-tari",
+      "type": "fill-blank",
+      "title": "Listing activities",
+      "instruction": "Fill in the たり-form of 見る.",
+      "text": ["夏は、浴衣を着て祭りに行ったり、花火を", {"answer": "見たり", "accepted": ["みたり"], "explanation": "〜たり〜たりする lists a few examples of what you do."}, "します。"],
+      "translation": "In summer we do things like go to festivals in yukata and watch fireworks."
+    },
+    {
+      "key": "otoshidama",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["お正月に", "子どもは", "お年玉を", "もらいます"],
+      "accepted": ["お正月に子どもはお年玉をもらいます。"],
+      "explanation": "Time (お正月に), who (子どもは), what (お年玉を), then the verb.",
+      "translation": "At New Year, children get gift money."
+    },
+    {
+      "key": "festival-cloze",
+      "type": "paragraph-cloze",
+      "title": "Seasonal events",
+      "focus": "〜たり〜たりする · 夕方 · 習慣",
+      "text": [
+        "春には花見を",
+        {"answer": "したり", "explanation": "First item in a たり list."},
+        "、お弁当を",
+        {"answer": "食べたり", "explanation": "Second item; the list ends with します."},
+        "します。夏の",
+        {"answer": "夕方", "explanation": "夕方: early evening."},
+        "には花火を見ます。日本の伝統的な",
+        {"answer": "習慣", "explanation": "習慣: customs."},
+        "はおもしろいです。"
+      ],
+      "wordBank": ["したり", "食べたり", "夕方", "習慣", "して", "食べて"],
+      "translation": "In spring we do things like hanami and eat packed lunches. On summer evenings we watch fireworks. Japan's traditional customs are interesting."
+    },
+    {
+      "key": "my-festival",
+      "type": "guided-writing",
+      "title": "A festival from my country",
+      "prompt": "あなたの国の祭りや伝統的な行事について説明してください。いつ、何をしますか。",
+      "promptTranslation": "Describe a festival or traditional event from your country. When is it, and what do people do?",
+      "requirements": [
+        {"key": "tari", "kind": "grammar", "label": "〜たり〜たりする", "detect": ["たり", "だり"]},
+        {"key": "season", "kind": "vocabulary", "label": "a season (春・夏・秋・冬)", "detect": ["春", "夏", "秋", "冬"]},
+        {"key": "festival", "kind": "vocabulary", "label": "祭り・正月・花火・伝統…", "detect": ["祭り", "正月", "花火", "伝統", "習慣"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "私の国では、冬に大きいお祭りがあります。家族が集まって、特別な料理を食べたり、歌を歌ったりします。子どもたちは新しい服を着ます。これは古い伝統です。"
+    }
+  ]
+}

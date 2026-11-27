@@ -1,0 +1,148 @@
+{
+  "key": "n4-social-life-casual-polite",
+  "title": "Casual vs Polite Speech",
+  "summary": "Switch between the polite です・ます form and the plain form, and give opinions with 〜と思う.",
+  "order": 1,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "思う", "kana": "おもう", "romaji": "omou", "meaning": "to think", "example": "明日は晴れると思う。", "exampleTranslation": "I think it'll be sunny tomorrow."},
+    {"kanji": "考える", "kana": "かんがえる", "romaji": "kangaeru", "meaning": "to think about, consider", "example": "もう少し考えてから決めます。", "exampleTranslation": "I'll think about it a bit more before deciding."},
+    {"kanji": "意味", "kana": "いみ", "romaji": "imi", "meaning": "meaning", "example": "この言葉の意味がわからない。", "exampleTranslation": "I don't know what this word means."},
+    {"kanji": "同じ", "kana": "おなじ", "romaji": "onaji", "meaning": "same", "example": "私たちは同じクラスです。", "exampleTranslation": "We're in the same class."},
+    {"kanji": "声", "kana": "こえ", "romaji": "koe", "meaning": "voice", "example": "もう少し大きい声で話してください。", "exampleTranslation": "Please speak a little louder."},
+    {"kanji": "丁寧", "kana": "ていねい", "romaji": "teinei", "meaning": "polite, careful", "example": "先生には丁寧に話します。", "exampleTranslation": "I speak politely to my teacher."},
+    {"kanji": "普通", "kana": "ふつう", "romaji": "futsuu", "meaning": "normal, ordinary; plain (form)", "example": "友だちとは普通の形で話す。", "exampleTranslation": "I talk to friends in the plain form."},
+    {"kanji": "先輩", "kana": "せんぱい", "romaji": "senpai", "meaning": "senior (at school or work)", "example": "先輩にいろいろ教えてもらった。", "exampleTranslation": "My senior taught me a lot."},
+    {"kanji": "後輩", "kana": "こうはい", "romaji": "kouhai", "meaning": "junior (at school or work)", "example": "後輩と昼ご飯を食べた。", "exampleTranslation": "I had lunch with a junior."},
+    {"kanji": "気持ち", "kana": "きもち", "romaji": "kimochi", "meaning": "feeling", "example": "相手の気持ちを考えてください。", "exampleTranslation": "Think about how the other person feels."}
+  ],
+  "reading": [
+    {
+      "key": "two-ways-of-talking",
+      "title": "丁寧な話し方と普通の話し方",
+      "paragraphs": [
+        "日本語には、丁寧な話し方と普通の話し方がある。先生や先輩には「です・ます」を使うが、友だちや家族とは普通の形で話す。たとえば、先生には「明日、来ますか」と聞くが、友だちには「明日、来る？」と聞く。",
+        "最初、私はいつ普通の形を使えばいいかわからなかった。同じクラスの友だちにもずっと「です・ます」で話していたので、ある日、友だちに「ちょっと遠い感じがする」と言われた。",
+        "今は、相手がだれかを考えて、話し方を変えている。言葉の意味は同じでも、話し方で相手の気持ちは大きく変わると思う。"
+      ],
+      "translation": [
+        "Japanese has a polite way of speaking and a plain way. With teachers and seniors you use です・ます, but with friends and family you talk in the plain form. For example, you'd ask a teacher 明日、来ますか, but a friend 明日、来る？",
+        "At first I didn't know when to use the plain form. I kept using です・ます even with friends in my class, and one day a friend told me it felt a bit distant.",
+        "Now I think about who I'm talking to and change how I speak. Even if the meaning of the words is the same, I think the way you speak makes a big difference to how the other person feels."
+      ],
+      "questions": [
+        {"question": "先生や先輩には、どんな話し方をしますか。", "options": ["「です・ます」を使う", "普通の形を使う", "英語を使う", "あまり話さない"], "answer": "「です・ます」を使う"},
+        {"question": "友だちに明日来るかどうか聞くとき、何と言いますか。", "options": ["明日、来る？", "明日、来ますか", "明日、いらっしゃいますか", "明日、来ませんか"], "answer": "明日、来る？"},
+        {"question": "最初、この人は友だちとどう話していましたか。", "options": ["「です・ます」で話していた", "普通の形で話していた", "英語で話していた", "ほとんど話さなかった"], "answer": "「です・ます」で話していた"},
+        {"question": "友だちはどう感じていましたか。", "options": ["少し遠い感じがした", "とてもうれしかった", "失礼だと思った", "何も感じなかった"], "answer": "少し遠い感じがした"},
+        {"question": "この人は今、何をしていますか。", "options": ["相手を考えて話し方を変えている", "いつも「です・ます」を使っている", "いつも普通の形を使っている", "先生とだけ話している"], "answer": "相手を考えて話し方を変えている"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "party-tomorrow",
+      "title": "Plans with a friend (casual)",
+      "description": "Talk with a close friend in the plain form about tomorrow's party.",
+      "lines": [
+        {"speaker": "けんじ", "ja": "ねえ、明日のパーティー、行く？", "romaji": "Nee, ashita no paatii, iku?", "en": "Hey, are you going to the party tomorrow?"},
+        {"speaker": "You", "ja": "うん、行くよ。けんじは？", "romaji": "Un, iku yo. Kenji wa?", "en": "Yeah, I'm going. What about you, Kenji?"},
+        {"speaker": "けんじ", "ja": "ぼくも行く。何か持っていく？", "romaji": "Boku mo iku. Nanika motte iku?", "en": "Me too. Should we bring something?"},
+        {"speaker": "You", "ja": "うーん、ケーキがいいと思う。", "romaji": "Uun, keeki ga ii to omou.", "en": "Hmm, I think a cake would be good."},
+        {"speaker": "けんじ", "ja": "いいね。じゃあ、駅で会おう。何時がいい？", "romaji": "Ii ne. Jaa, eki de aou. Nanji ga ii?", "en": "Nice. Let's meet at the station, then. What time's good?"},
+        {"speaker": "You", "ja": "六時はどう？", "romaji": "Rokuji wa dou?", "en": "How about six?"},
+        {"speaker": "けんじ", "ja": "オッケー。じゃあ、また明日。", "romaji": "Okkee. Jaa, mata ashita.", "en": "OK. See you tomorrow, then."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "思", "kanji": "思", "meaning": "think", "difficulty": "medium"},
+    {"key": "考", "kanji": "考", "meaning": "consider, think", "difficulty": "medium"},
+    {"key": "同", "kanji": "同", "meaning": "same", "difficulty": "medium"},
+    {"key": "意", "kanji": "意", "meaning": "mind; meaning", "difficulty": "hard"},
+    {"key": "声", "kanji": "声", "meaning": "voice", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "host-family",
+      "title": "How should I talk to my host family?",
+      "audio": "listening/n4/social-life/casual-polite.mp3",
+      "script": "listening/n4/social-life/casual-polite.txt",
+      "transcript": [
+        {"speaker": "リン", "text": "先生、ちょっと質問があるんですが。"},
+        {"speaker": "先生", "text": "はい、何ですか。"},
+        {"speaker": "リン", "text": "来週からホームステイをします。ホストファミリーのお母さんには、「です・ます」を使ったほうがいいですか。"},
+        {"speaker": "先生", "text": "そうですね。最初は丁寧に話したほうがいいと思います。でも、お母さんが「普通に話していいよ」と言ったら、普通の形で大丈夫ですよ。"},
+        {"speaker": "リン", "text": "ホストファミリーの子どもには？"},
+        {"speaker": "先生", "text": "子どもには、最初から普通の形でいいですよ。"},
+        {"speaker": "リン", "text": "わかりました。ありがとうございます。"}
+      ],
+      "voices": {"リン": "Aoede", "先生": "Charon"},
+      "questions": [
+        {"question": "リンさんは何について質問しましたか。", "options": ["ホストファミリーとの話し方", "来週の宿題", "日本語の試験"], "answer": "ホストファミリーとの話し方"},
+        {"question": "最初、お母さんにはどう話したほうがいいですか。", "options": ["丁寧に話す", "普通の形で話す", "英語で話す"], "answer": "丁寧に話す"},
+        {"question": "子どもにはどう話してもいいですか。", "options": ["最初から普通の形で", "ずっと「です・ます」で", "敬語で"], "answer": "最初から普通の形で"}
+      ],
+      "fillIn": {
+        "instruction": "Complete Lin's notes.",
+        "lines": [
+          ["お母さん：最初は", {"answer": "丁寧", "accepted": ["ていねい"]}, "に話す"],
+          ["「普通に話していいよ」と言われたら：", {"answer": "普通", "accepted": ["ふつう"]}, "の形で大丈夫"],
+          ["子ども：最初から", {"answer": "普通", "accepted": ["ふつう"]}, "の形でいい"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "to-omou",
+      "type": "fill-blank",
+      "title": "Giving an opinion",
+      "instruction": "Fill in \"I think\".",
+      "text": ["明日は雨が降る", {"answer": "と思います", "accepted": ["とおもいます"], "explanation": "Plain form + と思います gives your opinion: 降る と思います."}, "。"],
+      "translation": "I think it will rain tomorrow."
+    },
+    {
+      "key": "interesting-film",
+      "type": "ordering",
+      "title": "Build the sentence (plain form)",
+      "tiles": ["この", "映画は", "おもしろいと", "思う"],
+      "accepted": ["この映画はおもしろいと思う。"],
+      "explanation": "With friends, 〜と思う stays in the plain form; と quotes what you think.",
+      "translation": "I think this film is interesting."
+    },
+    {
+      "key": "speech-styles-cloze",
+      "type": "paragraph-cloze",
+      "title": "Two ways of asking",
+      "focus": "plain form · です・ます · と思う",
+      "text": [
+        "友だちには普通の形で話す。たとえば「明日、学校に",
+        {"answer": "来る", "explanation": "Plain form of 来ます: 来る."},
+        "？」と聞く。でも、先生には「明日、学校に",
+        {"answer": "来ます", "explanation": "With a teacher, use the です・ます form."},
+        "か」と聞く。先輩にも",
+        {"answer": "丁寧", "explanation": "丁寧に話す: speak politely."},
+        "に話す。話し方はとても大切だ",
+        {"answer": "と", "explanation": "と marks what you think: 〜と思う."},
+        "思う。"
+      ],
+      "wordBank": ["来る", "来ます", "丁寧", "と", "来て", "を"],
+      "translation": "I talk to friends in the plain form. For example, I ask 明日、学校に来る？ But I ask a teacher 明日、学校に来ますか. I also speak politely to my seniors. I think the way you speak is very important."
+    },
+    {
+      "key": "my-view-on-speech",
+      "type": "guided-writing",
+      "title": "Polite or plain?",
+      "prompt": "あなたはだれと丁寧に話して、だれと普通の形で話しますか。あなたの考えを書いてください。",
+      "promptTranslation": "Who do you speak to politely, and who in the plain form? Write what you think.",
+      "requirements": [
+        {"key": "to-omou", "kind": "grammar", "label": "〜と思う／と思います", "detect": ["と思う", "と思います", "とおもう", "とおもいます"]},
+        {"key": "style", "kind": "vocabulary", "label": "丁寧・普通", "detect": ["丁寧", "普通", "ていねい", "ふつう"]},
+        {"key": "people", "kind": "vocabulary", "label": "先生・先輩・友だち・家族", "detect": ["先生", "先輩", "友だち", "家族", "後輩"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "私は先生や先輩には丁寧に話します。でも、友だちや家族とは普通の形で話します。最初はむずかしかったですが、今は少し慣れました。相手によって話し方を変えるのは大切だと思います。"
+    }
+  ]
+}

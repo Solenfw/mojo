@@ -1,0 +1,149 @@
+{
+  "key": "n5-at-home-daily-routine",
+  "title": "Morning & Night Routine",
+  "summary": "Describe your day from waking up to going to bed with 〜ます verbs and 〜て、〜.",
+  "order": 2,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "起きる", "kana": "おきる", "romaji": "okiru", "meaning": "to get up, wake up", "example": "毎朝六時に起きます。", "exampleTranslation": "I get up at six every morning."},
+    {"kanji": "寝る", "kana": "ねる", "romaji": "neru", "meaning": "to go to bed, sleep", "example": "十一時に寝ます。", "exampleTranslation": "I go to bed at eleven."},
+    {"kanji": "朝", "kana": "あさ", "romaji": "asa", "meaning": "morning", "example": "朝はパンを食べます。", "exampleTranslation": "I eat bread in the morning."},
+    {"kanji": "夜", "kana": "よる", "romaji": "yoru", "meaning": "night, evening", "example": "夜はテレビを見ます。", "exampleTranslation": "I watch TV in the evening."},
+    {"kanji": "歯", "kana": "は", "romaji": "ha", "meaning": "tooth, teeth", "example": "ご飯のあとで歯をみがきます。", "exampleTranslation": "I brush my teeth after meals."},
+    {"kana": "みがく", "romaji": "migaku", "meaning": "to brush, polish", "example": "寝る前に歯をみがきます。", "exampleTranslation": "I brush my teeth before bed."},
+    {"kanji": "顔", "kana": "かお", "romaji": "kao", "meaning": "face", "example": "朝、顔を洗います。", "exampleTranslation": "I wash my face in the morning."},
+    {"kana": "シャワー", "romaji": "shawaa", "meaning": "shower", "example": "夜、シャワーを浴びます。", "exampleTranslation": "I take a shower at night."},
+    {"kanji": "浴びる", "kana": "あびる", "romaji": "abiru", "meaning": "to take (a shower)", "example": "朝シャワーを浴びます。", "exampleTranslation": "I shower in the morning."},
+    {"kanji": "帰る", "kana": "かえる", "romaji": "kaeru", "meaning": "to go home, return", "example": "七時に家へ帰ります。", "exampleTranslation": "I go home at seven."}
+  ],
+  "reading": [
+    {
+      "key": "my-day",
+      "title": "私の一日",
+      "paragraphs": [
+        "私は会社員です。毎朝六時半に起きます。顔を洗って、歯をみがきます。それから、朝ご飯を食べます。",
+        "七時半に家を出て、電車で会社へ行きます。仕事は九時から五時半までです。",
+        "夜は七時ごろ家へ帰ります。晩ご飯のあとで、テレビを見ます。十時にシャワーを浴びて、十一時半に寝ます。"
+      ],
+      "translation": [
+        "I'm an office worker. I get up at 6:30 every morning. I wash my face and brush my teeth. Then I eat breakfast.",
+        "I leave home at 7:30 and go to work by train. Work is from nine to 5:30.",
+        "In the evening I get home around seven. After dinner I watch TV. At ten I take a shower, and at 11:30 I go to bed."
+      ],
+      "questions": [
+        {"question": "この人は毎朝何時に起きますか。", "options": ["六時", "六時半", "七時", "七時半"], "answer": "六時半"},
+        {"question": "朝ご飯の前に何をしますか。", "options": ["顔を洗って、歯をみがきます", "シャワーを浴びます", "テレビを見ます", "電車に乗ります"], "answer": "顔を洗って、歯をみがきます"},
+        {"question": "何で会社へ行きますか。", "options": ["電車", "バス", "車", "自転車"], "answer": "電車"},
+        {"question": "晩ご飯のあとで何をしますか。", "options": ["テレビを見ます", "歯をみがきます", "本を読みます", "仕事をします"], "answer": "テレビを見ます"},
+        {"question": "何時に寝ますか。", "options": ["十時", "十時半", "十一時", "十一時半"], "answer": "十一時半"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "early-bird",
+      "title": "What time do you get up?",
+      "description": "A friend asks about your daily routine.",
+      "lines": [
+        {"speaker": "友だち", "ja": "毎朝、何時に起きますか。", "romaji": "Maiasa, nanji ni okimasu ka.", "en": "What time do you get up every morning?"},
+        {"speaker": "You", "ja": "六時に起きます。", "romaji": "Rokuji ni okimasu.", "en": "I get up at six."},
+        {"speaker": "友だち", "ja": "早いですね。朝ご飯を食べますか。", "romaji": "Hayai desu ne. Asagohan o tabemasu ka.", "en": "That's early. Do you eat breakfast?"},
+        {"speaker": "You", "ja": "はい、パンを食べます。それから、シャワーを浴びます。", "romaji": "Hai, pan o tabemasu. Sorekara, shawaa o abimasu.", "en": "Yes, I have bread. Then I take a shower."},
+        {"speaker": "友だち", "ja": "夜は何時に寝ますか。", "romaji": "Yoru wa nanji ni nemasu ka.", "en": "What time do you go to bed?"},
+        {"speaker": "You", "ja": "十一時ごろ寝ます。", "romaji": "Juuichiji goro nemasu.", "en": "Around eleven."},
+        {"speaker": "友だち", "ja": "そうですか。私はいつも一時ごろです。", "romaji": "Sou desu ka. Watashi wa itsumo ichiji goro desu.", "en": "I see. I always go around one."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "毎", "kanji": "毎", "meaning": "every", "difficulty": "medium"},
+    {"key": "朝", "kanji": "朝", "meaning": "morning", "difficulty": "hard"},
+    {"key": "夜", "kanji": "夜", "meaning": "night", "difficulty": "medium"},
+    {"key": "半", "kanji": "半", "meaning": "half", "difficulty": "easy"},
+    {"key": "今", "kanji": "今", "meaning": "now", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "late-night",
+      "title": "A late night",
+      "audio": "listening/n5/at-home/daily-routine.mp3",
+      "script": "listening/n5/at-home/daily-routine.txt",
+      "transcript": [
+        {"speaker": "さら", "text": "なおきさん、今日は元気がありませんね。"},
+        {"speaker": "なおき", "text": "はい。きのうの夜、二時に寝ました。"},
+        {"speaker": "さら", "text": "二時ですか。何をしましたか。"},
+        {"speaker": "なおき", "text": "ゲームをしました。今朝は七時に起きて、朝ご飯を食べませんでした。"},
+        {"speaker": "さら", "text": "だめですよ。私は毎晩十時半に寝て、朝六時に起きます。"},
+        {"speaker": "なおき", "text": "早いですね。朝は何をしますか。"},
+        {"speaker": "さら", "text": "三十分ぐらい走ります。それから、シャワーを浴びて、朝ご飯を食べます。"}
+      ],
+      "voices": {"さら": "Aoede", "なおき": "Puck"},
+      "questions": [
+        {"question": "なおきさんはきのう何時に寝ましたか。", "options": ["十二時", "一時", "二時"], "answer": "二時"},
+        {"question": "なおきさんは今朝、朝ご飯を食べましたか。", "options": ["はい、食べました", "いいえ、食べませんでした", "パンだけ食べました"], "answer": "いいえ、食べませんでした"},
+        {"question": "さらさんは朝、何をしますか。", "options": ["走ります", "ゲームをします", "テレビを見ます"], "answer": "走ります"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about Naoki and Sara.",
+        "lines": [
+          ["なおき：きのうは", {"answer": "2", "accepted": ["二"]}, "時に寝ました"],
+          ["さら：毎晩", {"answer": "10", "accepted": ["十"]}, "時半に寝ます"],
+          ["さら：朝", {"answer": "6", "accepted": ["六"]}, "時に起きます"],
+          ["さら：朝", {"answer": "30", "accepted": ["三十"]}, "分ぐらい走ります"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "wake-at-six",
+      "type": "fill-blank",
+      "title": "At what time",
+      "instruction": "Fill in the particle.",
+      "text": ["毎朝六時", {"answer": "に", "explanation": "に marks a clock time: 六時に起きます."}, "起きます。"],
+      "translation": "I get up at six every morning."
+    },
+    {
+      "key": "face-and-teeth",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["顔を", "洗って、", "歯を", "みがきます"],
+      "accepted": ["顔を洗って、歯をみがきます。", "顔を洗って歯をみがきます。"],
+      "explanation": "The て-form (洗って) links two actions in the order they happen.",
+      "translation": "I wash my face and brush my teeth."
+    },
+    {
+      "key": "routine-cloze",
+      "type": "paragraph-cloze",
+      "title": "My mornings and nights",
+      "focus": "に · 〜て、〜 · ごろ",
+      "text": [
+        "私は毎朝七時",
+        {"answer": "に", "explanation": "に marks the exact time."},
+        "起きます。シャワーを",
+        {"answer": "浴びて", "explanation": "て-form: 浴びます → 浴びて, then the next action."},
+        "、朝ご飯を食べます。夜は十一時",
+        {"answer": "ごろ", "explanation": "ごろ means \"around\" a time."},
+        "寝ます。寝る前に本を",
+        {"answer": "読みます", "explanation": "The sentence ends with the ます form."},
+        "。"
+      ],
+      "wordBank": ["に", "浴びて", "ごろ", "読みます", "を", "浴びます"],
+      "translation": "I get up at seven every morning. I take a shower and eat breakfast. At night I go to bed around eleven. I read a book before I sleep."
+    },
+    {
+      "key": "my-routine",
+      "type": "guided-writing",
+      "title": "My day",
+      "prompt": "あなたの一日について書いてください。何時に起きて、何をしますか。",
+      "promptTranslation": "Write about your day. What time do you get up, and what do you do?",
+      "requirements": [
+        {"key": "ji-ni", "kind": "grammar", "label": "〜時に〜ます", "detect": ["時に"]},
+        {"key": "te-form", "kind": "grammar", "label": "〜て、〜 (one action, then the next)", "detect": ["て、", "で、"]},
+        {"key": "okiru-neru", "kind": "vocabulary", "label": "起きる・寝る", "detect": ["起き", "寝", "おき", "ねます"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私は毎朝七時に起きます。顔を洗って、朝ご飯を食べます。八時に学校へ行きます。夜は十一時に寝ます。"
+    }
+  ]
+}

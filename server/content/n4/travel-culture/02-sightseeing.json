@@ -1,0 +1,149 @@
+{
+  "key": "n4-travel-culture-sightseeing",
+  "title": "Sightseeing & Experiences",
+  "summary": "Talk about places you've been with 〜たことがある, and recommend spots to visit.",
+  "order": 2,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "経験", "kana": "けいけん", "romaji": "keiken", "meaning": "experience", "example": "とてもいい経験になった。", "exampleTranslation": "It was a great experience."},
+    {"kanji": "観光", "kana": "かんこう", "romaji": "kankou", "meaning": "sightseeing, tourism", "example": "京都で一日観光した。", "exampleTranslation": "I spent a day sightseeing in Kyoto."},
+    {"kanji": "お寺", "kana": "おてら", "romaji": "otera", "meaning": "Buddhist temple", "example": "古いお寺を見に行った。", "exampleTranslation": "I went to see an old temple."},
+    {"kanji": "神社", "kana": "じんじゃ", "romaji": "jinja", "meaning": "Shinto shrine", "example": "お正月に神社へ行く。", "exampleTranslation": "I go to a shrine at New Year."},
+    {"kanji": "景色", "kana": "けしき", "romaji": "keshiki", "meaning": "scenery, view", "example": "山の上からの景色がきれいだ。", "exampleTranslation": "The view from the top of the mountain is beautiful."},
+    {"kanji": "案内", "kana": "あんない", "romaji": "annai", "meaning": "guiding, showing around", "example": "友だちが町を案内してくれた。", "exampleTranslation": "A friend showed me around the town."},
+    {"kanji": "お土産", "kana": "おみやげ", "romaji": "omiyage", "meaning": "souvenir", "example": "家族にお土産を買った。", "exampleTranslation": "I bought souvenirs for my family."},
+    {"kanji": "着物", "kana": "きもの", "romaji": "kimono", "meaning": "kimono", "example": "着物を着たことがある。", "exampleTranslation": "I've worn a kimono before."},
+    {"kanji": "登る", "kana": "のぼる", "romaji": "noboru", "meaning": "to climb", "example": "いつか富士山に登りたい。", "exampleTranslation": "I want to climb Mt Fuji someday."},
+    {"kana": "すすめる", "romaji": "susumeru", "meaning": "to recommend", "example": "先生がこの本をすすめてくれた。", "exampleTranslation": "My teacher recommended this book."}
+  ],
+  "reading": [
+    {
+      "key": "places-ive-been",
+      "title": "行ったことがある所",
+      "paragraphs": [
+        "私は日本に来てから、いろいろな所を観光した。京都には三回行ったことがある。古いお寺や神社がたくさんあって、何回行ってもあきない。",
+        "去年の秋、京都で着物を着て、町を歩いたことがある。とてもいい経験だった。日本人の友だちが案内してくれたので、あまり有名じゃないけれど、静かできれいなお寺にも行けた。",
+        "でも、まだ富士山に登ったことはない。友だちは「山の上から見る景色は本当にすばらしいから、一度は登ったほうがいい」とすすめてくれた。来年の夏、登ってみたい。"
+      ],
+      "translation": [
+        "Since coming to Japan I've done a lot of sightseeing. I've been to Kyoto three times. There are so many old temples and shrines that I never get tired of it.",
+        "Last autumn I wore a kimono and walked around Kyoto. It was a wonderful experience. A Japanese friend showed me around, so I could even visit a temple that isn't very famous but is quiet and beautiful.",
+        "But I haven't climbed Mt Fuji yet. My friend recommended it, saying, \"The view from the top is amazing, so you should climb it at least once.\" I'd like to try next summer."
+      ],
+      "questions": [
+        {"question": "京都には何回行ったことがありますか。", "options": ["一回", "二回", "三回", "四回"], "answer": "三回"},
+        {"question": "京都で何をしたことがありますか。", "options": ["着物を着て町を歩いた", "富士山に登った", "旅館で働いた", "お寺に泊まった"], "answer": "着物を着て町を歩いた"},
+        {"question": "だれが案内してくれましたか。", "options": ["日本人の友だち", "ホテルの人", "大学の先生", "家族"], "answer": "日本人の友だち"},
+        {"question": "この人がまだしたことがないことは何ですか。", "options": ["富士山に登ること", "京都へ行くこと", "着物を着ること", "お寺を見ること"], "answer": "富士山に登ること"},
+        {"question": "友だちは何をすすめましたか。", "options": ["富士山に一度は登ること", "京都にもう一度行くこと", "着物を買うこと", "有名なお寺に行くこと"], "answer": "富士山に一度は登ること"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "hot-springs",
+      "title": "Have you been to a hot spring?",
+      "description": "A friend recommends a hot spring town near Tokyo.",
+      "lines": [
+        {"speaker": "友だち", "ja": "日本で温泉に入ったことがありますか。", "romaji": "Nihon de onsen ni haitta koto ga arimasu ka.", "en": "Have you ever been to a hot spring in Japan?"},
+        {"speaker": "You", "ja": "いいえ、まだ入ったことがありません。", "romaji": "Iie, mada haitta koto ga arimasen.", "en": "No, not yet."},
+        {"speaker": "友だち", "ja": "そうですか。箱根の温泉がおすすめですよ。東京から近いです。", "romaji": "Sou desu ka. Hakone no onsen ga osusume desu yo. Toukyou kara chikai desu.", "en": "Really? I recommend the hot springs in Hakone. They're close to Tokyo."},
+        {"speaker": "You", "ja": "箱根ですか。どうやって行ったらいいですか。", "romaji": "Hakone desu ka. Dou yatte ittara ii desu ka.", "en": "Hakone? How should I get there?"},
+        {"speaker": "友だち", "ja": "新宿から電車で一時間半ぐらいです。富士山も見えますよ。", "romaji": "Shinjuku kara densha de ichijikan han gurai desu. Fujisan mo miemasu yo.", "en": "About an hour and a half by train from Shinjuku. You can see Mt Fuji too."},
+        {"speaker": "You", "ja": "いいですね。今度の連休に行ってみます。", "romaji": "Ii desu ne. Kondo no renkyuu ni itte mimasu.", "en": "Sounds great. I'll try going over the next long weekend."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "写", "kanji": "写", "meaning": "copy; photograph", "difficulty": "medium"},
+    {"key": "歩", "kanji": "歩", "meaning": "walk", "difficulty": "medium"},
+    {"key": "地", "kanji": "地", "meaning": "ground, land", "difficulty": "easy"},
+    {"key": "京", "kanji": "京", "meaning": "capital", "difficulty": "medium"},
+    {"key": "海", "kanji": "海", "meaning": "sea", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "tourist-information",
+      "title": "At the tourist information centre",
+      "audio": "listening/n4/travel-culture/sightseeing.mp3",
+      "script": "listening/n4/travel-culture/sightseeing.txt",
+      "transcript": [
+        {"speaker": "観光客", "text": "すみません、この町でおすすめの所はどこですか。"},
+        {"speaker": "案内所の人", "text": "そうですね。駅から歩いて十分の所に、古いお城があります。とても有名ですよ。"},
+        {"speaker": "観光客", "text": "お城ですか。中に入れますか。"},
+        {"speaker": "案内所の人", "text": "はい、入れます。入場料は六百円です。それから、お城の近くの川で舟に乗ることもできます。"},
+        {"speaker": "観光客", "text": "いいですね。お土産はどこで買えますか。"},
+        {"speaker": "案内所の人", "text": "駅の前の商店街がいいですよ。この町は日本酒が有名です。"},
+        {"speaker": "観光客", "text": "ありがとうございます。地図をもらえますか。"},
+        {"speaker": "案内所の人", "text": "はい、どうぞ。"}
+      ],
+      "voices": {"観光客": "Fenrir", "案内所の人": "Leda"},
+      "questions": [
+        {"question": "お城は駅からどのぐらいですか。", "options": ["歩いて十分", "バスで十分", "歩いて三十分"], "answer": "歩いて十分"},
+        {"question": "お城の近くで何ができますか。", "options": ["舟に乗る", "温泉に入る", "着物を着る"], "answer": "舟に乗る"},
+        {"question": "この町は何が有名ですか。", "options": ["日本酒", "おかし", "着物"], "answer": "日本酒"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the tourist's notes.",
+        "lines": [
+          ["お城：駅から歩いて", {"answer": "10", "accepted": ["十"]}, "分"],
+          ["入場料：", {"answer": "600", "accepted": ["六百"]}, "円"],
+          ["お城の近くの川：", {"answer": "舟", "accepted": ["ふね", "船"]}, "に乗れる"],
+          ["お土産：駅の前の", {"answer": "商店街", "accepted": ["しょうてんがい"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "koto-ga-aru",
+      "type": "fill-blank",
+      "title": "I have been …",
+      "instruction": "Fill in the ending for a past experience.",
+      "text": ["私は北海道へ行った", {"answer": "ことがあります", "accepted": ["ことがある"], "explanation": "Past form + ことがある: have done something (at least once)."}, "。"],
+      "translation": "I've been to Hokkaido."
+    },
+    {
+      "key": "climbed-fuji",
+      "type": "ordering",
+      "title": "Build the question",
+      "tiles": ["富士山に", "登った", "ことが", "ありますか"],
+      "accepted": ["富士山に登ったことがありますか。"],
+      "explanation": "Ask about experience with 〜たことがありますか.",
+      "translation": "Have you ever climbed Mt Fuji?"
+    },
+    {
+      "key": "kyoto-cloze",
+      "type": "paragraph-cloze",
+      "title": "Sightseeing in Kyoto",
+      "focus": "観光 · 案内 · 〜たことがある · すすめる",
+      "text": [
+        "去年、京都を",
+        {"answer": "観光", "explanation": "観光する: go sightseeing."},
+        "しました。友だちが有名なお寺を",
+        {"answer": "案内", "explanation": "案内する: show someone around."},
+        "してくれました。私は着物を着た",
+        {"answer": "こと", "explanation": "〜たことがない: have never done."},
+        "がありませんでしたが、そこで初めて着ました。みなさんにも京都を",
+        {"answer": "すすめ", "explanation": "すすめたい: I want to recommend it."},
+        "たいです。"
+      ],
+      "wordBank": ["観光", "案内", "こと", "すすめ", "もの", "登り"],
+      "translation": "Last year I went sightseeing in Kyoto. A friend showed me around a famous temple. I'd never worn a kimono, but I wore one there for the first time. I'd recommend Kyoto to everyone."
+    },
+    {
+      "key": "best-place",
+      "type": "guided-writing",
+      "title": "The best place I've been",
+      "prompt": "今までに行った所で、いちばんよかった所について書いてください。そこで何をしたことがありますか。",
+      "promptTranslation": "Write about the best place you've been to. What did you do there?",
+      "requirements": [
+        {"key": "koto-ga-aru", "kind": "grammar", "label": "〜たことがある", "detect": ["たことがあ", "だことがあ"]},
+        {"key": "sights", "kind": "vocabulary", "label": "お寺・神社・景色・観光…", "detect": ["お寺", "神社", "景色", "観光", "山", "海", "お城"]},
+        {"key": "recommend", "kind": "vocabulary", "label": "すすめる・おすすめ", "detect": ["すすめ", "勧め", "おすすめ"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "私は沖縄へ行ったことがあります。海がとてもきれいで、毎日泳ぎました。古いお城も観光しました。景色がすばらしいので、みなさんにもおすすめです。"
+    }
+  ]
+}

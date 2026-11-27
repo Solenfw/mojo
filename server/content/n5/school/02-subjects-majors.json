@@ -1,0 +1,147 @@
+{
+  "key": "n5-school-subjects-majors",
+  "title": "School Subjects & Majors",
+  "summary": "Say what you study, which subjects you like, and whether they're easy or hard.",
+  "order": 2,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "勉強", "kana": "べんきょう", "romaji": "benkyou", "meaning": "study", "example": "毎日日本語を勉強します。", "exampleTranslation": "I study Japanese every day."},
+    {"kanji": "大学", "kana": "だいがく", "romaji": "daigaku", "meaning": "university", "example": "兄は大学の三年生です。", "exampleTranslation": "My older brother is a third-year university student."},
+    {"kanji": "英語", "kana": "えいご", "romaji": "eigo", "meaning": "English (language)", "example": "英語が少しわかります。", "exampleTranslation": "I understand a little English."},
+    {"kanji": "数学", "kana": "すうがく", "romaji": "suugaku", "meaning": "mathematics", "example": "数学のテストは明日です。", "exampleTranslation": "The maths test is tomorrow."},
+    {"kanji": "歴史", "kana": "れきし", "romaji": "rekishi", "meaning": "history", "example": "日本の歴史はおもしろいです。", "exampleTranslation": "Japanese history is interesting."},
+    {"kanji": "科学", "kana": "かがく", "romaji": "kagaku", "meaning": "science", "example": "大学で科学を勉強しています。", "exampleTranslation": "I'm studying science at university."},
+    {"kanji": "簡単", "kana": "かんたん", "romaji": "kantan", "meaning": "easy, simple", "example": "今日の宿題は簡単です。", "exampleTranslation": "Today's homework is easy."},
+    {"kana": "むずかしい", "romaji": "muzukashii", "meaning": "difficult", "example": "漢字はむずかしいです。", "exampleTranslation": "Kanji is difficult."},
+    {"kana": "おもしろい", "romaji": "omoshiroi", "meaning": "interesting; funny", "example": "このクラスはおもしろいです。", "exampleTranslation": "This class is interesting."},
+    {"kanji": "宿題", "kana": "しゅくだい", "romaji": "shukudai", "meaning": "homework", "example": "宿題が多いです。", "exampleTranslation": "There's a lot of homework."}
+  ],
+  "reading": [
+    {
+      "key": "my-classes",
+      "title": "私の大学のクラス",
+      "paragraphs": [
+        "私はさくら大学の一年生です。大学で歴史を勉強しています。",
+        "月曜日は英語と数学のクラスがあります。英語は簡単ですが、数学はとてもむずかしいです。数学の宿題はいつも多いです。",
+        "私は歴史がいちばん好きです。歴史の先生の話はとてもおもしろいです。来年は日本の大学で、日本の歴史を勉強したいです。"
+      ],
+      "translation": [
+        "I'm a first-year student at Sakura University. I'm studying history.",
+        "On Mondays I have English and maths classes. English is easy, but maths is very difficult. There's always a lot of maths homework.",
+        "I like history best. The history teacher's talks are very interesting. Next year I want to study Japanese history at a university in Japan."
+      ],
+      "questions": [
+        {"question": "この人は何年生ですか。", "options": ["一年生", "二年生", "三年生", "四年生"], "answer": "一年生"},
+        {"question": "月曜日に何のクラスがありますか。", "options": ["英語と数学", "歴史と科学", "英語と歴史", "数学と科学"], "answer": "英語と数学"},
+        {"question": "数学はどうですか。", "options": ["とてもむずかしいです", "簡単です", "おもしろいです", "宿題がありません"], "answer": "とてもむずかしいです"},
+        {"question": "この人がいちばん好きなクラスは何ですか。", "options": ["英語", "数学", "歴史", "科学"], "answer": "歴史"},
+        {"question": "来年、何をしたいですか。", "options": ["日本の大学で日本の歴史を勉強したい", "英語の先生になりたい", "アメリカへ行きたい", "数学を勉強したい"], "answer": "日本の大学で日本の歴史を勉強したい"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "what-do-you-study",
+      "title": "What do you study?",
+      "description": "A friend at university asks about your studies.",
+      "lines": [
+        {"speaker": "友だち", "ja": "大学で何を勉強していますか。", "romaji": "Daigaku de nani o benkyou shite imasu ka.", "en": "What are you studying at university?"},
+        {"speaker": "You", "ja": "日本語と歴史を勉強しています。", "romaji": "Nihongo to rekishi o benkyou shite imasu.", "en": "I'm studying Japanese and history."},
+        {"speaker": "友だち", "ja": "歴史ですか。むずかしいですか。", "romaji": "Rekishi desu ka. Muzukashii desu ka.", "en": "History? Is it difficult?"},
+        {"speaker": "You", "ja": "いいえ、あまりむずかしくないです。とてもおもしろいですよ。", "romaji": "Iie, amari muzukashiku nai desu. Totemo omoshiroi desu yo.", "en": "No, it's not very difficult. It's really interesting."},
+        {"speaker": "友だち", "ja": "そうですか。私は数学を勉強していますが、とてもむずかしいです。", "romaji": "Sou desu ka. Watashi wa suugaku o benkyou shite imasu ga, totemo muzukashii desu.", "en": "I see. I'm studying maths, but it's very hard."},
+        {"speaker": "You", "ja": "数学ですか。すごいですね。がんばってください。", "romaji": "Suugaku desu ka. Sugoi desu ne. Ganbatte kudasai.", "en": "Maths? That's amazing. Good luck."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "国", "kanji": "国", "meaning": "country", "difficulty": "medium"},
+    {"key": "語", "kanji": "語", "meaning": "word; language", "difficulty": "hard"},
+    {"key": "英", "kanji": "英", "meaning": "England; excellent", "difficulty": "medium"},
+    {"key": "話", "kanji": "話", "meaning": "talk, speak", "difficulty": "hard"},
+    {"key": "聞", "kanji": "聞", "meaning": "hear, listen; ask", "difficulty": "hard"}
+  ],
+  "listening": [
+    {
+      "key": "favourite-class",
+      "title": "Our favourite classes",
+      "audio": "listening/n5/school/subjects-majors.mp3",
+      "script": "listening/n5/school/subjects-majors.txt",
+      "transcript": [
+        {"speaker": "リサ", "text": "けんたさんは大学で何を勉強していますか。"},
+        {"speaker": "けんた", "text": "科学です。でも、いちばん好きなクラスは英語です。"},
+        {"speaker": "リサ", "text": "英語ですか。どうしてですか。"},
+        {"speaker": "けんた", "text": "英語の先生がとてもおもしろいからです。リサさんは？"},
+        {"speaker": "リサ", "text": "私は日本語と歴史を勉強しています。日本語は、話すのは簡単ですが、漢字がむずかしいです。"},
+        {"speaker": "けんた", "text": "漢字は毎日書くのがいちばんですよ。"},
+        {"speaker": "リサ", "text": "そうですね。宿題も毎日あります。"}
+      ],
+      "voices": {"リサ": "Aoede", "けんた": "Puck"},
+      "questions": [
+        {"question": "けんたさんは大学で何を勉強していますか。", "options": ["科学", "英語", "歴史"], "answer": "科学"},
+        {"question": "けんたさんはどうして英語のクラスが好きですか。", "options": ["先生がおもしろいから", "簡単だから", "宿題がないから"], "answer": "先生がおもしろいから"},
+        {"question": "リサさんは、日本語の何がむずかしいですか。", "options": ["話すこと", "漢字", "聞くこと"], "answer": "漢字"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about Kenta and Lisa.",
+        "lines": [
+          ["けんた：大学で", {"answer": "科学", "accepted": ["かがく"]}, "を勉強しています"],
+          ["けんたの好きなクラス：", {"answer": "英語", "accepted": ["えいご"]}],
+          ["リサ：", {"answer": "日本語", "accepted": ["にほんご"]}, "と", {"answer": "歴史", "accepted": ["れきし"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "hard-maths",
+      "type": "fill-blank",
+      "title": "Easy or hard?",
+      "instruction": "Fill in the adjective that matches the English.",
+      "text": ["数学はとても", {"answer": "むずかしい", "accepted": ["難しい"], "explanation": "むずかしい (difficult) is an い-adjective; its opposite here is 簡単 (easy)."}, "です。"],
+      "translation": "Maths is very difficult."
+    },
+    {
+      "key": "studying-history",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["私は", "大学で", "歴史を", "勉強しています"],
+      "accepted": ["私は大学で歴史を勉強しています。"],
+      "explanation": "Topic (私は), place (大学で), object (歴史を), then the verb. 〜ています is for something you're doing these days.",
+      "translation": "I'm studying history at university."
+    },
+    {
+      "key": "subjects-cloze",
+      "type": "paragraph-cloze",
+      "title": "My subjects",
+      "focus": "で · を · easy and difficult",
+      "text": [
+        "私は大学",
+        {"answer": "で", "explanation": "で marks where you study."},
+        "英語",
+        {"answer": "を", "explanation": "を marks what you study."},
+        "勉強しています。英語は",
+        {"answer": "簡単", "explanation": "簡単 (easy) is a な-adjective: 簡単です."},
+        "ですが、数学は",
+        {"answer": "むずかしい", "explanation": "ですが contrasts the two: English is easy, but maths is difficult."},
+        "です。"
+      ],
+      "wordBank": ["で", "を", "簡単", "むずかしい", "に", "おもしろく"],
+      "translation": "I'm studying English at university. English is easy, but maths is difficult."
+    },
+    {
+      "key": "my-studies",
+      "type": "guided-writing",
+      "title": "What I study",
+      "prompt": "あなたが勉強している科目について書いてください。どの科目が好きですか。",
+      "promptTranslation": "Write about the subjects you study. Which one do you like?",
+      "requirements": [
+        {"key": "benkyou", "kind": "grammar", "label": "〜を勉強しています", "detect": ["勉強して", "べんきょうして"]},
+        {"key": "subject", "kind": "vocabulary", "label": "a subject (英語・数学・歴史…)", "detect": ["英語", "数学", "歴史", "科学", "日本語", "えいご", "すうがく", "れきし"]},
+        {"key": "easy-hard", "kind": "vocabulary", "label": "簡単・むずかしい・おもしろい", "detect": ["簡単", "かんたん", "むずかし", "難し", "おもしろ"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私は大学で科学を勉強しています。科学はむずかしいですが、おもしろいです。英語も勉強しています。英語は簡単です。"
+    }
+  ]
+}

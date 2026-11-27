@@ -1,0 +1,148 @@
+{
+  "key": "n4-school-work-following-instructions",
+  "title": "Following Instructions",
+  "summary": "Talk about what a teacher or boss makes or lets you do with the causative 〜させる, and ask permission with 〜させてください.",
+  "order": 3,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "研究", "kana": "けんきゅう", "romaji": "kenkyuu", "meaning": "research", "example": "大学で日本の歴史を研究している。", "exampleTranslation": "I'm researching Japanese history at university."},
+    {"kanji": "研究室", "kana": "けんきゅうしつ", "romaji": "kenkyuushitsu", "meaning": "laboratory, professor's office", "example": "研究室で実験をする。", "exampleTranslation": "We do experiments in the lab."},
+    {"kanji": "教授", "kana": "きょうじゅ", "romaji": "kyouju", "meaning": "professor", "example": "教授に質問をした。", "exampleTranslation": "I asked the professor a question."},
+    {"kanji": "指示", "kana": "しじ", "romaji": "shiji", "meaning": "instructions, directions", "example": "上司の指示を待つ。", "exampleTranslation": "I wait for my boss's instructions."},
+    {"kanji": "許可", "kana": "きょか", "romaji": "kyoka", "meaning": "permission", "example": "先生に許可をもらった。", "exampleTranslation": "I got permission from my teacher."},
+    {"kanji": "習う", "kana": "ならう", "romaji": "narau", "meaning": "to learn (from someone)", "example": "子どものころピアノを習った。", "exampleTranslation": "I took piano lessons as a child."},
+    {"kanji": "教える", "kana": "おしえる", "romaji": "oshieru", "meaning": "to teach, tell", "example": "道を教えてください。", "exampleTranslation": "Please tell me the way."},
+    {"kanji": "実験", "kana": "じっけん", "romaji": "jikken", "meaning": "experiment", "example": "実験の結果を書いた。", "exampleTranslation": "I wrote up the results of the experiment."},
+    {"kana": "レポート", "romaji": "repooto", "meaning": "report, paper", "example": "金曜日までにレポートを出す。", "exampleTranslation": "I'll hand in the report by Friday."},
+    {"kanji": "上司", "kana": "じょうし", "romaji": "joushi", "meaning": "boss, superior", "example": "上司に報告した。", "exampleTranslation": "I reported to my boss."}
+  ],
+  "reading": [
+    {
+      "key": "in-the-lab",
+      "title": "研究室の毎日",
+      "paragraphs": [
+        "私は大学の研究室で研究をしている。教授はきびしいが、とても親切な人だ。毎週金曜日には、学生にレポートを出させる。",
+        "最初のころ、教授は私に実験の準備をさせた。道具を洗ったり、データを整理したりするのは大変だったが、そのおかげで研究の基本を習うことができた。",
+        "先月、私は「学会で発表したいです」と教授に言った。教授は少し考えてから、「いいですよ。やらせてあげましょう」と許可してくれた。今、発表の準備をしている。教授の指示をよく聞いて、がんばりたい。"
+      ],
+      "translation": [
+        "I do research in a university lab. The professor is strict but very kind. Every Friday he makes the students hand in a report.",
+        "At first he had me prepare the experiments. Washing equipment and sorting data was hard work, but thanks to that I learned the basics of research.",
+        "Last month I told the professor I wanted to present at a conference. He thought for a moment, then gave his permission: \"All right. I'll let you do it.\" I'm preparing the presentation now. I want to listen carefully to his instructions and do my best."
+      ],
+      "questions": [
+        {"question": "教授は毎週金曜日に学生に何をさせますか。", "options": ["レポートを出させる", "実験をさせる", "そうじをさせる", "発表をさせる"], "answer": "レポートを出させる"},
+        {"question": "最初のころ、教授はこの人に何をさせましたか。", "options": ["実験の準備", "学会の発表", "授業", "レポートの採点"], "answer": "実験の準備"},
+        {"question": "そのおかげで、この人は何ができましたか。", "options": ["研究の基本を習うこと", "早く帰ること", "学会に行くこと", "教授になること"], "answer": "研究の基本を習うこと"},
+        {"question": "先月、この人は教授に何と言いましたか。", "options": ["学会で発表したい", "研究室をやめたい", "実験をしたくない", "レポートを出せない"], "answer": "学会で発表したい"},
+        {"question": "教授はどう答えましたか。", "options": ["やらせてあげましょう", "まだ早いです", "だめです", "考えておきます"], "answer": "やらせてあげましょう"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "day-off",
+      "title": "Asking for a day off",
+      "description": "Ask your manager to let you take next Friday off.",
+      "lines": [
+        {"speaker": "店長", "ja": "どうしたんですか。", "romaji": "Dou shita n desu ka.", "en": "What is it?"},
+        {"speaker": "You", "ja": "すみません、来週の金曜日、休ませていただけませんか。", "romaji": "Sumimasen, raishuu no kinyoubi, yasumasete itadakemasen ka.", "en": "Excuse me, could you let me take next Friday off?"},
+        {"speaker": "店長", "ja": "金曜日ですか。何かあるんですか。", "romaji": "Kinyoubi desu ka. Nanika aru n desu ka.", "en": "Friday? Is something on?"},
+        {"speaker": "You", "ja": "大学の試験があるんです。", "romaji": "Daigaku no shiken ga aru n desu.", "en": "I have a university exam."},
+        {"speaker": "店長", "ja": "そうですか。じゃあ、ほかの人に頼んでみます。", "romaji": "Sou desu ka. Jaa, hoka no hito ni tanonde mimasu.", "en": "I see. Then I'll ask someone else."},
+        {"speaker": "You", "ja": "ありがとうございます。代わりに土曜日に働かせてください。", "romaji": "Arigatou gozaimasu. Kawari ni doyoubi ni hatarakasete kudasai.", "en": "Thank you. Please let me work Saturday instead."},
+        {"speaker": "店長", "ja": "それは助かります。", "romaji": "Sore wa tasukarimasu.", "en": "That would be a big help."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "教", "kanji": "教", "meaning": "teach", "difficulty": "medium"},
+    {"key": "習", "kanji": "習", "meaning": "learn", "difficulty": "medium"},
+    {"key": "室", "kanji": "室", "meaning": "room", "difficulty": "medium"},
+    {"key": "研", "kanji": "研", "meaning": "polish; study", "difficulty": "hard"},
+    {"key": "究", "kanji": "究", "meaning": "research", "difficulty": "hard"}
+  ],
+  "listening": [
+    {
+      "key": "speech-assignment",
+      "title": "The speech assignment",
+      "audio": "listening/n4/school-work/following-instructions.mp3",
+      "script": "listening/n4/school-work/following-instructions.txt",
+      "transcript": [
+        {"speaker": "先生", "text": "来週から、みなさんに一人ずつ、五分のスピーチをしてもらいます。"},
+        {"speaker": "学生", "text": "先生、テーマは自由ですか。"},
+        {"speaker": "先生", "text": "はい、自由です。でも、スピーチの前に、原稿を私に見せてください。"},
+        {"speaker": "学生", "text": "いつまでに見せたらいいですか。"},
+        {"speaker": "先生", "text": "スピーチの三日前までにお願いします。それから、練習のために、毎日クラスで二人ずつ読ませます。"},
+        {"speaker": "学生", "text": "わかりました。スピーチのとき、メモを見てもいいですか。"},
+        {"speaker": "先生", "text": "少しなら見てもいいですよ。"}
+      ],
+      "voices": {"先生": "Charon", "学生": "Aoede"},
+      "questions": [
+        {"question": "来週から何をしますか。", "options": ["五分のスピーチ", "テスト", "レポート"], "answer": "五分のスピーチ"},
+        {"question": "原稿はいつまでに先生に見せますか。", "options": ["スピーチの三日前", "スピーチの前の日", "スピーチの一週間前"], "answer": "スピーチの三日前"},
+        {"question": "スピーチのとき、メモを見てもいいですか。", "options": ["少しならいい", "全部見てもいい", "見てはいけない"], "answer": "少しならいい"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about the speech.",
+        "lines": [
+          ["スピーチ：", {"answer": "5", "accepted": ["五"]}, "分"],
+          ["テーマ：", {"answer": "自由", "accepted": ["じゆう"]}],
+          ["原稿：スピーチの", {"answer": "3", "accepted": ["三"]}, "日前までに先生に見せる"],
+          ["練習：毎日クラスで", {"answer": "2", "accepted": ["二"]}, "人ずつ読む"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "causative",
+      "type": "fill-blank",
+      "title": "Making someone do it",
+      "instruction": "Fill in the causative of 食べる.",
+      "text": ["母は子どもに野菜を", {"answer": "食べさせました", "accepted": ["たべさせました", "食べさせた"], "explanation": "Causative 〜させる: make (or let) someone do something. The person made to do it takes に."}, "。"],
+      "translation": "The mother made her child eat vegetables."
+    },
+    {
+      "key": "let-me-go-home",
+      "type": "ordering",
+      "title": "Ask permission",
+      "tiles": ["すみませんが、", "早く", "帰らせて", "いただけませんか"],
+      "accepted": ["すみませんが、早く帰らせていただけませんか。"],
+      "explanation": "Causative て-form + いただけませんか: a very polite way to ask to be allowed to do something.",
+      "translation": "Excuse me, but could I go home early?"
+    },
+    {
+      "key": "lab-cloze",
+      "type": "paragraph-cloze",
+      "title": "My professor",
+      "focus": "causative · 研究 · 教授 · 指示",
+      "text": [
+        {"answer": "教授", "explanation": "教授: professor."},
+        "は学生に毎週レポートを書か",
+        {"answer": "せます", "explanation": "書く → 書かせる: make someone write."},
+        "。私は大学で日本の歴史を",
+        {"answer": "研究", "explanation": "研究する: do research."},
+        "しています。教授の",
+        {"answer": "指示", "explanation": "指示: instructions."},
+        "をよく聞いて、がんばっています。"
+      ],
+      "wordBank": ["教授", "せます", "研究", "指示", "られます", "実験"],
+      "translation": "The professor makes his students write a report every week. I'm researching Japanese history at university. I listen carefully to his instructions and work hard."
+    },
+    {
+      "key": "made-to-do",
+      "type": "guided-writing",
+      "title": "What they made or let me do",
+      "prompt": "子どものとき、親や先生があなたにさせたことや、させてくれたことを書いてください。",
+      "promptTranslation": "Write about things your parents or teachers made you do, or let you do, when you were a child.",
+      "requirements": [
+        {"key": "causative", "kind": "grammar", "label": "causative 〜させる", "detect": ["させ", "かせ", "らせ", "わせ", "たせ", "ばせ", "がせ"]},
+        {"key": "people", "kind": "vocabulary", "label": "親・先生・上司…", "detect": ["親", "母", "父", "先生", "教授", "上司"]},
+        {"key": "te-kureta", "kind": "grammar", "label": "〜てくれた", "detect": ["てくれ", "でくれ"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "子どものとき、母は毎日私にピアノを練習させました。とても大変でしたが、今はピアノが上手になりました。父は、週末に好きなゲームをさせてくれました。両親に感謝しています。"
+    }
+  ]
+}

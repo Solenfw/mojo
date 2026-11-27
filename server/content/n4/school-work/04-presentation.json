@@ -1,0 +1,144 @@
+{
+  "key": "n4-school-work-presentation",
+  "title": "Giving a Short Presentation",
+  "summary": "Structure a short talk with まず・次に・最後に, present results, and close with 以上です.",
+  "order": 4,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "発表", "kana": "はっぴょう", "romaji": "happyou", "meaning": "presentation", "example": "来週、クラスで発表する。", "exampleTranslation": "I'm giving a presentation in class next week."},
+    {"kanji": "資料", "kana": "しりょう", "romaji": "shiryou", "meaning": "materials, handout, data", "example": "図書館で資料を集めた。", "exampleTranslation": "I gathered materials at the library."},
+    {"kanji": "文章", "kana": "ぶんしょう", "romaji": "bunshou", "meaning": "writing, text", "example": "わかりやすい文章を書く。", "exampleTranslation": "I write clear, easy-to-read text."},
+    {"kana": "グラフ", "romaji": "gurafu", "meaning": "graph, chart", "example": "結果をグラフにした。", "exampleTranslation": "I turned the results into a graph."},
+    {"kanji": "結果", "kana": "けっか", "romaji": "kekka", "meaning": "result", "example": "試験の結果が出た。", "exampleTranslation": "The exam results are out."},
+    {"kanji": "調べる", "kana": "しらべる", "romaji": "shiraberu", "meaning": "to look into, research", "example": "インターネットで調べた。", "exampleTranslation": "I looked it up online."},
+    {"kana": "まず", "romaji": "mazu", "meaning": "first (of all)", "example": "まず、テーマを説明します。", "exampleTranslation": "First, I'll explain the topic."},
+    {"kanji": "次に", "kana": "つぎに", "romaji": "tsugi ni", "meaning": "next", "example": "次に、結果を見てください。", "exampleTranslation": "Next, please look at the results."},
+    {"kanji": "最後に", "kana": "さいごに", "romaji": "saigo ni", "meaning": "finally, lastly", "example": "最後に、私の意見を話します。", "exampleTranslation": "Finally, I'll give my opinion."},
+    {"kanji": "以上", "kana": "いじょう", "romaji": "ijou", "meaning": "more than; that's all", "example": "以上です。ありがとうございました。", "exampleTranslation": "That's all. Thank you."}
+  ],
+  "reading": [
+    {
+      "key": "smartphone-survey",
+      "title": "発表の準備",
+      "paragraphs": [
+        "来週、日本語のクラスで発表をする。テーマは「日本の若者とスマートフォン」だ。",
+        "まず、インターネットや新聞で資料を集めた。次に、大学の日本人の学生二十人にアンケートをして、結果をグラフにまとめた。調べてみると、一日に三時間以上スマートフォンを使う人が、六割もいた。",
+        "発表では、最初にテーマと理由を話して、次にグラフを見せながら結果を説明する。最後に、自分の意見を言うつもりだ。文章はできるだけ短くして、わかりやすい言葉を使いたい。そして、「以上です。ありがとうございました」で終わる予定だ。"
+      ],
+      "translation": [
+        "Next week I'm giving a presentation in Japanese class. The topic is \"Young people in Japan and smartphones\".",
+        "First, I gathered material from the internet and newspapers. Next, I surveyed twenty Japanese students at my university and summarised the results in a graph. When I looked into it, as many as 60% used their smartphones for more than three hours a day.",
+        "In the presentation I'll start with the topic and why I chose it, then explain the results while showing the graph. Finally, I'll give my own opinion. I want to keep the text as short as possible and use easy words. I plan to finish with \"That's all. Thank you.\""
+      ],
+      "questions": [
+        {"question": "発表のテーマは何ですか。", "options": ["日本の若者とスマートフォン", "日本の大学生活", "インターネットの歴史", "日本の新聞"], "answer": "日本の若者とスマートフォン"},
+        {"question": "何人にアンケートをしましたか。", "options": ["十人", "二十人", "三十人", "六十人"], "answer": "二十人"},
+        {"question": "一日に三時間以上使う人はどのぐらいいましたか。", "options": ["三割", "五割", "六割", "八割"], "answer": "六割"},
+        {"question": "発表の最後に何をしますか。", "options": ["自分の意見を言う", "グラフを見せる", "テーマを話す", "質問をする"], "answer": "自分の意見を言う"},
+        {"question": "文章はどうしたいと思っていますか。", "options": ["できるだけ短くする", "長くくわしく書く", "英語で書く", "グラフだけにする"], "answer": "できるだけ短くする"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "how-is-it-going",
+      "title": "How's your presentation going?",
+      "description": "A classmate asks how your presentation is coming along. Explain your plan.",
+      "lines": [
+        {"speaker": "クラスメート", "ja": "発表の準備はどうですか。", "romaji": "Happyou no junbi wa dou desu ka.", "en": "How's your presentation prep going?"},
+        {"speaker": "You", "ja": "資料はもう集めました。今、グラフを作っています。", "romaji": "Shiryou wa mou atsumemashita. Ima, gurafu o tsukutte imasu.", "en": "I've already gathered the material. I'm making the graphs now."},
+        {"speaker": "クラスメート", "ja": "いいですね。発表は何分ですか。", "romaji": "Ii desu ne. Happyou wa nanpun desu ka.", "en": "Nice. How long is the presentation?"},
+        {"speaker": "You", "ja": "十分です。まず、テーマを説明して、次に結果を話します。", "romaji": "Juppun desu. Mazu, teema o setsumei shite, tsugi ni kekka o hanashimasu.", "en": "Ten minutes. First I'll explain the topic, then talk about the results."},
+        {"speaker": "クラスメート", "ja": "最後は？", "romaji": "Saigo wa?", "en": "And at the end?"},
+        {"speaker": "You", "ja": "最後に、自分の意見を言うつもりです。", "romaji": "Saigo ni, jibun no iken o iu tsumori desu.", "en": "Finally, I'm going to give my own opinion."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "発", "kanji": "発", "meaning": "departure; emit", "difficulty": "medium"},
+    {"key": "文", "kanji": "文", "meaning": "sentence, writing", "difficulty": "easy"},
+    {"key": "字", "kanji": "字", "meaning": "character, letter", "difficulty": "easy"},
+    {"key": "以", "kanji": "以", "meaning": "by means of; since", "difficulty": "medium"},
+    {"key": "図", "kanji": "図", "meaning": "diagram, map", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "breakfast-survey",
+      "title": "A short presentation",
+      "audio": "listening/n4/school-work/presentation.mp3",
+      "script": "listening/n4/school-work/presentation.txt",
+      "transcript": [
+        {"speaker": "学生", "text": "これから、私の発表を始めます。テーマは「日本人の朝ご飯」です。"},
+        {"speaker": "学生", "text": "まず、クラスの三十人に、毎朝何を食べるか聞きました。結果は、パンが十五人、ご飯が十人、何も食べない人が五人でした。"},
+        {"speaker": "学生", "text": "次に、どうしてパンを食べるのか聞きました。いちばん多かった答えは、「時間がかからないから」でした。"},
+        {"speaker": "学生", "text": "最後に、私の意見です。朝ご飯は体にとても大切なので、何か食べたほうがいいと思います。以上です。ありがとうございました。"}
+      ],
+      "voices": {"学生": "Fenrir"},
+      "questions": [
+        {"question": "発表のテーマは何ですか。", "options": ["日本人の朝ご飯", "日本人の昼ご飯", "日本の料理"], "answer": "日本人の朝ご飯"},
+        {"question": "パンを食べる人は何人でしたか。", "options": ["十人", "十五人", "三十人"], "answer": "十五人"},
+        {"question": "パンを食べる理由でいちばん多かったのは何ですか。", "options": ["時間がかからないから", "おいしいから", "安いから"], "answer": "時間がかからないから"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the survey results.",
+        "lines": [
+          ["聞いた人：", {"answer": "30", "accepted": ["三十"]}, "人"],
+          ["パン：", {"answer": "15", "accepted": ["十五"]}, "人"],
+          ["ご飯：", {"answer": "10", "accepted": ["十"]}, "人"],
+          ["何も食べない：", {"answer": "5", "accepted": ["五"]}, "人"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "mazu",
+      "type": "fill-blank",
+      "title": "Opening your talk",
+      "instruction": "Fill in the word that introduces the first point.",
+      "text": [{"answer": "まず", "accepted": ["最初に"], "explanation": "まず (first of all) introduces the first step or point."}, "、テーマについて説明します。"],
+      "translation": "First, I'll explain the topic."
+    },
+    {
+      "key": "show-graph",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["次に", "グラフを", "見せながら", "説明します"],
+      "accepted": ["次にグラフを見せながら説明します。", "次に、グラフを見せながら説明します。"],
+      "explanation": "〜ながら: while doing; the main action (説明します) comes last.",
+      "translation": "Next, I'll explain while showing a graph."
+    },
+    {
+      "key": "structure-cloze",
+      "type": "paragraph-cloze",
+      "title": "Structuring a talk",
+      "focus": "まず · 次に · 最後に · 以上",
+      "text": [
+        {"answer": "まず", "explanation": "まず: first."},
+        "、テーマを紹介します。",
+        {"answer": "次に", "explanation": "次に: next."},
+        "、調べた結果を説明します。",
+        {"answer": "最後に", "explanation": "最後に: finally."},
+        "、私の意見を話します。…",
+        {"answer": "以上", "explanation": "以上です: that's all (the standard way to end a talk)."},
+        "です。ありがとうございました。"
+      ],
+      "wordBank": ["まず", "次に", "最後に", "以上", "以下", "それで"],
+      "translation": "First, I'll introduce the topic. Next, I'll explain the results of my research. Finally, I'll give my opinion. ... That's all. Thank you."
+    },
+    {
+      "key": "my-presentation",
+      "type": "guided-writing",
+      "title": "The start of my presentation",
+      "prompt": "クラスで発表するテーマを一つ決めて、発表の始めの部分を書いてください。",
+      "promptTranslation": "Choose a topic to present in class and write the opening of your presentation.",
+      "requirements": [
+        {"key": "sequence", "kind": "grammar", "label": "まず・次に・最後に", "detect": ["まず", "次に", "最後に"]},
+        {"key": "presentation", "kind": "vocabulary", "label": "発表・テーマ", "detect": ["発表", "テーマ"]},
+        {"key": "research", "kind": "vocabulary", "label": "調べる・結果・グラフ・資料", "detect": ["調べ", "結果", "グラフ", "資料"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "これから発表を始めます。テーマは「留学生のアルバイト」です。まず、クラスの留学生十人にアンケートをしました。次に、その結果をグラフで説明します。最後に、私の意見を話します。"
+    }
+  ]
+}

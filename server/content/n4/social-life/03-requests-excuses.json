@@ -1,0 +1,148 @@
+{
+  "key": "n4-social-life-requests-excuses",
+  "title": "Making Requests & Excuses",
+  "summary": "Ask for favours softly with 〜んですが, decline invitations politely, and apologise.",
+  "order": 3,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "用事", "kana": "ようじ", "romaji": "youji", "meaning": "something to do, errand", "example": "今日はちょっと用事があります。", "exampleTranslation": "I have something to do today."},
+    {"kanji": "急に", "kana": "きゅうに", "romaji": "kyuu ni", "meaning": "suddenly", "example": "急に雨が降ってきた。", "exampleTranslation": "It suddenly started to rain."},
+    {"kanji": "返事", "kana": "へんじ", "romaji": "henji", "meaning": "reply", "example": "メールの返事を書いた。", "exampleTranslation": "I wrote a reply to the email."},
+    {"kanji": "都合", "kana": "つごう", "romaji": "tsugou", "meaning": "convenience, circumstances", "example": "土曜日は都合が悪いです。", "exampleTranslation": "Saturday isn't convenient for me."},
+    {"kanji": "残念", "kana": "ざんねん", "romaji": "zannen", "meaning": "a pity, disappointing", "example": "行けなくて残念です。", "exampleTranslation": "It's a shame I can't go."},
+    {"kanji": "遠慮", "kana": "えんりょ", "romaji": "enryo", "meaning": "holding back, reserve", "example": "遠慮しないで食べてください。", "exampleTranslation": "Please don't hold back, help yourself."},
+    {"kanji": "断る", "kana": "ことわる", "romaji": "kotowaru", "meaning": "to decline, refuse", "example": "さそいを断るのはむずかしい。", "exampleTranslation": "Turning down invitations is hard."},
+    {"kanji": "頼む", "kana": "たのむ", "romaji": "tanomu", "meaning": "to ask (a favour), request", "example": "友だちに手伝いを頼んだ。", "exampleTranslation": "I asked a friend for help."},
+    {"kanji": "謝る", "kana": "あやまる", "romaji": "ayamaru", "meaning": "to apologise", "example": "遅れて、先生に謝った。", "exampleTranslation": "I was late and apologised to the teacher."},
+    {"kanji": "遅れる", "kana": "おくれる", "romaji": "okureru", "meaning": "to be late", "example": "電車が十分遅れた。", "exampleTranslation": "The train was ten minutes late."}
+  ],
+  "reading": [
+    {
+      "key": "saying-no-softly",
+      "title": "やわらかく断る",
+      "paragraphs": [
+        "日本では、人に何かを頼むとき、「〜んですが」をよく使う。たとえば「すみません、ちょっと聞きたいことがあるんですが…」と言うと、やわらかい感じになる。",
+        "断るときも、はっきり「行きません」とはあまり言わない。「その日はちょっと用事があって…」や「すみません、都合が悪くて…」と言うことが多い。",
+        "先週、私は友だちのパーティーに行けなかった。急にアルバイトが入ったからだ。すぐ友だちに謝って、「本当に残念です。また今度さそってください」と返事をした。友だちは「気にしないで」と言ってくれた。"
+      ],
+      "translation": [
+        "In Japan, when you ask someone for something, you often use 〜んですが. For example, saying \"Excuse me, there's something I'd like to ask…\" sounds softer.",
+        "When people turn something down, they don't often say a flat \"I'm not going.\" They usually say things like \"I have something on that day…\" or \"Sorry, it's not a good time…\"",
+        "Last week I couldn't go to a friend's party, because I suddenly had to work a shift. I apologised to my friend straight away and replied, \"It's a real shame. Please invite me again next time.\" My friend said, \"Don't worry about it.\""
+      ],
+      "questions": [
+        {"question": "人に何かを頼むとき、よく何を使いますか。", "options": ["「〜んですが」", "「〜ください」だけ", "「〜てはいけない」", "英語"], "answer": "「〜んですが」"},
+        {"question": "断るとき、よくどう言いますか。", "options": ["「その日はちょっと用事があって…」", "「行きません」", "「いやです」", "「わかりません」"], "answer": "「その日はちょっと用事があって…」"},
+        {"question": "この人はどうしてパーティーに行けませんでしたか。", "options": ["急にアルバイトが入ったから", "かぜをひいたから", "パーティーが好きじゃないから", "場所がわからなかったから"], "answer": "急にアルバイトが入ったから"},
+        {"question": "この人は友だちに何と返事をしましたか。", "options": ["また今度さそってください", "もうさそわないでください", "パーティーはつまらないです", "来年行きます"], "answer": "また今度さそってください"},
+        {"question": "友だちは何と言いましたか。", "options": ["気にしないで", "残念だね、もうさそわない", "どうして来なかったの", "また明日"], "answer": "気にしないで"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "turning-down-bbq",
+      "title": "Turning down an invitation",
+      "description": "A senior invites you to a barbecue. Decline politely and keep the door open.",
+      "lines": [
+        {"speaker": "先輩", "ja": "今度の土曜日、みんなでバーベキューをするんだけど、来ない？", "romaji": "Kondo no doyoubi, minna de baabekyuu o suru n da kedo, konai?", "en": "We're having a barbecue this Saturday. Want to come?"},
+        {"speaker": "You", "ja": "土曜日ですか。すみません、その日はちょっと用事があって…。", "romaji": "Doyoubi desu ka. Sumimasen, sono hi wa chotto youji ga atte...", "en": "Saturday? Sorry, I've got something on that day..."},
+        {"speaker": "先輩", "ja": "そうか。残念だね。", "romaji": "Sou ka. Zannen da ne.", "en": "I see. That's a shame."},
+        {"speaker": "You", "ja": "本当にすみません。また今度さそってください。", "romaji": "Hontou ni sumimasen. Mata kondo sasotte kudasai.", "en": "I'm really sorry. Please invite me next time."},
+        {"speaker": "先輩", "ja": "うん。来月もやるから、そのときはぜひ。", "romaji": "Un. Raigetsu mo yaru kara, sono toki wa zehi.", "en": "Sure. We're doing it again next month, so come then."},
+        {"speaker": "You", "ja": "はい、ぜひ行きたいです。", "romaji": "Hai, zehi ikitai desu.", "en": "Yes, I'd love to."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "悪", "kanji": "悪", "meaning": "bad", "difficulty": "medium"},
+    {"key": "用", "kanji": "用", "meaning": "use; business", "difficulty": "easy"},
+    {"key": "事", "kanji": "事", "meaning": "thing, matter", "difficulty": "medium"},
+    {"key": "急", "kanji": "急", "meaning": "hurry; sudden", "difficulty": "medium"},
+    {"key": "返", "kanji": "返", "meaning": "return", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "late-report",
+      "title": "Asking for more time",
+      "audio": "listening/n4/social-life/requests-excuses.mp3",
+      "script": "listening/n4/social-life/requests-excuses.txt",
+      "transcript": [
+        {"speaker": "学生", "text": "先生、すみません。ちょっとお願いがあるんですが。"},
+        {"speaker": "先生", "text": "はい、何ですか。"},
+        {"speaker": "学生", "text": "レポートのことなんですが、金曜日までに出せないかもしれません。"},
+        {"speaker": "先生", "text": "どうしたんですか。"},
+        {"speaker": "学生", "text": "実は、祖母が急に入院して、週末に国へ帰らなければならないんです。"},
+        {"speaker": "先生", "text": "そうですか。それは心配ですね。じゃあ、来週の水曜日までに出してください。"},
+        {"speaker": "学生", "text": "ありがとうございます。本当に助かります。"}
+      ],
+      "voices": {"学生": "Zephyr", "先生": "Charon"},
+      "questions": [
+        {"question": "学生は先生に何を頼みましたか。", "options": ["レポートを出す日をのばしてほしい", "レポートを手伝ってほしい", "授業を休みたい"], "answer": "レポートを出す日をのばしてほしい"},
+        {"question": "それはどうしてですか。", "options": ["おばあさんが急に入院したから", "かぜをひいたから", "アルバイトがいそがしいから"], "answer": "おばあさんが急に入院したから"},
+        {"question": "レポートはいつまでに出しますか。", "options": ["今週の金曜日", "来週の月曜日", "来週の水曜日"], "answer": "来週の水曜日"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the student's notes.",
+        "lines": [
+          ["前のしめきり：", {"answer": "金曜日", "accepted": ["きんようび", "金曜"]}],
+          ["理由：祖母が急に", {"answer": "入院", "accepted": ["にゅういん"]}, "した"],
+          ["週末：", {"answer": "国", "accepted": ["くに"]}, "へ帰る"],
+          ["新しいしめきり：来週の", {"answer": "水曜日", "accepted": ["すいようび", "水曜"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "n-desu-ga",
+      "type": "fill-blank",
+      "title": "Softening a request",
+      "instruction": "Fill in the softener before your request.",
+      "text": ["すみません、ちょっとお願いがある", {"answer": "んですが", "accepted": ["んですけど"], "explanation": "〜んですが sets up a request softly and lets the listener offer help."}, "…。"],
+      "translation": "Excuse me, I have a small favour to ask..."
+    },
+    {
+      "key": "busy-that-day",
+      "type": "ordering",
+      "title": "Build a soft refusal",
+      "tiles": ["その日は", "ちょっと", "用事が", "あって…"],
+      "accepted": ["その日はちょっと用事があって…", "その日はちょっと用事があって…。"],
+      "explanation": "Ending on the て-form (あって…) leaves \"so I can't\" unsaid, which sounds softer.",
+      "translation": "I have something on that day..."
+    },
+    {
+      "key": "apology-cloze",
+      "type": "paragraph-cloze",
+      "title": "Sorry, I can't make it",
+      "focus": "〜なんですが · 〜て (reason) · 残念",
+      "text": [
+        "すみません、明日のパーティーのこと",
+        {"answer": "なんですが", "explanation": "Noun + なんですが introduces the topic softly."},
+        "…。急に用事が",
+        {"answer": "入って", "explanation": "The て-form gives the reason: 用事が入って (something came up, so…)."},
+        "、行けなくなりました。本当に",
+        {"answer": "残念", "explanation": "残念です: it's a shame."},
+        "です。行けなくて、",
+        {"answer": "すみません", "explanation": "End with an apology."},
+        "。"
+      ],
+      "wordBank": ["なんですが", "入って", "残念", "すみません", "入れて", "都合"],
+      "translation": "Sorry, about tomorrow's party... Something came up suddenly and now I can't go. It's a real shame. Sorry I can't make it."
+    },
+    {
+      "key": "polite-no",
+      "type": "guided-writing",
+      "title": "Declining an invitation",
+      "prompt": "友だちから週末のさそいがありました。丁寧に断るメッセージを書いてください。",
+      "promptTranslation": "A friend has invited you somewhere this weekend. Write a message politely declining.",
+      "requirements": [
+        {"key": "n-desu", "kind": "grammar", "label": "〜んです／〜んですが", "detect": ["んです", "んですが", "んだ"]},
+        {"key": "reason", "kind": "vocabulary", "label": "用事・都合", "detect": ["用事", "都合", "ようじ", "つごう"]},
+        {"key": "apology", "kind": "vocabulary", "label": "an apology (すみません・ごめん…)", "detect": ["すみません", "ごめん", "申し訳"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "さそってくれて、ありがとう。でも、すみません。土曜日はちょっと用事があるんです。日曜日なら都合がいいんですが、どうですか。また今度さそってください。"
+    }
+  ]
+}

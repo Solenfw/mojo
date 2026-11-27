@@ -1,0 +1,146 @@
+{
+  "key": "n4-health-feelings-personality-appearance",
+  "title": "Personality & Appearance",
+  "summary": "Describe what people are like and how things look with 〜そうだ (looks like).",
+  "order": 4,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "性格", "kana": "せいかく", "romaji": "seikaku", "meaning": "personality", "example": "兄は明るい性格だ。", "exampleTranslation": "My older brother has a cheerful personality."},
+    {"kanji": "明るい", "kana": "あかるい", "romaji": "akarui", "meaning": "bright; cheerful", "example": "彼女はいつも明るい。", "exampleTranslation": "She's always cheerful."},
+    {"kanji": "暗い", "kana": "くらい", "romaji": "kurai", "meaning": "dark; gloomy", "example": "この部屋は少し暗い。", "exampleTranslation": "This room is a bit dark."},
+    {"kana": "まじめ", "romaji": "majime", "meaning": "serious, hard-working", "example": "弟はまじめな学生だ。", "exampleTranslation": "My younger brother is a hard-working student."},
+    {"kanji": "強い", "kana": "つよい", "romaji": "tsuyoi", "meaning": "strong", "example": "今日は風が強い。", "exampleTranslation": "The wind is strong today."},
+    {"kanji": "弱い", "kana": "よわい", "romaji": "yowai", "meaning": "weak", "example": "私は寒さに弱い。", "exampleTranslation": "I can't take the cold."},
+    {"kana": "こわい", "romaji": "kowai", "meaning": "scary; scared", "example": "あの先生はちょっとこわそうだ。", "exampleTranslation": "That teacher looks a bit scary."},
+    {"kanji": "黒い", "kana": "くろい", "romaji": "kuroi", "meaning": "black", "example": "黒いかばんを持っている。", "exampleTranslation": "She's carrying a black bag."},
+    {"kanji": "似る", "kana": "にる", "romaji": "niru", "meaning": "to resemble", "example": "私は母に似ている。", "exampleTranslation": "I look like my mother."},
+    {"kanji": "見た目", "kana": "みため", "romaji": "mitame", "meaning": "looks, appearance", "example": "見た目より軽い。", "exampleTranslation": "It's lighter than it looks."}
+  ],
+  "reading": [
+    {
+      "key": "my-brother-and-me",
+      "title": "兄と私",
+      "paragraphs": [
+        "兄と私は、見た目がよく似ていると言われる。二人とも背が高くて、髪が黒い。でも、性格は全然違う。",
+        "兄は明るくて、だれとでもすぐ友だちになれる。初めて会う人は、兄のことを「楽しそうな人だ」と言う。私はどちらかというと静かで、まじめな性格だ。初めて会う人に「ちょっとこわそう」と言われることもある。",
+        "でも、兄には意外に弱いところがある。虫が大嫌いで、小さいくもを見ただけで大きな声を出す。私は虫には強いので、そのときは私が助けてあげる。性格が違うから、私たちはいい兄弟なのだと思う。"
+      ],
+      "translation": [
+        "People often say my older brother and I look alike. We're both tall with black hair. But our personalities are completely different.",
+        "My brother is cheerful and can make friends with anyone straight away. People meeting him for the first time say he seems like a fun person. I'm on the quiet side, and serious. People meeting me for the first time sometimes say I look a bit scary.",
+        "But my brother has a surprising weak spot. He hates insects, and just seeing a small spider makes him yell. I'm fine with insects, so then I help him out. I think we get on well precisely because we're different."
+      ],
+      "questions": [
+        {"question": "二人の見た目はどうですか。", "options": ["よく似ている", "全然似ていない", "兄のほうが背が高い", "私のほうが髪が長い"], "answer": "よく似ている"},
+        {"question": "兄はどんな性格ですか。", "options": ["明るくて、だれとでもすぐ友だちになれる", "静かで、まじめ", "こわくて、きびしい", "暗くて、人と話さない"], "answer": "明るくて、だれとでもすぐ友だちになれる"},
+        {"question": "初めて会う人は、この人のことを何と言うことがありますか。", "options": ["ちょっとこわそう", "楽しそう", "弱そう", "やさしそう"], "answer": "ちょっとこわそう"},
+        {"question": "兄は何に弱いですか。", "options": ["虫", "寒さ", "大きい声", "犬"], "answer": "虫"},
+        {"question": "この人は、どうしていい兄弟だと思っていますか。", "options": ["性格が違うから", "見た目が似ているから", "いつもいっしょにいるから", "虫が好きだから"], "answer": "性格が違うから"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "looks-like",
+      "title": "That looks …",
+      "description": "Walking with a friend, comment on what you see using 〜そうですね.",
+      "lines": [
+        {"speaker": "友だち", "ja": "見て、あの犬。", "romaji": "Mite, ano inu.", "en": "Look at that dog."},
+        {"speaker": "You", "ja": "わあ、大きくて強そうですね。", "romaji": "Waa, ookikute tsuyosou desu ne.", "en": "Wow, it's big and looks strong."},
+        {"speaker": "友だち", "ja": "でも、顔はやさしそうですよ。", "romaji": "Demo, kao wa yasashisou desu yo.", "en": "But its face looks gentle."},
+        {"speaker": "You", "ja": "本当ですね。あの店のケーキもおいしそうですね。", "romaji": "Hontou desu ne. Ano mise no keeki mo oishisou desu ne.", "en": "That's true. The cakes in that shop look good too."},
+        {"speaker": "友だち", "ja": "入ってみましょうか。", "romaji": "Haitte mimashou ka.", "en": "Shall we go in?"},
+        {"speaker": "You", "ja": "いいですね。でも、ちょっと高そうですね。", "romaji": "Ii desu ne. Demo, chotto takasou desu ne.", "en": "Sure. But they look a bit expensive."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "明", "kanji": "明", "meaning": "bright", "difficulty": "medium"},
+    {"key": "暗", "kanji": "暗", "meaning": "dark", "difficulty": "hard"},
+    {"key": "強", "kanji": "強", "meaning": "strong", "difficulty": "medium"},
+    {"key": "弱", "kanji": "弱", "meaning": "weak", "difficulty": "medium"},
+    {"key": "黒", "kanji": "黒", "meaning": "black", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "new-colleague",
+      "title": "What's the new colleague like?",
+      "audio": "listening/n4/health-feelings/personality-appearance.mp3",
+      "script": "listening/n4/health-feelings/personality-appearance.txt",
+      "transcript": [
+        {"speaker": "さき", "text": "りょうさん、新しく来た佐藤さんって、どんな人？"},
+        {"speaker": "りょう", "text": "背が高くて、髪が短くて、黒いめがねをかけている人だよ。"},
+        {"speaker": "さき", "text": "ああ、あの人か。ちょっとこわそうだと思ったけど。"},
+        {"speaker": "りょう", "text": "見た目はね。でも、話してみたら、すごく明るくて、おもしろい人だったよ。"},
+        {"speaker": "さき", "text": "そうなんだ。仕事はできそう？"},
+        {"speaker": "りょう", "text": "うん。まじめだし、前の会社でも人気があったらしいよ。"},
+        {"speaker": "さき", "text": "じゃあ、今度ランチにさそってみよう。"}
+      ],
+      "voices": {"さき": "Kore", "りょう": "Fenrir"},
+      "questions": [
+        {"question": "佐藤さんはどんな見た目ですか。", "options": ["背が高くて、髪が短くて、黒いめがねをかけている", "背が低くて、髪が長い", "背が高くて、髪が長くて、めがねはかけていない"], "answer": "背が高くて、髪が短くて、黒いめがねをかけている"},
+        {"question": "さきさんは最初、佐藤さんをどう思いましたか。", "options": ["ちょっとこわそう", "とても明るそう", "まじめそう"], "answer": "ちょっとこわそう"},
+        {"question": "話してみたら、佐藤さんはどんな人でしたか。", "options": ["明るくて、おもしろい人", "静かで、暗い人", "きびしくて、こわい人"], "answer": "明るくて、おもしろい人"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about Sato.",
+        "lines": [
+          ["見た目：背が", {"answer": "高い", "accepted": ["たかい"]}, "・髪が", {"answer": "短い", "accepted": ["みじかい"]}, "・", {"answer": "黒い", "accepted": ["くろい", "黒"]}, "めがね"],
+          ["性格：", {"answer": "明るい", "accepted": ["あかるい"]}, "・おもしろい・", {"answer": "まじめ", "accepted": ["真面目"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "oishisou",
+      "type": "fill-blank",
+      "title": "It looks …",
+      "instruction": "Fill in the ending that means \"looks\".",
+      "text": ["このケーキはおいし", {"answer": "そう", "explanation": "い-adjective without い + そう: looks (delicious). Compare hearsay そうだ, which follows the plain form."}, "ですね。"],
+      "translation": "This cake looks delicious."
+    },
+    {
+      "key": "looks-strong",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["あの人は", "強そうですが、", "本当は", "やさしいです"],
+      "accepted": ["あの人は強そうですが、本当はやさしいです。"],
+      "explanation": "〜そうですが contrasts how someone looks with what they're really like.",
+      "translation": "That person looks tough, but is actually gentle."
+    },
+    {
+      "key": "sister-cloze",
+      "type": "paragraph-cloze",
+      "title": "My sister and me",
+      "focus": "似る · 性格 · 〜そう · 明るい",
+      "text": [
+        "妹と私は顔がよく",
+        {"answer": "似て", "explanation": "似ている: look alike."},
+        "います。でも、",
+        {"answer": "性格", "explanation": "性格: personality."},
+        "は違います。妹はいつも楽し",
+        {"answer": "そう", "explanation": "楽しそう: looks like she's having fun."},
+        "で、とても",
+        {"answer": "明るい", "explanation": "明るい: cheerful."},
+        "です。"
+      ],
+      "wordBank": ["似て", "性格", "そう", "明るい", "らしい", "暗い"],
+      "translation": "My younger sister and I look very alike. But our personalities are different. My sister always looks like she's having fun, and she's very cheerful."
+    },
+    {
+      "key": "describe-someone",
+      "type": "guided-writing",
+      "title": "Someone I know",
+      "prompt": "あなたの家族か友だちの見た目と性格について書いてください。",
+      "promptTranslation": "Describe the appearance and personality of a family member or friend.",
+      "requirements": [
+        {"key": "sou", "kind": "grammar", "label": "〜そう (looks …)", "detect": ["そう"]},
+        {"key": "seikaku", "kind": "vocabulary", "label": "性格", "detect": ["性格"]},
+        {"key": "trait", "kind": "vocabulary", "label": "明るい・まじめ・やさしい…", "detect": ["明る", "暗", "まじめ", "やさし", "強", "弱", "こわ"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "私の友だちのケンさんは、背が高くて、髪が黒いです。見た目はちょっとこわそうですが、性格はとてもやさしいです。いつも明るくて、みんなに人気があります。私はケンさんの明るいところが好きです。"
+    }
+  ]
+}

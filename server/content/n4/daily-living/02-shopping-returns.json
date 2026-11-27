@@ -1,0 +1,147 @@
+{
+  "key": "n4-daily-living-shopping-returns",
+  "title": "Shopping & Returns",
+  "summary": "Compare items, say something is too big or too small with 〜すぎる, and exchange or return it.",
+  "order": 2,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "売る", "kana": "うる", "romaji": "uru", "meaning": "to sell", "example": "あの店は古い本を売っている。", "exampleTranslation": "That shop sells old books."},
+    {"kanji": "品物", "kana": "しなもの", "romaji": "shinamono", "meaning": "goods, item", "example": "この店の品物はいい。", "exampleTranslation": "The goods in this shop are good."},
+    {"kanji": "値段", "kana": "ねだん", "romaji": "nedan", "meaning": "price", "example": "値段はいくらですか。", "exampleTranslation": "What's the price?"},
+    {"kana": "サイズ", "romaji": "saizu", "meaning": "size", "example": "もう少し大きいサイズはありますか。", "exampleTranslation": "Do you have a slightly bigger size?"},
+    {"kanji": "交換", "kana": "こうかん", "romaji": "koukan", "meaning": "exchange", "example": "サイズを交換してもらった。", "exampleTranslation": "I had the size exchanged."},
+    {"kanji": "返品", "kana": "へんぴん", "romaji": "henpin", "meaning": "returning goods", "example": "セール品は返品できません。", "exampleTranslation": "Sale items can't be returned."},
+    {"kanji": "比べる", "kana": "くらべる", "romaji": "kuraberu", "meaning": "to compare", "example": "二つの値段を比べた。", "exampleTranslation": "I compared the two prices."},
+    {"kanji": "軽い", "kana": "かるい", "romaji": "karui", "meaning": "light (weight)", "example": "このかばんは軽くて便利だ。", "exampleTranslation": "This bag is light and handy."},
+    {"kanji": "重い", "kana": "おもい", "romaji": "omoi", "meaning": "heavy", "example": "荷物が重すぎて持てない。", "exampleTranslation": "The luggage is too heavy to carry."},
+    {"kanji": "短い", "kana": "みじかい", "romaji": "mijikai", "meaning": "short", "example": "このズボンは短すぎる。", "exampleTranslation": "These trousers are too short."}
+  ],
+  "reading": [
+    {
+      "key": "jacket-exchange",
+      "title": "ジャケットの交換",
+      "paragraphs": [
+        "先週、デパートでジャケットを買った。店で着てみたときはちょうどよかったが、家で着てみたら、そでが少し短すぎた。それに、色も店で見たときより暗かった。",
+        "次の日、レシートを持って店へ行った。店員さんに「サイズを交換できますか」と聞くと、「一週間以内なら、交換も返品もできます」と言われた。",
+        "一つ大きいサイズと比べてみたら、そちらのほうがずっとよかった。値段は同じだったので、交換してもらった。これからは、買う前によく比べようと思う。"
+      ],
+      "translation": [
+        "Last week I bought a jacket at a department store. When I tried it on in the shop it was just right, but when I tried it on at home, the sleeves were a little too short. And the colour was darker than it had looked in the shop.",
+        "The next day I took the receipt back to the shop. When I asked the assistant, \"Can I exchange the size?\", she said, \"Within a week you can exchange or return it.\"",
+        "When I compared it with one size up, that one was much better. The price was the same, so I had it exchanged. From now on I'm going to compare things carefully before I buy."
+      ],
+      "questions": [
+        {"question": "家で着てみたら、どうでしたか。", "options": ["そでが短すぎた", "大きすぎた", "ちょうどよかった", "重すぎた"], "answer": "そでが短すぎた"},
+        {"question": "色はどうでしたか。", "options": ["店で見たときより暗かった", "店で見たときより明るかった", "同じだった", "好きな色だった"], "answer": "店で見たときより暗かった"},
+        {"question": "いつまでなら交換できますか。", "options": ["一週間以内", "三日以内", "一か月以内", "交換できない"], "answer": "一週間以内"},
+        {"question": "大きいサイズの値段はどうでしたか。", "options": ["同じだった", "高かった", "安かった", "わからなかった"], "answer": "同じだった"},
+        {"question": "この人はこれから何をしようと思っていますか。", "options": ["買う前によく比べる", "ジャケットを返品する", "ほかの店で買う", "レシートを捨てる"], "answer": "買う前によく比べる"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "exchanging-shoes",
+      "title": "Exchanging shoes",
+      "description": "The shoes you bought yesterday are too small. Ask to exchange them.",
+      "lines": [
+        {"speaker": "店員", "ja": "いらっしゃいませ。", "romaji": "Irasshaimase.", "en": "Welcome."},
+        {"speaker": "You", "ja": "すみません、昨日このくつを買ったんですが、ちょっと小さすぎるんです。", "romaji": "Sumimasen, kinou kono kutsu o katta n desu ga, chotto chiisa sugiru n desu.", "en": "Excuse me, I bought these shoes yesterday, but they're a bit too small."},
+        {"speaker": "店員", "ja": "そうですか。レシートはお持ちですか。", "romaji": "Sou desu ka. Reshiito wa omochi desu ka.", "en": "I see. Do you have the receipt?"},
+        {"speaker": "You", "ja": "はい、これです。一つ大きいサイズと交換できますか。", "romaji": "Hai, kore desu. Hitotsu ookii saizu to koukan dekimasu ka.", "en": "Yes, here it is. Can I exchange them for one size up?"},
+        {"speaker": "店員", "ja": "はい、できます。…こちらはいかがですか。", "romaji": "Hai, dekimasu. ... Kochira wa ikaga desu ka.", "en": "Yes, you can. ... How are these?"},
+        {"speaker": "You", "ja": "ちょうどいいです。これにします。", "romaji": "Choudo ii desu. Kore ni shimasu.", "en": "These are just right. I'll take them."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "売", "kanji": "売", "meaning": "sell", "difficulty": "medium"},
+    {"key": "品", "kanji": "品", "meaning": "goods; quality", "difficulty": "medium"},
+    {"key": "色", "kanji": "色", "meaning": "colour", "difficulty": "medium"},
+    {"key": "短", "kanji": "短", "meaning": "short", "difficulty": "hard"},
+    {"key": "重", "kanji": "重", "meaning": "heavy", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "suitcase",
+      "title": "Choosing a suitcase",
+      "audio": "listening/n4/daily-living/shopping-returns.mp3",
+      "script": "listening/n4/daily-living/shopping-returns.txt",
+      "transcript": [
+        {"speaker": "客", "text": "すみません、旅行用のスーツケースをさがしているんですが。"},
+        {"speaker": "店員", "text": "こちらの赤いのと、黒いのはいかがですか。"},
+        {"speaker": "客", "text": "赤いのはいくらですか。"},
+        {"speaker": "店員", "text": "一万二千円です。黒いのは一万八千円です。"},
+        {"speaker": "客", "text": "黒いのはちょっと高すぎますね。赤いのは重いですか。"},
+        {"speaker": "店員", "text": "赤いのは四キロ、黒いのは三キロです。黒いほうが軽いですね。"},
+        {"speaker": "客", "text": "うーん。でも、安いほうにします。赤いのをください。"}
+      ],
+      "voices": {"客": "Aoede", "店員": "Charon"},
+      "questions": [
+        {"question": "客は何をさがしていますか。", "options": ["スーツケース", "かばん", "くつ"], "answer": "スーツケース"},
+        {"question": "黒いスーツケースはいくらですか。", "options": ["一万二千円", "一万八千円", "二万円"], "answer": "一万八千円"},
+        {"question": "客はどちらを買いますか。", "options": ["赤いの", "黒いの", "どちらも買わない"], "answer": "赤いの"}
+      ],
+      "fillIn": {
+        "instruction": "Compare the two suitcases.",
+        "lines": [
+          ["赤：", {"answer": "12000", "accepted": ["一万二千", "12,000"]}, "円・", {"answer": "4", "accepted": ["四"]}, "キロ"],
+          ["黒：", {"answer": "18000", "accepted": ["一万八千", "18,000"]}, "円・", {"answer": "3", "accepted": ["三"]}, "キロ"],
+          ["買ったもの：", {"answer": "赤い", "accepted": ["赤", "あかい"]}, "スーツケース"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "too-heavy",
+      "type": "fill-blank",
+      "title": "Too much",
+      "instruction": "Fill in the ending that means \"too\".",
+      "text": ["このかばんは重", {"answer": "すぎます", "accepted": ["すぎる"], "explanation": "い-adjective without い + すぎる: 重い → 重すぎる (too heavy)."}, "。"],
+      "translation": "This bag is too heavy."
+    },
+    {
+      "key": "exchange-please",
+      "type": "ordering",
+      "title": "Build the question",
+      "tiles": ["このシャツを", "大きいサイズと", "交換", "できますか"],
+      "accepted": ["このシャツを大きいサイズと交換できますか。"],
+      "explanation": "AをBと交換する: exchange A for B.",
+      "translation": "Can I exchange this shirt for a bigger size?"
+    },
+    {
+      "key": "shopping-cloze",
+      "type": "paragraph-cloze",
+      "title": "Too small",
+      "focus": "〜すぎる · 交換 · 〜のほうが · 値段",
+      "text": [
+        "このくつは小さ",
+        {"answer": "すぎます", "explanation": "小さい → 小さすぎる: too small."},
+        "。一つ大きいサイズと",
+        {"answer": "交換", "explanation": "交換してください: please exchange it."},
+        "してください。黒いくつより白いくつの",
+        {"answer": "ほう", "explanation": "AよりBのほうが: B rather than A."},
+        "が好きです。",
+        {"answer": "値段", "explanation": "値段: the price."},
+        "は同じですか。"
+      ],
+      "wordBank": ["すぎます", "交換", "ほう", "値段", "より", "サイズ"],
+      "translation": "These shoes are too small. Please exchange them for one size up. I prefer the white shoes to the black ones. Is the price the same?"
+    },
+    {
+      "key": "shopping-trouble",
+      "type": "guided-writing",
+      "title": "A shopping problem",
+      "prompt": "買い物で困ったことについて書いてください。どうしましたか。",
+      "promptTranslation": "Write about a problem you had when shopping. What did you do?",
+      "requirements": [
+        {"key": "sugiru", "kind": "grammar", "label": "〜すぎる", "detect": ["すぎ", "過ぎ"]},
+        {"key": "comparison", "kind": "grammar", "label": "〜より〜のほうが", "detect": ["ほうが", "方が", "より"]},
+        {"key": "exchange", "kind": "vocabulary", "label": "交換・返品・サイズ", "detect": ["交換", "返品", "サイズ"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "先月、インターネットでセーターを買いました。でも、届いたセーターは大きすぎました。店にメールを書いて、小さいサイズと交換してもらいました。今度からは、店で着てみたほうがいいと思いました。"
+    }
+  ]
+}

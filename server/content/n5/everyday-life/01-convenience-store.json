@@ -1,0 +1,150 @@
+{
+  "key": "n5-everyday-life-convenience-store",
+  "title": "At the Convenience Store",
+  "summary": "Ask how much things cost, ask for a bag or a heated bento, and pay at the register.",
+  "order": 1,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kana": "コンビニ", "romaji": "konbini", "meaning": "convenience store", "example": "駅の前にコンビニがあります。", "exampleTranslation": "There's a convenience store in front of the station."},
+    {"kana": "いくら", "romaji": "ikura", "meaning": "how much (price)", "example": "このお茶はいくらですか。", "exampleTranslation": "How much is this tea?"},
+    {"kanji": "円", "kana": "えん", "romaji": "en", "meaning": "yen", "example": "このパンは百五十円です。", "exampleTranslation": "This bread is 150 yen."},
+    {"kanji": "お弁当", "kana": "おべんとう", "romaji": "obentou", "meaning": "boxed lunch, bento", "example": "お弁当をあたためますか。", "exampleTranslation": "Shall I heat up your bento?"},
+    {"kana": "ふくろ", "romaji": "fukuro", "meaning": "bag", "example": "ふくろはいりません。", "exampleTranslation": "I don't need a bag."},
+    {"kanji": "買う", "kana": "かう", "romaji": "kau", "meaning": "to buy", "example": "コンビニで水を買います。", "exampleTranslation": "I buy water at the convenience store."},
+    {"kanji": "安い", "kana": "やすい", "romaji": "yasui", "meaning": "cheap", "example": "このお弁当は安いです。", "exampleTranslation": "This bento is cheap."},
+    {"kana": "おつり", "romaji": "otsuri", "meaning": "change (money back)", "example": "おつりは二百円です。", "exampleTranslation": "Your change is 200 yen."},
+    {"kana": "レシート", "romaji": "reshiito", "meaning": "receipt", "example": "レシートをください。", "exampleTranslation": "The receipt, please."},
+    {"kanji": "全部", "kana": "ぜんぶ", "romaji": "zenbu", "meaning": "all; in total", "example": "全部でいくらですか。", "exampleTranslation": "How much is it in total?"}
+  ],
+  "reading": [
+    {
+      "key": "my-konbini",
+      "title": "私のコンビニ",
+      "paragraphs": [
+        "私の家の近くにコンビニがあります。コンビニは二十四時間あいていますから、とても便利です。",
+        "今日、私はコンビニでお弁当と水を買いました。お弁当は五百円で、水は百円でした。店員さんは「お弁当をあたためますか」と聞きました。私は「はい、おねがいします」と言いました。",
+        "私は千円を出しました。おつりは四百円でした。ふくろはもらいませんでした。"
+      ],
+      "translation": [
+        "There's a convenience store near my house. It's open twenty-four hours, so it's very convenient.",
+        "Today I bought a bento and water at the convenience store. The bento was 500 yen and the water was 100 yen. The clerk asked, \"Shall I heat up your bento?\" I said, \"Yes, please.\"",
+        "I paid with a 1,000-yen note. My change was 400 yen. I didn't take a bag."
+      ],
+      "questions": [
+        {"question": "コンビニは何時間あいていますか。", "options": ["八時間", "十二時間", "二十時間", "二十四時間"], "answer": "二十四時間"},
+        {"question": "今日、何を買いましたか。", "options": ["お弁当と水", "お弁当とお茶", "パンと水", "パンと牛乳"], "answer": "お弁当と水"},
+        {"question": "お弁当はいくらでしたか。", "options": ["百円", "四百円", "五百円", "六百円"], "answer": "五百円"},
+        {"question": "おつりはいくらでしたか。", "options": ["百円", "四百円", "五百円", "千円"], "answer": "四百円"},
+        {"question": "ふくろはどうしましたか。", "options": ["一つもらいました", "二つもらいました", "もらいませんでした", "買いました"], "answer": "もらいませんでした"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "at-the-register",
+      "title": "At the register",
+      "description": "Pay for a bento at a convenience store.",
+      "lines": [
+        {"speaker": "店員", "ja": "いらっしゃいませ。", "romaji": "Irasshaimase.", "en": "Welcome."},
+        {"speaker": "You", "ja": "すみません、このお弁当はいくらですか。", "romaji": "Sumimasen, kono obentou wa ikura desu ka.", "en": "Excuse me, how much is this bento?"},
+        {"speaker": "店員", "ja": "五百五十円です。あたためますか。", "romaji": "Gohyaku gojuu en desu. Atatamemasu ka.", "en": "It's 550 yen. Shall I heat it up?"},
+        {"speaker": "You", "ja": "はい、おねがいします。", "romaji": "Hai, onegai shimasu.", "en": "Yes, please."},
+        {"speaker": "店員", "ja": "ふくろはいりますか。", "romaji": "Fukuro wa irimasu ka.", "en": "Do you need a bag?"},
+        {"speaker": "You", "ja": "いいえ、いりません。レシートをください。", "romaji": "Iie, irimasen. Reshiito o kudasai.", "en": "No, I don't. The receipt, please."},
+        {"speaker": "店員", "ja": "はい、どうぞ。ありがとうございました。", "romaji": "Hai, douzo. Arigatou gozaimashita.", "en": "Here you are. Thank you very much."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "円", "kanji": "円", "meaning": "yen; circle", "difficulty": "easy"},
+    {"key": "百", "kanji": "百", "meaning": "hundred", "difficulty": "easy"},
+    {"key": "千", "kanji": "千", "meaning": "thousand", "difficulty": "easy"},
+    {"key": "万", "kanji": "万", "meaning": "ten thousand", "difficulty": "easy"},
+    {"key": "買", "kanji": "買", "meaning": "buy", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "shopping-list",
+      "title": "A trip to the convenience store",
+      "audio": "listening/n5/everyday-life/convenience-store.mp3",
+      "script": "listening/n5/everyday-life/convenience-store.txt",
+      "transcript": [
+        {"speaker": "ジェーン", "text": "たけしさん、今からコンビニへ行きますか。"},
+        {"speaker": "たけし", "text": "はい、行きます。何か買いますか。"},
+        {"speaker": "ジェーン", "text": "はい。牛乳を一本と、パンを二つおねがいします。"},
+        {"speaker": "たけし", "text": "牛乳一本とパン二つですね。"},
+        {"speaker": "ジェーン", "text": "はい。これ、千円です。"},
+        {"speaker": "たけし", "text": "わかりました。おにぎりもいりますか。"},
+        {"speaker": "ジェーン", "text": "いいえ、おにぎりはいりません。でも、チョコレートを一つください。"},
+        {"speaker": "たけし", "text": "はい。じゃ、行ってきます。"}
+      ],
+      "voices": {"ジェーン": "Kore", "たけし": "Puck"},
+      "questions": [
+        {"question": "たけしさんはどこへ行きますか。", "options": ["コンビニ", "駅", "学校"], "answer": "コンビニ"},
+        {"question": "パンはいくつ買いますか。", "options": ["一つ", "二つ", "三つ"], "answer": "二つ"},
+        {"question": "ジェーンさんがいらないものは何ですか。", "options": ["おにぎり", "チョコレート", "牛乳"], "answer": "おにぎり"}
+      ],
+      "fillIn": {
+        "instruction": "Complete Takeshi's shopping list.",
+        "lines": [
+          ["牛乳：", {"answer": "1", "accepted": ["一"]}, "本"],
+          ["パン：", {"answer": "2", "accepted": ["二"]}, "つ"],
+          "{{チョコレート}}：1つ",
+          ["お金：", {"answer": "1000", "accepted": ["千", "1,000"]}, "円"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "ikura",
+      "type": "fill-blank",
+      "title": "Asking the price",
+      "instruction": "Fill in the question word.",
+      "text": ["すみません、このお茶は", {"answer": "いくら", "explanation": "いくら asks \"how much\" for a price."}, "ですか。"],
+      "translation": "Excuse me, how much is this tea?"
+    },
+    {
+      "key": "one-bento",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["この", "お弁当を", "一つ", "ください"],
+      "accepted": ["このお弁当を一つください。"],
+      "explanation": "The number (一つ) comes after the thing and its を, right before ください.",
+      "translation": "One of these bento, please."
+    },
+    {
+      "key": "konbini-cloze",
+      "type": "paragraph-cloze",
+      "title": "Shopping at the konbini",
+      "focus": "で · を · 円 · 買いました",
+      "text": [
+        "私はコンビニ",
+        {"answer": "で", "explanation": "で marks the place where you do something."},
+        "お弁当",
+        {"answer": "を", "explanation": "を marks what you buy."},
+        "買いました。お弁当は五百",
+        {"answer": "円", "explanation": "円 (yen) follows the price."},
+        "でした。お茶も",
+        {"answer": "買いました", "explanation": "Past tense: 買います → 買いました."},
+        "。"
+      ],
+      "wordBank": ["で", "を", "円", "買いました", "に", "人"],
+      "translation": "I bought a bento at the convenience store. The bento was 500 yen. I also bought tea."
+    },
+    {
+      "key": "my-shopping",
+      "type": "guided-writing",
+      "title": "What I buy at the konbini",
+      "prompt": "コンビニで何を買いますか。いくらですか。書いてください。",
+      "promptTranslation": "What do you buy at the convenience store? How much is it? Write about it.",
+      "requirements": [
+        {"key": "kaimasu", "kind": "grammar", "label": "〜を買います", "detect": ["買います", "買いました", "かいます", "かいました"]},
+        {"key": "en", "kind": "vocabulary", "label": "a price in 円", "detect": ["円", "えん"]},
+        {"key": "item", "kind": "vocabulary", "label": "something to buy (お弁当・おにぎり・水…)", "detect": ["弁当", "べんとう", "おにぎり", "水", "お茶", "パン", "牛乳"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私は毎朝コンビニへ行きます。おにぎりとお茶を買います。おにぎりは百五十円です。お茶は百三十円です。"
+    }
+  ]
+}

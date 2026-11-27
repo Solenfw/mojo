@@ -1,0 +1,149 @@
+{
+  "key": "n5-hobbies-sports-exercise",
+  "title": "Sports & Exercise",
+  "summary": "Talk about playing and watching sports, and say who is good at what with 〜が上手です.",
+  "order": 1,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kana": "スポーツ", "romaji": "supootsu", "meaning": "sport", "example": "どんなスポーツが好きですか。", "exampleTranslation": "What sports do you like?"},
+    {"kana": "サッカー", "romaji": "sakkaa", "meaning": "football, soccer", "example": "兄はサッカーをします。", "exampleTranslation": "My older brother plays football."},
+    {"kanji": "野球", "kana": "やきゅう", "romaji": "yakyuu", "meaning": "baseball", "example": "テレビで野球を見ます。", "exampleTranslation": "I watch baseball on TV."},
+    {"kana": "テニス", "romaji": "tenisu", "meaning": "tennis", "example": "週末にテニスをします。", "exampleTranslation": "I play tennis at weekends."},
+    {"kanji": "泳ぐ", "kana": "およぐ", "romaji": "oyogu", "meaning": "to swim", "example": "夏は海で泳ぎます。", "exampleTranslation": "I swim in the sea in summer."},
+    {"kanji": "走る", "kana": "はしる", "romaji": "hashiru", "meaning": "to run", "example": "毎朝公園を走ります。", "exampleTranslation": "I run in the park every morning."},
+    {"kanji": "上手", "kana": "じょうず", "romaji": "jouzu", "meaning": "good at, skilful", "example": "姉は水泳が上手です。", "exampleTranslation": "My older sister is good at swimming."},
+    {"kanji": "下手", "kana": "へた", "romaji": "heta", "meaning": "bad at, unskilful", "example": "私はテニスが下手です。", "exampleTranslation": "I'm bad at tennis."},
+    {"kanji": "体", "kana": "からだ", "romaji": "karada", "meaning": "body; health", "example": "スポーツは体にいいです。", "exampleTranslation": "Sport is good for your health."},
+    {"kana": "チーム", "romaji": "chiimu", "meaning": "team", "example": "サッカーのチームは十一人です。", "exampleTranslation": "A football team has eleven players."}
+  ],
+  "reading": [
+    {
+      "key": "sporty-family",
+      "title": "スポーツが好きな家族",
+      "paragraphs": [
+        "私はスポーツが大好きです。毎朝、公園を三十分走ります。スポーツは体にいいです。",
+        "兄はサッカーが上手です。大学のチームで毎日練習しています。姉は水泳が上手です。夏はいつも海で泳ぎます。",
+        "私はテニスが好きですが、まだ下手です。週末は友だちとテニスをします。テレビで野球の試合を見るのも好きです。野球のチームは九人です。"
+      ],
+      "translation": [
+        "I love sport. Every morning I run in the park for thirty minutes. Sport is good for your health.",
+        "My older brother is good at football. He practises every day with his university team. My older sister is good at swimming. She always swims in the sea in summer.",
+        "I like tennis, but I'm still bad at it. At weekends I play tennis with friends. I also like watching baseball games on TV. A baseball team has nine players."
+      ],
+      "questions": [
+        {"question": "この人は毎朝何をしますか。", "options": ["公園を走ります", "テニスをします", "海で泳ぎます", "野球を見ます"], "answer": "公園を走ります"},
+        {"question": "お兄さんは何が上手ですか。", "options": ["サッカー", "テニス", "水泳", "野球"], "answer": "サッカー"},
+        {"question": "お姉さんは何が上手ですか。", "options": ["水泳", "テニス", "野球", "サッカー"], "answer": "水泳"},
+        {"question": "この人のテニスはどうですか。", "options": ["まだ下手です", "とても上手です", "好きじゃないです", "毎日練習します"], "answer": "まだ下手です"},
+        {"question": "野球のチームは何人ですか。", "options": ["五人", "九人", "十一人", "十五人"], "answer": "九人"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "lets-play-tennis",
+      "title": "What sports do you play?",
+      "description": "A friend asks about sports and invites you to play tennis.",
+      "lines": [
+        {"speaker": "友だち", "ja": "どんなスポーツが好きですか。", "romaji": "Donna supootsu ga suki desu ka.", "en": "What sports do you like?"},
+        {"speaker": "You", "ja": "サッカーが好きです。週末、友だちとします。", "romaji": "Sakkaa ga suki desu. Shuumatsu, tomodachi to shimasu.", "en": "I like football. I play it with friends at weekends."},
+        {"speaker": "友だち", "ja": "そうですか。上手ですか。", "romaji": "Sou desu ka. Jouzu desu ka.", "en": "Really? Are you good?"},
+        {"speaker": "You", "ja": "いいえ、あまり上手じゃないです。でも、楽しいです。", "romaji": "Iie, amari jouzu ja nai desu. Demo, tanoshii desu.", "en": "No, not very good. But it's fun."},
+        {"speaker": "友だち", "ja": "私はテニスをします。今度いっしょにしませんか。", "romaji": "Watashi wa tenisu o shimasu. Kondo issho ni shimasen ka.", "en": "I play tennis. Why don't we play together sometime?"},
+        {"speaker": "You", "ja": "いいですね。でも、私はテニスが下手ですよ。", "romaji": "Ii desu ne. Demo, watashi wa tenisu ga heta desu yo.", "en": "Sounds good. But I'm bad at tennis, you know."},
+        {"speaker": "友だち", "ja": "だいじょうぶですよ。", "romaji": "Daijoubu desu yo.", "en": "That's fine."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "体", "kanji": "体", "meaning": "body", "difficulty": "medium"},
+    {"key": "走", "kanji": "走", "meaning": "run", "difficulty": "medium"},
+    {"key": "五", "kanji": "五", "meaning": "five", "difficulty": "easy"},
+    {"key": "九", "kanji": "九", "meaning": "nine", "difficulty": "easy"},
+    {"key": "十", "kanji": "十", "meaning": "ten", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "sports-centre",
+      "title": "At the sports centre",
+      "audio": "listening/n5/hobbies/sports-exercise.mp3",
+      "script": "listening/n5/hobbies/sports-exercise.txt",
+      "transcript": [
+        {"speaker": "受付", "text": "こんにちは。さくらスポーツセンターへようこそ。"},
+        {"speaker": "客", "text": "こんにちは。プールは何時からですか。"},
+        {"speaker": "受付", "text": "プールは朝十時から夜九時までです。"},
+        {"speaker": "客", "text": "テニスもできますか。"},
+        {"speaker": "受付", "text": "はい。テニスは一時間五百円です。"},
+        {"speaker": "客", "text": "そうですか。月曜日は休みですか。"},
+        {"speaker": "受付", "text": "いいえ、休みは火曜日です。"},
+        {"speaker": "客", "text": "わかりました。じゃあ、明日の朝、泳ぎに来ます。"}
+      ],
+      "voices": {"受付": "Leda", "客": "Fenrir"},
+      "questions": [
+        {"question": "プールは何時からですか。", "options": ["九時", "十時", "十一時"], "answer": "十時"},
+        {"question": "スポーツセンターは何曜日が休みですか。", "options": ["月曜日", "火曜日", "水曜日"], "answer": "火曜日"},
+        {"question": "客は明日何をしますか。", "options": ["泳ぎます", "テニスをします", "走ります"], "answer": "泳ぎます"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the sports centre information.",
+        "lines": [
+          ["プール：朝", {"answer": "10", "accepted": ["十"]}, "時から夜", {"answer": "9", "accepted": ["九"]}, "時まで"],
+          ["テニス：一時間", {"answer": "500", "accepted": ["五百"]}, "円"],
+          ["休み：", {"answer": "火曜日", "accepted": ["かようび", "火曜"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "ga-jouzu",
+      "type": "fill-blank",
+      "title": "Good at something",
+      "instruction": "Fill in the particle.",
+      "text": ["兄はサッカー", {"answer": "が", "explanation": "上手 and 下手 take が for the skill: サッカーが上手です."}, "上手です。"],
+      "translation": "My older brother is good at football."
+    },
+    {
+      "key": "run-in-the-park",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["私は", "毎朝", "公園を", "走ります"],
+      "accepted": ["私は毎朝公園を走ります。"],
+      "explanation": "With movement verbs like 走る, を marks the place you move through: 公園を走ります.",
+      "translation": "I run in the park every morning."
+    },
+    {
+      "key": "sports-cloze",
+      "type": "paragraph-cloze",
+      "title": "Me and tennis",
+      "focus": "が上手 · 好き · 下手 · します",
+      "text": [
+        "姉はテニス",
+        {"answer": "が", "explanation": "が marks the skill someone is good at."},
+        "上手です。私もテニスが",
+        {"answer": "好き", "explanation": "好き: like."},
+        "ですが、まだ",
+        {"answer": "下手", "explanation": "下手 (bad at) is the opposite of 上手."},
+        "です。毎週末、姉とテニスを",
+        {"answer": "します", "explanation": "Ball games are played with する: テニスをします."},
+        "。"
+      ],
+      "wordBank": ["が", "好き", "下手", "します", "を", "上手"],
+      "translation": "My older sister is good at tennis. I like tennis too, but I'm still bad at it. I play tennis with my sister every weekend."
+    },
+    {
+      "key": "my-sport",
+      "type": "guided-writing",
+      "title": "My favourite sport",
+      "prompt": "あなたの好きなスポーツについて書いてください。上手ですか、下手ですか。",
+      "promptTranslation": "Write about a sport you like. Are you good at it, or bad at it?",
+      "requirements": [
+        {"key": "jouzu", "kind": "grammar", "label": "〜が上手です／下手です", "detect": ["上手", "下手", "じょうず", "へた"]},
+        {"key": "suki", "kind": "grammar", "label": "〜が好きです", "detect": ["好き", "すき"]},
+        {"key": "sport", "kind": "vocabulary", "label": "a sport (サッカー・野球・テニス…)", "detect": ["サッカー", "野球", "テニス", "水泳", "バスケ", "スポーツ", "泳", "走"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私はサッカーが好きです。毎週土曜日にチームで練習します。でも、まだ上手じゃないです。兄はサッカーがとても上手です。"
+    }
+  ]
+}

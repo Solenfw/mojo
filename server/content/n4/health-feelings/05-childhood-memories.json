@@ -1,0 +1,149 @@
+{
+  "key": "n4-health-feelings-childhood-memories",
+  "title": "Dreams & Childhood Memories",
+  "summary": "Share childhood memories and past habits with 〜たとき and 〜ていた.",
+  "order": 5,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "思い出", "kana": "おもいで", "romaji": "omoide", "meaning": "memory, recollection", "example": "楽しい思い出がたくさんある。", "exampleTranslation": "I have lots of happy memories."},
+    {"kana": "なつかしい", "romaji": "natsukashii", "meaning": "nostalgic, dear old", "example": "この歌はなつかしい。", "exampleTranslation": "This song brings back memories."},
+    {"kanji": "小学生", "kana": "しょうがくせい", "romaji": "shougakusei", "meaning": "primary school pupil", "example": "小学生のとき、犬を飼っていた。", "exampleTranslation": "When I was at primary school, we had a dog."},
+    {"kanji": "兄弟", "kana": "きょうだい", "romaji": "kyoudai", "meaning": "siblings", "example": "兄弟は何人いますか。", "exampleTranslation": "How many siblings do you have?"},
+    {"kanji": "祖父", "kana": "そふ", "romaji": "sofu", "meaning": "(my) grandfather", "example": "祖父は昔、先生だった。", "exampleTranslation": "My grandfather used to be a teacher."},
+    {"kanji": "祖母", "kana": "そぼ", "romaji": "sobo", "meaning": "(my) grandmother", "example": "祖母は料理が上手だ。", "exampleTranslation": "My grandmother is a good cook."},
+    {"kanji": "田舎", "kana": "いなか", "romaji": "inaka", "meaning": "countryside; hometown", "example": "夏休みは田舎へ帰る。", "exampleTranslation": "I go back to the countryside for the summer holidays."},
+    {"kanji": "虫", "kana": "むし", "romaji": "mushi", "meaning": "insect, bug", "example": "子どもは虫が好きだ。", "exampleTranslation": "Children like insects."},
+    {"kanji": "捕まえる", "kana": "つかまえる", "romaji": "tsukamaeru", "meaning": "to catch", "example": "川で魚を捕まえた。", "exampleTranslation": "I caught fish in the river."},
+    {"kanji": "泣く", "kana": "なく", "romaji": "naku", "meaning": "to cry", "example": "映画を見て泣いた。", "exampleTranslation": "I cried watching the film."}
+  ],
+  "reading": [
+    {
+      "key": "summers-at-grandpas",
+      "title": "祖父の家の夏",
+      "paragraphs": [
+        "小学生のとき、夏休みになると、毎年田舎の祖父と祖母の家へ行った。祖父の家は山の近くにあって、まわりには川や田んぼがあった。",
+        "兄と私は、毎日朝から晩まで外で遊んでいた。川で魚をとったり、森で虫を捕まえたりした。小さいころは虫がこわくて泣いたこともあったが、兄が捕まえ方を教えてくれた。",
+        "夜は、祖母が切ってくれたスイカを食べながら、祖父の昔の話を聞いた。今、祖父の家はもうないが、あの夏の思い出は今でもとてもなつかしい。去年、自分の子どもを連れて同じ川へ行ったとき、なみだが出そうになった。"
+      ],
+      "translation": [
+        "When I was at primary school, every summer holiday we went to my grandparents' house in the countryside. Their house was near the mountains, surrounded by rivers and rice fields.",
+        "My older brother and I played outside from morning till night every day. We caught fish in the river and insects in the woods. When I was little I was scared of insects and sometimes cried, but my brother taught me how to catch them.",
+        "In the evenings we ate watermelon my grandmother had cut for us while listening to my grandfather's stories of the old days. The house is gone now, but I still remember those summers fondly. Last year, when I took my own child to the same river, I nearly cried."
+      ],
+      "questions": [
+        {"question": "小学生のとき、夏休みにどこへ行きましたか。", "options": ["田舎の祖父と祖母の家", "海の近くのホテル", "東京の兄の家", "外国"], "answer": "田舎の祖父と祖母の家"},
+        {"question": "祖父の家のまわりには何がありましたか。", "options": ["川や田んぼ", "大きいデパート", "海と砂浜", "高いビル"], "answer": "川や田んぼ"},
+        {"question": "兄は何を教えてくれましたか。", "options": ["虫の捕まえ方", "泳ぎ方", "スイカの切り方", "魚の料理"], "answer": "虫の捕まえ方"},
+        {"question": "夜は何をしましたか。", "options": ["スイカを食べながら祖父の話を聞いた", "テレビを見た", "花火をした", "宿題をした"], "answer": "スイカを食べながら祖父の話を聞いた"},
+        {"question": "去年、この人は何をしましたか。", "options": ["子どもを連れて同じ川へ行った", "祖父の家を建てた", "兄と虫を捕まえた", "田舎に引っ越した"], "answer": "子どもを連れて同じ川へ行った"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "as-a-child",
+      "title": "What were you like as a child?",
+      "description": "A friend asks about your childhood and what you wanted to be.",
+      "lines": [
+        {"speaker": "友だち", "ja": "子どものとき、どんな子どもでしたか。", "romaji": "Kodomo no toki, donna kodomo deshita ka.", "en": "What were you like as a child?"},
+        {"speaker": "You", "ja": "外で遊ぶのが大好きな子どもでした。毎日暗くなるまで遊んでいました。", "romaji": "Soto de asobu no ga daisuki na kodomo deshita. Mainichi kuraku naru made asonde imashita.", "en": "I loved playing outside. I played every day until it got dark."},
+        {"speaker": "友だち", "ja": "そうですか。何になりたかったですか。", "romaji": "Sou desu ka. Nani ni naritakatta desu ka.", "en": "Really? What did you want to be?"},
+        {"speaker": "You", "ja": "小学生のときは、サッカー選手になりたかったです。", "romaji": "Shougakusei no toki wa, sakkaa senshu ni naritakatta desu.", "en": "At primary school I wanted to be a footballer."},
+        {"speaker": "友だち", "ja": "今もサッカーをしますか。", "romaji": "Ima mo sakkaa o shimasu ka.", "en": "Do you still play football?"},
+        {"speaker": "You", "ja": "いいえ、今はしません。でも、試合を見ると、子どものときを思い出します。", "romaji": "Iie, ima wa shimasen. Demo, shiai o miru to, kodomo no toki o omoidashimasu.", "en": "No, not now. But watching a match reminds me of when I was a kid."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "兄", "kanji": "兄", "meaning": "older brother", "difficulty": "easy"},
+    {"key": "弟", "kanji": "弟", "meaning": "younger brother", "difficulty": "medium"},
+    {"key": "姉", "kanji": "姉", "meaning": "older sister", "difficulty": "medium"},
+    {"key": "妹", "kanji": "妹", "meaning": "younger sister", "difficulty": "medium"},
+    {"key": "去", "kanji": "去", "meaning": "leave; past", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "grandmas-childhood",
+      "title": "Grandma's childhood",
+      "audio": "listening/n4/health-feelings/childhood-memories.mp3",
+      "script": "listening/n4/health-feelings/childhood-memories.txt",
+      "transcript": [
+        {"speaker": "孫", "text": "おばあちゃん、子どものときは、どんな生活だったの？"},
+        {"speaker": "おばあちゃん", "text": "そうねえ。私が子どものときは、家にテレビがなかったのよ。"},
+        {"speaker": "孫", "text": "えっ、本当？じゃあ、夜は何をしていたの？"},
+        {"speaker": "おばあちゃん", "text": "家族みんなでラジオを聞いたり、本を読んだりしていたわ。"},
+        {"speaker": "孫", "text": "学校にはどうやって行ってたの？"},
+        {"speaker": "おばあちゃん", "text": "毎日一時間歩いて行ったのよ。雪の日は大変だったわ。"},
+        {"speaker": "孫", "text": "一時間も！すごいね。"},
+        {"speaker": "おばあちゃん", "text": "でも、友だちとおしゃべりしながら歩いたから、楽しかったわよ。"}
+      ],
+      "voices": {"孫": "Puck", "おばあちゃん": "Leda"},
+      "questions": [
+        {"question": "おばあさんが子どものとき、家に何がありませんでしたか。", "options": ["テレビ", "ラジオ", "本"], "answer": "テレビ"},
+        {"question": "夜は何をしていましたか。", "options": ["ラジオを聞いたり、本を読んだりしていた", "テレビを見ていた", "友だちと遊んでいた"], "answer": "ラジオを聞いたり、本を読んだりしていた"},
+        {"question": "学校まではどうやって行きましたか。", "options": ["歩いて一時間", "バスで三十分", "自転車で一時間"], "answer": "歩いて一時間"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about Grandma's childhood.",
+        "lines": [
+          ["家になかったもの：", {"answer": "テレビ"}],
+          ["夜：家族で", {"answer": "ラジオ"}, "を聞いた"],
+          ["学校まで：歩いて", {"answer": "1", "accepted": ["一"]}, "時間"],
+          ["大変だった日：", {"answer": "雪", "accepted": ["ゆき"]}, "の日"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "toki",
+      "type": "fill-blank",
+      "title": "When I was a child",
+      "instruction": "Fill in the word for \"when\".",
+      "text": ["子どもの", {"answer": "とき", "accepted": ["時"], "explanation": "Noun + のとき / plain form + とき: at the time when…"}, "、よく川で遊びました。"],
+      "translation": "When I was a child, I often played by the river."
+    },
+    {
+      "key": "had-a-dog",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["小学生の", "とき、", "犬を", "飼っていました"],
+      "accepted": ["小学生のとき、犬を飼っていました。"],
+      "explanation": "〜とき sets the time; 〜ていました describes a situation that lasted in the past.",
+      "translation": "When I was at primary school, we had a dog."
+    },
+    {
+      "key": "memories-cloze",
+      "type": "paragraph-cloze",
+      "title": "Summer memories",
+      "focus": "〜とき · 田舎 · 思い出 · なつかしい",
+      "text": [
+        "子どもの",
+        {"answer": "とき", "explanation": "子どものとき: when I was a child."},
+        "、夏休みには毎年",
+        {"answer": "田舎", "explanation": "田舎: the countryside."},
+        "の祖父の家へ行きました。そこで遊んだことは、いい",
+        {"answer": "思い出", "explanation": "思い出: a memory."},
+        "です。今でもとても",
+        {"answer": "なつかしい", "explanation": "なつかしい: brings back fond memories."},
+        "です。"
+      ],
+      "wordBank": ["とき", "田舎", "思い出", "なつかしい", "夢", "泣く"],
+      "translation": "When I was a child, I went to my grandfather's house in the countryside every summer holiday. Playing there is a happy memory. Even now it brings back fond memories."
+    },
+    {
+      "key": "my-childhood",
+      "type": "guided-writing",
+      "title": "A childhood memory",
+      "prompt": "子どものときの思い出について書いてください。よく何をしていましたか。",
+      "promptTranslation": "Write about a memory from your childhood. What did you often do?",
+      "requirements": [
+        {"key": "toki", "kind": "grammar", "label": "〜とき", "detect": ["とき", "時"]},
+        {"key": "te-ita", "kind": "grammar", "label": "〜ていた (past habit)", "detect": ["ていました", "でいました", "ていた", "でいた"]},
+        {"key": "memory", "kind": "vocabulary", "label": "思い出・なつかしい・小学生…", "detect": ["思い出", "なつかし", "小学生", "子ども"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "小学生のとき、私は毎日友だちと公園でサッカーをしていました。夏休みには、家族で海へ行きました。父が泳ぎ方を教えてくれました。今でもその夏の思い出はとてもなつかしいです。"
+    }
+  ]
+}

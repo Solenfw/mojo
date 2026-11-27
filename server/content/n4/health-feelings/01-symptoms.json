@@ -1,0 +1,149 @@
+{
+  "key": "n4-health-feelings-symptoms",
+  "title": "Describing Symptoms in Detail",
+  "summary": "Explain symptoms and injuries to a doctor, follow medical advice, and talk about mishaps with 〜てしまいました.",
+  "order": 1,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kanji": "医者", "kana": "いしゃ", "romaji": "isha", "meaning": "doctor", "example": "医者に診てもらった。", "exampleTranslation": "I was seen by a doctor."},
+    {"kanji": "病気", "kana": "びょうき", "romaji": "byouki", "meaning": "illness", "example": "祖父は病気で入院している。", "exampleTranslation": "My grandfather is in hospital with an illness."},
+    {"kanji": "入院", "kana": "にゅういん", "romaji": "nyuuin", "meaning": "hospitalisation", "example": "一週間入院した。", "exampleTranslation": "I was in hospital for a week."},
+    {"kanji": "退院", "kana": "たいいん", "romaji": "taiin", "meaning": "leaving hospital", "example": "明日退院できる。", "exampleTranslation": "I can leave hospital tomorrow."},
+    {"kanji": "症状", "kana": "しょうじょう", "romaji": "shoujou", "meaning": "symptom", "example": "どんな症状がありますか。", "exampleTranslation": "What symptoms do you have?"},
+    {"kana": "せき", "romaji": "seki", "meaning": "cough", "example": "せきが止まらない。", "exampleTranslation": "I can't stop coughing."},
+    {"kanji": "治る", "kana": "なおる", "romaji": "naoru", "meaning": "to get better, heal", "example": "かぜが治った。", "exampleTranslation": "My cold is better."},
+    {"kanji": "注射", "kana": "ちゅうしゃ", "romaji": "chuusha", "meaning": "injection", "example": "病院で注射をした。", "exampleTranslation": "I had an injection at the hospital."},
+    {"kanji": "骨折", "kana": "こっせつ", "romaji": "kossetsu", "meaning": "broken bone", "example": "スキーで足を骨折した。", "exampleTranslation": "I broke my leg skiing."},
+    {"kanji": "気分", "kana": "きぶん", "romaji": "kibun", "meaning": "how you feel, mood", "example": "今日は気分がいい。", "exampleTranslation": "I feel good today."}
+  ],
+  "reading": [
+    {
+      "key": "broken-leg",
+      "title": "サッカーでけがをした",
+      "paragraphs": [
+        "先週の日曜日、サッカーの試合中に転んで、足をけがしてしまった。とても痛かったので、すぐに病院へ行った。医者にレントゲンを撮ってもらうと、骨折していることがわかった。",
+        "三日間入院しなければならなかった。そのあいだに、かぜもひいてしまって、せきと熱が出た。医者は「心配しないでください。注射をすれば、すぐ治りますよ」と言った。",
+        "今週の水曜日に退院した。まだ松葉づえを使っているが、気分はもうだいぶいい。医者には「一か月はスポーツをしないでください」と言われた。早く治って、またサッカーをしたい。"
+      ],
+      "translation": [
+        "Last Sunday I fell during a football match and hurt my leg. It hurt a lot, so I went straight to hospital. When the doctor X-rayed it, it turned out to be broken.",
+        "I had to stay in hospital for three days. While I was there I caught a cold too, and got a cough and a fever. The doctor said, \"Don't worry. With an injection, you'll soon get better.\"",
+        "I left hospital this Wednesday. I'm still on crutches, but I already feel much better. The doctor told me not to do any sport for a month. I want to get better quickly and play football again."
+      ],
+      "questions": [
+        {"question": "この人はどうしてけがをしましたか。", "options": ["サッカーの試合中に転んだから", "自転車の事故にあったから", "階段から落ちたから", "スキーで転んだから"], "answer": "サッカーの試合中に転んだから"},
+        {"question": "病院で何がわかりましたか。", "options": ["骨折していること", "かぜをひいていること", "熱があること", "何もなかったこと"], "answer": "骨折していること"},
+        {"question": "何日間入院しましたか。", "options": ["一日", "三日間", "一週間", "一か月"], "answer": "三日間"},
+        {"question": "入院中にどうなりましたか。", "options": ["かぜをひいて、せきと熱が出た", "足がすぐ治った", "おなかが痛くなった", "サッカーの試合を見た"], "answer": "かぜをひいて、せきと熱が出た"},
+        {"question": "医者に何と言われましたか。", "options": ["一か月はスポーツをしないで", "毎日走ってください", "もう一度入院して", "来週サッカーをしてもいい"], "answer": "一か月はスポーツをしないで"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "seeing-the-doctor",
+      "title": "At the doctor's",
+      "description": "Explain your symptoms to the doctor and ask what you can do.",
+      "lines": [
+        {"speaker": "医者", "ja": "今日はどうしましたか。", "romaji": "Kyou wa dou shimashita ka.", "en": "What brings you in today?"},
+        {"speaker": "You", "ja": "昨日の夜から頭が痛くて、せきが出るんです。", "romaji": "Kinou no yoru kara atama ga itakute, seki ga deru n desu.", "en": "Since last night I've had a headache and a cough."},
+        {"speaker": "医者", "ja": "熱はありますか。", "romaji": "Netsu wa arimasu ka.", "en": "Do you have a fever?"},
+        {"speaker": "You", "ja": "今朝はかったら、三十八度ありました。", "romaji": "Kesa hakattara, sanjuuhachi-do arimashita.", "en": "When I took my temperature this morning, it was 38."},
+        {"speaker": "医者", "ja": "のどを見せてください。…かぜですね。薬を出しますから、三日ぐらい家で休んでください。", "romaji": "Nodo o misete kudasai. ... Kaze desu ne. Kusuri o dashimasu kara, mikka gurai ie de yasunde kudasai.", "en": "Let me see your throat. ... It's a cold. I'll prescribe some medicine, so rest at home for about three days."},
+        {"speaker": "You", "ja": "わかりました。おふろに入ってもいいですか。", "romaji": "Wakarimashita. Ofuro ni haitte mo ii desu ka.", "en": "I see. Can I take a bath?"},
+        {"speaker": "医者", "ja": "熱が下がるまでは、やめておいてください。", "romaji": "Netsu ga sagaru made wa, yamete oite kudasai.", "en": "Please don't until your fever goes down."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "医", "kanji": "医", "meaning": "medicine, doctor", "difficulty": "medium"},
+    {"key": "者", "kanji": "者", "meaning": "person", "difficulty": "medium"},
+    {"key": "病", "kanji": "病", "meaning": "illness", "difficulty": "hard"},
+    {"key": "院", "kanji": "院", "meaning": "institution", "difficulty": "medium"},
+    {"key": "薬", "kanji": "薬", "meaning": "medicine", "difficulty": "hard"}
+  ],
+  "listening": [
+    {
+      "key": "calling-in-sick",
+      "title": "Calling in sick",
+      "audio": "listening/n4/health-feelings/symptoms.mp3",
+      "script": "listening/n4/health-feelings/symptoms.txt",
+      "transcript": [
+        {"speaker": "田中", "text": "もしもし、課長、おはようございます。田中です。"},
+        {"speaker": "課長", "text": "ああ、田中さん。どうしたの？"},
+        {"speaker": "田中", "text": "すみません、昨日の夜から熱が出てしまって、今日は休ませていただきたいんですが。"},
+        {"speaker": "課長", "text": "大丈夫？熱は何度？"},
+        {"speaker": "田中", "text": "三十九度です。これから病院に行くつもりです。"},
+        {"speaker": "課長", "text": "わかった。今日の会議の資料は、山田さんに渡しておいてくれる？"},
+        {"speaker": "田中", "text": "はい、メールで送っておきます。本当にすみません。"},
+        {"speaker": "課長", "text": "ゆっくり休んでね。"}
+      ],
+      "voices": {"田中": "Puck", "課長": "Leda"},
+      "questions": [
+        {"question": "田中さんはどうして電話しましたか。", "options": ["熱が出て、会社を休みたいから", "会議に遅れるから", "資料をなくしたから"], "answer": "熱が出て、会社を休みたいから"},
+        {"question": "熱は何度ですか。", "options": ["三十七度", "三十八度", "三十九度"], "answer": "三十九度"},
+        {"question": "会議の資料はどうしますか。", "options": ["山田さんにメールで送る", "課長に渡す", "明日持っていく"], "answer": "山田さんにメールで送る"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the manager's notes.",
+        "lines": [
+          ["田中さんの熱：", {"answer": "39", "accepted": ["三十九"]}, "度"],
+          ["これから：", {"answer": "病院", "accepted": ["びょういん"]}, "に行く"],
+          ["会議の資料：", {"answer": "山田", "accepted": ["やまだ"]}, "さんに", {"answer": "メール"}, "で送る"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "te-shimatta",
+      "type": "fill-blank",
+      "title": "It happened (unfortunately)",
+      "instruction": "Fill in the ending that shows regret.",
+      "text": ["雨にぬれて、かぜをひいて", {"answer": "しまいました", "accepted": ["しまった"], "explanation": "〜てしまう: something happened that you didn't want, or regret."}, "。"],
+      "translation": "I got caught in the rain and ended up catching a cold."
+    },
+    {
+      "key": "left-umbrella",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["電車の中に", "かさを", "忘れて", "しまいました"],
+      "accepted": ["電車の中にかさを忘れてしまいました。"],
+      "explanation": "Where (電車の中に), what (かさを), then 忘れてしまいました (I ended up leaving it).",
+      "translation": "I left my umbrella on the train."
+    },
+    {
+      "key": "injury-cloze",
+      "type": "paragraph-cloze",
+      "title": "A skiing accident",
+      "focus": "〜てしまう · 医者 · 入院 · 治る",
+      "text": [
+        "スキーで足をけがして",
+        {"answer": "しまいました", "explanation": "〜てしまいました: an unwanted result."},
+        "。",
+        {"answer": "医者", "explanation": "医者: doctor."},
+        "に、一週間",
+        {"answer": "入院", "explanation": "入院する: stay in hospital."},
+        "しなければならないと言われました。早く",
+        {"answer": "治って", "explanation": "治る: get better."},
+        "ほしいです。"
+      ],
+      "wordBank": ["しまいました", "医者", "入院", "治って", "退院", "おきました"],
+      "translation": "I hurt my leg skiing. The doctor told me I have to stay in hospital for a week. I want it to get better soon."
+    },
+    {
+      "key": "when-i-was-ill",
+      "type": "guided-writing",
+      "title": "When I was ill or hurt",
+      "prompt": "病気やけがをした経験について書いてください。どんな症状でしたか。医者に何と言われましたか。",
+      "promptTranslation": "Write about a time you were ill or injured. What were the symptoms? What did the doctor tell you?",
+      "requirements": [
+        {"key": "te-shimatta", "kind": "grammar", "label": "〜てしまった", "detect": ["てしま", "でしま", "ちゃっ", "じゃっ"]},
+        {"key": "symptom", "kind": "vocabulary", "label": "symptoms (熱・せき・痛い…)", "detect": ["熱", "せき", "痛", "けが", "骨折"]},
+        {"key": "medical", "kind": "vocabulary", "label": "病院・医者・薬", "detect": ["病院", "医者", "薬"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "去年の冬、インフルエンザになってしまいました。熱が三十九度もあって、せきも出ました。病院へ行くと、医者に「一週間学校を休んでください」と言われました。薬を飲んで、たくさん寝たら、五日で治りました。"
+    }
+  ]
+}

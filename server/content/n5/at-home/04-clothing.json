@@ -1,0 +1,145 @@
+{
+  "key": "n5-at-home-clothing",
+  "title": "Clothing & Getting Ready",
+  "summary": "Put on and take off clothes with 着る・はく・かぶる・脱ぐ, and describe colours.",
+  "order": 4,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "服", "kana": "ふく", "romaji": "fuku", "meaning": "clothes", "example": "新しい服を買いました。", "exampleTranslation": "I bought new clothes."},
+    {"kanji": "着る", "kana": "きる", "romaji": "kiru", "meaning": "to put on, wear (tops)", "example": "白いシャツを着ます。", "exampleTranslation": "I'll wear a white shirt."},
+    {"kana": "はく", "romaji": "haku", "meaning": "to put on, wear (shoes, trousers)", "example": "くつをはいてください。", "exampleTranslation": "Please put on your shoes."},
+    {"kana": "かぶる", "romaji": "kaburu", "meaning": "to put on, wear (hats)", "example": "夏はぼうしをかぶります。", "exampleTranslation": "I wear a hat in summer."},
+    {"kanji": "脱ぐ", "kana": "ぬぐ", "romaji": "nugu", "meaning": "to take off (clothes, shoes)", "example": "ここでくつを脱いでください。", "exampleTranslation": "Please take off your shoes here."},
+    {"kana": "くつ", "romaji": "kutsu", "meaning": "shoes", "example": "黒いくつをはきます。", "exampleTranslation": "I'll wear black shoes."},
+    {"kana": "ぼうし", "romaji": "boushi", "meaning": "hat, cap", "example": "赤いぼうしをかぶっています。", "exampleTranslation": "He's wearing a red cap."},
+    {"kanji": "色", "kana": "いろ", "romaji": "iro", "meaning": "colour", "example": "何色が好きですか。", "exampleTranslation": "What colour do you like?"},
+    {"kanji": "赤い", "kana": "あかい", "romaji": "akai", "meaning": "red", "example": "赤いセーターを着ています。", "exampleTranslation": "She's wearing a red sweater."},
+    {"kanji": "白い", "kana": "しろい", "romaji": "shiroi", "meaning": "white", "example": "このシャツは白いです。", "exampleTranslation": "This shirt is white."}
+  ],
+  "reading": [
+    {
+      "key": "party-clothes",
+      "title": "パーティーの服",
+      "paragraphs": [
+        "今日は友だちの誕生日パーティーです。何を着ますか。私は服がたくさんありますが、いつも時間がかかります。",
+        "今日は白いシャツを着て、青いズボンをはきます。くつは黒いくつです。それから、赤いぼうしもかぶります。",
+        "パーティーは友だちの家です。日本では、家に入る時、くつを脱ぎます。私のくつは古いですから、来週、新しいくつを買いたいです。"
+      ],
+      "translation": [
+        "Today is my friend's birthday party. What shall I wear? I have lots of clothes, but it always takes me a long time.",
+        "Today I'll wear a white shirt and blue trousers. My shoes are black. And I'll wear a red cap too.",
+        "The party is at my friend's house. In Japan you take off your shoes when you go into a house. My shoes are old, so next week I want to buy new ones."
+      ],
+      "questions": [
+        {"question": "今日は何がありますか。", "options": ["友だちの誕生日パーティー", "学校の運動会", "家族の旅行", "日本語の試験"], "answer": "友だちの誕生日パーティー"},
+        {"question": "シャツは何色ですか。", "options": ["白", "青", "黒", "赤"], "answer": "白"},
+        {"question": "ぼうしは何色ですか。", "options": ["白", "青", "黒", "赤"], "answer": "赤"},
+        {"question": "日本では、家に入る時、何をしますか。", "options": ["くつを脱ぎます", "ぼうしをかぶります", "服を着ます", "くつをはきます"], "answer": "くつを脱ぎます"},
+        {"question": "来週、何を買いたいですか。", "options": ["新しいくつ", "新しいシャツ", "赤いぼうし", "青いズボン"], "answer": "新しいくつ"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "buying-a-shirt",
+      "title": "Buying a shirt",
+      "description": "Find a white shirt in the right size at a clothes shop.",
+      "lines": [
+        {"speaker": "店員", "ja": "いらっしゃいませ。何をおさがしですか。", "romaji": "Irasshaimase. Nani o osagashi desu ka.", "en": "Welcome. What are you looking for?"},
+        {"speaker": "You", "ja": "白いシャツはありますか。", "romaji": "Shiroi shatsu wa arimasu ka.", "en": "Do you have white shirts?"},
+        {"speaker": "店員", "ja": "はい、こちらです。着てみますか。", "romaji": "Hai, kochira desu. Kite mimasu ka.", "en": "Yes, here they are. Would you like to try one on?"},
+        {"speaker": "You", "ja": "はい。…ちょっと小さいですね。", "romaji": "Hai. ... Chotto chiisai desu ne.", "en": "Yes. ... It's a bit small."},
+        {"speaker": "店員", "ja": "じゃあ、こちらはいかがですか。Lサイズです。", "romaji": "Jaa, kochira wa ikaga desu ka. Eru saizu desu.", "en": "Then how about this one? It's a large."},
+        {"speaker": "You", "ja": "ちょうどいいです。これをください。", "romaji": "Choudo ii desu. Kore o kudasai.", "en": "This is just right. I'll take it."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "白", "kanji": "白", "meaning": "white", "difficulty": "easy"},
+    {"key": "赤", "kanji": "赤", "meaning": "red", "difficulty": "medium"},
+    {"key": "青", "kanji": "青", "meaning": "blue", "difficulty": "medium"},
+    {"key": "服", "kanji": "服", "meaning": "clothes", "difficulty": "medium"},
+    {"key": "古", "kanji": "古", "meaning": "old", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "lost-boy",
+      "title": "A lost child announcement",
+      "audio": "listening/n5/at-home/clothing.mp3",
+      "script": "listening/n5/at-home/clothing.txt",
+      "transcript": [
+        {"speaker": "アナウンス", "text": "お客さまにお知らせします。五さいの男の子をさがしています。名前は、ゆうたくんです。"},
+        {"speaker": "アナウンス", "text": "ゆうたくんは、青いシャツを着て、白いズボンをはいています。"},
+        {"speaker": "アナウンス", "text": "赤いぼうしをかぶって、黒いくつをはいています。"},
+        {"speaker": "アナウンス", "text": "ゆうたくんを見た方は、一階のサービスカウンターまでお知らせください。"}
+      ],
+      "voices": {"アナウンス": "Despina"},
+      "questions": [
+        {"question": "ゆうたくんは何さいですか。", "options": ["三さい", "五さい", "七さい"], "answer": "五さい"},
+        {"question": "ゆうたくんのシャツは何色ですか。", "options": ["青", "白", "赤"], "answer": "青"},
+        {"question": "ゆうたくんを見た人は、どこへ行きますか。", "options": ["一階のサービスカウンター", "二階のレストラン", "駅"], "answer": "一階のサービスカウンター"}
+      ],
+      "fillIn": {
+        "instruction": "Note what Yuta is wearing.",
+        "lines": [
+          ["シャツ：", {"answer": "青い", "accepted": ["あおい", "青"]}],
+          ["ズボン：", {"answer": "白い", "accepted": ["しろい", "白"]}],
+          ["ぼうし：", {"answer": "赤い", "accepted": ["あかい", "赤"]}],
+          ["くつ：", {"answer": "黒い", "accepted": ["くろい", "黒"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "kaburu",
+      "type": "fill-blank",
+      "title": "Hats, shirts and shoes",
+      "instruction": "Fill in the right verb for a hat.",
+      "text": ["夏はぼうしを", {"answer": "かぶります", "explanation": "Hats take かぶる; tops take 着る; shoes and trousers take はく."}, "。"],
+      "translation": "I wear a hat in summer."
+    },
+    {
+      "key": "wearing-white",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["白い", "シャツを", "着て", "います"],
+      "accepted": ["白いシャツを着ています。"],
+      "explanation": "〜ています with clothing verbs means \"is wearing\".",
+      "translation": "I'm wearing a white shirt."
+    },
+    {
+      "key": "getting-dressed-cloze",
+      "type": "paragraph-cloze",
+      "title": "Getting dressed",
+      "focus": "着る · はく · かぶる · 脱ぐ",
+      "text": [
+        "今日は赤いシャツを",
+        {"answer": "着ます", "explanation": "Shirts take 着る."},
+        "。黒いズボンを",
+        {"answer": "はきます", "explanation": "Trousers take はく."},
+        "。ぼうしも",
+        {"answer": "かぶります", "explanation": "Hats take かぶる."},
+        "。家に入る時は、くつを",
+        {"answer": "脱ぎます", "explanation": "To take off clothes or shoes: 脱ぐ."},
+        "。"
+      ],
+      "wordBank": ["着ます", "はきます", "かぶります", "脱ぎます", "洗います", "買います"],
+      "translation": "Today I'll wear a red shirt. I'll wear black trousers. I'll wear a hat too. When I go into a house, I take off my shoes."
+    },
+    {
+      "key": "what-im-wearing",
+      "type": "guided-writing",
+      "title": "What I'm wearing today",
+      "prompt": "今日、あなたはどんな服を着ていますか。色も書いてください。",
+      "promptTranslation": "What are you wearing today? Include the colours.",
+      "requirements": [
+        {"key": "wearing", "kind": "grammar", "label": "着ています・はいています", "detect": ["着て", "はいて", "かぶって", "きて"]},
+        {"key": "colour", "kind": "vocabulary", "label": "a colour (赤い・白い・青い・黒い)", "detect": ["赤", "白", "青", "黒", "あか", "しろ", "あお", "くろ"]},
+        {"key": "clothes", "kind": "vocabulary", "label": "clothes (シャツ・ズボン・くつ…)", "detect": ["シャツ", "ズボン", "スカート", "くつ", "ぼうし", "服"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "今日は青いシャツを着ています。黒いズボンをはいています。くつは白いです。ぼうしはかぶっていません。"
+    }
+  ]
+}

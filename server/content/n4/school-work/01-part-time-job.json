@@ -1,0 +1,149 @@
+{
+  "key": "n4-school-work-part-time-job",
+  "title": "Applying for a Part-Time Job",
+  "summary": "Read a job ad, apply, and talk about what you can do with 〜ことができます in an interview.",
+  "order": 1,
+  "estimatedMinutes": 35,
+  "vocabulary": [
+    {"kana": "アルバイト", "romaji": "arubaito", "meaning": "part-time job", "example": "週末にアルバイトをしている。", "exampleTranslation": "I work a part-time job at weekends."},
+    {"kanji": "働く", "kana": "はたらく", "romaji": "hataraku", "meaning": "to work", "example": "兄は銀行で働いている。", "exampleTranslation": "My older brother works at a bank."},
+    {"kanji": "仕事", "kana": "しごと", "romaji": "shigoto", "meaning": "work, job", "example": "仕事は五時に終わる。", "exampleTranslation": "Work finishes at five."},
+    {"kanji": "面接", "kana": "めんせつ", "romaji": "mensetsu", "meaning": "interview", "example": "明日、アルバイトの面接がある。", "exampleTranslation": "I have a job interview tomorrow."},
+    {"kanji": "時給", "kana": "じきゅう", "romaji": "jikyuu", "meaning": "hourly wage", "example": "時給は千百円です。", "exampleTranslation": "The hourly wage is 1,100 yen."},
+    {"kanji": "店員", "kana": "てんいん", "romaji": "ten'in", "meaning": "shop assistant", "example": "カフェの店員を募集している。", "exampleTranslation": "The café is looking for staff."},
+    {"kanji": "応募", "kana": "おうぼ", "romaji": "oubo", "meaning": "application (for a job)", "example": "インターネットで応募した。", "exampleTranslation": "I applied online."},
+    {"kanji": "履歴書", "kana": "りれきしょ", "romaji": "rirekisho", "meaning": "CV, résumé", "example": "履歴書に写真をはってください。", "exampleTranslation": "Please attach a photo to your CV."},
+    {"kanji": "始める", "kana": "はじめる", "romaji": "hajimeru", "meaning": "to begin (something)", "example": "来月からアルバイトを始める。", "exampleTranslation": "I'm starting a part-time job next month."},
+    {"kana": "シフト", "romaji": "shifuto", "meaning": "(work) shift", "example": "来週のシフトを決めた。", "exampleTranslation": "We set next week's shifts."}
+  ],
+  "reading": [
+    {
+      "key": "cafe-job",
+      "title": "カフェのアルバイト",
+      "paragraphs": [
+        "私は来月からアルバイトを始めたいと思っている。先週、駅の近くのカフェで店員を募集しているのを見つけた。時給は千百円で、週三日から働くことができる。",
+        "すぐにインターネットで応募して、履歴書を送った。二日後、店長から電話があって、「面接に来てください」と言われた。",
+        "面接では、「日本語でお客さんと話すことができますか」「料理をしたことがありますか」と聞かれた。私は「はい、簡単な会話ならできます」と答えた。シフトは月曜日と水曜日と土曜日の夕方になった。来週から働く予定だ。"
+      ],
+      "translation": [
+        "I want to start a part-time job next month. Last week I found that a café near the station was looking for staff. The hourly wage is 1,100 yen, and you can work from three days a week.",
+        "I applied online straight away and sent my CV. Two days later the manager phoned and asked me to come for an interview.",
+        "In the interview I was asked, \"Can you talk to customers in Japanese?\" and \"Have you ever cooked?\" I answered, \"Yes, I can handle simple conversation.\" My shifts are Monday, Wednesday and Saturday evenings. I'm due to start next week."
+      ],
+      "questions": [
+        {"question": "この人はどこでアルバイトをしますか。", "options": ["駅の近くのカフェ", "大学の食堂", "コンビニ", "レストラン"], "answer": "駅の近くのカフェ"},
+        {"question": "時給はいくらですか。", "options": ["千円", "千百円", "千二百円", "千四百円"], "answer": "千百円"},
+        {"question": "面接に来てくださいと言ったのはだれですか。", "options": ["店長", "友だち", "大学の先生", "ほかの店員"], "answer": "店長"},
+        {"question": "面接で何を聞かれましたか。", "options": ["日本語でお客さんと話すことができるか", "車を運転することができるか", "英語を教えることができるか", "毎日働くことができるか"], "answer": "日本語でお客さんと話すことができるか"},
+        {"question": "シフトは何曜日ですか。", "options": ["月曜日と水曜日と土曜日", "火曜日と木曜日", "土曜日と日曜日", "毎日"], "answer": "月曜日と水曜日と土曜日"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "job-interview",
+      "title": "A job interview",
+      "description": "Answer the manager's questions at a part-time job interview.",
+      "lines": [
+        {"speaker": "店長", "ja": "今日は面接に来てくれて、ありがとうございます。", "romaji": "Kyou wa mensetsu ni kite kurete, arigatou gozaimasu.", "en": "Thank you for coming to the interview today."},
+        {"speaker": "You", "ja": "こちらこそ、よろしくお願いします。", "romaji": "Kochira koso, yoroshiku onegai shimasu.", "en": "Thank you for having me."},
+        {"speaker": "店長", "ja": "日本語はどのぐらいできますか。", "romaji": "Nihongo wa dono gurai dekimasu ka.", "en": "How good is your Japanese?"},
+        {"speaker": "You", "ja": "日常会話はできます。漢字を読むことも少しできます。", "romaji": "Nichijou kaiwa wa dekimasu. Kanji o yomu koto mo sukoshi dekimasu.", "en": "I can handle everyday conversation. I can read a little kanji too."},
+        {"speaker": "店長", "ja": "週に何日働くことができますか。", "romaji": "Shuu ni nannichi hataraku koto ga dekimasu ka.", "en": "How many days a week can you work?"},
+        {"speaker": "You", "ja": "週に三日ぐらい働くことができます。土曜日も大丈夫です。", "romaji": "Shuu ni mikka gurai hataraku koto ga dekimasu. Doyoubi mo daijoubu desu.", "en": "I can work about three days a week. Saturdays are fine too."},
+        {"speaker": "店長", "ja": "わかりました。結果は来週連絡しますね。", "romaji": "Wakarimashita. Kekka wa raishuu renraku shimasu ne.", "en": "I see. We'll let you know the result next week."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "仕", "kanji": "仕", "meaning": "serve; do", "difficulty": "easy"},
+    {"key": "働", "kanji": "働", "meaning": "work", "difficulty": "hard"},
+    {"key": "員", "kanji": "員", "meaning": "member, staff", "difficulty": "medium"},
+    {"key": "始", "kanji": "始", "meaning": "begin", "difficulty": "medium"},
+    {"key": "終", "kanji": "終", "meaning": "end", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "night-shift",
+      "title": "Calling about a job ad",
+      "audio": "listening/n4/school-work/part-time-job.mp3",
+      "script": "listening/n4/school-work/part-time-job.txt",
+      "transcript": [
+        {"speaker": "応募者", "text": "もしもし、アルバイトの募集を見て、お電話したんですが。"},
+        {"speaker": "店長", "text": "ありがとうございます。コンビニの夜のシフトですが、大丈夫ですか。"},
+        {"speaker": "応募者", "text": "夜は何時から何時までですか。"},
+        {"speaker": "店長", "text": "夜十時から朝六時までです。時給は千四百円です。"},
+        {"speaker": "応募者", "text": "そうですか。週二日でもいいですか。"},
+        {"speaker": "店長", "text": "はい、週二日からできますよ。では、明日の午後三時に面接に来てください。履歴書を持ってきてくださいね。"},
+        {"speaker": "応募者", "text": "わかりました。よろしくお願いします。"}
+      ],
+      "voices": {"応募者": "Kore", "店長": "Orus"},
+      "questions": [
+        {"question": "何のアルバイトですか。", "options": ["コンビニの夜のシフト", "カフェの店員", "レストランのキッチン"], "answer": "コンビニの夜のシフト"},
+        {"question": "時給はいくらですか。", "options": ["千百円", "千二百円", "千四百円"], "answer": "千四百円"},
+        {"question": "面接に何を持っていきますか。", "options": ["履歴書", "写真", "在留カード"], "answer": "履歴書"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the notes about the job.",
+        "lines": [
+          ["仕事の時間：夜", {"answer": "10", "accepted": ["十"]}, "時から朝", {"answer": "6", "accepted": ["六"]}, "時まで"],
+          ["時給：", {"answer": "1400", "accepted": ["千四百", "1,400"]}, "円"],
+          ["面接：明日の午後", {"answer": "3", "accepted": ["三"]}, "時"],
+          ["持っていくもの：", {"answer": "履歴書", "accepted": ["りれきしょ"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "koto-ga-dekiru",
+      "type": "fill-blank",
+      "title": "What I can do",
+      "instruction": "Fill in the ending that means \"can\".",
+      "text": ["私は英語を話す", {"answer": "ことができます", "accepted": ["ことができる"], "explanation": "Dictionary form + ことができる: be able to do something."}, "。"],
+      "translation": "I can speak English."
+    },
+    {
+      "key": "three-days",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["週に", "三日", "働くことが", "できます"],
+      "accepted": ["週に三日働くことができます。"],
+      "explanation": "週に三日 (three days a week) comes before the verb phrase 働くことができます.",
+      "translation": "I can work three days a week."
+    },
+    {
+      "key": "applying-cloze",
+      "type": "paragraph-cloze",
+      "title": "Applying for a job",
+      "focus": "応募 · 時給 · 面接 · 〜ことができる",
+      "text": [
+        "カフェのアルバイトに",
+        {"answer": "応募", "explanation": "応募する: apply."},
+        "しました。",
+        {"answer": "時給", "explanation": "時給: pay per hour."},
+        "は千円です。明日、",
+        {"answer": "面接", "explanation": "面接: interview."},
+        "があります。私は料理をする",
+        {"answer": "こと", "explanation": "〜ことができる: can do."},
+        "ができるので、キッチンで働きたいです。"
+      ],
+      "wordBank": ["応募", "時給", "面接", "こと", "もの", "給料"],
+      "translation": "I applied for a part-time job at a café. The pay is 1,000 yen an hour. I have an interview tomorrow. I can cook, so I'd like to work in the kitchen."
+    },
+    {
+      "key": "about-me-interview",
+      "type": "guided-writing",
+      "title": "Introducing myself at an interview",
+      "prompt": "アルバイトの面接で話す自己紹介を書いてください。何ができますか。いつ働くことができますか。",
+      "promptTranslation": "Write a self-introduction for a part-time job interview. What can you do? When can you work?",
+      "requirements": [
+        {"key": "koto-ga-dekiru", "kind": "grammar", "label": "〜ことができる", "detect": ["ことができ", "ことが出来"]},
+        {"key": "work", "kind": "vocabulary", "label": "アルバイト・仕事・働く", "detect": ["アルバイト", "バイト", "仕事", "働"]},
+        {"key": "when", "kind": "vocabulary", "label": "days or times (週・曜日・時)", "detect": ["週", "曜日", "時"]}
+      ],
+      "sentences": {"min": 4, "max": 6},
+      "sampleAnswer": "はじめまして、リーと申します。大学二年生です。日本語と英語と中国語を話すことができます。前にレストランで働いたことがあります。月曜日と金曜日と土曜日に働くことができます。よろしくお願いします。"
+    }
+  ]
+}

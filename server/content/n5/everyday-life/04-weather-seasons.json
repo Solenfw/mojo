@@ -1,0 +1,144 @@
+{
+  "key": "n5-everyday-life-weather-seasons",
+  "title": "Weather & Seasons",
+  "summary": "Describe the weather and the four seasons with 暑い, 寒い and other い-adjectives.",
+  "order": 4,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "天気", "kana": "てんき", "romaji": "tenki", "meaning": "weather", "example": "今日はいい天気ですね。", "exampleTranslation": "It's nice weather today, isn't it?"},
+    {"kanji": "雨", "kana": "あめ", "romaji": "ame", "meaning": "rain", "example": "六月は雨が多いです。", "exampleTranslation": "There's a lot of rain in June."},
+    {"kanji": "雪", "kana": "ゆき", "romaji": "yuki", "meaning": "snow", "example": "冬は雪がふります。", "exampleTranslation": "It snows in winter."},
+    {"kanji": "晴れ", "kana": "はれ", "romaji": "hare", "meaning": "sunny, clear weather", "example": "明日は晴れです。", "exampleTranslation": "Tomorrow will be sunny."},
+    {"kanji": "暑い", "kana": "あつい", "romaji": "atsui", "meaning": "hot (weather)", "example": "八月はとても暑いです。", "exampleTranslation": "August is very hot."},
+    {"kanji": "寒い", "kana": "さむい", "romaji": "samui", "meaning": "cold (weather)", "example": "今朝は寒いですね。", "exampleTranslation": "It's cold this morning, isn't it?"},
+    {"kanji": "春", "kana": "はる", "romaji": "haru", "meaning": "spring", "example": "春は花がきれいです。", "exampleTranslation": "The flowers are pretty in spring."},
+    {"kanji": "夏", "kana": "なつ", "romaji": "natsu", "meaning": "summer", "example": "夏は海へ行きます。", "exampleTranslation": "I go to the sea in summer."},
+    {"kanji": "秋", "kana": "あき", "romaji": "aki", "meaning": "autumn, fall", "example": "秋はすずしいです。", "exampleTranslation": "Autumn is cool."},
+    {"kanji": "冬", "kana": "ふゆ", "romaji": "fuyu", "meaning": "winter", "example": "私は冬が好きです。", "exampleTranslation": "I like winter."}
+  ],
+  "reading": [
+    {
+      "key": "four-seasons",
+      "title": "私の町の季節",
+      "paragraphs": [
+        "私の町には四つの季節があります。春はあたたかくて、花がとてもきれいです。",
+        "夏は暑いです。六月は雨が多いです。八月は毎日いい天気ですが、とても暑いですから、私はよく海へ行きます。",
+        "秋はすずしくて、空がきれいです。冬は寒くて、雪がたくさんふります。私は冬がいちばん好きです。スキーができますから。"
+      ],
+      "translation": [
+        "My town has four seasons. Spring is warm, and the flowers are very pretty.",
+        "Summer is hot. June has a lot of rain. In August the weather is good every day, but it's very hot, so I often go to the sea.",
+        "Autumn is cool and the sky is beautiful. Winter is cold and it snows a lot. I like winter best, because I can ski."
+      ],
+      "questions": [
+        {"question": "春はどうですか。", "options": ["あたたかくて、花がきれいです", "暑くて、雨が多いです", "寒くて、雪がふります", "すずしくて、空がきれいです"], "answer": "あたたかくて、花がきれいです"},
+        {"question": "雨が多いのは何月ですか。", "options": ["四月", "六月", "八月", "十月"], "answer": "六月"},
+        {"question": "八月、この人はよくどこへ行きますか。", "options": ["山", "海", "プール", "図書館"], "answer": "海"},
+        {"question": "冬はどうですか。", "options": ["あたたかいです", "暑いです", "すずしいです", "寒くて、雪がたくさんふります"], "answer": "寒くて、雪がたくさんふります"},
+        {"question": "この人はどの季節がいちばん好きですか。", "options": ["春", "夏", "秋", "冬"], "answer": "冬"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "cold-morning",
+      "title": "A cold morning",
+      "description": "Chat with your neighbour about the weather.",
+      "lines": [
+        {"speaker": "となりの人", "ja": "おはようございます。今日は寒いですね。", "romaji": "Ohayou gozaimasu. Kyou wa samui desu ne.", "en": "Good morning. It's cold today, isn't it?"},
+        {"speaker": "You", "ja": "おはようございます。そうですね、とても寒いです。", "romaji": "Ohayou gozaimasu. Sou desu ne, totemo samui desu.", "en": "Good morning. Yes, it's very cold."},
+        {"speaker": "となりの人", "ja": "明日は雪ですよ。", "romaji": "Ashita wa yuki desu yo.", "en": "It's going to snow tomorrow."},
+        {"speaker": "You", "ja": "えっ、雪ですか。私は雪が好きです。", "romaji": "E, yuki desu ka. Watashi wa yuki ga suki desu.", "en": "Oh, snow? I like snow."},
+        {"speaker": "となりの人", "ja": "そうですか。あたたかいコートを着てくださいね。", "romaji": "Sou desu ka. Atatakai kooto o kite kudasai ne.", "en": "Really? Make sure you wear a warm coat."},
+        {"speaker": "You", "ja": "はい、ありがとうございます。", "romaji": "Hai, arigatou gozaimasu.", "en": "I will, thank you."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "天", "kanji": "天", "meaning": "heaven, sky", "difficulty": "easy"},
+    {"key": "気", "kanji": "気", "meaning": "spirit; air", "difficulty": "medium"},
+    {"key": "雨", "kanji": "雨", "meaning": "rain", "difficulty": "medium"},
+    {"key": "空", "kanji": "空", "meaning": "sky; empty", "difficulty": "medium"},
+    {"key": "八", "kanji": "八", "meaning": "eight", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "weather-report",
+      "title": "Today's weather report",
+      "audio": "listening/n5/everyday-life/weather-seasons.mp3",
+      "script": "listening/n5/everyday-life/weather-seasons.txt",
+      "transcript": [
+        {"speaker": "アナウンサー", "text": "みなさん、おはようございます。今日の天気です。"},
+        {"speaker": "アナウンサー", "text": "東京は、午前は晴れですが、午後から雨がふります。かさを持って出かけてください。"},
+        {"speaker": "アナウンサー", "text": "今日の気温は十五度です。少し寒いです。"},
+        {"speaker": "アナウンサー", "text": "明日は一日中晴れで、あたたかいです。気温は二十度です。"}
+      ],
+      "voices": {"アナウンサー": "Leda"},
+      "questions": [
+        {"question": "今日の午後の天気は何ですか。", "options": ["晴れ", "くもり", "雨"], "answer": "雨"},
+        {"question": "今日、何を持って出かけますか。", "options": ["かさ", "コート", "ぼうし"], "answer": "かさ"},
+        {"question": "明日の天気は何ですか。", "options": ["晴れ", "雨", "雪"], "answer": "晴れ"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the weather notes.",
+        "lines": [
+          ["今日の午前：", {"answer": "晴れ", "accepted": ["はれ"]}],
+          ["今日の気温：", {"answer": "15", "accepted": ["十五"]}, "度"],
+          ["明日の気温：", {"answer": "20", "accepted": ["二十"]}, "度"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "very-cold",
+      "type": "fill-blank",
+      "title": "Hot and cold",
+      "instruction": "Fill in the adjective that matches the English.",
+      "text": ["今日はとても", {"answer": "寒い", "accepted": ["さむい"], "explanation": "寒い (cold) is for weather; for cold things you touch, use 冷たい."}, "です。"],
+      "translation": "It's very cold today."
+    },
+    {
+      "key": "rainy-june",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["六月は", "雨が", "とても", "多いです"],
+      "accepted": ["六月は雨がとても多いです。"],
+      "explanation": "The topic (六月は) comes first; が marks what there is a lot of, and とても comes before the adjective.",
+      "translation": "There's a lot of rain in June."
+    },
+    {
+      "key": "seasons-cloze",
+      "type": "paragraph-cloze",
+      "title": "Seasons in my town",
+      "focus": "い-adjectives · 〜くて · が",
+      "text": [
+        "私の町の夏はとても",
+        {"answer": "暑い", "explanation": "暑い (hot) describes summer weather."},
+        "です。冬は寒",
+        {"answer": "くて", "explanation": "To join an い-adjective to the next phrase, change い to くて: 寒い → 寒くて."},
+        "、雪",
+        {"answer": "が", "explanation": "が marks what falls: 雪がふります."},
+        "たくさんふります。私は",
+        {"answer": "春", "explanation": "春 (spring) is the season you like best here."},
+        "がいちばん好きです。"
+      ],
+      "wordBank": ["暑い", "くて", "が", "春", "寒い", "で"],
+      "translation": "Summer in my town is very hot. Winter is cold and it snows a lot. I like spring best."
+    },
+    {
+      "key": "my-seasons",
+      "type": "guided-writing",
+      "title": "The weather where I live",
+      "prompt": "あなたの町の天気と季節について書いてください。どの季節がいちばん好きですか。",
+      "promptTranslation": "Write about the weather and seasons in your town. Which season do you like best?",
+      "requirements": [
+        {"key": "weather-adjective", "kind": "vocabulary", "label": "暑い・寒い・あたたかい・すずしい", "detect": ["暑", "寒", "あつ", "さむ", "あたたか", "すずし"]},
+        {"key": "season", "kind": "vocabulary", "label": "a season (春・夏・秋・冬)", "detect": ["春", "夏", "秋", "冬", "はる", "なつ", "あき", "ふゆ"]},
+        {"key": "ichiban", "kind": "grammar", "label": "〜がいちばん好きです", "detect": ["いちばん", "一番"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私の町の夏はとても暑いです。冬はあまり寒くないです。雨は六月に多いです。私は秋がいちばん好きです。"
+    }
+  ]
+}

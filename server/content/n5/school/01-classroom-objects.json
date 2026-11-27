@@ -1,0 +1,147 @@
+{
+  "key": "n5-school-classroom-objects",
+  "title": "Classroom Objects",
+  "summary": "Point to things with これ・それ・あれ and say whose they are with 〜の〜.",
+  "order": 1,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kana": "これ", "romaji": "kore", "meaning": "this (near me)", "example": "これは私のノートです。", "exampleTranslation": "This is my notebook."},
+    {"kana": "それ", "romaji": "sore", "meaning": "that (near you)", "example": "それは何ですか。", "exampleTranslation": "What is that?"},
+    {"kana": "あれ", "romaji": "are", "meaning": "that (over there)", "example": "あれは先生の机です。", "exampleTranslation": "That over there is the teacher's desk."},
+    {"kanji": "本", "kana": "ほん", "romaji": "hon", "meaning": "book", "example": "これは日本語の本です。", "exampleTranslation": "This is a Japanese book."},
+    {"kana": "ノート", "romaji": "nooto", "meaning": "notebook", "example": "ノートに名前を書いてください。", "exampleTranslation": "Please write your name in your notebook."},
+    {"kana": "えんぴつ", "romaji": "enpitsu", "meaning": "pencil", "example": "えんぴつで書きます。", "exampleTranslation": "I write with a pencil."},
+    {"kanji": "消しゴム", "kana": "けしゴム", "romaji": "keshigomu", "meaning": "eraser", "example": "消しゴムをかしてください。", "exampleTranslation": "Please lend me an eraser."},
+    {"kanji": "机", "kana": "つくえ", "romaji": "tsukue", "meaning": "desk", "example": "机の上に本があります。", "exampleTranslation": "There's a book on the desk."},
+    {"kana": "いす", "romaji": "isu", "meaning": "chair", "example": "いすにすわってください。", "exampleTranslation": "Please sit on the chair."},
+    {"kana": "かばん", "romaji": "kaban", "meaning": "bag", "example": "かばんの中にノートがあります。", "exampleTranslation": "There's a notebook in my bag."}
+  ],
+  "reading": [
+    {
+      "key": "my-classroom",
+      "title": "私の教室",
+      "paragraphs": [
+        "ここは私の教室です。教室には机といすが二十あります。前に大きい黒板があります。",
+        "これは私のかばんです。かばんの中に日本語の本とノートがあります。えんぴつと消しゴムもあります。",
+        "あれはリンさんの机です。机の上に新しい辞書があります。リンさんの辞書はとても大きくて、重いです。リンさんは毎日その辞書を使います。"
+      ],
+      "translation": [
+        "This is my classroom. There are twenty desks and chairs in it. At the front there's a big blackboard.",
+        "This is my bag. In my bag there's a Japanese book and a notebook. There's also a pencil and an eraser.",
+        "That over there is Lin's desk. On the desk there's a new dictionary. Lin's dictionary is very big and heavy. Lin uses it every day."
+      ],
+      "questions": [
+        {"question": "教室に机はいくつありますか。", "options": ["十", "十五", "二十", "二十五"], "answer": "二十"},
+        {"question": "黒板はどこにありますか。", "options": ["教室の前", "教室の後ろ", "机の上", "かばんの中"], "answer": "教室の前"},
+        {"question": "この人のかばんの中に何がありますか。", "options": ["日本語の本とノート", "辞書とかさ", "お弁当とお茶", "時計と電話"], "answer": "日本語の本とノート"},
+        {"question": "リンさんの机の上に何がありますか。", "options": ["新しい辞書", "古い辞書", "かばん", "ノート"], "answer": "新しい辞書"},
+        {"question": "リンさんの辞書はどうですか。", "options": ["大きくて、重いです", "小さくて、軽いです", "古くて、安いです", "新しくて、小さいです"], "answer": "大きくて、重いです"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "whose-pencil",
+      "title": "Whose is this?",
+      "description": "A classmate asks whose things these are, then borrows your eraser.",
+      "lines": [
+        {"speaker": "クラスメート", "ja": "すみません、それはだれのえんぴつですか。", "romaji": "Sumimasen, sore wa dare no enpitsu desu ka.", "en": "Excuse me, whose pencil is that?"},
+        {"speaker": "You", "ja": "これですか。私のえんぴつです。", "romaji": "Kore desu ka. Watashi no enpitsu desu.", "en": "This? It's my pencil."},
+        {"speaker": "クラスメート", "ja": "そうですか。じゃあ、あのノートは？", "romaji": "Sou desu ka. Jaa, ano nooto wa?", "en": "I see. Then what about that notebook over there?"},
+        {"speaker": "You", "ja": "あれはマリアさんのノートです。", "romaji": "Are wa Maria-san no nooto desu.", "en": "That's Maria's notebook."},
+        {"speaker": "クラスメート", "ja": "あのう、消しゴムをかしてください。", "romaji": "Anou, keshigomu o kashite kudasai.", "en": "Um, could you lend me an eraser?"},
+        {"speaker": "You", "ja": "はい、どうぞ。", "romaji": "Hai, douzo.", "en": "Sure, here you go."},
+        {"speaker": "クラスメート", "ja": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "en": "Thank you."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "本", "kanji": "本", "meaning": "book; origin", "difficulty": "easy"},
+    {"key": "書", "kanji": "書", "meaning": "write", "difficulty": "medium"},
+    {"key": "読", "kanji": "読", "meaning": "read", "difficulty": "hard"},
+    {"key": "立", "kanji": "立", "meaning": "stand", "difficulty": "easy"},
+    {"key": "新", "kanji": "新", "meaning": "new", "difficulty": "hard"}
+  ],
+  "listening": [
+    {
+      "key": "test-tomorrow",
+      "title": "What to bring for the test",
+      "audio": "listening/n5/school/classroom-objects.mp3",
+      "script": "listening/n5/school/classroom-objects.txt",
+      "transcript": [
+        {"speaker": "先生", "text": "みなさん、明日はテストです。えんぴつと消しゴムを持ってきてください。"},
+        {"speaker": "学生", "text": "先生、ノートもいりますか。"},
+        {"speaker": "先生", "text": "いいえ、ノートはいりません。辞書もいりません。"},
+        {"speaker": "学生", "text": "ペンで書いてもいいですか。"},
+        {"speaker": "先生", "text": "いいえ、ペンはだめです。えんぴつで書いてください。"},
+        {"speaker": "学生", "text": "テストは何時からですか。"},
+        {"speaker": "先生", "text": "九時からです。教室は二〇三です。"}
+      ],
+      "voices": {"先生": "Charon", "学生": "Kore"},
+      "questions": [
+        {"question": "明日、何がありますか。", "options": ["テスト", "旅行", "休み"], "answer": "テスト"},
+        {"question": "ノートはいりますか。", "options": ["いります", "いりません", "先生が持ってきます"], "answer": "いりません"},
+        {"question": "テストは何で書きますか。", "options": ["ペン", "えんぴつ", "パソコン"], "answer": "えんぴつ"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the memo about tomorrow's test.",
+        "lines": [
+          ["持ってくるもの：", {"answer": "えんぴつ", "accepted": ["鉛筆"]}, "と", {"answer": "消しゴム", "accepted": ["けしゴム", "けしごむ"]}],
+          ["テスト：", {"answer": "9", "accepted": ["九"]}, "時から"],
+          ["教室：", {"answer": "203", "accepted": ["二〇三"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "my-book",
+      "type": "fill-blank",
+      "title": "Whose is it?",
+      "instruction": "Fill in the particle.",
+      "text": ["これは私", {"answer": "の", "explanation": "の links the owner to the thing: 私の本 (my book)."}, "本です。"],
+      "translation": "This is my book."
+    },
+    {
+      "key": "whose-bag",
+      "type": "ordering",
+      "title": "Build the question",
+      "tiles": ["それは", "だれの", "かばん", "ですか"],
+      "accepted": ["それはだれのかばんですか。"],
+      "explanation": "だれの (whose) goes right before the thing it asks about; か at the end makes a question.",
+      "translation": "Whose bag is that?"
+    },
+    {
+      "key": "kore-are-cloze",
+      "type": "paragraph-cloze",
+      "title": "In the classroom",
+      "focus": "これ・あれ · の · に",
+      "text": [
+        {"answer": "これ", "explanation": "これ: the bag is right next to the speaker."},
+        "は私のかばんです。かばん",
+        {"answer": "の", "explanation": "かばんの中: \"the inside of the bag\"."},
+        "中にノートがあります。",
+        {"answer": "あれ", "explanation": "あれ: the desk is far from both of you."},
+        "は先生の机です。机の上",
+        {"answer": "に", "explanation": "に marks where something is: 机の上に本があります."},
+        "本があります。"
+      ],
+      "wordBank": ["これ", "の", "あれ", "に", "を", "どれ"],
+      "translation": "This is my bag. There's a notebook in my bag. That over there is the teacher's desk. There's a book on the desk."
+    },
+    {
+      "key": "in-my-bag",
+      "type": "guided-writing",
+      "title": "What's in my bag",
+      "prompt": "あなたのかばんの中に何がありますか。書いてください。",
+      "promptTranslation": "What's in your bag? Write about it.",
+      "requirements": [
+        {"key": "kore", "kind": "grammar", "label": "これは〜です", "detect": ["これは", "それは", "あれは"]},
+        {"key": "no", "kind": "grammar", "label": "私の〜 (my …)", "detect": ["私の", "わたしの"]},
+        {"key": "stationery", "kind": "vocabulary", "label": "a school item (本・ノート・えんぴつ…)", "detect": ["本", "ノート", "えんぴつ", "消しゴム", "けしゴム", "ペン", "辞書"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "これは私のかばんです。かばんの中に日本語の本とノートがあります。えんぴつも三本あります。これは友だちの消しゴムです。"
+    }
+  ]
+}

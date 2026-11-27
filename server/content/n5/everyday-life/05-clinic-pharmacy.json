@@ -1,0 +1,149 @@
+{
+  "key": "n5-everyday-life-clinic-pharmacy",
+  "title": "At the Clinic / Pharmacy",
+  "summary": "Name basic body parts, say what hurts with 〜が痛いです, and follow a doctor's advice.",
+  "order": 5,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "頭", "kana": "あたま", "romaji": "atama", "meaning": "head", "example": "頭が痛いです。", "exampleTranslation": "I have a headache."},
+    {"kana": "おなか", "romaji": "onaka", "meaning": "stomach, belly", "example": "おなかが痛いです。", "exampleTranslation": "My stomach hurts."},
+    {"kana": "のど", "romaji": "nodo", "meaning": "throat", "example": "のどが少し痛いです。", "exampleTranslation": "My throat is a little sore."},
+    {"kanji": "手", "kana": "て", "romaji": "te", "meaning": "hand", "example": "ご飯の前に手を洗います。", "exampleTranslation": "I wash my hands before meals."},
+    {"kanji": "足", "kana": "あし", "romaji": "ashi", "meaning": "foot; leg", "example": "たくさん歩きましたから、足が痛いです。", "exampleTranslation": "I walked a lot, so my feet hurt."},
+    {"kanji": "痛い", "kana": "いたい", "romaji": "itai", "meaning": "painful, sore", "example": "どこが痛いですか。", "exampleTranslation": "Where does it hurt?"},
+    {"kanji": "熱", "kana": "ねつ", "romaji": "netsu", "meaning": "fever", "example": "熱が三十八度あります。", "exampleTranslation": "I have a fever of 38 degrees."},
+    {"kana": "かぜ", "romaji": "kaze", "meaning": "a cold", "example": "かぜをひきました。", "exampleTranslation": "I caught a cold."},
+    {"kanji": "薬", "kana": "くすり", "romaji": "kusuri", "meaning": "medicine", "example": "この薬を飲んでください。", "exampleTranslation": "Please take this medicine."},
+    {"kanji": "病院", "kana": "びょういん", "romaji": "byouin", "meaning": "hospital, clinic", "example": "今日、病院へ行きます。", "exampleTranslation": "I'm going to the clinic today."}
+  ],
+  "reading": [
+    {
+      "key": "a-cold",
+      "title": "かぜをひきました",
+      "paragraphs": [
+        "きのうの夜から頭が痛いです。のども少し痛いです。熱は三十八度ありました。",
+        "今朝、病院へ行きました。お医者さんは「かぜですね。この薬を一日に三回飲んでください。今日はゆっくり休んでください」と言いました。",
+        "それで、今日は学校を休みました。家で水をたくさん飲んで、早く寝ます。明日は元気になりたいです。"
+      ],
+      "translation": [
+        "I've had a headache since last night. My throat is a little sore too. I had a fever of 38 degrees.",
+        "This morning I went to the clinic. The doctor said, \"It's a cold. Take this medicine three times a day. Get some good rest today.\"",
+        "So today I stayed home from school. I'll drink lots of water at home and go to bed early. I want to be well tomorrow."
+      ],
+      "questions": [
+        {"question": "この人はどこが痛いですか。", "options": ["頭とのど", "頭とおなか", "手と足", "目と耳"], "answer": "頭とのど"},
+        {"question": "熱は何度でしたか。", "options": ["三十六度", "三十七度", "三十八度", "三十九度"], "answer": "三十八度"},
+        {"question": "この人の病気は何ですか。", "options": ["かぜ", "けが", "目の病気", "おなかの病気"], "answer": "かぜ"},
+        {"question": "薬は一日に何回飲みますか。", "options": ["一回", "二回", "三回", "四回"], "answer": "三回"},
+        {"question": "今日、この人は何をしましたか。", "options": ["学校を休みました", "学校へ行きました", "友だちと遊びました", "仕事をしました"], "answer": "学校を休みました"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "at-the-pharmacy",
+      "title": "At the pharmacy",
+      "description": "Tell the pharmacist how you feel and get some medicine.",
+      "lines": [
+        {"speaker": "店の人", "ja": "いらっしゃいませ。どうしましたか。", "romaji": "Irasshaimase. Dou shimashita ka.", "en": "Hello. What seems to be the problem?"},
+        {"speaker": "You", "ja": "頭が痛いです。それから、熱があります。", "romaji": "Atama ga itai desu. Sorekara, netsu ga arimasu.", "en": "I have a headache. And I have a fever."},
+        {"speaker": "店の人", "ja": "そうですか。のども痛いですか。", "romaji": "Sou desu ka. Nodo mo itai desu ka.", "en": "I see. Is your throat sore too?"},
+        {"speaker": "You", "ja": "いいえ、のどは痛くないです。", "romaji": "Iie, nodo wa itaku nai desu.", "en": "No, my throat isn't sore."},
+        {"speaker": "店の人", "ja": "じゃあ、この薬を飲んでください。一日に二回です。", "romaji": "Jaa, kono kusuri o nonde kudasai. Ichinichi ni nikai desu.", "en": "Then take this medicine. Twice a day."},
+        {"speaker": "You", "ja": "わかりました。ありがとうございます。", "romaji": "Wakarimashita. Arigatou gozaimasu.", "en": "Understood. Thank you."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "口", "kanji": "口", "meaning": "mouth", "difficulty": "easy"},
+    {"key": "目", "kanji": "目", "meaning": "eye", "difficulty": "easy"},
+    {"key": "耳", "kanji": "耳", "meaning": "ear", "difficulty": "easy"},
+    {"key": "手", "kanji": "手", "meaning": "hand", "difficulty": "easy"},
+    {"key": "足", "kanji": "足", "meaning": "foot, leg", "difficulty": "medium"}
+  ],
+  "listening": [
+    {
+      "key": "stomach-ache",
+      "title": "At the doctor's",
+      "audio": "listening/n5/everyday-life/clinic-pharmacy.mp3",
+      "script": "listening/n5/everyday-life/clinic-pharmacy.txt",
+      "transcript": [
+        {"speaker": "医者", "text": "こんにちは。今日はどうしましたか。"},
+        {"speaker": "アンナ", "text": "おなかが痛いです。きのうの夜からです。"},
+        {"speaker": "医者", "text": "熱はありますか。"},
+        {"speaker": "アンナ", "text": "少しあります。三十七度五分です。"},
+        {"speaker": "医者", "text": "きのうの夜、何を食べましたか。"},
+        {"speaker": "アンナ", "text": "友だちと魚を食べました。"},
+        {"speaker": "医者", "text": "そうですか。この薬を一日に三回、ご飯のあとで飲んでください。それから、二日、学校を休んでください。"},
+        {"speaker": "アンナ", "text": "はい、わかりました。"}
+      ],
+      "voices": {"医者": "Charon", "アンナ": "Kore"},
+      "questions": [
+        {"question": "アンナさんはどこが痛いですか。", "options": ["頭", "おなか", "のど"], "answer": "おなか"},
+        {"question": "アンナさんはきのう何を食べましたか。", "options": ["肉", "魚", "パン"], "answer": "魚"},
+        {"question": "薬はいつ飲みますか。", "options": ["ご飯の前", "ご飯のあと", "寝る前"], "answer": "ご飯のあと"}
+      ],
+      "fillIn": {
+        "instruction": "Complete the clinic notes.",
+        "lines": [
+          ["痛いところ：", {"answer": "おなか", "accepted": ["お腹"]}],
+          ["熱：", {"answer": "37", "accepted": ["三十七"]}, "度5分"],
+          ["薬：一日に", {"answer": "3", "accepted": ["三"]}, "回"],
+          ["学校を休む：", {"answer": "2", "accepted": ["二"]}, "日"]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "ga-itai",
+      "type": "fill-blank",
+      "title": "Saying what hurts",
+      "instruction": "Fill in the particle.",
+      "text": ["頭", {"answer": "が", "explanation": "が marks the part that hurts: 頭が痛いです."}, "痛いです。"],
+      "translation": "I have a headache."
+    },
+    {
+      "key": "sore-throat",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["きのうから", "のどが", "少し", "痛いです"],
+      "accepted": ["きのうからのどが少し痛いです。"],
+      "explanation": "When it started (きのうから) comes first; 少し sits right before the adjective it softens.",
+      "translation": "My throat has been a little sore since yesterday."
+    },
+    {
+      "key": "doctor-cloze",
+      "type": "paragraph-cloze",
+      "title": "At the clinic",
+      "focus": "が痛い · を · 〜てください",
+      "text": [
+        "かぜをひきました。頭",
+        {"answer": "が", "explanation": "が marks what hurts."},
+        "痛いです。お医者さんは「この薬",
+        {"answer": "を", "explanation": "を marks the medicine you take."},
+        "飲んで",
+        {"answer": "ください", "explanation": "〜てください is how the doctor tells you what to do."},
+        "」と言いました。今日は家で",
+        {"answer": "休みます", "explanation": "休みます: rest, stay home."},
+        "。"
+      ],
+      "wordBank": ["が", "を", "ください", "休みます", "に", "行きます"],
+      "translation": "I caught a cold. I have a headache. The doctor said, \"Take this medicine.\" Today I'll rest at home."
+    },
+    {
+      "key": "sick-day",
+      "type": "guided-writing",
+      "title": "A sick day",
+      "prompt": "かぜをひいた日のことを書いてください。どこが痛いですか。何をしますか。",
+      "promptTranslation": "Write about a day you had a cold. What hurts? What do you do?",
+      "requirements": [
+        {"key": "itai", "kind": "grammar", "label": "〜が痛いです", "detect": ["痛い", "いたい"]},
+        {"key": "body", "kind": "vocabulary", "label": "a body part (頭・おなか・のど…)", "detect": ["頭", "あたま", "おなか", "のど", "手", "足", "目", "耳"]},
+        {"key": "medicine", "kind": "vocabulary", "label": "薬・病院", "detect": ["薬", "くすり", "病院", "びょういん"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "きのう、かぜをひきました。頭とのどが痛いです。熱もあります。病院へ行って、薬をもらいました。今日は家で休みます。"
+    }
+  ]
+}

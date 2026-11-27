@@ -1,0 +1,150 @@
+{
+  "key": "n5-at-home-housework",
+  "title": "Housework & Chores",
+  "summary": "Talk about cleaning, cooking and laundry, and ask for help with 〜てください.",
+  "order": 3,
+  "estimatedMinutes": 30,
+  "vocabulary": [
+    {"kanji": "家事", "kana": "かじ", "romaji": "kaji", "meaning": "housework", "example": "日曜日に家事をします。", "exampleTranslation": "I do the housework on Sundays."},
+    {"kana": "そうじ", "romaji": "souji", "meaning": "cleaning", "example": "部屋のそうじをしてください。", "exampleTranslation": "Please clean your room."},
+    {"kanji": "洗濯", "kana": "せんたく", "romaji": "sentaku", "meaning": "laundry", "example": "父は朝、洗濯をします。", "exampleTranslation": "My father does the laundry in the morning."},
+    {"kanji": "洗う", "kana": "あらう", "romaji": "arau", "meaning": "to wash", "example": "皿を洗ってください。", "exampleTranslation": "Please wash the dishes."},
+    {"kanji": "作る", "kana": "つくる", "romaji": "tsukuru", "meaning": "to make, cook", "example": "晩ご飯を作ります。", "exampleTranslation": "I'll make dinner."},
+    {"kanji": "皿", "kana": "さら", "romaji": "sara", "meaning": "plate, dish", "example": "皿を五まい出してください。", "exampleTranslation": "Please get out five plates."},
+    {"kana": "ごみ", "romaji": "gomi", "meaning": "rubbish, trash", "example": "ごみは月曜日に出します。", "exampleTranslation": "The rubbish goes out on Mondays."},
+    {"kanji": "出す", "kana": "だす", "romaji": "dasu", "meaning": "to put out, take out", "example": "ごみを出してください。", "exampleTranslation": "Please take out the rubbish."},
+    {"kanji": "手伝う", "kana": "てつだう", "romaji": "tetsudau", "meaning": "to help", "example": "母を手伝います。", "exampleTranslation": "I help my mother."},
+    {"kanji": "晩ご飯", "kana": "ばんごはん", "romaji": "bangohan", "meaning": "dinner", "example": "晩ご飯は七時です。", "exampleTranslation": "Dinner is at seven."}
+  ],
+  "reading": [
+    {
+      "key": "sunday-chores",
+      "title": "日曜日の家事",
+      "paragraphs": [
+        "日曜日、私の家族はみんなで家事をします。父は朝、洗濯をします。母は家のそうじをします。",
+        "私は晩ご飯を作ります。今日はカレーを作りました。弟は皿を洗って、妹はごみを出します。",
+        "家事はたいへんですが、みんなでしますから、早く終わります。母はいつも「みんな、ありがとう」と言います。"
+      ],
+      "translation": [
+        "On Sundays my whole family does the housework together. My father does the laundry in the morning. My mother cleans the house.",
+        "I make dinner. Today I made curry. My younger brother washes the dishes, and my younger sister takes out the rubbish.",
+        "Housework is hard work, but we all do it together, so it's finished quickly. My mother always says, \"Thanks, everyone.\""
+      ],
+      "questions": [
+        {"question": "日曜日、お父さんは何をしますか。", "options": ["洗濯", "そうじ", "料理", "買い物"], "answer": "洗濯"},
+        {"question": "お母さんは何をしますか。", "options": ["家のそうじ", "洗濯", "晩ご飯を作ります", "皿を洗います"], "answer": "家のそうじ"},
+        {"question": "この人は今日、何を作りましたか。", "options": ["カレー", "ラーメン", "すし", "ハンバーグ"], "answer": "カレー"},
+        {"question": "弟は何をしますか。", "options": ["皿を洗います", "ごみを出します", "洗濯をします", "そうじをします"], "answer": "皿を洗います"},
+        {"question": "家事はどうして早く終わりますか。", "options": ["みんなでしますから", "簡単ですから", "お母さんがしますから", "少ないですから"], "answer": "みんなでしますから"}
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "key": "sharing-chores",
+      "title": "Sharing the chores",
+      "description": "Your roommate offers to help. Tell them what to do.",
+      "lines": [
+        {"speaker": "ルームメート", "ja": "今日、何を手伝いましょうか。", "romaji": "Kyou, nani o tetsudaimashou ka.", "en": "What shall I help with today?"},
+        {"speaker": "You", "ja": "じゃあ、皿を洗ってください。", "romaji": "Jaa, sara o aratte kudasai.", "en": "Then please wash the dishes."},
+        {"speaker": "ルームメート", "ja": "はい。ほかには？", "romaji": "Hai. Hoka ni wa?", "en": "Sure. Anything else?"},
+        {"speaker": "You", "ja": "ごみも出してください。明日はごみの日ですから。", "romaji": "Gomi mo dashite kudasai. Ashita wa gomi no hi desu kara.", "en": "Please take out the rubbish too. Tomorrow is collection day."},
+        {"speaker": "ルームメート", "ja": "わかりました。あなたは何をしますか。", "romaji": "Wakarimashita. Anata wa nani o shimasu ka.", "en": "Got it. What will you do?"},
+        {"speaker": "You", "ja": "私は部屋をそうじして、晩ご飯を作ります。", "romaji": "Watashi wa heya o souji shite, bangohan o tsukurimasu.", "en": "I'll clean the room and make dinner."},
+        {"speaker": "ルームメート", "ja": "ありがとう。", "romaji": "Arigatou.", "en": "Thanks."}
+      ]
+    }
+  ],
+  "kanji": [
+    {"key": "出", "kanji": "出", "meaning": "exit, go out", "difficulty": "easy"},
+    {"key": "入", "kanji": "入", "meaning": "enter", "difficulty": "easy"},
+    {"key": "洗", "kanji": "洗", "meaning": "wash", "difficulty": "hard"},
+    {"key": "作", "kanji": "作", "meaning": "make", "difficulty": "medium"},
+    {"key": "六", "kanji": "六", "meaning": "six", "difficulty": "easy"}
+  ],
+  "listening": [
+    {
+      "key": "mums-list",
+      "title": "Mum's list of jobs",
+      "audio": "listening/n5/at-home/housework.mp3",
+      "script": "listening/n5/at-home/housework.txt",
+      "transcript": [
+        {"speaker": "お母さん", "text": "けん、お母さんは今から出かけます。六時に帰ります。"},
+        {"speaker": "けん", "text": "はい。"},
+        {"speaker": "お母さん", "text": "雨がふりますから、洗濯物を中に入れてください。"},
+        {"speaker": "けん", "text": "わかった。ほかには？"},
+        {"speaker": "お母さん", "text": "晩ご飯のお米を洗ってください。それから、おふろのそうじもおねがいします。"},
+        {"speaker": "けん", "text": "えー、おふろも？"},
+        {"speaker": "お母さん", "text": "おねがいします。帰りにケーキを買ってきますから。"},
+        {"speaker": "けん", "text": "やった！わかった。"}
+      ],
+      "voices": {"お母さん": "Leda", "けん": "Puck"},
+      "questions": [
+        {"question": "お母さんは何時に帰りますか。", "options": ["五時", "六時", "七時"], "answer": "六時"},
+        {"question": "どうして洗濯物を中に入れますか。", "options": ["雨がふるから", "夜になるから", "寒いから"], "answer": "雨がふるから"},
+        {"question": "お母さんは何を買ってきますか。", "options": ["ケーキ", "パン", "牛乳"], "answer": "ケーキ"}
+      ],
+      "fillIn": {
+        "instruction": "Complete Ken's list of jobs.",
+        "lines": [
+          ["お母さんが帰る時間：", {"answer": "6", "accepted": ["六"]}, "時"],
+          ["洗濯物を中に", {"answer": "入れる", "accepted": ["いれる", "入れます"]}],
+          ["お米を", {"answer": "洗う", "accepted": ["あらう", "洗います"]}],
+          ["おふろの", {"answer": "そうじ", "accepted": ["掃除"]}]
+        ]
+      }
+    }
+  ],
+  "writing": [
+    {
+      "key": "wash-please",
+      "type": "fill-blank",
+      "title": "Asking for help",
+      "instruction": "Fill in the て-form of 洗う.",
+      "text": ["皿を", {"answer": "洗って", "accepted": ["あらって"], "explanation": "洗う → 洗って: verbs ending in う take って before ください."}, "ください。"],
+      "translation": "Please wash the dishes."
+    },
+    {
+      "key": "take-out-rubbish",
+      "type": "ordering",
+      "title": "Build the sentence",
+      "tiles": ["すみません、", "ごみを", "出して", "ください"],
+      "accepted": ["すみません、ごみを出してください。"],
+      "explanation": "Object with を, then the て-form 出して, then ください.",
+      "translation": "Excuse me, please take out the rubbish."
+    },
+    {
+      "key": "chores-cloze",
+      "type": "paragraph-cloze",
+      "title": "Chores at home",
+      "focus": "を · 作ります · 〜てください",
+      "text": [
+        "日曜日に家の",
+        {"answer": "そうじ", "explanation": "家のそうじ: cleaning the house."},
+        "をします。父は洗濯",
+        {"answer": "を", "explanation": "洗濯をします: do the laundry."},
+        "します。私は晩ご飯を",
+        {"answer": "作ります", "explanation": "Meals are made: 作ります."},
+        "。弟に「皿を洗って",
+        {"answer": "ください", "explanation": "〜てください: a polite request."},
+        "」と言いました。"
+      ],
+      "wordBank": ["そうじ", "を", "作ります", "ください", "に", "作って"],
+      "translation": "On Sundays we clean the house. My father does the laundry. I make dinner. I said to my younger brother, \"Please wash the dishes.\""
+    },
+    {
+      "key": "who-does-what",
+      "type": "guided-writing",
+      "title": "Housework at my place",
+      "prompt": "あなたの家では、だれがどんな家事をしますか。書いてください。",
+      "promptTranslation": "At your place, who does which chores? Write about it.",
+      "requirements": [
+        {"key": "chore", "kind": "vocabulary", "label": "a chore (そうじ・洗濯・皿…)", "detect": ["そうじ", "掃除", "洗濯", "せんたく", "皿", "ごみ", "料理"]},
+        {"key": "te-kudasai", "kind": "grammar", "label": "〜てください", "detect": ["てください", "でください"]},
+        {"key": "person", "kind": "vocabulary", "label": "a person (父・母・私…)", "detect": ["父", "母", "兄", "姉", "弟", "妹", "私", "ルームメート"]}
+      ],
+      "sentences": {"min": 3, "max": 5},
+      "sampleAnswer": "私の家では、母が料理を作ります。私はそうじをします。兄は洗濯をします。母はいつも「ごみを出してください」と言います。"
+    }
+  ]
+}
