@@ -28,7 +28,8 @@ export default function LandingPage() {
       <nav className="h-20 flex items-center justify-between px-8 md:px-16 sticky top-0 bg-white/80 backdrop-blur-md z-50 border-b border-primary/5">
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-md shadow-primary/10 border border-primary/10 overflow-hidden">
-            <img 
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src="/logo.png" 
               alt="Mojo Logo" 
               className="w-8 h-8 object-contain scale-110" 
@@ -73,6 +74,7 @@ export default function LandingPage() {
             <div className="flex items-center gap-6 justify-center lg:justify-start pt-4">
               <div className="flex -space-x-3">
                 {[1,2,3,4].map(i => (
+                  // eslint-disable-next-line @next/next/no-img-element
                   <img 
                     key={i}
                     src={`https://api.dicebear.com/7.x/avataaars/svg?seed=user${i}`}
@@ -130,7 +132,7 @@ export default function LandingPage() {
                    </div>
                    <div className="p-4 border rounded-2xl flex flex-col items-center justify-center gap-2 group hover:border-primary transition-colors cursor-pointer">
                       <Globe className="text-primary group-hover:scale-110 transition-transform" />
-                      <span className="text-xs font-bold text-primary">Live Scenarios</span>
+                      <span className="text-xs font-bold text-primary">Real-life scenarios in everyday life</span>
                    </div>
                 </div>
               </div>
@@ -205,6 +207,7 @@ export default function LandingPage() {
           <div className="space-y-6">
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-md shadow-primary/10 border border-primary/10 overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img 
                   src="/logo.png" 
                   alt="Mojo Logo" 
