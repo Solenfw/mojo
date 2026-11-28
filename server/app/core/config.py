@@ -27,8 +27,8 @@ class Settings(BaseSettings):
 
     gemini_api_key: str | None = None  # unset: AI features fall back to canned responses
 
-    # Where listening media is served from, e.g. https://media.example.com (the R2 bucket's domain). Content
-    # stores paths inside it (listening/x.mp4); empty serves them from the site root (client/public).
+    # Where listening media is served from: the R2 bucket's public address (https://pub-….r2.dev). Content
+    # stores paths inside it (listening/x.mp3); empty serves them from the site root (client/public).
     media_base_url: str = ""
 
 

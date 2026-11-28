@@ -15,7 +15,7 @@ COMPOSE := docker compose --env-file $(ENV_FILE)
 
 .DEFAULT_GOAL := help
 .PHONY: help check-env dev api db-up db-down migrate migration downgrade db-current \
-	seed seed-reset make-admin content-check content-import listening-audio test-db test-db-down test lint format typecheck check hooks api-types \
+	seed seed-reset make-admin content-check content-import listening-audio media-upload test-db test-db-down test lint format typecheck check hooks api-types \
 	client-install client-dev client-build client-typecheck
 
 help: ## List the available commands
@@ -70,6 +70,9 @@ content-import: check-env ## Validate, then create/update content by key; learne
 
 listening-audio: check-env ## Voice listening transcripts with Gemini: make listening-audio ARGS="--only n5-basics"
 	$(RUN) python -m scripts.listening_audio $(ARGS)
+
+media-upload: check-env ## Upload client/public/listening to the R2 bucket (ARGS="--dry-run" to preview)
+	$(RUN) python -m scripts.media_upload $(ARGS)
 
 # ── Tests ─────────────────────────────────────────────────────
 

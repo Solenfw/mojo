@@ -341,23 +341,36 @@ Errors stop the import; warnings are reported and the import goes ahead.
 
 Listening audio and scripts live in **Cloudflare R2**, not in git. In content files, `audio` and `script`
 are paths inside the bucket (`listening/n5/restaurant-booking.mp3`); the server turns them into
-URLs with one setting, `MEDIA_BASE_URL` (the bucket's public custom domain, served through Cloudflare's CDN):
-with `MEDIA_BASE_URL=https://media.example.com`, learners get `https://media.example.com/listening/…`.
-Moving to another host later means changing that setting, not the content. A full `https://` URL in a
-file is used as it is.
+URLs with one setting, `MEDIA_BASE_URL` (the bucket's public address): with
+`MEDIA_BASE_URL=https://pub-xxxx.r2.dev`, learners get `https://pub-xxxx.r2.dev/listening/…`.
+Moving to another host later (a custom domain, say) means changing that setting, not the content. A full
+`https://` URL in a file is used as it is.
 
-- Bucket layout: `listening/<level>/…`, with each audio file's script next to it under the same name
-  (`restaurant-booking.mp3`, `restaurant-booking.txt`).
-- Files are uploaded with any S3-compatible tool (e.g. `rclone`) before the content that uses them is
-  imported. `make content-check` only checks files in a local folder (`client/public` for now); checking
-  the bucket itself is not built yet.
+- Bucket layout: `listening/<level>/<topic>/…`, the same paths as under `client/public`, with each audio
+  file's script next to it under the same name (`restaurant.mp3`, `restaurant.txt`).
+- `make media-upload` copies `client/public/listening` to the bucket and skips files that are already there
+  unchanged (`ARGS="--dry-run"` lists what it would upload; `--force` uploads everything again). Scripts are
+  stored as UTF-8 text and offered as a download. It needs `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
+  `R2_SECRET_ACCESS_KEY` and `R2_BUCKET` in the secrets file.
+- `make content-check` checks media against the local folder (`client/public`), not the bucket, so voice
+  and check locally, then upload.
 - Use MP3 or M4A for audio, so every browser can play it.
 - Recordings are generated from our own transcripts (see `listening`), so there is no outside licence to
   track. If outside media is ever added, record its source and licence next to it in the bucket.
 
-Until the bucket exists, files can go under `client/public/` with `MEDIA_BASE_URL` left empty (the
-default), so paths are served from the site root (`listening/x.mp3` → `/listening/x.mp3`). The demo
-lessons have no listening yet, so `make content-check` warns that N5 and N4 can't be completed.
+Locally, `MEDIA_BASE_URL` can stay empty (the default): paths are then served from the site root out of
+`client/public/` (`listening/x.mp3` → `/listening/x.mp3`). Set it to the bucket's address to try the
+bucket from a local server.
+
+**Setting up the bucket** (once, in the Cloudflare dashboard under R2):
+
+1. Create a bucket (e.g. `mojo-media`).
+2. In its Settings, under Public access, allow the **r2.dev** subdomain and copy the `https://pub-….r2.dev`
+   address. Cloudflare rate-limits r2.dev, which is fine for a demo; connect a custom domain for real traffic.
+3. Under R2 › Manage API tokens, create a token with **Object Read & Write** on that bucket. Put its access
+   key ID and secret, your account ID and the bucket name in the secrets file as `R2_ACCESS_KEY_ID`,
+   `R2_SECRET_ACCESS_KEY`, `R2_ACCOUNT_ID` and `R2_BUCKET`.
+4. `make media-upload`, then set `MEDIA_BASE_URL` to the r2.dev address wherever the API runs (Render).
 
 ## Workflow
 
@@ -382,7 +395,7 @@ A fresh database: `make migrate`, `make content-import`, then `make seed` for th
 1. **Translation language: English only.** Vietnamese translations are dropped everywhere and never added
    again. The Vietnamese column `reading_passage.content_vietnamese` was renamed to `translation` and
    emptied; the demo passages carry English translations in their lesson files.
-2. **Media storage: Cloudflare R2**, served from a custom domain through the CDN (see "Media").
+2. **Media storage: Cloudflare R2**, served from the bucket's r2.dev address for now (see "Media").
    The database is hosted on **Supabase, used as Postgres only**: authentication stays in this server
    (`services/auth.py`) and files stay in R2. Connect through the direct or session-mode connection string;
    Supabase's transaction pooler (port 6543) breaks asyncpg's prepared statements unless the statement cache
