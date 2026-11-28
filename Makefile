@@ -7,6 +7,8 @@
 # Tests never read the secrets file.
 
 ENV_FILE ?= $(HOME)/.config/secrets/mojo/.env
+# zsh leaves `~` unexpanded in ENV_FILE=~/... on the command line, so expand it here.
+override ENV_FILE := $(patsubst ~/%,$(HOME)/%,$(ENV_FILE))
 API_URL ?= http://localhost:8000
 TEST_DATABASE_URL ?= postgresql://mojo:mojo@localhost:55432/mojo_test
 
