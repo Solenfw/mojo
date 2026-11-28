@@ -12,7 +12,7 @@ import asyncio
 import sys
 from pathlib import Path
 
-from app.db.database import SessionLocal, engine
+from app.db.database import SessionLocal
 from app.services.content.files import Content, load
 from app.services.content.importer import ContentImportError, import_content
 
@@ -31,7 +31,6 @@ def report(content: Content) -> None:
 
 
 async def run_import(content: Content) -> int:
-    engine.echo = False  # the app's engine logs every query; here only the summary matters
     async with SessionLocal() as db:
         try:
             result = await import_content(db, content)

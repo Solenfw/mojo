@@ -62,3 +62,27 @@ Run `make` to list them all.
 | `make api-types` | Regenerate the client's API types after changing server schemas |
 
 CI (`.github/workflows/ci.yml`) runs the same checks, builds the client, and fails if `client/openapi.json` or the generated client types are out of date, so commit them after `make api-types`.
+
+## Deploying
+
+The client runs on **Vercel**, the API on **Render**, the database on **Supabase** (plain Postgres) and listening
+media in **Cloudflare R2**. The deployed site forwards `/api/*` to Render (`client/next.config.ts`), so the
+browser only ever talks to one address and the refresh cookie stays first-party.
+
+1. **Media (R2).** Set up the bucket and upload: "Media" in `server/docs/DATA_FORMAT.md`, then `make media-upload`.
+2. **Database (Supabase).** Create a project. Under Connect, copy the **Session pooler** connection string
+   (port 5432; the direct connection is IPv6-only, which Render can't reach, and the transaction pooler on 6543
+   breaks asyncpg). Put it in a second secrets file, `~/.config/secrets/mojo/prod.env`, as `DATABASE_URL`,
+   with a `SECRET_KEY` (32+ characters), then load the schema, content and demo users from your machine:
+   ```bash
+   make migrate content-import seed ENV_FILE=~/.config/secrets/mojo/prod.env
+   ```
+3. **API (Render).** Dashboard › New › Blueprint, pick this repo: `render.yaml` creates `mojo-api` from
+   `server/Dockerfile` and runs migrations on every deploy. Fill in `DATABASE_URL` (the same string),
+   `GEMINI_API_KEY`, `MEDIA_BASE_URL` (the bucket's `https://pub-….r2.dev`) and `FRONTEND_ORIGINS`
+   (`["https://<your-app>.vercel.app"]`). Check `https://mojo-api.onrender.com/healthz`.
+4. **Client (Vercel).** New Project › this repo, Root Directory `client`. Set `API_PROXY_TARGET` to the Render
+   address (`https://mojo-api.onrender.com`) and leave `NEXT_PUBLIC_API_URL` unset.
+
+Render's free plan sleeps after 15 minutes without traffic and takes about a minute to wake, so open
+`/healthz` shortly before a demo. Supabase's free plan pauses a project after a week without activity.

@@ -7,6 +7,7 @@ database_url = settings.database_url
 if database_url.startswith("postgresql://"):
     database_url = database_url.replace("postgresql://", "postgresql+asyncpg://", 1)
 
-engine = create_async_engine(database_url, echo=True)
+# pool_pre_ping: a hosted database (or its pooler) closes idle connections while the API sleeps.
+engine = create_async_engine(database_url, echo=settings.database_echo, pool_pre_ping=True)
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
 Base = declarative_base()

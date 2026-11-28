@@ -15,7 +15,7 @@ from datetime import UTC, date, datetime, timedelta
 from sqlalchemy import select, text
 
 from app.core.security import get_password_hash
-from app.db.database import SessionLocal, engine
+from app.db.database import SessionLocal
 from app.models import (
     ActivityLog,
     Course,
@@ -72,7 +72,6 @@ REVIEW_WORDS = 16  # the demo learner has SRS state for the first N5 words
 
 
 async def seed(reset: bool) -> None:
-    engine.echo = False  # the app's engine logs every query; here only the summary matters
     async with SessionLocal() as db:
         if reset:
             # Every learner table references "user", so this deletes all users and their progress, nothing else.

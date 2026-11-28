@@ -11,12 +11,11 @@ import sys
 
 from sqlalchemy import func, select
 
-from app.db.database import SessionLocal, engine
+from app.db.database import SessionLocal
 from app.models import User
 
 
 async def set_role(email: str, role: str) -> int:
-    engine.echo = False
     async with SessionLocal() as db:
         user = await db.scalar(select(User).where(func.lower(User.email) == email.lower()))
         if user is None:

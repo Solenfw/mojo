@@ -13,7 +13,11 @@
 import createClient from 'openapi-fetch';
 import type { AccessTokenData, ErrorResponse, RefreshResponse, paths } from '@/types/api.generated';
 
-export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+// Unset in a deployed build: requests go to this site's own /api, which next.config.ts forwards to the API,
+// so the refresh cookie stays first-party. Locally, `make client-dev` points it at the API directly.
+export const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:8000')
+).replace(/\/$/, '');
 const REFRESH_URL = `${API_BASE_URL}/api/v1/auth/refresh`;
 const REFRESH_LEAD_SECONDS = 60;
 

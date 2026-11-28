@@ -1,0 +1,28 @@
+# Render Blueprint for the API (Dashboard › New › Blueprint, pick this repo). The client is on Vercel, the
+# database on Supabase and listening media on R2; see "Deploying" in README.md.
+services:
+  - type: web
+    name: mojo-api
+    runtime: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    branch: master
+    healthCheckPath: /healthz
+    # Migrations run on every deploy (they're a no-op once applied), then the API starts.
+    dockerCommand: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'"
+    envVars:
+      - key: DATABASE_URL
+        sync: false # Supabase › Connect › Session pooler (port 5432)
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MEDIA_BASE_URL
+        sync: false # the R2 bucket's https://pub-….r2.dev address
+      - key: FRONTEND_ORIGINS
+        sync: false # JSON list with the Vercel address, e.g. ["https://mojo.vercel.app"]
+      - key: REFRESH_COOKIE_SECURE
+        value: "true"

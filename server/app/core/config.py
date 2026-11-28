@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     secret_key: str = Field(min_length=32)  # signs access tokens; generate with `openssl rand -hex 32`
     algorithm: str = "HS256"
     database_url: str
+    database_echo: bool = False  # log every SQL statement (local debugging only)
     frontend_origins: list[str] = ["http://localhost:3000"]  # JSON list, e.g. ["https://app.example.com"]
 
     access_token_expire_minutes: int = 15
