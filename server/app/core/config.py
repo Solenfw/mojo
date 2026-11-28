@@ -3,13 +3,15 @@ All configuration comes from environment variables. Locally, the Makefile suppli
 secrets file with `uv run --env-file`; elsewhere, set them in the process environment.
 """
 
+import os
 from pathlib import Path
 from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-ENV_PATH = Path.home() / ".config" / "secrets" / "mojo" / ".env"
+# MOJO_ENV_FILE replaces the secrets file; the tests point it at an empty file so they never read it.
+ENV_PATH = Path(os.environ.get("MOJO_ENV_FILE") or Path.home() / ".config" / "secrets" / "mojo" / ".env")
 
 
 class Settings(BaseSettings):

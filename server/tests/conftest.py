@@ -15,7 +15,9 @@ TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
 if not TEST_DATABASE_URL:
     raise pytest.UsageError("Set TEST_DATABASE_URL to a disposable PostgreSQL database (see tests/conftest.py).")
 
-# Settings are read at import time, so point them at the test database before importing the app.
+# Settings are read at import time, so point them at the test database before importing the app,
+# and away from the developer's secrets file (its MEDIA_BASE_URL or GEMINI_API_KEY would leak in).
+os.environ["MOJO_ENV_FILE"] = os.devnull
 os.environ["DATABASE_URL"] = TEST_DATABASE_URL
 os.environ.setdefault("SECRET_KEY", "test-secret-key-that-is-at-least-32-characters")
 
