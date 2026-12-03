@@ -96,6 +96,30 @@ export interface paths {
         patch: operations["update_me_api_v1_users_me_patch"];
         trace?: never;
     };
+    "/api/v1/users/me/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload Avatar
+         * @description Set the profile picture. The app sends a 256×256 crop; the previous picture is deleted.
+         */
+        put: operations["upload_avatar_api_v1_users_me_avatar_put"];
+        post?: never;
+        /**
+         * Remove Avatar
+         * @description Go back to the default picture.
+         */
+        delete: operations["remove_avatar_api_v1_users_me_avatar_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/me/password": {
         parameters: {
             query?: never;
@@ -925,6 +949,8 @@ export interface components {
             createdAt: string;
             /** Disabled */
             disabled: boolean;
+            /** Avatarurl */
+            avatarUrl: string | null;
             /** Isonboarded */
             isOnboarded: boolean;
             /** Levelid */
@@ -1034,6 +1060,8 @@ export interface components {
             createdAt: string;
             /** Disabled */
             disabled: boolean;
+            /** Avatarurl */
+            avatarUrl: string | null;
         };
         /** BlankAnswerSubmission */
         BlankAnswerSubmission: {
@@ -1066,6 +1094,14 @@ export interface components {
              */
             type: "blank";
             blank: components["schemas"]["BlankRead"];
+        };
+        /** Body_upload_avatar_api_v1_users_me_avatar_put */
+        Body_upload_avatar_api_v1_users_me_avatar_put: {
+            /**
+             * File
+             * @description JPEG, PNG or WebP, up to 512 KB
+             */
+            file: string;
         };
         /** ChangePasswordRequest */
         ChangePasswordRequest: {
@@ -1182,7 +1218,7 @@ export interface components {
             /** Level */
             level: string | null;
             /** Avatarurl */
-            avatarUrl: string;
+            avatarUrl: string | null;
         };
         /** DialogueExchangeRead */
         DialogueExchangeRead: {
@@ -1960,7 +1996,7 @@ export interface components {
              */
             memberSince: string;
             /** Avatarurl */
-            avatarUrl: string;
+            avatarUrl: string | null;
         };
         /** ProfileResponse */
         ProfileResponse: {
@@ -2565,6 +2601,8 @@ export interface components {
             heartsLastUpdated: string | null;
             /** Lastactivitydate */
             lastActivityDate: string | null;
+            /** Avatarurl */
+            avatarUrl: string | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -2748,6 +2786,7 @@ export type BlankAnswerSubmission = components['schemas']['BlankAnswerSubmission
 export type BlankRead = components['schemas']['BlankRead'];
 export type BlankResult = components['schemas']['BlankResult'];
 export type BlankSegmentRead = components['schemas']['BlankSegmentRead'];
+export type BodyUploadAvatarApiV1UsersMeAvatarPut = components['schemas']['Body_upload_avatar_api_v1_users_me_avatar_put'];
 export type ChangePasswordRequest = components['schemas']['ChangePasswordRequest'];
 export type ChoiceSubmission = components['schemas']['ChoiceSubmission'];
 export type CourseListResponse = components['schemas']['CourseListResponse'];
@@ -3057,6 +3096,77 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_avatar_api_v1_users_me_avatar_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_avatar_api_v1_users_me_avatar_put"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserRead"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    remove_avatar_api_v1_users_me_avatar_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserRead"];
                 };
             };
         };

@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app import models
 from app.api.errors import AUTH_SESSION_INVALID, forbidden, unauthorized
 from app.api.v1 import API_PREFIX
+from app.clients.storage import ObjectStorage, configured_storage
 from app.core.security import AccessTokenClaims, InvalidTokenError, decode_access_token
 from app.db.database import SessionLocal
 from app.services import auth as auth_service
@@ -59,3 +60,11 @@ def get_admin_user(user: CurrentUser) -> models.User:
 
 
 AdminUser = Annotated[models.User, Depends(get_admin_user)]
+
+
+def get_storage() -> ObjectStorage | None:
+    """The media bucket for uploads; None when R2 isn't configured. Tests override this."""
+    return configured_storage()
+
+
+Storage = Annotated[ObjectStorage | None, Depends(get_storage)]

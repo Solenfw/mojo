@@ -1,20 +1,92 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { getCurrentUser } from '@/features/auth/session';
+import { UserAvatar } from '@/components/user-avatar';
+import { announceUserUpdate, getCurrentUser } from '@/features/auth/session';
 import type { UserRead } from '@/types/api.generated';
-import { changePassword, updateAccount } from './api';
+import { changePassword, removeAvatar, updateAccount, uploadAvatar } from './api';
+import { MAX_PICTURE_BYTES, squarePicture } from './square-picture';
 
 const MIN_PASSWORD_LENGTH = 8;
 
 const errorText = (err: unknown, fallback: string) => (err instanceof Error ? err.message : fallback);
 
 const labelClass = 'text-xs font-bold uppercase tracking-widest text-muted-foreground';
+
+const ProfilePictureCard = ({ user, onSaved }: { user: UserRead; onSaved: (user: UserRead) => void }) => {
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState<'upload' | 'remove' | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const run = async (action: 'upload' | 'remove', save: () => Promise<UserRead>, fallback: string) => {
+    setBusy(action);
+    setError(null);
+    let updated: UserRead;
+    try {
+      updated = await save();
+    } catch (err) {
+      setError(errorText(err, fallback));
+      return;
+    } finally {
+      setBusy(null);
+    }
+    onSaved(updated); // outside the try: once saved, nothing after it should read as a failed upload
+  };
+
+  const upload = (file: File | undefined) => {
+    if (!file) return;
+    if (file.size > MAX_PICTURE_BYTES) {
+      setError('That file is too large. Pick a picture under 15 MB.');
+      return;
+    }
+    void run('upload', async () => uploadAvatar(await squarePicture(file)), 'Unable to upload your picture.');
+  };
+
+  return (
+    <Card id="profile-picture" className="scroll-mt-24">
+      <CardHeader>
+        <CardTitle>Profile Picture</CardTitle>
+        <CardDescription>Shown on your profile and in the app. It&apos;s cropped to a square.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap items-center gap-6">
+        <UserAvatar src={user.avatarUrl} name={user.fullName || user.username} className="w-20 h-20" />
+        <div className="space-y-2">
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => input.current?.click()} disabled={busy !== null}>
+              {busy === 'upload' ? 'Uploading...' : user.avatarUrl ? 'Change picture' : 'Upload picture'}
+            </Button>
+            {user.avatarUrl && (
+              <Button
+                variant="outline"
+                disabled={busy !== null}
+                onClick={() => void run('remove', removeAvatar, 'Unable to remove your picture.')}
+              >
+                {busy === 'remove' ? 'Removing...' : 'Remove'}
+              </Button>
+            )}
+          </div>
+          <p className="text-xs text-muted-foreground">JPEG, PNG or WebP.</p>
+          {error && <p className="text-xs font-bold text-destructive">{error}</p>}
+        </div>
+        <input
+          ref={input}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          className="hidden"
+          onChange={(event) => {
+            upload(event.target.files?.[0]);
+            event.target.value = ''; // so picking the same file again still triggers a change
+          }}
+        />
+      </CardContent>
+    </Card>
+  );
+};
 
 const AccountCard = ({ user, onSaved }: { user: UserRead; onSaved: (user: UserRead) => void }) => {
   const [name, setName] = useState(user.fullName ?? '');
@@ -186,6 +258,17 @@ export function SettingsView() {
     getCurrentUser().then(setUser);
   }, []);
 
+  // The profile page links to #profile-picture; jump there once the cards exist.
+  const loaded = user !== null;
+  useEffect(() => {
+    if (loaded && window.location.hash) document.querySelector(window.location.hash)?.scrollIntoView();
+  }, [loaded]);
+
+  const saved = (updated: UserRead) => {
+    setUser(updated);
+    announceUserUpdate(updated); // the header shows the new picture and name
+  };
+
   if (!user) return <p className="text-muted-foreground animate-pulse">Loading settings...</p>;
 
   return (
@@ -195,7 +278,8 @@ export function SettingsView() {
         <p className="text-muted-foreground">Manage your account settings and preferences.</p>
       </div>
 
-      <AccountCard user={user} onSaved={setUser} />
+      <ProfilePictureCard user={user} onSaved={saved} />
+      <AccountCard user={user} onSaved={saved} />
       <PasswordCard />
 
       <Card>

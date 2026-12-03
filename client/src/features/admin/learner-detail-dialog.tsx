@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
 import { ErrorState, LoadingState } from '@/components/practice/states';
+import { UserAvatar } from '@/components/user-avatar';
 import type { UpdateUserRequest } from '@/types/api.generated';
 import { getAdminUser, updateAdminUser } from './api';
 import { formatDate } from './format';
@@ -52,11 +53,14 @@ const LearnerDetail = ({ userId, onChanged }: { userId: number; onChanged: () =>
 
   return (
     <>
-      <DialogHeader>
-        <DialogTitle className="text-lg font-bold">{user.fullName || user.username}</DialogTitle>
-        <DialogDescription>
-          @{user.username} · {user.email}
-        </DialogDescription>
+      <DialogHeader className="flex-row items-center gap-4">
+        <UserAvatar src={user.avatarUrl} name={user.fullName || user.username} className="w-14 h-14" />
+        <div className="space-y-1">
+          <DialogTitle className="text-lg font-bold">{user.fullName || user.username}</DialogTitle>
+          <DialogDescription>
+            @{user.username} · {user.email}
+          </DialogDescription>
+        </div>
       </DialogHeader>
 
       <div className="space-y-6">

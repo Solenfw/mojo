@@ -255,6 +255,98 @@
         ]
       }
     },
+    "/api/v1/users/me/avatar": {
+      "put": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Upload Avatar",
+        "description": "Set the profile picture. The app sends a 256×256 crop; the previous picture is deleted.",
+        "operationId": "upload_avatar_api_v1_users_me_avatar_put",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_avatar_api_v1_users_me_avatar_put"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserRead"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Remove Avatar",
+        "description": "Go back to the default picture.",
+        "operationId": "remove_avatar_api_v1_users_me_avatar_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserRead"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/users/me/password": {
       "post": {
         "tags": [
@@ -2242,6 +2334,17 @@
             "type": "boolean",
             "title": "Disabled"
           },
+          "avatarUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatarurl"
+          },
           "isOnboarded": {
             "type": "boolean",
             "title": "Isonboarded"
@@ -2342,6 +2445,7 @@
           "lastLoginAt",
           "createdAt",
           "disabled",
+          "avatarUrl",
           "isOnboarded",
           "levelId",
           "targetLevel",
@@ -2530,6 +2634,17 @@
           "disabled": {
             "type": "boolean",
             "title": "Disabled"
+          },
+          "avatarUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatarurl"
           }
         },
         "type": "object",
@@ -2544,7 +2659,8 @@
           "streak",
           "lastLoginAt",
           "createdAt",
-          "disabled"
+          "disabled",
+          "avatarUrl"
         ],
         "title": "AdminUserSummary"
       },
@@ -2633,6 +2749,21 @@
           "blank"
         ],
         "title": "BlankSegmentRead"
+      },
+      "Body_upload_avatar_api_v1_users_me_avatar_put": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "JPEG, PNG or WebP, up to 512 KB"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_avatar_api_v1_users_me_avatar_put"
       },
       "ChangePasswordRequest": {
         "properties": {
@@ -2890,7 +3021,14 @@
             "title": "Level"
           },
           "avatarUrl": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Avatarurl"
           }
         },
@@ -4738,7 +4876,14 @@
             "title": "Membersince"
           },
           "avatarUrl": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Avatarurl"
           }
         },
@@ -6119,6 +6264,17 @@
               }
             ],
             "title": "Lastactivitydate"
+          },
+          "avatarUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatarurl"
           }
         },
         "type": "object",
@@ -6136,7 +6292,8 @@
           "gems",
           "hearts",
           "heartsLastUpdated",
-          "lastActivityDate"
+          "lastActivityDate",
+          "avatarUrl"
         ],
         "title": "UserRead"
       },

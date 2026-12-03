@@ -1,12 +1,15 @@
 """The signed-in user: account, dashboard summary, learning profile and level progress."""
 
 from datetime import UTC, date, datetime, timedelta
+from typing import Annotated
 
-from fastapi import APIRouter, Response, status
+from fastapi import APIRouter, File, Response, UploadFile, status
 from sqlalchemy import Date, cast, func, select
 
-from app.api.deps import AccessClaims, CurrentUser, DbSession
-from app.api.errors import invalid
+from app.api.deps import AccessClaims, CurrentUser, DbSession, Storage
+from app.api.errors import invalid, unavailable
+from app.clients.storage import StorageError
+from app.core.media import media_url
 from app.models import ActivityLog, LearnerProfile, ProficiencyLevel, Skill, User
 from app.schemas import (
     ChangePasswordRequest,
@@ -15,6 +18,7 @@ from app.schemas import (
     DashboardData,
     DashboardResponse,
     DashboardUser,
+    ErrorResponse,
     LevelProgressRead,
     ProfileData,
     ProfileResponse,
@@ -27,7 +31,8 @@ from app.schemas import (
     UserRead,
 )
 from app.services import auth as auth_service
-from app.services import goals, progress
+from app.services import avatars, goals, progress
+from app.services.avatars import InvalidImageError
 from app.services.gamification import current_streak
 
 router = APIRouter(prefix="/users", tags=["users"])
@@ -35,8 +40,9 @@ router = APIRouter(prefix="/users", tags=["users"])
 ACTIVITY_DAYS = 7
 
 
-def _avatar_url(user: User) -> str:
-    return f"https://api.dicebear.com/7.x/avataaars/svg?seed={user.username}"
+def avatar_url(user: User) -> str | None:
+    """The uploaded profile picture's URL; None means the client shows the default picture."""
+    return media_url(user.avatar_path) if user.avatar_path else None
 
 
 async def _level_name(db: DbSession, user: User) -> str | None:
@@ -49,6 +55,7 @@ async def _level_name(db: DbSession, user: User) -> str | None:
 async def read_users_me(current_user: CurrentUser) -> UserRead:
     user = UserRead.model_validate(current_user)
     user.streak = current_streak(current_user, datetime.now(UTC).date())
+    user.avatar_url = avatar_url(current_user)
     return user
 
 
@@ -57,6 +64,45 @@ async def update_me(payload: UpdateAccountRequest, db: DbSession, current_user: 
     """Change account details the learner may edit themselves (for now, their display name)."""
     current_user.full_name = payload.full_name
     await db.commit()
+    return await read_users_me(current_user)
+
+
+@router.put(
+    "/me/avatar",
+    response_model=UserRead,
+    responses={
+        status.HTTP_400_BAD_REQUEST: {"model": ErrorResponse},
+        status.HTTP_503_SERVICE_UNAVAILABLE: {"model": ErrorResponse},
+    },
+)
+async def upload_avatar(
+    file: Annotated[UploadFile, File(description="JPEG, PNG or WebP, up to 512 KB")],
+    db: DbSession,
+    current_user: CurrentUser,
+    storage: Storage,
+) -> UserRead:
+    """Set the profile picture. The app sends a 256×256 crop; the previous picture is deleted."""
+    if storage is None:
+        raise unavailable("Profile pictures can't be uploaded right now.")
+    data = await file.read(avatars.MAX_BYTES + 1)
+    try:
+        previous = await avatars.replace(storage, current_user, data)
+    except InvalidImageError as exc:
+        raise invalid(str(exc)) from None
+    except StorageError:
+        raise unavailable("Couldn't save the picture. Please try again later.") from None
+    await db.commit()
+    await avatars.discard(storage, previous)
+    return await read_users_me(current_user)
+
+
+@router.delete("/me/avatar", response_model=UserRead)
+async def remove_avatar(db: DbSession, current_user: CurrentUser, storage: Storage) -> UserRead:
+    """Go back to the default picture."""
+    previous = avatars.remove(current_user)
+    await db.commit()
+    if storage is not None:
+        await avatars.discard(storage, previous)
     return await read_users_me(current_user)
 
 
@@ -110,7 +156,7 @@ async def get_dashboard(db: DbSession, current_user: CurrentUser) -> DashboardRe
                 xp=current_user.xp,
                 streak=current_streak(current_user, today),
                 level=await _level_name(db, current_user),
-                avatar_url=_avatar_url(current_user),
+                avatar_url=avatar_url(current_user),
             ),
             activity=[
                 DailyActivity(
@@ -142,7 +188,7 @@ async def _profile(db: DbSession, user: User) -> ProfileResponse:
             daily_practice_goal=goals.daily_goal(profile.daily_study_minutes if profile else None),
             week=[DailyPractice(day=day, practices=practices.get(day, 0)) for day in days],
             member_since=user.created_at,
-            avatar_url=_avatar_url(user),
+            avatar_url=avatar_url(user),
         )
     )
 

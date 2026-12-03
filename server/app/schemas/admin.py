@@ -52,6 +52,7 @@ class AdminUserSummary(CamelModel):
     last_login_at: datetime | None = None
     created_at: datetime
     disabled: bool
+    avatar_url: str | None = None  # null: the default picture
 
 
 class AdminUserListData(CamelModel):

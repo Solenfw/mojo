@@ -26,6 +26,7 @@ class User(Base):
     is_onboarded: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
     role: Mapped[str] = mapped_column(String(20), nullable=False, server_default=text("'learner'"))  # learner | admin
     disabled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # set: can't sign in
+    avatar_path: Mapped[str | None] = mapped_column(String(255))  # key in the media bucket; null: default picture
 
     current_level_id: Mapped[int | None] = mapped_column(ForeignKey("proficiency_level.id"))
 

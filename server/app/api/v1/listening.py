@@ -12,7 +12,7 @@ from sqlalchemy import exists, select
 from app.api.access import require_lesson_open, require_level_open
 from app.api.deps import CurrentUser, DbSession
 from app.api.errors import invalid, not_found
-from app.core.config import settings
+from app.core.media import media_url
 from app.models import Course, Lesson, ListeningExercise, ListeningExerciseAttempt
 from app.schemas import (
     BlankResult,
@@ -40,13 +40,6 @@ from app.services.practice import (
 )
 
 router = APIRouter(prefix="/listening", tags=["listening"])
-
-
-def media_url(path: str) -> str:
-    """A stored media path (listening/x.mp3) as a URL under MEDIA_BASE_URL; full URLs are left alone."""
-    if path.startswith(("http://", "https://")):
-        return path
-    return f"{settings.media_base_url.rstrip('/')}/{path.lstrip('/')}"
 
 
 def _content(exercise: ListeningExercise) -> ListeningContent:

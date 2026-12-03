@@ -22,11 +22,11 @@ import {
   X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
+import { UserAvatar } from '@/components/user-avatar';
 import { AuthGuard } from '@/features/auth/auth-guard';
-import { getCurrentUser, logout } from '@/features/auth/session';
+import { getCurrentUser, logout, onUserUpdate } from '@/features/auth/session';
 import type { UserRead } from '@/types/api.generated';
 
 const Sidebar = ({
@@ -123,8 +123,6 @@ const Sidebar = ({
 };
 
 const Header = ({ user, onOpenMenu }: { user: UserRead; onOpenMenu: () => void }) => {
-  const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.username || 'user'}`;
-  
   return (
     <header className="h-16 border-b bg-white flex items-center justify-between gap-3 px-4 sm:px-8 sticky top-0 z-10 w-full">
       <Button variant="ghost" size="icon" className="lg:hidden shrink-0" onClick={onOpenMenu} aria-label="Open menu">
@@ -142,10 +140,11 @@ const Header = ({ user, onOpenMenu }: { user: UserRead; onOpenMenu: () => void }
         </div>
         <Separator orientation="vertical" className="h-6 hidden sm:block" />
         <Link href="/dashboard/profile" aria-label="Open profile">
-          <Avatar className="w-8 h-8 cursor-pointer ring-2 ring-transparent hover:ring-primary transition-all">
-            <AvatarImage src={avatarUrl} />
-            <AvatarFallback>{(user?.username || 'U')[0].toUpperCase()}</AvatarFallback>
-          </Avatar>
+          <UserAvatar
+            src={user.avatarUrl}
+            name={user.fullName || user.username}
+            className="cursor-pointer ring-2 ring-transparent hover:ring-primary transition-all"
+          />
         </Link>
       </div>
     </header>
@@ -163,6 +162,7 @@ export default function DashboardLayout({
 
   useEffect(() => {
     getCurrentUser().then(setUser);
+    return onUserUpdate(setUser); // e.g. a new picture from Settings
   }, []);
 
   useEffect(() => {

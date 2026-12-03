@@ -347,7 +347,8 @@ Moving to another host later (a custom domain, say) means changing that setting,
 `https://` URL in a file is used as it is.
 
 - Bucket layout: `listening/<level>/<topic>/…`, the same paths as under `client/public`, with each audio
-  file's script next to it under the same name (`restaurant.mp3`, `restaurant.txt`).
+  file's script next to it under the same name (`restaurant.mp3`, `restaurant.txt`). Profile pictures
+  learners upload go under `avatars/<user id>/` (written by the API, which needs the `R2_*` settings too).
 - `make media-upload` copies `client/public/listening` to the bucket and skips files that are already there
   unchanged (`ARGS="--dry-run"` lists what it would upload; `--force` uploads everything again). Scripts are
   stored as UTF-8 text and offered as a download. It needs `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,

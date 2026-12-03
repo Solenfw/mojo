@@ -12,7 +12,7 @@ from sqlalchemy.orm import InstrumentedAttribute
 
 from app.api.deps import AdminUser, DbSession
 from app.api.errors import invalid, not_found
-from app.api.v1.users import progress_data
+from app.api.v1.users import avatar_url, progress_data
 from app.models import (
     ActivityLog,
     AuthSession,
@@ -171,6 +171,7 @@ def _summary(user: User, level: str | None) -> AdminUserSummary:
         last_login_at=user.last_login_at,
         created_at=user.created_at,
         disabled=user.disabled_at is not None,
+        avatar_url=avatar_url(user),
     )
 
 

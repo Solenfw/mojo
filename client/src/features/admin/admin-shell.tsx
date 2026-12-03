@@ -6,9 +6,9 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { BookOpen, GraduationCap, LayoutDashboard, LogOut, Menu, Users, X } from 'lucide-react';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { LoadingState } from '@/components/practice/states';
+import { UserAvatar } from '@/components/user-avatar';
 import { getCurrentUser, logout } from '@/features/auth/session';
 import type { UserRead } from '@/types/api.generated';
 
@@ -125,10 +125,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
               <p className="text-sm font-bold leading-none">{user.fullName || user.username}</p>
               <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Administrator</p>
             </div>
-            <Avatar className="w-8 h-8">
-              <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user.username}`} />
-              <AvatarFallback>{user.username[0].toUpperCase()}</AvatarFallback>
-            </Avatar>
+            <UserAvatar src={user.avatarUrl} name={user.fullName || user.username} />
           </div>
         </header>
         <div className="flex-1 p-4 sm:p-8 overflow-y-auto">

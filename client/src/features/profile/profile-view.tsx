@@ -2,17 +2,18 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   BookOpen, CalendarDays, CheckCircle2, Circle, CircleDashed, Clock, Flame, Globe, Mail,
   Pencil, Sparkles, Star, Target, Trophy, User, Zap
 } from 'lucide-react';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { UserAvatar } from '@/components/user-avatar';
 import { DAILY_TIMES, TARGET_LEVELS, targetLevelLabel } from '@/features/onboarding/goal-options';
 import { STUDY_REASONS, studyReasonLabel } from '@/features/onboarding/study-reasons';
 import type { DailyPractice, ProfileData, UpdateProfileRequest } from '@/types/api.generated';
@@ -239,10 +240,9 @@ export const ProfileView = () => {
       {/* Top Profile Summary Header */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex items-center gap-5">
-          <Avatar className="w-20 h-20 ring-4 ring-secondary">
-            <AvatarImage src={profile.avatarUrl} />
-            <AvatarFallback>{profile.name[0].toUpperCase()}</AvatarFallback>
-          </Avatar>
+          <Link href="/dashboard/settings#profile-picture" title="Change your picture" className="rounded-full">
+            <UserAvatar src={profile.avatarUrl} name={profile.name} className="w-20 h-20 ring-4 ring-secondary" />
+          </Link>
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <Badge variant="secondary" className="font-bold">{jlpt(profile.currentLevel)}</Badge>

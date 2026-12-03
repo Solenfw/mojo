@@ -34,5 +34,11 @@ class Settings(BaseSettings):
     # stores paths inside it (listening/x.mp3); empty serves them from the site root (client/public).
     media_base_url: str = ""
 
+    # The R2 bucket behind MEDIA_BASE_URL, for files learners upload (avatars). Unset: uploads answer 503.
+    r2_account_id: str | None = None
+    r2_access_key_id: str | None = None
+    r2_secret_access_key: str | None = None
+    r2_bucket: str | None = None
+
 
 settings = Settings()

@@ -61,3 +61,17 @@ export const getCurrentUser = async (): Promise<UserRead | null> => {
     return null;
   }
 };
+
+const USER_UPDATED = 'mojo:user-updated';
+
+/** Tell the rest of the open app (the header) that the signed-in user changed, e.g. a new picture. */
+export const announceUserUpdate = (user: UserRead): void => {
+  window.dispatchEvent(new CustomEvent<UserRead>(USER_UPDATED, { detail: user }));
+};
+
+/** Listen for announceUserUpdate; returns the function that stops listening. */
+export const onUserUpdate = (listener: (user: UserRead) => void): (() => void) => {
+  const handle = (event: Event) => listener((event as CustomEvent<UserRead>).detail);
+  window.addEventListener(USER_UPDATED, handle);
+  return () => window.removeEventListener(USER_UPDATED, handle);
+};

@@ -79,8 +79,9 @@ browser only ever talks to one address and the refresh cookie stays first-party.
    ```
 3. **API (Render).** Dashboard › New › Blueprint, pick this repo: `render.yaml` creates `mojo-api` from
    `server/Dockerfile` and runs migrations on every deploy. Fill in `DATABASE_URL` (the same string),
-   `GEMINI_API_KEY`, `MEDIA_BASE_URL` (the bucket's `https://pub-….r2.dev`) and `FRONTEND_ORIGINS`
-   (`["https://<your-app>.vercel.app"]`). Check `https://mojo-api.onrender.com/healthz`.
+   `GEMINI_API_KEY`, `MEDIA_BASE_URL` (the bucket's `https://pub-….r2.dev`), the four `R2_*` values (for
+   profile picture uploads) and `FRONTEND_ORIGINS` (`["https://<your-app>.vercel.app"]`). Check
+   `https://mojo-api.onrender.com/healthz`.
 4. **Client (Vercel).** New Project › this repo, Root Directory `client`. Set `API_PROXY_TARGET` to the Render
    address (`https://mojo-api.onrender.com`) and leave `NEXT_PUBLIC_API_URL` unset.
 

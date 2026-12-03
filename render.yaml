@@ -22,6 +22,15 @@ services:
         sync: false
       - key: MEDIA_BASE_URL
         sync: false # the R2 bucket's https://pub-….r2.dev address
+      # The same bucket, for profile pictures learners upload (without them, uploads answer 503).
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
       - key: FRONTEND_ORIGINS
         sync: false # JSON list with the Vercel address, e.g. ["https://mojo.vercel.app"]
       - key: REFRESH_COOKIE_SECURE

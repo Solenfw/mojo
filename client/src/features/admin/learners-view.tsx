@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { EmptyState, ErrorState, LoadingState } from '@/components/practice/states';
+import { UserAvatar } from '@/components/user-avatar';
 import type { AdminUserSummary } from '@/types/api.generated';
 import { listAdminUsers } from './api';
 import { formatDate } from './format';
@@ -98,8 +99,13 @@ export const LearnersView = () => {
                     className="cursor-pointer hover:bg-gray-50 transition-colors"
                   >
                     <td className="px-4 py-3">
-                      <p className="font-bold">{user.fullName || user.username}</p>
-                      <p className="text-xs text-muted-foreground">{user.email}</p>
+                      <div className="flex items-center gap-3">
+                        <UserAvatar src={user.avatarUrl} name={user.fullName || user.username} className="w-9 h-9" />
+                        <div>
+                          <p className="font-bold">{user.fullName || user.username}</p>
+                          <p className="text-xs text-muted-foreground">{user.email}</p>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-4 py-3 font-bold text-primary">{user.level ?? '—'}</td>
                     <td className="px-4 py-3 text-right tabular-nums">{user.xp.toLocaleString()}</td>

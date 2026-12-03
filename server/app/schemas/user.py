@@ -27,6 +27,7 @@ class UserRead(CamelModel):
     hearts: int
     hearts_last_updated: datetime | None = None
     last_activity_date: date | None = None
+    avatar_url: str | None = None  # the uploaded picture; null: show the default one
 
 
 class UpdateAccountRequest(CamelModel):
@@ -43,7 +44,7 @@ class DashboardUser(CamelModel):
     xp: int
     streak: int
     level: str | None = None  # ProficiencyLevel.name; null until onboarded
-    avatar_url: str
+    avatar_url: str | None = None  # null: show the default picture
 
 
 class DailyActivity(CamelModel):
@@ -84,7 +85,7 @@ class ProfileData(CamelModel):
     daily_practice_goal: int | None = None  # practices per day, from daily_study_minutes
     week: list[DailyPractice] = []  # the last 7 local days, oldest first
     member_since: datetime
-    avatar_url: str
+    avatar_url: str | None = None  # null: show the default picture
 
 
 class ProfileResponse(ApiResponse[ProfileData]):

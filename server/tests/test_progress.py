@@ -4,8 +4,8 @@ import pytest
 from sqlalchemy import select
 
 from app.api.v1 import speaking, writing
-from app.api.v1.listening import media_url
 from app.core.config import settings
+from app.core.media import media_url
 from app.models import (
     Course,
     Dialogue,
