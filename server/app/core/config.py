@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     refresh_cookie_secure: bool = False  # set true anywhere served over HTTPS
     refresh_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
 
-    gemini_api_key: str | None = None  # unset: AI features fall back to canned responses
+    gemini_api_key: str | None = None  # unset: the writing review gives its basic checks only
     # Guided-writing review, through the Interactions API: tried in order, falling back when one is overloaded
     # or slow. Flash-lite answers in about 5 s; gemini-4-hydrogen is often "high demand" (503) for now.
     # A JSON list; in an env file, quote it whole: GEMINI_TEXT_MODELS='["a","b"]'.

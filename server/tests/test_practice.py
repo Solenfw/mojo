@@ -3,7 +3,6 @@ from datetime import UTC, date, datetime, timedelta
 import pytest
 from sqlalchemy import select
 
-from app.api.v1 import speaking
 from app.models import (
     Course,
     Dialogue,
@@ -258,27 +257,35 @@ def test_sm2_schedule():
     assert (failed.repetitions, failed.interval_days, failed.ease_factor) == (0, 1, 1.3)
 
 
-# Speaking (AI stubbed) and writing
+# Speaking and writing
 
 
-async def test_dialogue_is_rated_against_the_scripted_line(api, headers, lesson, monkeypatch):
-    seen = []
-
-    def fake_rating(transcript, expected_text, romaji=""):
-        seen.append(expected_text)
-        return {"score": 90, "feedback": "Clear."}
-
-    monkeypatch.setattr(speaking.audio, "evaluate_pronunciation", fake_rating)
-    body = {"dialogueId": lesson["dialogue"], "turns": [{"exchangeId": lesson["line"], "transcript": "きっぷ"}]}
+async def test_dialogue_lines_are_scored_against_the_script(api, headers, lesson):
+    body = {"dialogueId": lesson["dialogue"], "turns": [{"exchangeId": lesson["line"], "transcript": "切符"}]}
 
     result = (await api.post("/api/v1/speaking/attempts", json=body, headers=headers)).json()["data"]
 
-    assert seen == ["きっぷ"]
-    assert (result["aiScore"], result["passed"], result["xpEarned"]) == (90.0, True, 15)
+    assert (result["score"], result["passed"], result["xpEarned"]) == (100.0, True, 15)  # 切符 is said きっぷ
+    assert result["lines"] == [
+        {
+            "exchangeId": lesson["line"],
+            "text": "きっぷ",
+            "transcript": "切符",
+            "score": 100,
+            "feedback": "Every word came through clearly.",
+        }
+    ]
 
 
-async def test_skipped_dialogue_lines_score_zero(api, headers, lesson, session_factory, monkeypatch):
-    monkeypatch.setattr(speaking.audio, "evaluate_pronunciation", lambda *args: {"score": 90, "feedback": "Clear."})
+async def test_a_line_is_rated_while_practising(api, headers):
+    body = {"expectedText": "コーヒーをください。", "userTranscript": "すしをください"}
+
+    rating = (await api.post("/api/v1/speaking/pronunciation", json=body, headers=headers)).json()
+
+    assert (rating["isCorrect"], rating["feedback"]) == (False, "Heard 「すし」 for 「コーヒー」.")
+
+
+async def test_skipped_dialogue_lines_score_zero(api, headers, lesson, session_factory):
     async with session_factory() as db:
         # The app opens as A; the learner plays B's two lines.
         dialogue = Dialogue(lesson_id=lesson["lesson"], title="At the shop", xp_reward=15)
@@ -296,7 +303,10 @@ async def test_skipped_dialogue_lines_score_zero(api, headers, lesson, session_f
     def attempt(turns):
         return api.post(
             "/api/v1/speaking/attempts",
-            json={"dialogueId": dialogue.id, "turns": [{"exchangeId": line.id, "transcript": "x"} for line in turns]},
+            json={
+                "dialogueId": dialogue.id,
+                "turns": [{"exchangeId": line.id, "transcript": line.ja_text} for line in turns],
+            },
             headers=headers,
         )
 
@@ -304,14 +314,13 @@ async def test_skipped_dialogue_lines_score_zero(api, headers, lesson, session_f
     nothing = (await attempt([])).json()["data"]
     partner_line = await attempt([lines[0]])
 
-    assert (one_line["aiScore"], one_line["passed"], one_line["xpEarned"]) == (45.0, False, 0)  # 90 and a skipped 0
-    assert "Line 4: skipped." in one_line["aiFeedback"]
-    assert nothing["aiScore"] == 0.0
+    assert (one_line["score"], one_line["passed"], one_line["xpEarned"]) == (50.0, False, 0)  # 100 and a skipped 0
+    assert [(line["transcript"], line["score"]) for line in one_line["lines"]] == [("これ", 100), (None, 0)]
+    assert nothing["score"] == 0.0
     assert partner_line.status_code == 400
 
 
-async def test_a_dialogue_can_name_the_learners_role(api, headers, lesson, session_factory, monkeypatch):
-    monkeypatch.setattr(speaking.audio, "evaluate_pronunciation", lambda *args: {"score": 90, "feedback": "Clear."})
+async def test_a_dialogue_can_name_the_learners_role(api, headers, lesson, session_factory):
     async with session_factory() as db:
         # The learner's character opens, so the default (learner plays all but the first) would be backwards.
         dialogue = Dialogue(lesson_id=lesson["lesson"], title="Lost", learner_role="You", xp_reward=15)
@@ -325,13 +334,16 @@ async def test_a_dialogue_can_name_the_learners_role(api, headers, lesson, sessi
         await db.commit()
 
     served = (await api.get(f"/api/v1/speaking/dialogues/{dialogue.id}", headers=headers)).json()["data"]
-    turns = [{"exchangeId": lines[0].id, "transcript": "x"}, {"exchangeId": lines[2].id, "transcript": "x"}]
+    turns = [
+        {"exchangeId": lines[0].id, "transcript": "すみません"},
+        {"exchangeId": lines[2].id, "transcript": "どうも"},
+    ]
     result = await api.post(
         "/api/v1/speaking/attempts", json={"dialogueId": dialogue.id, "turns": turns}, headers=headers
     )
 
     assert [line["isLearner"] for line in served["exchanges"]] == [True, False, True]
-    assert result.json()["data"]["aiScore"] == 90.0
+    assert result.json()["data"]["score"] == 100.0
 
 
 def drawing(kanji: str) -> list[list[list[float]]]:

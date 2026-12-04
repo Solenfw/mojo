@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Headphones } from 'lucide-react';
-import { BackLink, ExerciseCard, PageHeader, SectionCard } from '@/components/practice/practice-nav';
+import { BackLink, PageHeader, SectionCard } from '@/components/practice/practice-nav';
 import { EmptyState, ErrorState, LoadingState } from '@/components/practice/states';
 import { useActiveLevel } from '@/features/curriculum/use-level';
 import { usePracticeProgress } from '@/lib/practice/use-practice-progress';
@@ -28,7 +28,7 @@ export function Listening({ onBack }: { onBack: () => void }) {
   const error = levelError ?? sectionsError;
   const reload = levelError ? reloadLevel : reloadSections;
   const { progress, recordResult } = usePracticeProgress();
-  const [screen, setScreen] = useState<'sections' | 'exercises' | 'exercise'>('sections');
+  const [screen, setScreen] = useState<'sections' | 'exercise'>('sections');
   const [section, setSection] = useState<ListeningSection | null>(null);
   const [exerciseId, setExerciseId] = useState<number | null>(null);
   const { exercise, loading: exerciseLoading, error: exerciseError } = useListeningExercise(exerciseId);
@@ -37,19 +37,20 @@ export function Listening({ onBack }: { onBack: () => void }) {
   const doneIn = (items: ListeningExerciseSummary[]) =>
     items.filter((item) => item.passed || progress[item.id]?.passed).length;
 
-  const openExercise = (summary: ListeningExerciseSummary) => {
+  // A lesson opens straight on its recording; "Next" carries on through the level's recordings in order.
+  const openExercise = (lesson: ListeningSection, summary: ListeningExerciseSummary) => {
+    setSection(lesson);
     setExerciseId(summary.id);
     setScreen('exercise');
   };
 
-  const backToExercises = () => {
+  const backToSections = () => {
     setExerciseId(null);
-    setScreen('exercises');
+    setScreen('sections');
   };
 
-  // The next exercise in this lesson, if any.
-  const sectionExercises = section?.exercises ?? [];
-  const nextExercise = sectionExercises[sectionExercises.findIndex((item) => item.id === exerciseId) + 1];
+  const recordings = sections.flatMap((lesson) => lesson.exercises.map((summary) => ({ lesson, summary })));
+  const next = recordings[recordings.findIndex(({ summary }) => summary.id === exerciseId) + 1];
 
   if (loading && screen === 'sections') return <LoadingState label="Loading Listening Modules..." />;
 
@@ -83,10 +84,7 @@ export function Listening({ onBack }: { onBack: () => void }) {
                     meta={plural(item.exercises.length, 'recording')}
                     done={doneIn(item.exercises)}
                     total={item.exercises.length}
-                    onClick={() => {
-                      setSection(item);
-                      setScreen('exercises');
-                    }}
+                    onClick={() => item.exercises[0] && openExercise(item, item.exercises[0])}
                   />
                 ))}
               </div>
@@ -94,47 +92,7 @@ export function Listening({ onBack }: { onBack: () => void }) {
           </motion.div>
         )}
 
-        {/* VIEW 2: EXERCISES IN ONE SECTION */}
-        {screen === 'exercises' && section && (
-          <motion.div key={`exercises-${section.lessonId}`} {...fade} className="space-y-6">
-            <BackLink label="All lessons" onClick={() => setScreen('sections')} />
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-primary/50">Listening</span>
-              <h2 className="text-3xl font-black text-primary tracking-tight">{section.title}</h2>
-            </div>
-            {sectionExercises.length === 0 ? (
-              <EmptyState
-                icon={Headphones}
-                title="No recordings in this lesson yet"
-                body="New recordings are added as the curriculum grows."
-              />
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {sectionExercises.map((item) => {
-                  const result = progress[item.id];
-                  return (
-                    <ExerciseCard
-                      key={item.id}
-                      icon={Headphones}
-                      title={item.title}
-                      meta={`${plural(item.questionCount, 'question')} · ${plural(item.blankCount, 'blank')}`}
-                      result={
-                        result
-                          ? { correct: result.bestCorrect, total: result.total }
-                          : item.passed
-                            ? { label: 'Passed' }
-                            : undefined
-                      }
-                      onClick={() => openExercise(item)}
-                    />
-                  );
-                })}
-              </div>
-            )}
-          </motion.div>
-        )}
-
-        {/* VIEW 3: EXERCISE */}
+        {/* VIEW 2: EXERCISE */}
         {screen === 'exercise' && (
           <motion.div
             key={`exercise-${exerciseId}`}
@@ -144,7 +102,7 @@ export function Listening({ onBack }: { onBack: () => void }) {
             className="space-y-6"
           >
             <div className="flex items-center justify-between gap-4">
-              <BackLink label="Exit exercise" onClick={backToExercises} />
+              <BackLink label="All lessons" onClick={backToSections} />
               {section && (
                 <span className="text-xs font-mono font-bold text-muted-foreground truncate">{section.title}</span>
               )}
@@ -162,8 +120,8 @@ export function Listening({ onBack }: { onBack: () => void }) {
                   exercise={exercise}
                   best={progress[exercise.id]?.bestCorrect ?? 0}
                   onGraded={(attempt, correct, total) => recordResult(exercise.id, correct, total, attempt.passed)}
-                  onNext={nextExercise ? () => openExercise(nextExercise) : undefined}
-                  onBack={backToExercises}
+                  onNext={next ? () => openExercise(next.lesson, next.summary) : undefined}
+                  onBack={backToSections}
                 />
               </>
             )}

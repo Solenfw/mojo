@@ -469,7 +469,7 @@ export interface paths {
         put?: never;
         /**
          * Submit Attempt
-         * @description Rates each transcript against the scripted line; the expected text always comes from the dialogue.
+         * @description Scores each transcript against the scripted line; the expected text always comes from the dialogue.
          *     The score covers every line the learner speaks, so a skipped line counts as 0.
          */
         post: operations["submit_attempt_api_v1_speaking_attempts_post"];
@@ -490,29 +490,9 @@ export interface paths {
         put?: never;
         /**
          * Rate Pronunciation
-         * @description Per-line feedback while practising; earns no XP.
+         * @description One line's speaking accuracy while practising; earns no XP.
          */
         post: operations["rate_pronunciation_api_v1_speaking_pronunciation_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/speaking/kaiwa": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Kaiwa Turn
-         * @description The next line of a free conversation with the AI partner.
-         */
-        post: operations["kaiwa_turn_api_v1_speaking_kaiwa_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1259,6 +1239,19 @@ export interface components {
             /** Islearner */
             isLearner: boolean;
         };
+        /** DialogueLineResult */
+        DialogueLineResult: {
+            /** Exchangeid */
+            exchangeId: number;
+            /** Text */
+            text: string;
+            /** Transcript */
+            transcript: string | null;
+            /** Score */
+            score: number;
+            /** Feedback */
+            feedback: string;
+        };
         /** DialogueRead */
         DialogueRead: {
             /** Id */
@@ -1464,20 +1457,6 @@ export interface components {
              */
             timestamp: string;
         };
-        /** GenerateKaiwaRequest */
-        GenerateKaiwaRequest: {
-            /** History */
-            history: components["schemas"]["KaiwaHistoryItem"][];
-        };
-        /** GenerateKaiwaResponse */
-        GenerateKaiwaResponse: {
-            /** Content */
-            content: string;
-            /** Romaji */
-            romaji: string;
-            /** Translation */
-            translation: string;
-        };
         /** GuidedWritingExerciseRead */
         GuidedWritingExerciseRead: {
             /**
@@ -1558,16 +1537,6 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
-        };
-        /** KaiwaHistoryItem */
-        KaiwaHistoryItem: {
-            /**
-             * Role
-             * @enum {string}
-             */
-            role: "user" | "assistant";
-            /** Content */
-            content: string;
         };
         /** KanjiPracticeRead */
         KanjiPracticeRead: {
@@ -2150,11 +2119,6 @@ export interface components {
             expectedText: string;
             /** Usertranscript */
             userTranscript: string;
-            /**
-             * Romaji
-             * @default
-             */
-            romaji?: string;
         };
         /** RatePronunciationResponse */
         RatePronunciationResponse: {
@@ -2438,12 +2402,12 @@ export interface components {
         SubmitDialogueAttemptData: {
             /** Attemptid */
             attemptId: number;
-            /** Aiscore */
-            aiScore: number;
+            /** Score */
+            score: number;
             /** Passed */
             passed: boolean;
-            /** Aifeedback */
-            aiFeedback: string;
+            /** Lines */
+            lines: components["schemas"]["DialogueLineResult"][];
             /** Xpearned */
             xpEarned: number;
             /**
@@ -2454,8 +2418,8 @@ export interface components {
         };
         /**
          * SubmitDialogueAttemptRequest
-         * @description The learner's transcripts per exchange; the server rates them and awards XP. A line of the learner's
-         *     without a turn (skipped) scores 0.
+         * @description The learner's transcripts per exchange (from the browser's speech recognition); the server scores them and
+         *     awards XP. A line of the learner's without a turn (skipped) scores 0.
          */
         SubmitDialogueAttemptRequest: {
             /** Dialogueid */
@@ -2914,6 +2878,7 @@ export type DashboardData = components['schemas']['DashboardData'];
 export type DashboardResponse = components['schemas']['DashboardResponse'];
 export type DashboardUser = components['schemas']['DashboardUser'];
 export type DialogueExchangeRead = components['schemas']['DialogueExchangeRead'];
+export type DialogueLineResult = components['schemas']['DialogueLineResult'];
 export type DialogueRead = components['schemas']['DialogueRead'];
 export type DialogueResponse = components['schemas']['DialogueResponse'];
 export type DialogueTurnSubmission = components['schemas']['DialogueTurnSubmission'];
@@ -2927,14 +2892,11 @@ export type FillBlankExerciseRead = components['schemas']['FillBlankExerciseRead
 export type FillInRead = components['schemas']['FillInRead'];
 export type GamificationStatusData = components['schemas']['GamificationStatusData'];
 export type GamificationStatusResponse = components['schemas']['GamificationStatusResponse'];
-export type GenerateKaiwaRequest = components['schemas']['GenerateKaiwaRequest'];
-export type GenerateKaiwaResponse = components['schemas']['GenerateKaiwaResponse'];
 export type GuidedWritingExerciseRead = components['schemas']['GuidedWritingExerciseRead'];
 export type GuidedWritingReviewData = components['schemas']['GuidedWritingReviewData'];
 export type GuidedWritingReviewRequest = components['schemas']['GuidedWritingReviewRequest'];
 export type GuidedWritingReviewResponse = components['schemas']['GuidedWritingReviewResponse'];
 export type HttpValidationError = components['schemas']['HTTPValidationError'];
-export type KaiwaHistoryItem = components['schemas']['KaiwaHistoryItem'];
 export type KanjiPracticeRead = components['schemas']['KanjiPracticeRead'];
 export type KanjiPracticeResponse = components['schemas']['KanjiPracticeResponse'];
 export type LessonDetailRead = components['schemas']['LessonDetailRead'];
@@ -3891,39 +3853,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RatePronunciationResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    kaiwa_turn_api_v1_speaking_kaiwa_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GenerateKaiwaRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GenerateKaiwaResponse"];
                 };
             };
             /** @description Validation Error */

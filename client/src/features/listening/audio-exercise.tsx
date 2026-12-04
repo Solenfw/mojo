@@ -244,7 +244,9 @@ export function AudioExerciseView({ exercise, best, onGraded, onNext, onBack }: 
             xpEarned={attempt.xpEarned}
             onRetry={handleRetry}
             onNext={onNext}
+            nextLabel="Next lesson"
             onBack={onBack}
+            backLabel="All lessons"
           />
           {attempt.scriptUrl && (
             <a

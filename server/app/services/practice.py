@@ -42,14 +42,6 @@ class Grade:
     passed: bool
 
 
-def clamp_score(value: object) -> int:
-    """An AI-reported 0-100 score; anything malformed counts as 0 so it can never earn XP."""
-    try:
-        return max(0, min(100, round(float(value))))  # type: ignore[arg-type]
-    except (TypeError, ValueError):
-        return 0
-
-
 def grade_choices(questions: Iterable[_Question], selected: Mapping[int, int]) -> Grade:
     """`selected` maps question id -> chosen option id. An option from another question counts as wrong."""
     questions = list(questions)

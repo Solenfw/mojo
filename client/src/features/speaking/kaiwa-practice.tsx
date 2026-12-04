@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Mic,
@@ -7,10 +7,7 @@ import {
   Bot,
   Lightbulb,
   BookOpen,
-  Award,
   ChevronRight,
-  Sparkles,
-  ArrowRight,
   SkipForward,
   AlertTriangle,
   MessageSquare,
@@ -122,13 +119,6 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
   const [micNotice, setMicNotice] = useState<string | null>(null);
   const [hasJapaneseVoice, setHasJapaneseVoice] = useState(true);
 
-  // Feedback states
-  const [currentTurnFeedback, setCurrentTurnFeedback] = useState<{
-    score: number;
-    feedback: string;
-    isCorrect: boolean;
-  } | null>(null);
-
   const scrollRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const turnsRef = useRef<SubmitDialogueAttemptRequest['turns']>([]);
@@ -194,7 +184,6 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
       turnsRef.current = [];
       setResult(null);
       setCurrentLineIndex(0);
-      setCurrentTurnFeedback(null);
 
       // The server marks the learner's lines (isLearner); the app speaks the others.
       const run = ++runRef.current;
@@ -252,6 +241,8 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
 
       setChatHistory(prev => [...prev, newMsg]);
 
+      setCurrentLineIndex(index);
+
       // Advance shortly after the line has been spoken; the timer covers browsers that never report the end.
       let advanced = false;
       const advance = () => {
@@ -265,7 +256,6 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
     } else {
       // User Turn: Wait for user interaction
       setCurrentLineIndex(index);
-      setCurrentTurnFeedback(null);
       setMicNotice(null);
     }
   };
@@ -284,11 +274,11 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
     }
   };
 
-  const simulateUserSpeech = () => {
+  const handleNextLine = () => {
     if (!dialogue) return;
-    const currentLine = dialogue.exchanges[currentLineIndex];
-    // Simply submit expected Japanese as transcribed output
-    void evaluateUserSpeech(currentLine.jaText);
+    const nextIndex = currentLineIndex + 1;
+    setCurrentLineIndex(nextIndex);
+    runConversationTurn(nextIndex, dialogue.exchanges, dialogue.id, runRef.current);
   };
 
   /** Move past a line the learner can't say right now. It's sent without a transcript, so it scores 0. */
@@ -305,24 +295,18 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
     handleNextLine();
   };
 
-  const evaluateUserSpeech = useCallback(async (spokenText: string) => {
+  /** Score what the learner said, show it in the conversation and move straight on to the next line. */
+  const evaluateUserSpeech = async (spokenText: string) => {
     if (!dialogue) return;
     const currentLine = dialogue.exchanges[currentLineIndex];
-    if (!currentLine) return;
+    if (!currentLine?.isLearner) return;
+    const run = runRef.current;
     setIsEvaluating(true);
     setError(null);
 
     try {
-      const rating = await ratePronunciation({
-        expectedText: currentLine.jaText,
-        userTranscript: spokenText,
-        romaji: currentLine.jaRomaji,
-      });
-      setCurrentTurnFeedback({
-        score: rating.score,
-        feedback: rating.feedback,
-        isCorrect: rating.isCorrect,
-      });
+      const rating = await ratePronunciation({ expectedText: currentLine.jaText, userTranscript: spokenText });
+      if (run !== runRef.current) return; // the learner left or restarted meanwhile
       turnsRef.current = [
         ...turnsRef.current.filter((turn) => turn.exchangeId !== currentLine.id),
         { exchangeId: currentLine.id, transcript: spokenText },
@@ -338,15 +322,22 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
         feedback: rating.feedback,
       };
       setChatHistory((prev) => [...prev, userMsg]);
+      // Always move on, whatever the score; the learner can start the dialogue again to retry.
+      handleNextLine();
     } catch (err) {
-      console.error('Error rating pronunciation:', err);
-      setError(errorText(err, 'Unable to rate this pronunciation.'));
+      console.error('Error scoring the line:', err);
+      setError(errorText(err, 'Unable to score this line. Try again, or skip it.'));
     } finally {
       setIsEvaluating(false);
     }
-  }, [dialogue, currentLineIndex]);
+  };
 
-  // Initialize Speech Recognition after its callback is available.
+  // Recognition is set up once; its result goes to the latest evaluateUserSpeech (which knows the current line).
+  const evaluateRef = useRef(evaluateUserSpeech);
+  useEffect(() => {
+    evaluateRef.current = evaluateUserSpeech;
+  });
+
   useEffect(() => {
     const SpeechRecognition = speechRecognition();
     if (!SpeechRecognition) return;
@@ -359,7 +350,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
       setIsRecording(true);
       setMicNotice(null);
     };
-    recognition.onresult = (event) => void evaluateUserSpeech(event.results[0][0].transcript);
+    recognition.onresult = (event) => void evaluateRef.current(event.results[0][0].transcript);
     recognition.onerror = (event) => {
       console.error('Speech recognition error:', event.error);
       setIsRecording(false);
@@ -376,15 +367,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
       recognition.onend = null;
       recognitionRef.current = null;
     };
-  }, [evaluateUserSpeech]);
-
-  const handleNextLine = () => {
-    if (!dialogue) return;
-    const nextIndex = currentLineIndex + 1;
-    setCurrentTurnFeedback(null);
-    setCurrentLineIndex(nextIndex);
-    runConversationTurn(nextIndex, dialogue.exchanges, dialogue.id, runRef.current);
-  };
+  }, []);
 
   /** Stop the partner and cancel the running dialogue, so nothing carries on (or submits) after leaving. */
   const leaveDialogue = () => {
@@ -398,6 +381,11 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
   const handleRepeatLine = (text: string) => {
     void speakJapanese(text);
   };
+
+  // The line in play: the learner's to say, or the partner's being spoken.
+  const currentLine = dialogue?.exchanges[currentLineIndex];
+  const learnersTurn = currentLine?.isLearner ?? false;
+  const skippedLines = result?.lines.filter((line) => line.transcript === null).length ?? 0;
 
   const upNextId = lessons.find((lesson) => !lesson.passed)?.id;
   const nextLesson = lessons.find((lesson) => !lesson.passed && lesson.dialogueId !== dialogue?.id);
@@ -521,7 +509,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                         </span>
                         {msg.role === 'user' && msg.score !== undefined && (
                           <Badge className="bg-accent text-white border-none font-black text-[9px]">
-                            {msg.score}/100 points
+                            Accuracy {msg.score}/100
                           </Badge>
                         )}
                         {msg.skipped && (
@@ -543,6 +531,12 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                         <div className="mt-2 text-xs border-t border-indigo-100/50 pt-2 space-y-1">
                           <p className="font-bold text-indigo-900/60">Speech Recognized:</p>
                           <p className="font-jp text-indigo-900 italic">&quot;{msg.userTranscript}&quot;</p>
+                          {msg.feedback && (
+                            <p className="flex gap-1.5 pt-1 font-semibold text-gray-700">
+                              <Lightbulb className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
+                              {msg.feedback}
+                            </p>
+                          )}
                         </div>
                       )}
                       {msg.romaji && <p className="text-xs text-primary/60 italic font-medium">{msg.romaji}</p>}
@@ -565,83 +559,63 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
               {/* Top: Current Prompt Display */}
               <div className="p-8 space-y-6 flex-1 overflow-y-auto no-scrollbar">
                 <div className="space-y-2 text-center lg:text-left">
-                  <span className="text-[10px] font-black uppercase text-accent tracking-[0.25em]">It&apos;s your turn to speak</span>
+                  <span className="text-[10px] font-black uppercase text-accent tracking-[0.25em]">
+                    {learnersTurn ? 'It’s your turn to speak' : currentLine ? 'Listen to your partner' : 'Dialogue finished'}
+                  </span>
                   <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
-                    Turn {currentLineIndex + 1} of {dialogue.exchanges.length}
+                    Line {Math.min(currentLineIndex + 1, dialogue.exchanges.length)} of {dialogue.exchanges.length}
                   </h3>
                 </div>
 
-                {dialogue.exchanges[currentLineIndex] && (
+                {currentLine && learnersTurn && (
                   <Card className="border-none shadow-lg rounded-3xl overflow-hidden bg-white">
                     <CardContent className="p-8 space-y-6">
                       <div className="space-y-2 text-center">
-                        <span className="text-[9px] font-black uppercase text-primary/40 tracking-wider">Correct Speaking Example:</span>
+                        <span className="text-[9px] font-black uppercase text-primary/40 tracking-wider">Say this line:</span>
                         <h4 className="text-3xl font-jp font-black text-primary leading-snug">
-                          {dialogue.exchanges[currentLineIndex].jaText}
+                          {currentLine.jaText}
                         </h4>
                         <p className="text-sm font-medium text-primary/70 italic">
-                          {dialogue.exchanges[currentLineIndex].jaRomaji}
+                          {currentLine.jaRomaji}
                         </p>
                       </div>
 
                       <div className="p-4 bg-secondary/30 rounded-2xl text-center border">
                         <span className="text-[9px] font-black uppercase text-primary/40 tracking-wider block mb-1">English Meaning:</span>
                         <p className="text-xs text-primary font-bold">
-                          {dialogue.exchanges[currentLineIndex].enText}
+                          {currentLine.enText}
                         </p>
                       </div>
 
                       <div className="flex justify-center">
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          onClick={() => handleRepeatLine(dialogue.exchanges[currentLineIndex].jaText)}
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleRepeatLine(currentLine.jaText)}
                           className="text-primary hover:bg-secondary text-[10px] font-bold uppercase tracking-widest gap-2"
                         >
                           <Volume2 className="w-4 h-4" />
-                          Auto-play Pronunciation
+                          Hear it first
                         </Button>
                       </div>
                     </CardContent>
                   </Card>
                 )}
 
-                {/* Pronunciation Feedback Panel */}
-                <AnimatePresence mode="wait">
-                  {currentTurnFeedback && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 15 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="bg-white rounded-3xl p-6 border shadow-lg space-y-4"
-                    >
-                      <div className="flex items-center justify-between border-b pb-4">
-                        <div className="flex items-center gap-2">
-                          <Award className="w-5 h-5 text-accent" />
-                          <span className="text-xs font-black uppercase tracking-wider text-primary">Pronunciation Score</span>
-                        </div>
-                        <span className="text-3xl font-black text-accent">{currentTurnFeedback.score}/100</span>
-                      </div>
-                      
-                      <div className="flex gap-3">
-                        <div className="p-2 bg-emerald-50 rounded-xl shrink-0">
-                          <Lightbulb className="w-5 h-5 text-emerald-500" />
-                        </div>
-                        <div className="space-y-1">
-                          <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600">Feedback from Sensei</span>
-                          <p className="text-xs font-semibold text-gray-700 leading-relaxed">
-                            {currentTurnFeedback.feedback}
-                          </p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {currentLine && !learnersTurn && (
+                  <div className="rounded-3xl border border-dashed border-gray-200 bg-white/60 p-8 flex flex-col items-center gap-3 text-center">
+                    <Volume2 className="w-6 h-6 text-primary/50 animate-pulse" />
+                    <p className="text-xs font-bold text-muted-foreground">
+                      {currentLine.speaker} is speaking. Your line comes next.
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Bottom: Interactive Recording and Controls */}
               <div className="p-8 bg-white border-t border-gray-100 flex flex-col gap-6">
                 
-                {(!speechSupported || micDenied) && !currentTurnFeedback && (
+                {(!speechSupported || micDenied) && (
                   <div className="flex gap-3 rounded-2xl border border-amber-100 bg-amber-50 p-4 text-xs text-amber-800">
                     <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                     <p>
@@ -662,63 +636,37 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                 )}
 
                 <div className="flex items-center justify-center gap-6 w-full">
-                  {process.env.NODE_ENV !== 'production' && (
-                    <button
-                      onClick={simulateUserSpeech}
-                      className="flex flex-col items-center gap-1.5 group outline-none"
-                      title="Simulate Accurate Pronunciation"
-                    >
-                      <div className="w-10 h-10 rounded-full border border-gray-200 group-hover:bg-primary/5 group-hover:border-primary flex items-center justify-center transition-all bg-white shadow-xs">
-                        <Sparkles className="w-4 h-4 text-gray-400 group-hover:text-primary" />
-                      </div>
-                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-primary">Simulate</span>
-                    </button>
-                  )}
-
                   {/* Main Record Trigger */}
-                  {currentTurnFeedback ? (
-                    // Proceed to the next dialogue segment
-                    <Button 
-                      onClick={handleNextLine}
-                      className="w-20 h-20 rounded-full bg-accent hover:bg-accent/90 shadow-xl shadow-accent/25 flex items-center justify-center border-4 border-white transition-all group"
-                    >
-                      <ArrowRight className="w-8 h-8 text-white group-hover:translate-x-0.5 transition-transform" />
-                    </Button>
-                  ) : (
-                    // Capture User audio
-                    <button
-                      onClick={toggleRecording}
-                      disabled={isEvaluating || isSubmitting || !speechSupported || micDenied}
-                      aria-label={isRecording ? 'Stop recording' : 'Start recording'}
-                      className="relative outline-none disabled:opacity-40 disabled:cursor-not-allowed"
-                    >
-                      <div className={`absolute inset-0 bg-accent transition-all duration-500 rounded-full ${isRecording ? 'opacity-20 scale-150 animate-ping' : 'opacity-0 scale-110'}`} />
-                      <div className={`w-20 h-20 rounded-full flex items-center justify-center shadow-xl relative z-10 border-4 border-white transition-all ${
-                        isRecording ? 'bg-red-600 scale-105' : 'bg-accent hover:bg-accent/90'
-                      }`}>
-                        {isRecording ? (
-                          <MicOff className="w-8 h-8 text-white animate-pulse" />
-                        ) : (
-                          <Mic className="w-8 h-8 text-white" />
-                        )}
-                      </div>
-                    </button>
-                  )}
+                  <button
+                    onClick={toggleRecording}
+                    disabled={!learnersTurn || isEvaluating || isSubmitting || !speechSupported || micDenied}
+                    aria-label={isRecording ? 'Stop recording' : 'Start recording'}
+                    className="relative outline-none disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    <div className={`absolute inset-0 bg-accent transition-all duration-500 rounded-full ${isRecording ? 'opacity-20 scale-150 animate-ping' : 'opacity-0 scale-110'}`} />
+                    <div className={`w-20 h-20 rounded-full flex items-center justify-center shadow-xl relative z-10 border-4 border-white transition-all ${
+                      isRecording ? 'bg-red-600 scale-105' : 'bg-accent hover:bg-accent/90'
+                    }`}>
+                      {isRecording ? (
+                        <MicOff className="w-8 h-8 text-white animate-pulse" />
+                      ) : (
+                        <Mic className="w-8 h-8 text-white" />
+                      )}
+                    </div>
+                  </button>
 
                   {/* Skip a line the learner can't say right now */}
-                  {!currentTurnFeedback && (
-                    <button
-                      onClick={skipLine}
-                      disabled={isEvaluating || isSubmitting}
-                      className="flex flex-col items-center gap-1.5 group outline-none disabled:opacity-40"
-                      title="Can't speak right now? Skip this line (it scores 0)"
-                    >
-                      <div className="w-10 h-10 rounded-full border border-gray-200 text-gray-400 group-hover:text-primary group-hover:border-primary flex items-center justify-center transition-all bg-white shadow-xs">
-                        <SkipForward className="w-4 h-4" />
-                      </div>
-                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-primary">Skip line</span>
-                    </button>
-                  )}
+                  <button
+                    onClick={skipLine}
+                    disabled={!learnersTurn || isEvaluating || isSubmitting}
+                    className="flex flex-col items-center gap-1.5 group outline-none disabled:opacity-40"
+                    title="Can't speak right now? Skip this line (it scores 0)"
+                  >
+                    <div className="w-10 h-10 rounded-full border border-gray-200 text-gray-400 group-hover:text-primary group-hover:border-primary flex items-center justify-center transition-all bg-white shadow-xs">
+                      <SkipForward className="w-4 h-4" />
+                    </div>
+                    <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-primary">Skip line</span>
+                  </button>
                 </div>
 
                 <div className="text-center">
@@ -726,9 +674,11 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                   {micNotice && <p className="text-xs font-bold text-amber-700 mb-2">{micNotice}</p>}
                   <p className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">
                     {isSubmitting
-                      ? 'Submitting your dialogue for final scoring...'
-                      : currentTurnFeedback 
-                      ? 'Press the arrow to go to the next line'
+                      ? 'Scoring your dialogue...'
+                      : isEvaluating
+                      ? 'Checking what you said...'
+                      : !learnersTurn
+                      ? 'Listen, then say your line'
                       : isRecording
                         ? 'Recording... Say the line above into the microphone'
                         : !speechSupported || micDenied
@@ -752,9 +702,9 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
           >
             <BackLink label="All dialogues" onClick={() => setScreen('lessons')} />
             <ScoreCard
-              correct={0}
-              total={0}
-              percent={Math.round(result.aiScore)}
+              correct={result.lines.length - skippedLines}
+              total={result.lines.length}
+              percent={Math.round(result.score)}
               heading={dialogue?.title ?? 'Conversation'}
               passed={result.passed}
               xpEarned={result.xpEarned}
@@ -765,10 +715,41 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
               onBack={() => setScreen('lessons')}
               backLabel="All dialogues"
             />
-            <section className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 space-y-3">
-              <h3 className="font-black text-primary tracking-tight">Feedback by line</h3>
-              {!result.passed && <p className="text-sm font-bold text-amber-700">Skipped lines count as 0.</p>}
-              <p className="text-sm text-muted-foreground font-medium whitespace-pre-line">{result.aiFeedback}</p>
+            <section className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 space-y-4">
+              <div>
+                <h3 className="font-black text-primary tracking-tight">Speaking accuracy by line</h3>
+                <p className="text-xs text-muted-foreground font-medium">
+                  How closely what you said matched each line of the script.
+                  {skippedLines > 0 &&
+                    ` ${skippedLines === 1 ? 'The skipped line counts' : `The ${skippedLines} skipped lines count`} as 0.`}
+                </p>
+              </div>
+              <ol className="space-y-3">
+                {result.lines.map((line) => (
+                  <li key={line.exchangeId} className="flex items-start justify-between gap-4 rounded-2xl border border-gray-100 p-4">
+                    <div className="min-w-0 space-y-1">
+                      <p className="font-jp text-lg font-medium text-primary leading-snug">{line.text}</p>
+                      {line.transcript === null ? (
+                        <p className="text-xs font-bold text-muted-foreground">Skipped</p>
+                      ) : (
+                        <>
+                          <p className="text-xs text-muted-foreground">
+                            Heard: <span className="font-jp text-indigo-900">{line.transcript}</span>
+                          </p>
+                          <p className="text-xs font-semibold text-gray-700">{line.feedback}</p>
+                        </>
+                      )}
+                    </div>
+                    <span
+                      className={`shrink-0 text-xl font-black ${
+                        line.transcript === null ? 'text-gray-300' : line.score >= 70 ? 'text-emerald-500' : 'text-amber-500'
+                      }`}
+                    >
+                      {line.score}
+                    </span>
+                  </li>
+                ))}
+              </ol>
             </section>
           </motion.section>
         )}

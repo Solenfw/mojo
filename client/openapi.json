@@ -1146,7 +1146,7 @@
           "speaking"
         ],
         "summary": "Submit Attempt",
-        "description": "Rates each transcript against the scripted line; the expected text always comes from the dialogue.\nThe score covers every line the learner speaks, so a skipped line counts as 0.",
+        "description": "Scores each transcript against the scripted line; the expected text always comes from the dialogue.\nThe score covers every line the learner speaks, so a skipped line counts as 0.",
         "operationId": "submit_attempt_api_v1_speaking_attempts_post",
         "requestBody": {
           "content": {
@@ -1193,7 +1193,7 @@
           "speaking"
         ],
         "summary": "Rate Pronunciation",
-        "description": "Per-line feedback while practising; earns no XP.",
+        "description": "One line's speaking accuracy while practising; earns no XP.",
         "operationId": "rate_pronunciation_api_v1_speaking_pronunciation_post",
         "requestBody": {
           "content": {
@@ -1212,53 +1212,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RatePronunciationResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ]
-      }
-    },
-    "/api/v1/speaking/kaiwa": {
-      "post": {
-        "tags": [
-          "speaking"
-        ],
-        "summary": "Kaiwa Turn",
-        "description": "The next line of a free conversation with the AI partner.",
-        "operationId": "kaiwa_turn_api_v1_speaking_kaiwa_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GenerateKaiwaRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GenerateKaiwaResponse"
                 }
               }
             }
@@ -3143,6 +3096,46 @@
         ],
         "title": "DialogueExchangeRead"
       },
+      "DialogueLineResult": {
+        "properties": {
+          "exchangeId": {
+            "type": "integer",
+            "title": "Exchangeid"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "transcript": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transcript"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "feedback": {
+            "type": "string",
+            "title": "Feedback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exchangeId",
+          "text",
+          "transcript",
+          "score",
+          "feedback"
+        ],
+        "title": "DialogueLineResult"
+      },
       "DialogueRead": {
         "properties": {
           "id": {
@@ -3638,45 +3631,6 @@
         ],
         "title": "GamificationStatusResponse"
       },
-      "GenerateKaiwaRequest": {
-        "properties": {
-          "history": {
-            "items": {
-              "$ref": "#/components/schemas/KaiwaHistoryItem"
-            },
-            "type": "array",
-            "title": "History"
-          }
-        },
-        "type": "object",
-        "required": [
-          "history"
-        ],
-        "title": "GenerateKaiwaRequest"
-      },
-      "GenerateKaiwaResponse": {
-        "properties": {
-          "content": {
-            "type": "string",
-            "title": "Content"
-          },
-          "romaji": {
-            "type": "string",
-            "title": "Romaji"
-          },
-          "translation": {
-            "type": "string",
-            "title": "Translation"
-          }
-        },
-        "type": "object",
-        "required": [
-          "content",
-          "romaji",
-          "translation"
-        ],
-        "title": "GenerateKaiwaResponse"
-      },
       "GuidedWritingExerciseRead": {
         "properties": {
           "type": {
@@ -3870,29 +3824,6 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
-      },
-      "KaiwaHistoryItem": {
-        "properties": {
-          "role": {
-            "type": "string",
-            "enum": [
-              "user",
-              "assistant"
-            ],
-            "title": "Role"
-          },
-          "content": {
-            "type": "string",
-            "maxLength": 1000,
-            "title": "Content"
-          }
-        },
-        "type": "object",
-        "required": [
-          "role",
-          "content"
-        ],
-        "title": "KaiwaHistoryItem"
       },
       "KanjiPracticeRead": {
         "properties": {
@@ -5260,12 +5191,6 @@
             "type": "string",
             "maxLength": 500,
             "title": "Usertranscript"
-          },
-          "romaji": {
-            "type": "string",
-            "maxLength": 500,
-            "title": "Romaji",
-            "default": ""
           }
         },
         "type": "object",
@@ -5907,17 +5832,20 @@
             "type": "integer",
             "title": "Attemptid"
           },
-          "aiScore": {
+          "score": {
             "type": "number",
-            "title": "Aiscore"
+            "title": "Score"
           },
           "passed": {
             "type": "boolean",
             "title": "Passed"
           },
-          "aiFeedback": {
-            "type": "string",
-            "title": "Aifeedback"
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/DialogueLineResult"
+            },
+            "type": "array",
+            "title": "Lines"
           },
           "xpEarned": {
             "type": "integer",
@@ -5932,9 +5860,9 @@
         "type": "object",
         "required": [
           "attemptId",
-          "aiScore",
+          "score",
           "passed",
-          "aiFeedback",
+          "lines",
           "xpEarned",
           "completedAt"
         ],
@@ -5962,7 +5890,7 @@
           "turns"
         ],
         "title": "SubmitDialogueAttemptRequest",
-        "description": "The learner's transcripts per exchange; the server rates them and awards XP. A line of the learner's\nwithout a turn (skipped) scores 0."
+        "description": "The learner's transcripts per exchange (from the browser's speech recognition); the server scores them and\nawards XP. A line of the learner's without a turn (skipped) scores 0."
       },
       "SubmitDialogueAttemptResponse": {
         "properties": {

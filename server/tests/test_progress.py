@@ -3,7 +3,6 @@
 import pytest
 from sqlalchemy import select
 
-from app.api.v1 import speaking
 from app.core.config import settings
 from app.core.media import media_url
 from app.models import (
@@ -209,9 +208,7 @@ async def test_writing_ordering_is_shuffled_and_guided_writing_is_not_scored(api
     assert guided.status_code == 400
 
 
-async def test_completing_every_skill_opens_the_next_level(api, headers, content, monkeypatch):
-    monkeypatch.setattr(speaking.audio, "evaluate_pronunciation", lambda *args: {"score": 90, "feedback": ""})
-
+async def test_completing_every_skill_opens_the_next_level(api, headers, content):
     await api.post("/api/v1/vocabulary/reviews", json={"vocabId": content["word"], "result": "good"}, headers=headers)
     await api.post(
         "/api/v1/reading/attempts",

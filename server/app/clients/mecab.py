@@ -51,13 +51,6 @@ class MeCabTokenizer:
                 f"MeCab tokenizer is unavailable because the UniDic dictionary could not be initialized: {exc}"
             )
 
-    @staticmethod
-    def _extract_reading(features: list[str], word: str) -> str:
-        for index in (7, 8, 6):
-            if index < len(features) and features[index] and features[index] != "*":
-                return features[index]
-        return word
-
     def tokenize_japanese_sentence(self, text: str) -> list[dict[str, str]]:
         if not text.strip():
             return []
@@ -72,17 +65,15 @@ class MeCabTokenizer:
             raise RuntimeError(f"MeCab tokenizer failed to parse the provided text: {exc}") from exc
         tokens: list[dict[str, str]] = []
 
-        for raw_line in parsed.splitlines():
-            line = raw_line.strip()
-            if not line or line == "EOS":
+        # unidic-lite prints one tab-separated row per word: surface, pronunciation (as said: ワ for the particle
+        # は), the dictionary form's reading, lemma, part of speech, ... Punctuation has no pronunciation.
+        for line in parsed.splitlines():
+            if not line.strip() or line == "EOS":
                 continue
-
-            parts = line.split("\t")
-            word = parts[0]
-            features_blob = parts[-1] if len(parts) > 1 else ""
-            features = [item.strip() for item in features_blob.split(",")] if features_blob else []
-            pos = features[0] if features else ""
-            reading = self._extract_reading(features, word)
+            columns = line.split("\t")
+            word = columns[0]
+            reading = columns[1] if len(columns) > 1 and columns[1] else word
+            pos = columns[4] if len(columns) > 4 else ""
             tokens.append({"word": word, "reading": reading, "pos": pos})
 
         return tokens

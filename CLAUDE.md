@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Mojo is a Japanese (JLPT) learning platform: a FastAPI backend in `server/` and a Next.js frontend in `client/`, connected by an OpenAPI contract. Google Gemini powers Kaiwa conversation and pronunciation feedback, and reviews guided writing (`clients/gemini.py`, falling back to rule-based checks); handwritten kanji are graded stroke by stroke on the server against KanjiVG reference strokes (`services/kanji_grader.py`). `server/README.md`, `client/README.md` and `client/docs/api-layer.md` hold the detailed conventions; read the relevant one before changing that side.
+Mojo is a Japanese (JLPT) learning platform: a FastAPI backend in `server/` and a Next.js frontend in `client/`, connected by an OpenAPI contract. Google Gemini reviews guided writing (`clients/gemini.py`, falling back to rule-based checks); Kaiwa lines are scored by comparing the browser's speech transcript with the script by pronunciation (MeCab, `services/speaking_score.py`); handwritten kanji are graded stroke by stroke on the server against KanjiVG reference strokes (`services/kanji_grader.py`). `server/README.md`, `client/README.md` and `client/docs/api-layer.md` hold the detailed conventions; read the relevant one before changing that side.
 
 ## Commands
 
@@ -45,7 +45,7 @@ Three jobs; match them locally before pushing:
 
 **The contract is the seam.** Server Pydantic schemas -> `scripts/export_openapi.py` -> `client/openapi.json` -> `openapi-typescript` -> `client/src/types/api.generated.ts`. The client's `api` (openapi-fetch) checks paths, params and bodies against it at compile time, so contract changes start on the server and `npm run type-check` then lists every broken call site. Never hand-edit the generated files or hand-write wire types on the client.
 
-**Wire format.** JSON is camelCase (`CamelModel` in `server/app/schemas/base.py`); Python stays snake_case. Most responses are enveloped as `ApiResponse[Data]` (`{ success, data, ... }`), errors are `ErrorResponse` raised through `ApiError` (`server/app/api/errors.py`). A few routes are not enveloped (`/users/me`, `/speaking/pronunciation`, `/speaking/kaiwa`); client `api.ts` functions return `.data` for enveloped routes and the body otherwise.
+**Wire format.** JSON is camelCase (`CamelModel` in `server/app/schemas/base.py`); Python stays snake_case. Most responses are enveloped as `ApiResponse[Data]` (`{ success, data, ... }`), errors are `ErrorResponse` raised through `ApiError` (`server/app/api/errors.py`). A few routes are not enveloped (`/users/me`, `/speaking/pronunciation`); client `api.ts` functions return `.data` for enveloped routes and the body otherwise.
 
 **Server-owned rules.** The acting user always comes from the access token, never the request body. Scores, XP and levels are computed on the server; the client never sends or sums them, only displays returned values like `xpEarned`.
 

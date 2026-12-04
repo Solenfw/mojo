@@ -1,9 +1,8 @@
-"""Speaking skill (scripted dialogue + free Kaiwa + pronunciation)."""
+"""Speaking skill: scripted Kaiwa dialogues, scored by how closely the learner's speech matches each line."""
 
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
 
 from pydantic import Field
 
@@ -39,19 +38,27 @@ class DialogueTurnSubmission(CamelModel):
 
 class SubmitDialogueAttemptRequest(CamelModel):
     """
-    The learner's transcripts per exchange; the server rates them and awards XP. A line of the learner's
-    without a turn (skipped) scores 0.
+    The learner's transcripts per exchange (from the browser's speech recognition); the server scores them and
+    awards XP. A line of the learner's without a turn (skipped) scores 0.
     """
 
     dialogue_id: int = Field(gt=0)
     turns: list[DialogueTurnSubmission] = Field(max_length=200)
 
 
+class DialogueLineResult(CamelModel):
+    exchange_id: int
+    text: str  # the scripted line
+    transcript: str | None  # what was heard; None when the line was skipped
+    score: int  # 0-100
+    feedback: str
+
+
 class SubmitDialogueAttemptData(CamelModel):
     attempt_id: int
-    ai_score: float
-    passed: bool  # ai_score reached the pass mark
-    ai_feedback: str
+    score: float  # the average over every learner line, skipped ones counting 0
+    passed: bool  # score reached the pass mark
+    lines: list[DialogueLineResult]
     xp_earned: int
     completed_at: datetime
 
@@ -60,30 +67,13 @@ class SubmitDialogueAttemptResponse(ApiResponse[SubmitDialogueAttemptData]):
     pass
 
 
-# Free AI conversation (Kaiwa)
-class KaiwaHistoryItem(CamelModel):
-    role: Literal["user", "assistant"]
-    content: str = Field(max_length=1000)
-
-
-class GenerateKaiwaRequest(CamelModel):
-    history: list[KaiwaHistoryItem]
-
-
-class GenerateKaiwaResponse(CamelModel):
-    content: str
-    romaji: str
-    translation: str
-
-
-# Pronunciation rating (per-line feedback only; awards no XP)
+# One line while practising (feedback only; awards no XP)
 class RatePronunciationRequest(CamelModel):
     expected_text: str = Field(max_length=500)
     user_transcript: str = Field(max_length=500)
-    romaji: str = Field(default="", max_length=500)
 
 
 class RatePronunciationResponse(CamelModel):
-    score: int
+    score: int  # speaking accuracy, 0-100
     feedback: str
-    is_correct: bool
+    is_correct: bool  # reached the pass mark
