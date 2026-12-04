@@ -24,6 +24,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { UserAvatar } from '@/components/user-avatar';
 import { AuthGuard } from '@/features/auth/auth-guard';
 import { getCurrentUser, logout, onUserUpdate } from '@/features/auth/session';
@@ -55,7 +56,7 @@ const Sidebar = ({
   ];
 
   return (
-    <div className={`w-64 h-screen border-r bg-white flex flex-col ${className}`}>
+    <div className={`w-64 h-screen border-r bg-card flex flex-col ${className}`}>
       <div className="px-6 py-5 border-b">
         <div className="flex items-center gap-3">
           <Image
@@ -124,7 +125,7 @@ const Sidebar = ({
 
 const Header = ({ user, onOpenMenu }: { user: UserRead; onOpenMenu: () => void }) => {
   return (
-    <header className="h-16 border-b bg-white flex items-center justify-between gap-3 px-4 sm:px-8 sticky top-0 z-10 w-full">
+    <header className="h-16 border-b bg-card flex items-center justify-between gap-3 px-4 sm:px-8 sticky top-0 z-10 w-full">
       <Button variant="ghost" size="icon" className="lg:hidden shrink-0" onClick={onOpenMenu} aria-label="Open menu">
         <Menu className="w-5 h-5" />
       </Button>
@@ -139,6 +140,7 @@ const Header = ({ user, onOpenMenu }: { user: UserRead; onOpenMenu: () => void }
           <span className="font-bold text-sm tracking-tight">{(user?.xp || 0).toLocaleString()} XP</span>
         </div>
         <Separator orientation="vertical" className="h-6 hidden sm:block" />
+        <ThemeToggle />
         <Link href="/dashboard/profile" aria-label="Open profile">
           <UserAvatar
             src={user.avatarUrl}

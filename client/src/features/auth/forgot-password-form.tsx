@@ -12,7 +12,7 @@ export const ForgotPasswordForm = ({ onBack }: { onBack: () => void }) => {
 
   if (submitted) {
     return (
-      <div className="bg-white p-8 rounded-4xl border border-primary/5 shadow-2xl shadow-primary/5 text-center space-y-6">
+      <div className="bg-card p-8 rounded-4xl border border-primary/5 shadow-2xl shadow-primary/5 text-center space-y-6">
         <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
           <Check className="w-8 h-8" />
         </div>
@@ -30,7 +30,7 @@ export const ForgotPasswordForm = ({ onBack }: { onBack: () => void }) => {
   }
 
   return (
-    <div className="bg-white p-8 rounded-4xl border border-primary/5 shadow-2xl shadow-primary/5 space-y-6">
+    <div className="bg-card p-8 rounded-4xl border border-primary/5 shadow-2xl shadow-primary/5 space-y-6">
        <div className="flex items-center gap-3 p-4 bg-blue-50 text-primary rounded-2xl">
           <AlertCircle className="w-5 h-5 shrink-0" />
           <p className="text-xs font-medium">Enter your email and we&apos;ll send you a link to reset your password.</p>

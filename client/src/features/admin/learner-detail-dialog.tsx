@@ -105,7 +105,7 @@ const LearnerDetail = ({ userId, onChanged }: { userId: number; onChanged: () =>
               value={user.levelId ?? ''}
               disabled={saving}
               onChange={(event) => change({ levelId: Number(event.target.value) })}
-              className="h-9 rounded-md border bg-white px-3 text-sm font-bold"
+              className="h-9 rounded-md border bg-card px-3 text-sm font-bold"
             >
               {user.progress.levels.map((level) => (
                 <option key={level.id} value={level.id}>

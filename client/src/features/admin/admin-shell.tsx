@@ -8,6 +8,7 @@ import { BookOpen, GraduationCap, LayoutDashboard, LogOut, Menu, Users, X } from
 
 import { Button } from '@/components/ui/button';
 import { LoadingState } from '@/components/practice/states';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { UserAvatar } from '@/components/user-avatar';
 import { getCurrentUser, logout } from '@/features/auth/session';
 import type { UserRead } from '@/types/api.generated';
@@ -94,7 +95,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
   if (!user) return <LoadingState label="Checking access..." />;
 
   return (
-    <div className="flex min-h-screen bg-[#f7f9fb] font-sans">
+    <div className="flex min-h-screen bg-gray-50 font-sans">
       <div className="hidden lg:block sticky top-0 h-screen shrink-0">
         <Sidebar onSignOut={handleSignOut} />
       </div>
@@ -116,11 +117,12 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
         </div>
       )}
       <main className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 border-b bg-white flex items-center justify-between gap-3 px-4 sm:px-8 sticky top-0 z-10">
+        <header className="h-16 border-b bg-card flex items-center justify-between gap-3 px-4 sm:px-8 sticky top-0 z-10">
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu">
             <Menu className="w-5 h-5" />
           </Button>
           <div className="flex items-center gap-3 ml-auto">
+            <ThemeToggle />
             <div className="text-right">
               <p className="text-sm font-bold leading-none">{user.fullName || user.username}</p>
               <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Administrator</p>

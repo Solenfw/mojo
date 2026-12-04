@@ -194,7 +194,7 @@ export const KanjiCanvas = ({ onBack }: { onBack: () => void }) => {
                 onPointerCancel={endStroke}
               />
             </CardContent>
-            <div className="p-4 border border-t-0 bg-white flex justify-between rounded-b-xl">
+            <div className="p-4 border border-t-0 bg-card flex justify-between rounded-b-xl">
               <Button variant="outline" size="sm" onClick={undoStroke} disabled={!strokes.length} className="gap-2">
                 <Undo2 className="w-4 h-4" />
                 Undo stroke
@@ -215,7 +215,7 @@ export const KanjiCanvas = ({ onBack }: { onBack: () => void }) => {
         </div>
 
         <div className="space-y-6">
-          <div className="p-6 bg-white rounded-3xl border shadow-sm space-y-6">
+          <div className="p-6 bg-card rounded-3xl border shadow-sm space-y-6">
             <div className="space-y-2">
               <h3 className="font-bold flex items-center gap-2">
                 <Info className="w-4 h-4 text-primary" />

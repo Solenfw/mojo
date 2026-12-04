@@ -77,7 +77,10 @@ export const OverviewView = () => {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} fontSize={12} width={32} />
-                <Tooltip />
+                <Tooltip
+                  contentStyle={{ background: 'var(--color-popover)', color: 'var(--color-popover-foreground)' }}
+                  cursor={{ fill: 'var(--color-muted)' }}
+                />
                 <Bar dataKey="activeLearners" name="Active learners" fill="var(--color-primary)" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="practices" name="Practices" fill="var(--color-accent)" radius={[4, 4, 0, 0]} />
               </BarChart>

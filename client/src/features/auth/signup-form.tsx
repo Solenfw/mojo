@@ -25,7 +25,7 @@ export const SignUpForm = ({
   isLoading?: boolean
 }) => {
   return (
-    <div className="bg-white p-8 rounded-4xl border border-primary/5 shadow-2xl shadow-primary/5 space-y-6">
+    <div className="bg-card p-8 rounded-4xl border border-primary/5 shadow-2xl shadow-primary/5 space-y-6">
       {isGoogleSignInEnabled && (
         <div className="space-y-4">
           <GoogleSignInButton onCredential={onGoogleCredential} text="signup_with" />

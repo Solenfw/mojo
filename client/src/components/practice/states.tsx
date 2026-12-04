@@ -17,7 +17,7 @@ export const EmptyState = ({
   body: string;
   icon?: ComponentType<{ className?: string }>;
 }) => (
-  <div className="rounded-3xl border border-dashed border-gray-200 bg-white p-10 text-center space-y-2">
+  <div className="rounded-3xl border border-dashed border-gray-200 bg-card p-10 text-center space-y-2">
     <Icon className="w-8 h-8 text-primary/30 mx-auto" />
     <p className="text-sm font-bold text-primary">{title}</p>
     <p className="text-xs text-muted-foreground max-w-sm mx-auto">{body}</p>

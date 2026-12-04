@@ -8,7 +8,7 @@ export const formatTime = (seconds: number) => {
 
 export const MediaErrorCard = ({ onRetry }: { onRetry: () => void }) => (
   <div className="rounded-3xl border border-amber-200 bg-amber-50 p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-    <div className="p-2 bg-white rounded-xl border border-amber-200 shrink-0">
+    <div className="p-2 bg-card rounded-xl border border-amber-200 shrink-0">
       <AlertTriangle className="w-5 h-5 text-amber-600" />
     </div>
     <div className="flex-1 space-y-1">

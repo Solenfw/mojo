@@ -133,7 +133,7 @@ export function AudioExerciseView({ exercise, best, onGraded, onNext, onBack }: 
       {mediaError ? (
         <MediaErrorCard onRetry={handleMediaRetry} />
       ) : (
-        <div className="bg-white rounded-3xl border p-4 sm:p-5 flex items-center gap-3 sticky top-0 z-[1] shadow-sm">
+        <div className="bg-card rounded-3xl border p-4 sm:p-5 flex items-center gap-3 sticky top-0 z-[1] shadow-sm">
           <audio
             key={mediaKey}
             ref={audioRef}
@@ -171,7 +171,7 @@ export function AudioExerciseView({ exercise, best, onGraded, onNext, onBack }: 
       )}
 
       {/* Multiple-choice questions */}
-      <section className="bg-white rounded-3xl border p-5 sm:p-6 space-y-8">
+      <section className="bg-card rounded-3xl border p-5 sm:p-6 space-y-8">
         {exercise.questions.map((question, index) => {
           const result = questionResults[question.id];
           return (
@@ -211,7 +211,7 @@ export function AudioExerciseView({ exercise, best, onGraded, onNext, onBack }: 
       </section>
 
       {/* Fill-in form */}
-      <section className="bg-white rounded-3xl border p-5 sm:p-6 space-y-4">
+      <section className="bg-card rounded-3xl border p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2 text-primary">
           <Headphones className="w-4 h-4" />
           <h3 className="font-black tracking-tight">{exercise.fillIn.instruction ?? 'Fill in the blanks.'}</h3>

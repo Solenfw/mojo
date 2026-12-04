@@ -71,7 +71,7 @@ export function ParagraphClozeView({ exercise, submit, onComplete, onNext, onBac
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-3xl border p-5 sm:p-8 space-y-6">
+      <div className="bg-card rounded-3xl border p-5 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">Focus</span>
@@ -85,7 +85,7 @@ export function ParagraphClozeView({ exercise, submit, onComplete, onNext, onBac
                 disabled={checked}
                 aria-pressed={difficulty === value}
                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all disabled:opacity-60 ${
-                  difficulty === value ? 'bg-white text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'
+                  difficulty === value ? 'bg-card text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'
                 }`}
               >
                 {value === 'easy' ? 'Easy · word bank' : 'Hard · no bank'}
@@ -107,7 +107,7 @@ export function ParagraphClozeView({ exercise, submit, onComplete, onNext, onBac
                   className={`rounded-xl border px-3 py-1.5 font-jp text-sm font-bold transition-all ${
                     used
                       ? 'border-dashed border-gray-200 text-gray-300'
-                      : 'border-primary/20 bg-white text-primary hover:border-primary hover:shadow-sm'
+                      : 'border-primary/20 bg-card text-primary hover:border-primary hover:shadow-sm'
                   }`}
                 >
                   {word}

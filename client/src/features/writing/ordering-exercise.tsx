@@ -58,7 +58,7 @@ export function OrderingView({ exercise, submit, onChecked }: Props) {
             key={`${tileIndex}-${position}`}
             onClick={() => remove(position)}
             disabled={checked}
-            className={`${tileClass} border-primary/20 bg-white text-primary shadow-xs hover:border-red-300 disabled:hover:border-primary/20`}
+            className={`${tileClass} border-primary/20 bg-card text-primary shadow-xs hover:border-red-300 disabled:hover:border-primary/20`}
             aria-label={`Remove ${exercise.tiles[tileIndex]}`}
           >
             {exercise.tiles[tileIndex]}
@@ -78,7 +78,7 @@ export function OrderingView({ exercise, submit, onChecked }: Props) {
               className={`${tileClass} ${
                 used
                   ? 'border-dashed border-gray-200 bg-gray-50 text-transparent'
-                  : 'border-primary/30 bg-white text-primary shadow-sm hover:border-primary hover:bg-secondary/40'
+                  : 'border-primary/30 bg-card text-primary shadow-sm hover:border-primary hover:bg-secondary/40'
               }`}
             >
               {tile}

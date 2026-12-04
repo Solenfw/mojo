@@ -63,7 +63,7 @@ export function GuidedWritingView({ exercise, onGraded, onNext, onBack }: Props)
   return (
     <div className="space-y-6">
       {/* Prompt */}
-      <div className="bg-white rounded-3xl border p-5 sm:p-8 space-y-5">
+      <div className="bg-card rounded-3xl border p-5 sm:p-8 space-y-5">
         <div className="space-y-2">
           <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">Prompt</span>
           <p className="text-xl font-jp font-bold text-primary leading-relaxed">{exercise.prompt}</p>
@@ -89,7 +89,7 @@ export function GuidedWritingView({ exercise, onGraded, onNext, onBack }: Props)
       </div>
 
       {/* Editor */}
-      <div className="bg-white rounded-3xl border p-5 sm:p-6 space-y-3">
+      <div className="bg-card rounded-3xl border p-5 sm:p-6 space-y-3">
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -105,7 +105,7 @@ export function GuidedWritingView({ exercise, onGraded, onNext, onBack }: Props)
           spellCheck={false}
           placeholder="ここに書いてください…"
           aria-label="Your writing"
-          className="w-full resize-y rounded-2xl border-2 border-dashed border-primary/20 bg-secondary/10 px-4 py-3 font-jp text-base leading-loose outline-none focus:border-primary focus:bg-white transition-colors"
+          className="w-full resize-y rounded-2xl border-2 border-dashed border-primary/20 bg-secondary/10 px-4 py-3 font-jp text-base leading-loose outline-none focus:border-primary focus:bg-card transition-colors"
         />
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-[11px] font-bold text-muted-foreground">
@@ -133,7 +133,7 @@ export function GuidedWritingView({ exercise, onGraded, onNext, onBack }: Props)
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-3xl border shadow-lg p-5 sm:p-8 space-y-6"
+          className="bg-card rounded-3xl border shadow-lg p-5 sm:p-8 space-y-6"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h3 className="text-xl font-black text-primary tracking-tight">Feedback</h3>

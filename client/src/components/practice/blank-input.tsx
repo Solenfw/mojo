@@ -34,7 +34,7 @@ export function BlankInput({ blank, value, onChange, state, disabled, onEnter, o
       size={Math.max(6, Array.from(value).length * 2 + 1)}
       className={`mx-1 inline-block align-baseline rounded-lg border-b-2 px-2 py-0.5 text-center font-jp text-base outline-none transition-colors max-w-full ${
         state === 'idle'
-          ? 'border-primary/40 bg-secondary/40 focus:border-primary focus:bg-white'
+          ? 'border-primary/40 bg-secondary/40 focus:border-primary focus:bg-card'
           : state === 'right'
             ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
             : 'border-red-400 bg-red-50 text-red-800'

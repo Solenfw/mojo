@@ -62,7 +62,7 @@ const SkillNode = ({
       style={{ left: `${x}%`, top: `${y}%` }}
     >
       <span
-        className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white flex items-center justify-center transition-transform group-enabled:group-hover:scale-105 ${
+        className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-card flex items-center justify-center transition-transform group-enabled:group-hover:scale-105 ${
           locked ? 'opacity-50' : ''
         }`}
         style={{ boxShadow: locked ? undefined : glow(skill.percent) }}

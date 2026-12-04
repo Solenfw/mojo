@@ -201,7 +201,7 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
-                        className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 w-56 bg-white rounded-2xl shadow-2xl border border-primary/10 p-5 z-20 pointer-events-none"
+                        className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 w-56 bg-card rounded-2xl shadow-2xl border border-primary/10 p-5 z-20 pointer-events-none"
                       >
                         <div className="text-center border-b pb-3 mb-3">
                           <p className="text-xs font-bold text-muted-foreground tracking-widest mb-1">{data.words[word].kana}</p>
@@ -313,7 +313,7 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
               <div className="flex-1 min-w-0 space-y-8 w-full">
                 
                 {/* Reading Passage Cards */}
-                <article className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 md:p-12 relative overflow-hidden space-y-8">
+                <article className="bg-card rounded-3xl border border-gray-100 shadow-xl p-6 md:p-12 relative overflow-hidden space-y-8">
                   <div className="absolute top-0 left-0 w-full h-2 bg-linear-to-r from-primary to-accent" />
                   
                   <div className="flex items-center justify-between">
@@ -370,7 +370,7 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
                 </article>
 
                 {/* Comprehension Quiz Card */}
-                <section className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 md:p-12 space-y-8">
+                <section className="bg-card rounded-3xl border border-gray-100 shadow-xl p-6 md:p-12 space-y-8">
                   <div className="space-y-2">
                     <h2 className="text-2xl sm:text-3xl font-black text-primary tracking-tight">Comprehension Check</h2>
                     <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest italic">Answer the following questions based on the reading passage</p>
@@ -424,7 +424,7 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
 
               {/* Right Column: Vocabulary Panel */}
               <aside className="w-full lg:w-80 shrink-0 space-y-8">
-                <div className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 lg:sticky lg:top-24">
+                <div className="bg-card rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 lg:sticky lg:top-24">
                   <div className="flex items-center gap-3 mb-8 pb-4 border-b border-gray-50">
                     <Book className="w-5 h-5 text-primary" />
                     <h3 className="font-black text-primary tracking-tight">Vocabulary</h3>
@@ -474,7 +474,7 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
             />
 
             {result.newWords.length > 0 && (
-              <section className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 w-full space-y-5">
+              <section className="bg-card rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 w-full space-y-5">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <Library className="w-5 h-5 text-primary" />
@@ -498,7 +498,7 @@ export const Reading = ({ onBack }: { onBack: () => void }) => {
               </section>
             )}
 
-            <section className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 w-full space-y-6">
+            <section className="bg-card rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 w-full space-y-6">
               <h3 className="font-black text-primary tracking-tight">Your answers</h3>
               {data.passage.questions.map((question, index) => {
                 const graded = result.results.find((item) => item.questionId === question.id);

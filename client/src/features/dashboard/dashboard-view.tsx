@@ -156,19 +156,25 @@ const DashboardContent = () => {
               <AreaChart data={activity}>
                 <defs>
                   <linearGradient id="colorXp" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#00236f" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#00236f" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="var(--color-primary)" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="var(--color-primary)" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#888' }} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-border)" />
+                <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--color-muted-foreground)' }} />
                 <YAxis hide />
                 <Tooltip 
-                  contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                  labelStyle={{ fontWeight: 'bold', color: '#00236f' }}
-                  cursor={{ stroke: '#00236f', strokeWidth: 1 }}
+                  contentStyle={{
+                    borderRadius: '8px',
+                    border: 'none',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                    background: 'var(--color-popover)',
+                    color: 'var(--color-popover-foreground)',
+                  }}
+                  labelStyle={{ fontWeight: 'bold', color: 'var(--color-primary)' }}
+                  cursor={{ stroke: 'var(--color-primary)', strokeWidth: 1 }}
                 />
-                <Area type="monotone" dataKey="xp" stroke="#00236f" strokeWidth={2} fillOpacity={1} fill="url(#colorXp)" />
+                <Area type="monotone" dataKey="xp" stroke="var(--color-primary)" strokeWidth={2} fillOpacity={1} fill="url(#colorXp)" />
               </AreaChart>
             </ResponsiveContainer>
           </CardContent>
@@ -309,7 +315,7 @@ const DashboardContent = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-white border-2 border-gray-100 overflow-hidden relative group">
+        <Card className="bg-card border-2 border-gray-100 overflow-hidden relative group">
           <CardHeader>
             <CardTitle className="text-lg font-bold text-primary">Reading Practice</CardTitle>
             <CardDescription>Improve comprehension with articles</CardDescription>

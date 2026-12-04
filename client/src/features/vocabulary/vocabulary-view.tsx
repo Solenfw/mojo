@@ -203,12 +203,12 @@ export function Vocabulary({ onBack }: { onBack: () => void }) {
                   key={deck.key}
                   onClick={() => handleSelectDeck(deck)}
                   className={`hover:shadow-xl hover:border-primary/40 transition-all duration-300 group cursor-pointer border-gray-100 rounded-3xl ${
-                    deck.type === 'srs' ? 'bg-secondary/40 border-primary/20' : 'bg-white'
+                    deck.type === 'srs' ? 'bg-secondary/40 border-primary/20' : 'bg-card'
                   }`}
                 >
                   <CardContent className="p-6 flex flex-col justify-between h-56">
                     <div className="flex justify-between items-start">
-                      <div className="p-3 bg-white rounded-2xl border shadow-sm group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                      <div className="p-3 bg-card rounded-2xl border shadow-sm group-hover:bg-primary group-hover:text-white transition-colors duration-300">
                         <Library className="w-6 h-6 text-primary group-hover:text-white" />
                       </div>
                       <Badge className={`${
@@ -263,7 +263,7 @@ export function Vocabulary({ onBack }: { onBack: () => void }) {
             {/* Flashcard Component with Interactive Flipping */}
             <div 
               onClick={() => !isFlipped && setIsFlipped(true)}
-              className={`w-full min-h-85 bg-white rounded-4xl border p-8 flex flex-col justify-between transition-all duration-300 select-none ${
+              className={`w-full min-h-85 bg-card rounded-4xl border p-8 flex flex-col justify-between transition-all duration-300 select-none ${
                 isFlipped 
                   ? 'border-gray-100 shadow-sm' 
                   : 'border-primary/20 shadow-md hover:border-primary/50 cursor-pointer'
@@ -364,7 +364,7 @@ export function Vocabulary({ onBack }: { onBack: () => void }) {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            className="max-w-xl mx-auto text-center space-y-8 bg-white rounded-[40px] border border-gray-100 shadow-2xl p-12 relative overflow-hidden"
+            className="max-w-xl mx-auto text-center space-y-8 bg-card rounded-[40px] border border-gray-100 shadow-2xl p-12 relative overflow-hidden"
           >
             <div className="absolute top-0 left-0 w-full h-2 bg-linear-to-r from-emerald-500 to-primary" />
 
@@ -382,7 +382,7 @@ export function Vocabulary({ onBack }: { onBack: () => void }) {
               </p>
             </div>
 
-            <div className="p-5 bg-[#f8fafc] rounded-2xl border flex justify-between items-center max-w-sm mx-auto">
+            <div className="p-5 bg-gray-50 rounded-2xl border flex justify-between items-center max-w-sm mx-auto">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white shadow-md">
                   <Award className="w-5 h-5" />

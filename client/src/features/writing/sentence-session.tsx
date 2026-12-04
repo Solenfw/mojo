@@ -110,7 +110,7 @@ export function SentenceSession({ title, exercises, onExerciseChecked, onExit }:
         key={`${exercise.id}-${attempt}`}
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white rounded-4xl border border-primary/10 shadow-md p-6 sm:p-8 space-y-4"
+        className="bg-card rounded-4xl border border-primary/10 shadow-md p-6 sm:p-8 space-y-4"
       >
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-lg font-black text-primary tracking-tight">{exercise.title}</h3>

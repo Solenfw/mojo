@@ -46,7 +46,7 @@ export function ScoreCard({
     <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 relative overflow-hidden space-y-6"
+      className="bg-card rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 relative overflow-hidden space-y-6"
     >
       <div className={`absolute top-0 left-0 w-full h-2 bg-linear-to-r ${notPassed ? 'from-amber-400' : 'from-emerald-500'} to-primary`} />
 
@@ -67,7 +67,7 @@ export function ScoreCard({
             </p>
           )}
         </div>
-        <div className="flex items-center gap-3 p-4 bg-[#f8fafc] rounded-2xl border">
+        <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl border">
           <div
             className={`w-10 h-10 ${notPassed ? 'bg-amber-500' : 'bg-emerald-500'} rounded-xl flex items-center justify-center text-white shadow-md`}
           >

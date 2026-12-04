@@ -32,7 +32,7 @@ export const OnboardingView = ({ onComplete, onSkip, isSubmitting = false, error
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f9fb] flex flex-col items-center justify-center p-4 font-sans">
+    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4 font-sans">
       <div className="w-full max-w-2xl mb-8 flex flex-col items-center">
         <div className="w-full bg-gray-200 rounded-full h-1.5 mb-4 overflow-hidden border border-gray-300/50">
           <motion.div 
@@ -52,7 +52,7 @@ export const OnboardingView = ({ onComplete, onSkip, isSubmitting = false, error
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 1.05 }}
-        className="w-full max-w-2xl bg-white rounded-3xl shadow-sm border border-primary/5 p-8 md:p-12 relative overflow-hidden"
+        className="w-full max-w-2xl bg-card rounded-3xl shadow-sm border border-primary/5 p-8 md:p-12 relative overflow-hidden"
       >
         <div className="absolute top-0 right-0 -mt-16 -mr-16 w-48 h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
         
@@ -71,7 +71,7 @@ export const OnboardingView = ({ onComplete, onSkip, isSubmitting = false, error
                     className={`relative p-6 rounded-2xl border text-left transition-all ${
                       data.studyReason === r.id 
                       ? 'bg-secondary/50 border-primary ring-1 ring-primary shadow-lg shadow-primary/5' 
-                      : 'bg-white border-gray-100 hover:border-primary/30 hover:-translate-y-0.5'
+                      : 'bg-card border-gray-100 hover:border-primary/30 hover:-translate-y-0.5'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-3">
@@ -102,7 +102,7 @@ export const OnboardingView = ({ onComplete, onSkip, isSubmitting = false, error
                     className={`w-full p-6 rounded-2xl border text-left transition-all flex items-center justify-between ${
                       data.targetLevel === g.id 
                       ? 'bg-secondary/50 border-primary ring-1 ring-primary' 
-                      : 'bg-white border-gray-100'
+                      : 'bg-card border-gray-100'
                     }`}
                   >
                     <div>
@@ -130,7 +130,7 @@ export const OnboardingView = ({ onComplete, onSkip, isSubmitting = false, error
                     className={`p-6 rounded-2xl border text-center transition-all ${
                       data.dailyStudyMinutes === t.id 
                       ? 'bg-primary text-white border-primary shadow-xl shadow-primary/20' 
-                      : 'bg-white border-gray-100 hover:bg-gray-50'
+                      : 'bg-card border-gray-100 hover:bg-gray-50'
                     }`}
                   >
                     <Clock className={`w-6 h-6 mx-auto mb-2 ${data.dailyStudyMinutes === t.id ? 'text-white' : 'text-primary'}`} />

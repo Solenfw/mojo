@@ -464,9 +464,9 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
             className="space-y-4"
           >
             <BackLink label="All dialogues" onClick={leaveDialogue} />
-            <div className="flex flex-col lg:flex-row w-full overflow-hidden bg-white rounded-3xl border border-gray-100 shadow-xl lg:h-[calc(100vh-14rem)] lg:min-h-140">
+            <div className="flex flex-col lg:flex-row w-full overflow-hidden bg-card rounded-3xl border border-gray-100 shadow-xl lg:h-[calc(100vh-14rem)] lg:min-h-140">
             {/* Left Panel: Conversation log */}
-            <div className="flex-1 flex flex-col bg-white border-r border-gray-100 relative h-full">
+            <div className="flex-1 flex flex-col bg-card border-r border-gray-100 relative h-full">
               <div className="p-6 border-b border-gray-50 flex justify-between items-center bg-gray-50/50 shrink-0">
                 <div>
                   <h2 className="text-xl font-black text-primary tracking-tight">{selectedLesson?.lessonTitle}</h2>
@@ -554,7 +554,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
             </div>
 
             {/* Right Panel: Active Action Card */}
-            <div className="w-full lg:w-112.5 bg-[#f8fafc] border-t lg:border-t-0 flex flex-col shrink-0 justify-between">
+            <div className="w-full lg:w-112.5 bg-gray-50 border-t lg:border-t-0 flex flex-col shrink-0 justify-between">
               
               {/* Top: Current Prompt Display */}
               <div className="p-8 space-y-6 flex-1 overflow-y-auto no-scrollbar">
@@ -568,7 +568,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                 </div>
 
                 {currentLine && learnersTurn && (
-                  <Card className="border-none shadow-lg rounded-3xl overflow-hidden bg-white">
+                  <Card className="border-none shadow-lg rounded-3xl overflow-hidden bg-card">
                     <CardContent className="p-8 space-y-6">
                       <div className="space-y-2 text-center">
                         <span className="text-[9px] font-black uppercase text-primary/40 tracking-wider">Say this line:</span>
@@ -603,7 +603,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                 )}
 
                 {currentLine && !learnersTurn && (
-                  <div className="rounded-3xl border border-dashed border-gray-200 bg-white/60 p-8 flex flex-col items-center gap-3 text-center">
+                  <div className="rounded-3xl border border-dashed border-gray-200 bg-card/60 p-8 flex flex-col items-center gap-3 text-center">
                     <Volume2 className="w-6 h-6 text-primary/50 animate-pulse" />
                     <p className="text-xs font-bold text-muted-foreground">
                       {currentLine.speaker} is speaking. Your line comes next.
@@ -613,7 +613,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
               </div>
 
               {/* Bottom: Interactive Recording and Controls */}
-              <div className="p-8 bg-white border-t border-gray-100 flex flex-col gap-6">
+              <div className="p-8 bg-card border-t border-gray-100 flex flex-col gap-6">
                 
                 {(!speechSupported || micDenied) && (
                   <div className="flex gap-3 rounded-2xl border border-amber-100 bg-amber-50 p-4 text-xs text-amber-800">
@@ -662,7 +662,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
                     className="flex flex-col items-center gap-1.5 group outline-none disabled:opacity-40"
                     title="Can't speak right now? Skip this line (it scores 0)"
                   >
-                    <div className="w-10 h-10 rounded-full border border-gray-200 text-gray-400 group-hover:text-primary group-hover:border-primary flex items-center justify-center transition-all bg-white shadow-xs">
+                    <div className="w-10 h-10 rounded-full border border-gray-200 text-gray-400 group-hover:text-primary group-hover:border-primary flex items-center justify-center transition-all bg-card shadow-xs">
                       <SkipForward className="w-4 h-4" />
                     </div>
                     <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-primary">Skip line</span>
@@ -715,7 +715,7 @@ export const KaiwaPractice = ({ onBack }: { onBack: () => void }) => {
               onBack={() => setScreen('lessons')}
               backLabel="All dialogues"
             />
-            <section className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 space-y-4">
+            <section className="bg-card rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 space-y-4">
               <div>
                 <h3 className="font-black text-primary tracking-tight">Speaking accuracy by line</h3>
                 <p className="text-xs text-muted-foreground font-medium">

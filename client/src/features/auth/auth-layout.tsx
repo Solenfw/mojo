@@ -12,7 +12,7 @@ interface AuthLayoutProps {
 
 export const AuthLayout = ({ children, title, subtitle, onBack }: AuthLayoutProps) => {
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 font-sans relative overflow-hidden">
+    <div className="min-h-screen bg-card flex flex-col items-center justify-center p-6 font-sans relative overflow-hidden">
       {/* Background Orbs */}
       <div className="absolute top-[-10%] right-[-10%] w-125 h-125 bg-primary/5 rounded-full blur-[100px] -z-10"></div>
       <div className="absolute bottom-[-10%] left-[-10%] w-125 h-125 bg-accent/5 rounded-full blur-[100px] -z-10"></div>

@@ -58,7 +58,7 @@ export const CategoryCard = ({
 }) => (
   <Card
     onClick={onClick}
-    className="hover:shadow-xl hover:border-primary/40 transition-all duration-300 group cursor-pointer border-gray-100 rounded-3xl bg-white"
+    className="hover:shadow-xl hover:border-primary/40 transition-all duration-300 group cursor-pointer border-gray-100 rounded-3xl bg-card"
   >
     <CardContent className="p-6 flex flex-col justify-between gap-6 min-h-56">
       <div className="flex justify-between items-start">
@@ -106,13 +106,13 @@ export const SectionCard = ({
     <Card
       onClick={disabled ? undefined : onClick}
       aria-disabled={disabled}
-      className={`transition-all duration-300 group border-gray-100 rounded-3xl bg-white ${
+      className={`transition-all duration-300 group border-gray-100 rounded-3xl bg-card ${
         disabled ? 'opacity-60' : 'hover:shadow-xl hover:border-primary/40 cursor-pointer'
       }`}
     >
       <CardContent className="p-6 flex flex-col justify-between gap-6 min-h-52">
         <div className="flex justify-between items-start">
-          <div className="p-3 bg-white rounded-2xl border shadow-sm group-hover:bg-primary transition-colors duration-300">
+          <div className="p-3 bg-card rounded-2xl border shadow-sm group-hover:bg-primary transition-colors duration-300">
             <Icon className={`w-6 h-6 text-primary ${disabled ? '' : 'group-hover:text-white'}`} />
           </div>
           <Badge

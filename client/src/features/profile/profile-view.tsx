@@ -26,7 +26,7 @@ const dayLabel = (day: string, isToday: boolean) =>
   isToday ? 'Today' : new Date(`${day}T00:00:00`).toLocaleDateString(undefined, { weekday: 'short' });
 
 const selectClass =
-  'w-full h-10 rounded-md border bg-white px-3 text-sm font-medium text-primary outline-none focus:border-primary';
+  'w-full h-10 rounded-md border bg-card px-3 text-sm font-medium text-primary outline-none focus:border-primary';
 
 const GoalEditor = ({
   profile,
@@ -322,7 +322,7 @@ export const ProfileView = () => {
                 {PROFILE_DETAILS.map((detail) => (
                   <div key={detail.label} className="p-4 border rounded-lg bg-muted/20">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-8 h-8 rounded-lg bg-white border flex items-center justify-center shadow-xs">
+                      <div className="w-8 h-8 rounded-lg bg-card border flex items-center justify-center shadow-xs">
                         <detail.icon className="w-4 h-4 text-primary" />
                       </div>
                       <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{detail.label}</span>
