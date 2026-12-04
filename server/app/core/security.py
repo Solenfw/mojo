@@ -38,7 +38,11 @@ def get_password_hash(password: str) -> str:
     return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
 
 
-def verify_password(plain_password: str, hashed_password: str) -> bool:
+def verify_password(plain_password: str, hashed_password: str | None) -> bool:
+    """False for an account without a password (Google only), after the same work as a real check."""
+    if hashed_password is None:
+        burn_password_check(plain_password)
+        return False
     encoded = plain_password.encode("utf-8")
     if len(encoded) > BCRYPT_MAX_BYTES:
         return False

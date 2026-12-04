@@ -56,6 +56,7 @@ async def read_users_me(current_user: CurrentUser) -> UserRead:
     user = UserRead.model_validate(current_user)
     user.streak = current_streak(current_user, datetime.now(UTC).date())
     user.avatar_url = avatar_url(current_user)
+    user.has_password = current_user.hashed_password is not None
     return user
 
 

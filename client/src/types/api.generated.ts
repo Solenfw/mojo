@@ -38,6 +38,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/google": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Login With Google
+         * @description Sign in with the ID token from Google's sign-in button. Signs into the account with that Google identity
+         *     or its email (linking them), or creates one; the client then routes new accounts to onboarding.
+         */
+        post: operations["login_with_google_api_v1_auth_google_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/refresh": {
         parameters: {
             query?: never;
@@ -1457,6 +1478,11 @@ export interface components {
              */
             timestamp: string;
         };
+        /** GoogleSignInRequest */
+        GoogleSignInRequest: {
+            /** Credential */
+            credential: string;
+        };
         /** GuidedWritingExerciseRead */
         GuidedWritingExerciseRead: {
             /**
@@ -2671,6 +2697,11 @@ export interface components {
             lastActivityDate: string | null;
             /** Avatarurl */
             avatarUrl: string | null;
+            /**
+             * Haspassword
+             * @default true
+             */
+            hasPassword: boolean;
         };
         /** ValidationError */
         ValidationError: {
@@ -2892,6 +2923,7 @@ export type FillBlankExerciseRead = components['schemas']['FillBlankExerciseRead
 export type FillInRead = components['schemas']['FillInRead'];
 export type GamificationStatusData = components['schemas']['GamificationStatusData'];
 export type GamificationStatusResponse = components['schemas']['GamificationStatusResponse'];
+export type GoogleSignInRequest = components['schemas']['GoogleSignInRequest'];
 export type GuidedWritingExerciseRead = components['schemas']['GuidedWritingExerciseRead'];
 export type GuidedWritingReviewData = components['schemas']['GuidedWritingReviewData'];
 export type GuidedWritingReviewRequest = components['schemas']['GuidedWritingReviewRequest'];
@@ -3063,6 +3095,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    login_with_google_api_v1_auth_google_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoogleSignInRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

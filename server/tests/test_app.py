@@ -15,6 +15,7 @@ async def test_every_api_route_requires_sign_in(app, api):
     public = {
         "/api/v1/auth/register",
         "/api/v1/auth/login",
+        "/api/v1/auth/google",
         "/api/v1/auth/token",
         "/api/v1/auth/refresh",
         "/api/v1/auth/logout",

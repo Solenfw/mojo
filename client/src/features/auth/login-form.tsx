@@ -8,17 +8,20 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { GoogleSignInButton, isGoogleSignInEnabled } from './google-sign-in-button';
 
 export const LoginForm = ({ 
   onSubmit, 
   onSignUp, 
   onForgotPassword,
+  onGoogleCredential,
   error,
   isLoading = false
 }: { 
   onSubmit: (e: React.SubmitEvent) => void, 
   onSignUp: () => void,
   onForgotPassword: () => void,
+  onGoogleCredential: (credential: string) => void,
   error?: string | null,
   isLoading?: boolean
 }) => {
@@ -27,14 +30,16 @@ export const LoginForm = ({
   return (
     <div className="bg-white p-8 rounded-4xl border border-primary/5 shadow-2xl shadow-primary/5 space-y-6">
       <div className="space-y-4">
-        <Button variant="outline" className="w-full h-12 border-2 hover:bg-secondary/50 font-bold gap-3 rounded-xl transition-all">
-          Continue with GitHub
-        </Button>
-        <div className="flex items-center gap-4 py-2">
-          <div className="h-px flex-1 bg-muted"></div>
-          <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">or email</span>
-          <div className="h-px flex-1 bg-muted"></div>
-        </div>
+        {isGoogleSignInEnabled && (
+          <>
+            <GoogleSignInButton onCredential={onGoogleCredential} text="signin_with" />
+            <div className="flex items-center gap-4 py-2">
+              <div className="h-px flex-1 bg-muted"></div>
+              <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">or email</span>
+              <div className="h-px flex-1 bg-muted"></div>
+            </div>
+          </>
+        )}
         {error && (
           <div className="flex items-center gap-3 p-4 bg-destructive/10 text-destructive rounded-2xl">
             <AlertCircle className="w-5 h-5 shrink-0" />

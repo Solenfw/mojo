@@ -41,6 +41,10 @@ class RegisterResponse(ApiResponse[RegisterData]):
     pass
 
 
+class GoogleSignInRequest(CamelModel):
+    credential: str = Field(min_length=1, max_length=4096)  # the ID token from Google Identity Services
+
+
 class LoginRequest(CamelModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=255)

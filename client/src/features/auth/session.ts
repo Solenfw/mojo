@@ -5,6 +5,7 @@
 import { API_BASE_URL, applySession, api, clearSession, getErrorMessage } from '@/lib/api-client';
 import type {
   AccessTokenData,
+  GoogleSignInRequest,
   LoginRequest,
   LoginResponse,
   RegisterData,
@@ -29,6 +30,26 @@ export const login = async (email: string, password: string): Promise<AccessToke
   applySession(result.data);
   return result.data;
 };
+
+/** Sign in with the ID token from Google's button; creates the account the first time. */
+export const loginWithGoogle = async (credential: string): Promise<AccessTokenData> => {
+  const response = await fetch(`${AUTH_URL}/google`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ credential } satisfies GoogleSignInRequest),
+  });
+  if (!response.ok) {
+    throw new Error(await getErrorMessage(response, 'Google sign-in failed'));
+  }
+  const result = (await response.json()) as LoginResponse;
+  applySession(result.data);
+  return result.data;
+};
+
+/** Where a just-signed-in user goes: admins to the portal, learners to onboarding until they've done it. */
+export const pathAfterSignIn = (user: UserRead | null): string =>
+  user?.role === 'admin' ? '/admin' : user?.isOnboarded ? '/dashboard' : '/onboarding';
 
 export const register = async (payload: RegisterRequest): Promise<RegisterData> => {
   const response = await fetch(`${AUTH_URL}/register`, {

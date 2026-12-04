@@ -5,6 +5,7 @@ import pytest
 from sqlalchemy import select
 
 from app.api.v1.auth import REFRESH_COOKIE, REFRESH_COOKIE_PATH
+from app.clients import google_identity
 from app.core.config import settings
 from app.models import AuthSession, User
 from app.services import auth as auth_service
@@ -349,3 +350,109 @@ async def test_password_change_is_refused(api, body, status):
 
     assert response.status_code == status
     assert (await login(api)).status_code == 200  # the password is unchanged
+
+
+# Sign in with Google (Google's token check is stubbed: it would need a real Google-signed token)
+
+GOOGLE = "/api/v1/auth/google"
+
+
+@pytest.fixture
+def google(monkeypatch):
+    """Google sign-in switched on, with each fake credential naming the identity it stands for."""
+    identities = {
+        "linh": google_identity.GoogleIdentity("g-linh", "linh.tran@gmail.com", "Linh Tran"),
+        "alex": google_identity.GoogleIdentity("g-alex", ALEX["email"], "Alex J"),
+    }
+
+    def verify(token: str, client_id: str):
+        assert client_id == "mojo.apps.googleusercontent.com"
+        if token not in identities:
+            raise google_identity.InvalidGoogleTokenError("bad signature")
+        return identities[token]
+
+    monkeypatch.setattr(settings, "google_client_id", "mojo.apps.googleusercontent.com")
+    monkeypatch.setattr(google_identity, "verify", verify)
+
+
+async def google_login(api, credential: str):
+    return await api.post(GOOGLE, json={"credential": credential})
+
+
+async def test_google_sign_in_creates_a_password_less_account(api, google, session_factory):
+    response = await google_login(api, "linh")
+
+    assert response.status_code == 200
+    assert REFRESH_COOKIE in set_cookie_header(response)
+    me = (await api.get(ME, headers=bearer(response.json()["data"]["accessToken"]))).json()
+    assert (me["username"], me["fullName"], me["isOnboarded"], me["hasPassword"]) == (
+        "linh.tran",
+        "Linh Tran",
+        False,
+        False,
+    )
+    async with session_factory() as db:
+        user = await db.scalar(select(User).where(User.email == "linh.tran@gmail.com"))
+    assert (user.google_id, user.hashed_password, user.current_level_id is not None) == ("g-linh", None, True)
+
+
+async def test_google_sign_in_returns_to_the_same_account(api, google, session_factory):
+    first = (await google_login(api, "linh")).json()["data"]
+    second = (await google_login(api, "linh")).json()["data"]
+
+    assert first["userId"] == second["userId"]
+
+
+async def test_google_sign_in_links_an_account_with_the_same_email(api, google, session_factory):
+    created = (await register(api)).json()["data"]
+
+    signed_in = (await google_login(api, "alex")).json()["data"]
+
+    assert signed_in["userId"] == created["userId"]
+    assert (await login(api)).status_code == 200  # the password still works too
+    async with session_factory() as db:
+        user = await db.get(User, created["userId"])
+    assert (user.google_id, user.full_name) == ("g-alex", "Alex Johnson")  # linked; the name isn't overwritten
+
+
+async def test_a_taken_username_gets_a_number(api, google):
+    await register(api, username="linh.tran", email="other@example.com")
+
+    token = (await google_login(api, "linh")).json()["data"]["accessToken"]
+
+    assert (await api.get(ME, headers=bearer(token))).json()["username"] == "linh.tran2"
+
+
+async def test_google_sign_in_refuses_a_disabled_account(api, google, session_factory):
+    created = (await register(api)).json()["data"]
+    async with session_factory() as db:
+        user = await db.get(User, created["userId"])
+        user.disabled_at = datetime.now(UTC)
+        await db.commit()
+
+    response = await google_login(api, "alex")
+
+    assert response.status_code == 403
+    async with session_factory() as db:
+        assert (await db.get(User, created["userId"])).google_id is None  # not linked either
+
+
+async def test_an_invalid_google_credential_is_refused(api, google):
+    assert (await google_login(api, "forged")).status_code == 401
+
+
+async def test_google_sign_in_is_off_without_a_client_id(api, monkeypatch):
+    monkeypatch.setattr(settings, "google_client_id", None)
+
+    assert (await google_login(api, "linh")).status_code == 503
+
+
+async def test_a_google_only_account_has_no_password_to_use(api, google):
+    token = (await google_login(api, "linh")).json()["data"]["accessToken"]
+
+    password_login = await login(api, email="linh.tran@gmail.com", password="anything-at-all")
+    change = await api.post(
+        PASSWORD, json={"currentPassword": "anything-at-all", "newPassword": "new-password-1"}, headers=bearer(token)
+    )
+
+    assert (password_login.status_code, change.status_code) == (401, 400)

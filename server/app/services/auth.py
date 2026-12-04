@@ -3,8 +3,12 @@ Accounts and sign-in sessions.
 
 A session is one AuthSession row per signed-in device. Access tokens name their session (`sid`),
 so revoking the row signs that device out immediately. Refresh tokens rotate on every use.
+
+Accounts sign in with a password, with Google, or both: Google sign-in links to an existing account with the
+same (Google-verified) email, and creates a password-less account otherwise.
 """
 
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
@@ -13,6 +17,7 @@ from sqlalchemy import func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.clients.google_identity import GoogleIdentity
 from app.core.config import settings
 from app.core.security import (
     AccessTokenClaims,
@@ -108,6 +113,41 @@ async def authenticate(db: AsyncSession, *, email: str, password: str) -> User:
         raise InvalidCredentialsError
     if user.disabled_at is not None:  # only after the password checks out, so it doesn't reveal the account
         raise AccountDisabledError
+    return user
+
+
+async def _free_username(db: AsyncSession, email: str) -> str:
+    """A username from the email's local part (linh.tran@gmail.com -> linh.tran), numbered if it's taken."""
+    base = re.sub(r"[^a-z0-9_.-]", "", email.split("@")[0].lower())[:40]
+    base = base if len(base) >= 2 else "learner"
+    taken = set(await db.scalars(select(User.username).where(User.username.like(f"{base}%"))))
+    return next(name for name in (base, *(f"{base}{n}" for n in range(2, len(taken) + 3))) if name not in taken)
+
+
+async def google_sign_in(db: AsyncSession, identity: GoogleIdentity) -> User:
+    """
+    The account for a verified Google identity: the one already linked to it, else the one with its email
+    (now linked, so either way of signing in works), else a new password-less account at the entry level.
+    """
+    user = await db.scalar(select(User).where(User.google_id == identity.google_id))
+    if user is None:
+        user = await db.scalar(select(User).where(User.email == identity.email))
+        if user is not None and user.disabled_at is None:
+            user.google_id = identity.google_id  # Google verified the address, so it's the same person
+    if user is None:
+        user = User(
+            username=await _free_username(db, identity.email),
+            full_name=identity.full_name,
+            email=identity.email,
+            google_id=identity.google_id,
+        )
+        if level := await progress.entry_level(db):
+            await progress.set_level(db, user, level.id)
+        db.add(user)
+    if user.disabled_at is not None:
+        raise AccountDisabledError
+    await db.commit()
+    await db.refresh(user)
     return user
 
 

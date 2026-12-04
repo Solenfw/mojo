@@ -21,7 +21,8 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(50), nullable=False, unique=True)
     email: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
     full_name: Mapped[str | None] = mapped_column(String(100))
-    hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
+    hashed_password: Mapped[str | None] = mapped_column(String(255))  # null: signs in with Google only
+    google_id: Mapped[str | None] = mapped_column(String(255), unique=True)  # Google's account id ("sub")
 
     is_onboarded: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
     role: Mapped[str] = mapped_column(String(20), nullable=False, server_default=text("'learner'"))  # learner | admin

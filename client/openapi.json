@@ -118,6 +118,78 @@
         }
       }
     },
+    "/api/v1/auth/google": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login With Google",
+        "description": "Sign in with the ID token from Google's sign-in button. Signs into the account with that Google identity\nor its email (linking them), or creates one; the client then routes new accounts to onboarding.",
+        "operationId": "login_with_google_api_v1_auth_google_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoogleSignInRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/refresh": {
       "post": {
         "tags": [
@@ -3631,6 +3703,21 @@
         ],
         "title": "GamificationStatusResponse"
       },
+      "GoogleSignInRequest": {
+        "properties": {
+          "credential": {
+            "type": "string",
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Credential"
+          }
+        },
+        "type": "object",
+        "required": [
+          "credential"
+        ],
+        "title": "GoogleSignInRequest"
+      },
       "GuidedWritingExerciseRead": {
         "properties": {
           "type": {
@@ -6469,6 +6556,11 @@
               }
             ],
             "title": "Avatarurl"
+          },
+          "hasPassword": {
+            "type": "boolean",
+            "title": "Haspassword",
+            "default": true
           }
         },
         "type": "object",
@@ -6487,7 +6579,8 @@
           "hearts",
           "heartsLastUpdated",
           "lastActivityDate",
-          "avatarUrl"
+          "avatarUrl",
+          "hasPassword"
         ],
         "title": "UserRead"
       },

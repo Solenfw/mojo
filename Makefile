@@ -3,13 +3,17 @@
 #   - Python (server/):  uv run --env-file   (parses the file the way docker compose does; make's own
 #                        `include` would expand `$` and keep quotes)
 #   - docker compose:    --env-file, used only to fill the POSTGRES_* values in docker-compose.yml
-#   - client (Next.js):  NEXT_PUBLIC_API_URL passed on the command line
+#   - client (Next.js):  NEXT_PUBLIC_API_URL and NEXT_PUBLIC_GOOGLE_CLIENT_ID passed on the command line; the
+#                        latter is the file's GOOGLE_CLIENT_ID (public, unlike the rest of the file)
 # Tests never read the secrets file.
 
 ENV_FILE ?= $(HOME)/.config/secrets/mojo/.env
 # zsh leaves `~` unexpanded in ENV_FILE=~/... on the command line, so expand it here.
 override ENV_FILE := $(patsubst ~/%,$(HOME)/%,$(ENV_FILE))
 API_URL ?= http://localhost:8000
+# Only this line is read from the secrets file for the client; empty hides the Google button.
+GOOGLE_CLIENT_ID ?= $(shell sed -n 's/^GOOGLE_CLIENT_ID=//p' "$(ENV_FILE)" 2>/dev/null | tr -d "\"'")
+CLIENT_ENV := NEXT_PUBLIC_API_URL=$(API_URL) NEXT_PUBLIC_GOOGLE_CLIENT_ID=$(GOOGLE_CLIENT_ID)
 TEST_DATABASE_URL ?= postgresql://mojo:mojo@localhost:55432/mojo_test
 
 RUN := cd server && uv run --env-file $(ENV_FILE)
@@ -117,10 +121,10 @@ client-install: ## Install the client's dependencies
 	cd client && npm install
 
 client-dev: ## Run the Next.js dev server against API_URL
-	cd client && NEXT_PUBLIC_API_URL=$(API_URL) npm run dev
+	cd client && $(CLIENT_ENV) npm run dev
 
 client-build: ## Production build of the client against API_URL
-	cd client && NEXT_PUBLIC_API_URL=$(API_URL) npm run build
+	cd client && $(CLIENT_ENV) npm run build
 
 client-typecheck: ## Type-check the client
 	cd client && npm run type-check

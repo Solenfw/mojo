@@ -28,6 +28,7 @@ class UserRead(CamelModel):
     hearts_last_updated: datetime | None = None
     last_activity_date: date | None = None
     avatar_url: str | None = None  # the uploaded picture; null: show the default one
+    has_password: bool = True  # false: signs in with Google only, so there's no password to change
 
 
 class UpdateAccountRequest(CamelModel):

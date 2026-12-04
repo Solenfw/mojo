@@ -280,7 +280,18 @@ export function SettingsView() {
 
       <ProfilePictureCard user={user} onSaved={saved} />
       <AccountCard user={user} onSaved={saved} />
-      <PasswordCard />
+      {user.hasPassword ? (
+        <PasswordCard />
+      ) : (
+        <Card>
+          <CardHeader>
+            <CardTitle>Password</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">You sign in with Google, so there&apos;s no password to change.</p>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>

@@ -5,7 +5,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { AuthLayout } from '@/features/auth/auth-layout';
 import { LoginForm } from '@/features/auth/login-form';
-import { login, getCurrentUser } from '@/features/auth/session';
+import { getCurrentUser, login, loginWithGoogle, pathAfterSignIn } from '@/features/auth/session';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -23,19 +23,22 @@ export default function LoginPage() {
 
     try {
       await login(email, password);
-      
-      // Admins go to the admin portal; learners to onboarding until they've completed it.
-      const user = await getCurrentUser();
-
-      if (user?.role === 'admin') {
-        router.push('/admin');
-      } else if (user?.isOnboarded) {
-        router.push('/dashboard');
-      } else {
-        router.push('/onboarding');
-      }
+      router.push(pathAfterSignIn(await getCurrentUser()));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleGoogle = async (credential: string) => {
+    setError(null);
+    setIsLoading(true);
+    try {
+      await loginWithGoogle(credential);
+      router.push(pathAfterSignIn(await getCurrentUser()));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in failed');
     } finally {
       setIsLoading(false);
     }
@@ -47,6 +50,7 @@ export default function LoginPage() {
         onSubmit={handleAuthSubmit} 
         onSignUp={() => router.push('/signup')} 
         onForgotPassword={() => router.push('/forgot-password')}
+        onGoogleCredential={(credential) => void handleGoogle(credential)}
         error={error}
         isLoading={isLoading}
       />

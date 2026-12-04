@@ -1,5 +1,5 @@
 """
-Sign-up, sign-in, token refresh and sign-out.
+Sign-up, sign-in (password or Google), token refresh and sign-out.
 
 The access token goes in the response body (clients keep it in memory and send it as a Bearer
 header). The refresh token only ever travels in an httpOnly cookie scoped to this router's path.
@@ -7,6 +7,7 @@ header). The refresh token only ever travels in an httpOnly cookie scoped to thi
 
 from typing import Annotated, Any
 
+import anyio
 from fastapi import APIRouter, Cookie, Depends, Request, Response, status
 from fastapi.security import OAuth2PasswordRequestForm
 
@@ -19,13 +20,16 @@ from app.api.errors import (
     ApiError,
     forbidden,
     unauthorized,
+    unavailable,
 )
 from app.api.v1 import API_PREFIX
+from app.clients import google_identity
 from app.core.config import settings
 from app.schemas import (
     AccessTokenData,
     ErrorDetail,
     ErrorResponse,
+    GoogleSignInRequest,
     LoginRequest,
     LoginResponse,
     RefreshResponse,
@@ -136,6 +140,43 @@ async def register(payload: RegisterRequest, db: DbSession) -> RegisterResponse:
 )
 async def login(payload: LoginRequest, db: DbSession, request: Request, response: Response) -> LoginResponse:
     tokens = await _sign_in(db, request, response, email=payload.email, password=payload.password)
+    return LoginResponse(
+        business_code=AUTH_LOGIN_SUCCESS,
+        message="Login completed successfully.",
+        data=_token_data(tokens),
+    )
+
+
+@router.post(
+    "/google",
+    response_model=LoginResponse,
+    responses={
+        **UNAUTHORIZED_RESPONSE,
+        status.HTTP_403_FORBIDDEN: {"model": ErrorResponse},
+        status.HTTP_503_SERVICE_UNAVAILABLE: {"model": ErrorResponse},
+    },
+)
+async def login_with_google(
+    payload: GoogleSignInRequest, db: DbSession, request: Request, response: Response
+) -> LoginResponse:
+    """
+    Sign in with the ID token from Google's sign-in button. Signs into the account with that Google identity
+    or its email (linking them), or creates one; the client then routes new accounts to onboarding.
+    """
+    if not settings.google_client_id:
+        raise unavailable("Google sign-in isn't set up on this server.")
+    try:
+        identity = await anyio.to_thread.run_sync(google_identity.verify, payload.credential, settings.google_client_id)
+    except google_identity.InvalidGoogleTokenError:
+        raise unauthorized("Google sign-in failed. Please try again.", AUTH_LOGIN_UNAUTHORIZED) from None
+    except google_identity.GoogleUnreachableError:
+        raise unavailable("Google couldn't be reached to confirm your sign-in. Please try again.") from None
+    try:
+        user = await auth_service.google_sign_in(db, identity)
+    except AccountDisabledError:
+        raise forbidden("This account has been disabled. Contact an administrator.", AUTH_LOGIN_DISABLED) from None
+    tokens = await auth_service.start_session(db, user, user_agent=request.headers.get("user-agent"))
+    _set_refresh_cookie(response, tokens)
     return LoginResponse(
         business_code=AUTH_LOGIN_SUCCESS,
         message="Login completed successfully.",

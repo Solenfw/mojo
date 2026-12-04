@@ -4,7 +4,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { AuthLayout } from '@/features/auth/auth-layout';
 import { SignUpForm } from '@/features/auth/signup-form';
-import { register, login } from '@/features/auth/session';
+import { getCurrentUser, login, loginWithGoogle, pathAfterSignIn, register } from '@/features/auth/session';
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -33,11 +33,25 @@ export default function SignUpPage() {
     }
   };
 
+  const handleGoogle = async (credential: string) => {
+    setError(null);
+    setIsLoading(true);
+    try {
+      await loginWithGoogle(credential); // creates the account, or signs into one with the same email
+      router.push(pathAfterSignIn(await getCurrentUser()));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-up failed');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <AuthLayout title="Start Journey" subtitle="Create your account to unlock AI powered learning" onBack={() => router.push('/')}>
       <SignUpForm
         onSubmit={handleAuthSubmit}
         onLogin={() => router.push('/login')}
+        onGoogleCredential={(credential) => void handleGoogle(credential)}
         error={error}
         isLoading={isLoading}
       />

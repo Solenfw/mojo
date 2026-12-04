@@ -20,6 +20,8 @@ services:
         generateValue: true
       - key: GEMINI_API_KEY
         sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false # Google sign-in's OAuth Client ID; Vercel gets it too, as NEXT_PUBLIC_GOOGLE_CLIENT_ID
       - key: MEDIA_BASE_URL
         sync: false # the R2 bucket's https://pub-….r2.dev address
       # The same bucket, for profile pictures learners upload (without them, uploads answer 503).

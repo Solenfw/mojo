@@ -9,20 +9,33 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { GoogleSignInButton, isGoogleSignInEnabled } from './google-sign-in-button';
 
 export const SignUpForm = ({ 
   onSubmit, 
   onLogin,
+  onGoogleCredential,
   error,
   isLoading = false
 }: { 
   onSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void, 
   onLogin: () => void,
+  onGoogleCredential: (credential: string) => void,
   error?: string | null,
   isLoading?: boolean
 }) => {
   return (
     <div className="bg-white p-8 rounded-4xl border border-primary/5 shadow-2xl shadow-primary/5 space-y-6">
+      {isGoogleSignInEnabled && (
+        <div className="space-y-4">
+          <GoogleSignInButton onCredential={onGoogleCredential} text="signup_with" />
+          <div className="flex items-center gap-4 py-2">
+            <div className="h-px flex-1 bg-muted"></div>
+            <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">or email</span>
+            <div className="h-px flex-1 bg-muted"></div>
+          </div>
+        </div>
+      )}
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="space-y-2">
            <label className="text-xs font-bold uppercase tracking-widest text-primary/60 ml-1">Full Name</label>

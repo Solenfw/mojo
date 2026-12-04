@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     refresh_cookie_secure: bool = False  # set true anywhere served over HTTPS
     refresh_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
 
+    # "Sign in with Google": the OAuth Client ID (…apps.googleusercontent.com) that ID tokens must be issued for.
+    # Not a secret; the client gets the same value as NEXT_PUBLIC_GOOGLE_CLIENT_ID. Unset: Google sign-in is off.
+    google_client_id: str | None = None
+
     gemini_api_key: str | None = None  # unset: the writing review gives its basic checks only
     # Guided-writing review, through the Interactions API: tried in order, falling back when one is overloaded
     # or slow. Flash-lite answers in about 5 s; gemini-4-hydrogen is often "high demand" (503) for now.

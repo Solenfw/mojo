@@ -24,6 +24,7 @@ from app.schemas.admin import (
 from app.schemas.auth import (
     AccessTokenData,
     ChangePasswordRequest,
+    GoogleSignInRequest,
     LoginRequest,
     LoginResponse,
     RefreshResponse,
@@ -229,6 +230,7 @@ __all__ = [
     "ListeningExerciseSummary",
     "ListeningQuestionContent",
     "ListeningQuestionRead",
+    "GoogleSignInRequest",
     "LoginRequest",
     "LoginResponse",
     "OnboardingData",
