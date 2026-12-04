@@ -1,4 +1,5 @@
-"""Writing skill: kanji canvas with AI rating, and typed exercises (Sentence Completion, Paragraph Writing)."""
+"""Writing skill: kanji drawn on a canvas and graded stroke by stroke, and typed exercises (Sentence Completion,
+Paragraph Writing)."""
 
 from __future__ import annotations
 
@@ -9,6 +10,10 @@ from pydantic import Field
 from app.schemas.base import ApiResponse, CamelModel
 from app.schemas.practice import ExerciseAttemptData, SegmentContent, SegmentRead
 
+# A point [x, y] and a stroke drawn through such points, in the order they were drawn.
+Point = Annotated[list[float], Field(min_length=2, max_length=2)]
+StrokePoints = Annotated[list[Point], Field(min_length=1, max_length=2000)]
+
 
 class KanjiPracticeRead(CamelModel):
     id: int
@@ -16,6 +21,9 @@ class KanjiPracticeRead(CamelModel):
     kanji: str
     difficulty: str | None = None
     xp_reward: int
+    # The model strokes in writing order, in KanjiVG's 109x109 box (CC BY-SA 3.0): for the stroke-order hint and
+    # to draw the correct kanji behind the learner's attempt. Empty when there's no reference for the kanji.
+    strokes: list[list[list[float]]] = []
 
 
 class KanjiPracticeResponse(ApiResponse[KanjiPracticeRead]):
@@ -23,10 +31,15 @@ class KanjiPracticeResponse(ApiResponse[KanjiPracticeRead]):
 
 
 class EvaluateWritingRequest(CamelModel):
-    """The target kanji is loaded from the KanjiPractice row, not taken from the client."""
+    """The drawing as strokes, in the order drawn. The target kanji is loaded from the KanjiPractice row."""
 
     kanji_practice_id: int = Field(gt=0)
-    image_base64: str
+    strokes: list[StrokePoints] = Field(min_length=1, max_length=60)  # any coordinates, y pointing down
+
+
+class StrokeResult(CamelModel):
+    number: int  # 1-based, in the model's writing order
+    status: Literal["good", "off", "reversed", "order", "missing"]  # off: shape or position
 
 
 class EvaluateWritingData(CamelModel):
@@ -34,6 +47,7 @@ class EvaluateWritingData(CamelModel):
     score: int
     feedback: str
     xp_earned: int
+    strokes: list[StrokeResult]  # one per model stroke
 
 
 class EvaluateWritingResponse(ApiResponse[EvaluateWritingData]):

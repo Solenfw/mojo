@@ -547,7 +547,7 @@ export interface paths {
         put?: never;
         /**
          * Evaluate
-         * @description Rates the drawing against the practice's kanji (taken from the database, never from the client).
+         * @description Grades the drawing stroke by stroke against the practice's kanji (taken from the database, never the client).
          */
         post: operations["evaluate_api_v1_writing_evaluations_post"];
         delete?: never;
@@ -1323,16 +1323,18 @@ export interface components {
             feedback: string;
             /** Xpearned */
             xpEarned: number;
+            /** Strokes */
+            strokes: components["schemas"]["StrokeResult"][];
         };
         /**
          * EvaluateWritingRequest
-         * @description The target kanji is loaded from the KanjiPractice row, not taken from the client.
+         * @description The drawing as strokes, in the order drawn. The target kanji is loaded from the KanjiPractice row.
          */
         EvaluateWritingRequest: {
             /** Kanjipracticeid */
             kanjiPracticeId: number;
-            /** Imagebase64 */
-            imageBase64: string;
+            /** Strokes */
+            strokes: number[][][];
         };
         /** EvaluateWritingResponse */
         EvaluateWritingResponse: {
@@ -1506,6 +1508,11 @@ export interface components {
             difficulty: string | null;
             /** Xpreward */
             xpReward: number;
+            /**
+             * Strokes
+             * @default []
+             */
+            strokes: number[][][];
         };
         /** KanjiPracticeResponse */
         KanjiPracticeResponse: {
@@ -2330,6 +2337,16 @@ export interface components {
             /** Xp */
             xp: number;
         };
+        /** StrokeResult */
+        StrokeResult: {
+            /** Number */
+            number: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "good" | "off" | "reversed" | "order" | "missing";
+        };
         /** SubmitDialogueAttemptData */
         SubmitDialogueAttemptData: {
             /** Attemptid */
@@ -2862,6 +2879,7 @@ export type SrsReviewResponse = components['schemas']['SRSReviewResponse'];
 export type SentenceRange = components['schemas']['SentenceRange'];
 export type SkillCompletionRead = components['schemas']['SkillCompletionRead'];
 export type SkillProgress = components['schemas']['SkillProgress'];
+export type StrokeResult = components['schemas']['StrokeResult'];
 export type SubmitDialogueAttemptData = components['schemas']['SubmitDialogueAttemptData'];
 export type SubmitDialogueAttemptRequest = components['schemas']['SubmitDialogueAttemptRequest'];
 export type SubmitDialogueAttemptResponse = components['schemas']['SubmitDialogueAttemptResponse'];

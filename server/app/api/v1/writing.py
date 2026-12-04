@@ -1,5 +1,5 @@
 """
-Writing practice: a kanji drawn on a canvas and rated by AI, and typed exercises graded on the server
+Writing practice: a kanji drawn on a canvas and graded stroke by stroke, and typed exercises graded on the server
 (Sentence Completion: fill-blank, ordering; Paragraph Writing: paragraph-cloze, guided-writing).
 A passing score earns the item's XP once. Guided writing is feedback only, so it has no attempts here.
 """
@@ -8,7 +8,6 @@ import random
 from datetime import UTC, datetime
 from typing import Annotated
 
-import anyio
 from fastapi import APIRouter, Query, status
 from pydantic import TypeAdapter
 from sqlalchemy import exists, select
@@ -16,7 +15,6 @@ from sqlalchemy import exists, select
 from app.api.access import require_lesson_open, require_level_open
 from app.api.deps import CurrentUser, DbSession
 from app.api.errors import invalid, not_found, unavailable
-from app.clients.vision import VisionClient
 from app.models import Course, KanjiPractice, KanjiPracticeAttempt, Lesson, WritingExercise, WritingExerciseAttempt
 from app.schemas import (
     BlankResult,
@@ -25,6 +23,7 @@ from app.schemas import (
     EvaluateWritingResponse,
     KanjiPracticeRead,
     KanjiPracticeResponse,
+    StrokeResult,
     SubmitWritingExerciseAttemptResponse,
     WritingExerciseListResponse,
     WritingExerciseResponse,
@@ -46,19 +45,17 @@ from app.schemas.writing import (
     WritingContent,
     WritingExerciseRead,
 )
-from app.services import progress
+from app.services import kanji_grader, progress
 from app.services.gamification import award_xp
 from app.services.practice import (
     KANJI_PASS_SCORE,
     WRITING_MATCH,
     AnswerKey,
     UnknownBlankError,
-    clamp_score,
     grade_blanks,
 )
 
 router = APIRouter(prefix="/writing", tags=["writing"])
-vision = VisionClient()
 content_adapter: TypeAdapter[WritingContent] = TypeAdapter(WritingContent)
 
 
@@ -68,26 +65,26 @@ async def get_kanji_practice(practice_id: int, db: DbSession, current_user: Curr
     if practice is None:
         raise not_found("Kanji practice not found.")
     await require_lesson_open(db, current_user, practice.lesson_id)
-    return KanjiPracticeResponse(data=KanjiPracticeRead.model_validate(practice))
+    read = KanjiPracticeRead.model_validate(practice)
+    read.strokes = kanji_grader.reference(practice.kanji)
+    return KanjiPracticeResponse(data=read)
 
 
 @router.post("/evaluations", response_model=EvaluateWritingResponse, status_code=status.HTTP_201_CREATED)
 async def evaluate(
     payload: EvaluateWritingRequest, db: DbSession, current_user: CurrentUser
 ) -> EvaluateWritingResponse:
-    """Rates the drawing against the practice's kanji (taken from the database, never from the client)."""
+    """Grades the drawing stroke by stroke against the practice's kanji (taken from the database, never the client)."""
     practice = await db.get(KanjiPractice, payload.kanji_practice_id)
     if practice is None:
         raise not_found("Kanji practice not found.")
     await require_lesson_open(db, current_user, practice.lesson_id)
 
-    image = payload.image_base64.split(",", 1)[-1]  # accept a data URL straight from the canvas
     try:
-        rating = await anyio.to_thread.run_sync(vision.evaluate_kanji, image, practice.kanji)
-    except RuntimeError:
-        raise unavailable("Handwriting evaluation is unavailable right now. Please try again.") from None
-    score = clamp_score(rating.get("score"))
-    feedback = str(rating.get("feedback", ""))
+        result = kanji_grader.grade(practice.kanji, payload.strokes)
+    except kanji_grader.UnknownKanjiError:
+        raise unavailable(f"{practice.kanji} can't be checked yet.") from None
+    score, feedback = result.score, result.feedback
 
     already_passed = await db.scalar(
         select(
@@ -116,7 +113,13 @@ async def evaluate(
     await db.commit()
 
     return EvaluateWritingResponse(
-        data=EvaluateWritingData(attempt_id=attempt.id, score=score, feedback=feedback, xp_earned=xp)
+        data=EvaluateWritingData(
+            attempt_id=attempt.id,
+            score=score,
+            feedback=feedback,
+            xp_earned=xp,
+            strokes=[StrokeResult(number=stroke.number, status=stroke.status) for stroke in result.strokes],
+        )
     )
 
 

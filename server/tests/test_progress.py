@@ -3,7 +3,7 @@
 import pytest
 from sqlalchemy import select
 
-from app.api.v1 import speaking, writing
+from app.api.v1 import speaking
 from app.core.config import settings
 from app.core.media import media_url
 from app.models import (
@@ -21,6 +21,7 @@ from app.models import (
     Vocabulary,
     WritingExercise,
 )
+from app.services import kanji_grader
 from app.services.practice import LISTENING_MATCH, WRITING_MATCH, normalize_answer
 
 pytestmark = pytest.mark.anyio
@@ -210,7 +211,6 @@ async def test_writing_ordering_is_shuffled_and_guided_writing_is_not_scored(api
 
 async def test_completing_every_skill_opens_the_next_level(api, headers, content, monkeypatch):
     monkeypatch.setattr(speaking.audio, "evaluate_pronunciation", lambda *args: {"score": 90, "feedback": ""})
-    monkeypatch.setattr(writing.vision, "evaluate_kanji", lambda image, kanji: {"score": 80, "feedback": ""})
 
     await api.post("/api/v1/vocabulary/reviews", json={"vocabId": content["word"], "result": "good"}, headers=headers)
     await api.post(
@@ -228,7 +228,7 @@ async def test_completing_every_skill_opens_the_next_level(api, headers, content
     )
     await api.post(
         "/api/v1/writing/evaluations",
-        json={"kanjiPracticeId": content["kanji"], "imageBase64": "AAAA"},
+        json={"kanjiPracticeId": content["kanji"], "strokes": kanji_grader.reference("駅")},
         headers=headers,
     )
     await api.post(

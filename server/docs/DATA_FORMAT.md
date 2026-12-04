@@ -161,10 +161,16 @@ with 4 or 5 questions, one mistake still passes. Prefer 4 or 5.
 
 | Field        | Required | Notes |
 |--------------|----------|-------|
-| `kanji`      | yes      | The character(s) to write; one character per item is recommended. |
+| `kanji`      | yes      | One character, which needs a stroke reference (below). |
 | `meaning`    | yes      | Shown as the item title. |
 | `difficulty` | no       | `easy`, `medium` or `hard`. |
-| `xp`         | no       | Default 10. Passed at an AI handwriting score of 60. |
+| `xp`         | no       | Default 10. Passed at a handwriting score of 60. |
+
+The learner's drawing is graded stroke by stroke (count, order, direction, shape and place) against the
+kanji's reference strokes in `app/data/kanji_strokes.json`, taken from [KanjiVG](https://kanjivg.tagaini.net)
+(CC BY-SA 3.0, by Ulrich Apel and contributors). After adding kanji to the lessons, rebuild that file with
+`python -m scripts.kanji_strokes` (from `server/`) and commit it; `make content-check` warns about any kanji
+without a reference, since it can't be graded.
 
 ### `listening`
 

@@ -3,7 +3,7 @@ from datetime import UTC, date, datetime, timedelta
 import pytest
 from sqlalchemy import select
 
-from app.api.v1 import speaking, writing
+from app.api.v1 import speaking
 from app.models import (
     Course,
     Dialogue,
@@ -18,6 +18,7 @@ from app.models import (
     Vocabulary,
     VocabularyReview,
 )
+from app.services import kanji_grader
 from app.services.gamification import current_streak, record_practice_day
 from app.services.srs import schedule_next
 
@@ -257,7 +258,7 @@ def test_sm2_schedule():
     assert (failed.repetitions, failed.interval_days, failed.ease_factor) == (0, 1, 1.3)
 
 
-# Speaking and writing (AI stubbed)
+# Speaking (AI stubbed) and writing
 
 
 async def test_dialogue_is_rated_against_the_scripted_line(api, headers, lesson, monkeypatch):
@@ -333,32 +334,44 @@ async def test_a_dialogue_can_name_the_learners_role(api, headers, lesson, sessi
     assert result.json()["data"]["aiScore"] == 90.0
 
 
-async def test_writing_takes_the_target_kanji_from_the_practice(api, headers, lesson, monkeypatch):
-    seen = []
-    monkeypatch.setattr(
-        writing.vision,
-        "evaluate_kanji",
-        lambda image, kanji: seen.append((image, kanji)) or {"score": "72", "feedback": "Good."},
-    )
-    body = {"kanjiPracticeId": lesson["kanji"], "imageBase64": "data:image/png;base64,AAAA"}
-
-    result = (await api.post("/api/v1/writing/evaluations", json=body, headers=headers)).json()["data"]
-
-    assert seen == [("AAAA", "駅")]
-    assert (result["score"], result["xpEarned"]) == (72, 10)
+def drawing(kanji: str) -> list[list[list[float]]]:
+    """The model strokes of `kanji`, drawn bigger and further down the canvas, as a learner would."""
+    return [[[x * 3.5 + 20, y * 3.5 + 30] for x, y in stroke] for stroke in kanji_grader.reference(kanji)]
 
 
-async def test_writing_reports_an_unavailable_ai(api, headers, lesson, monkeypatch):
-    def broken(image, kanji):
-        raise RuntimeError("Vision API Call failed: 500")
+async def test_kanji_practice_comes_with_its_model_strokes(api, headers, lesson):
+    practice = (await api.get(f"/api/v1/writing/kanji/{lesson['kanji']}", headers=headers)).json()["data"]
 
-    monkeypatch.setattr(writing.vision, "evaluate_kanji", broken)
-    body = {"kanjiPracticeId": lesson["kanji"], "imageBase64": "AAAA"}
+    assert practice["kanji"] == "駅"
+    assert len(practice["strokes"]) == 14
+
+
+async def test_writing_grades_the_strokes_against_the_practice_kanji(api, headers, lesson):
+    right = {"kanjiPracticeId": lesson["kanji"], "strokes": drawing("駅")}
+    wrong = {"kanjiPracticeId": lesson["kanji"], "strokes": drawing("道")}  # another kanji: the target is 駅
+
+    passed = (await api.post("/api/v1/writing/evaluations", json=right, headers=headers)).json()["data"]
+    failed = (await api.post("/api/v1/writing/evaluations", json=wrong, headers=headers)).json()["data"]
+
+    assert (passed["score"], passed["xpEarned"]) == (100, 10)
+    assert [stroke["status"] for stroke in passed["strokes"]] == ["good"] * 14
+    assert (failed["score"] < 60, failed["xpEarned"]) == (True, 0)
+    assert "missing" in [stroke["status"] for stroke in failed["strokes"]]
+
+
+async def test_writing_reports_a_kanji_it_cannot_check(api, headers, lesson, monkeypatch):
+    monkeypatch.setattr(kanji_grader, "_references", lambda: {})
+    body = {"kanjiPracticeId": lesson["kanji"], "strokes": [[[0, 0], [10, 10]]]}
 
     response = await api.post("/api/v1/writing/evaluations", json=body, headers=headers)
 
     assert response.status_code == 503
-    assert "500" not in response.text  # upstream error details are not leaked
+
+
+async def test_writing_needs_at_least_one_stroke(api, headers, lesson):
+    body = {"kanjiPracticeId": lesson["kanji"], "strokes": []}
+
+    assert (await api.post("/api/v1/writing/evaluations", json=body, headers=headers)).status_code == 422
 
 
 # Dashboard, profile and gamification

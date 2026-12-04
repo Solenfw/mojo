@@ -120,7 +120,7 @@ export function Writing({ onBack, onOpenKanji }: { onBack: () => void; onOpenKan
               <CategoryCard
                 icon={Brush}
                 title="Kanji Practice"
-                description="Draw kanji stroke by stroke and get AI feedback on your handwriting."
+                description="Draw kanji stroke by stroke and get instant feedback on stroke order, direction and shape."
                 footer="Handwriting canvas"
                 onClick={onOpenKanji}
               />

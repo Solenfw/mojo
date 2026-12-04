@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from typing import Literal, Protocol
 
 PASS_MARK = 70.0  # percent
-KANJI_PASS_SCORE = 60  # AI handwriting score, 0-100
+KANJI_PASS_SCORE = 60  # stroke-by-stroke handwriting score, 0-100 (services/kanji_grader.py)
 
 
 class _Option(Protocol):

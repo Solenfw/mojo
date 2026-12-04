@@ -28,6 +28,7 @@ from app.schemas.writing import (
     Requirement,
     SentenceRange,
 )
+from app.services import kanji_grader
 from app.services.practice import WRITING_MATCH, normalize_answer
 
 LEVEL_FOLDERS = {"n5": "N5", "n4": "N4", "n3": "N3", "n2": "N2", "n1": "N1"}
@@ -498,6 +499,12 @@ def _check_lesson(lesson: LoadedLesson, root: Path, media_dir: Path | None, cont
             error(f"dialogues[{index}]", "needs lines by at least two speakers (the app and the learner)")
         if dialogue.learner is not None and dialogue.learner not in speakers:
             error(f"dialogues[{index}].learner", f"{dialogue.learner!r} speaks no line ({', '.join(sorted(speakers))})")
+
+    for index, practice in enumerate(file.kanji):
+        if not kanji_grader.reference(practice.kanji):
+            warning(
+                f"kanji[{index}]", f"no stroke reference for {practice.kanji}, so it can't be graded; run kanji_strokes"
+            )
 
     for index, item in enumerate(file.listening):
         where = f"listening[{index}]"
