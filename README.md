@@ -79,11 +79,14 @@ browser only ever talks to one address and the refresh cookie stays first-party.
    ```
 3. **API (Render).** Dashboard › New › Blueprint, pick this repo: `render.yaml` creates `mojo-api` from
    `server/Dockerfile` and runs migrations on every deploy. Fill in `DATABASE_URL` (the same string),
-   `GEMINI_API_KEY`, `MEDIA_BASE_URL` (the bucket's `https://pub-….r2.dev`), the four `R2_*` values (for
-   profile picture uploads) and `FRONTEND_ORIGINS` (`["https://<your-app>.vercel.app"]`). Check
-   `https://mojo-api.onrender.com/healthz`.
+   `GEMINI_API_KEY`, `GOOGLE_CLIENT_ID` (Google sign-in), `MEDIA_BASE_URL` (the bucket's `https://pub-….r2.dev`),
+   the four `R2_*` values (for profile picture uploads) and `FRONTEND_ORIGINS` (`["https://<your-app>.vercel.app"]`;
+   only CORS uses it, and the browser reaches the API through Vercel, so `[]` works until you know the address).
+   Check `https://mojo-api.onrender.com/healthz`.
 4. **Client (Vercel).** New Project › this repo, Root Directory `client`. Set `API_PROXY_TARGET` to the Render
-   address (`https://mojo-api.onrender.com`) and leave `NEXT_PUBLIC_API_URL` unset.
+   address (`https://mojo-api.onrender.com`), `NEXT_PUBLIC_GOOGLE_CLIENT_ID` to the same Client ID as Render's
+   `GOOGLE_CLIENT_ID`, and leave `NEXT_PUBLIC_API_URL` unset. In the Google Cloud console (Google Auth Platform ›
+   Clients), add the Vercel address to the client's **Authorized JavaScript origins**, or the button won't sign in.
 
 Render's free plan sleeps after 15 minutes without traffic and takes about a minute to wake, so open
 `/healthz` shortly before a demo. Supabase's free plan pauses a project after a week without activity.
