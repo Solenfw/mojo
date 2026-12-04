@@ -57,6 +57,29 @@ uv run alembic upgrade head
 TEST_DATABASE_URL=postgresql://mojo:mojo@localhost:55432/mojo_test uv run pytest
 ```
 
+## Demo accounts
+
+Every demo account's password is `password123`.
+
+| Account | Role | Created by |
+|---|---|---|
+| `admin@mojo.io` | admin: opens `/admin`, and can use the learner app | `make seed` |
+| `demo@mojo.io` | learner, onboarded, with some progress | `make seed` |
+| `new@mojo.io` | learner, not onboarded yet (for the onboarding flow) | `make seed` |
+| `yuki.sato@demo.mojo.io` | a second admin | `scripts/demo_learners.sql` |
+| 36 more `…@demo.mojo.io` | learners at N5 or N4 with real progress through the curriculum; three are disabled | `scripts/demo_learners.sql` |
+
+Load them after `make content-import`. Running the SQL script again replaces its `@demo.mojo.io` accounts (and all
+their progress) with a fresh copy, and leaves other accounts alone:
+
+```bash
+make seed
+docker exec -i mojo_db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < server/scripts/demo_learners.sql  # local
+```
+
+On Supabase, paste `demo_learners.sql` into the SQL Editor instead. Anywhere public, change the admin's password, or
+use `make make-admin email=...` on your own account and don't seed `admin@mojo.io`.
+
 ## Docker
 
 ```bash

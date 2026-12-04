@@ -1,18 +1,21 @@
--- Demo learners for the admin portal: 36 learners and one more admin, with a week of practice, a spread of
--- levels and sign-up dates, a few new sign-ups (some not onboarded yet) and three disabled accounts.
--- Every account's password is password123; emails end in @demo.mojo.io.
+-- Demo learners for the admin portal: 36 learners and one more admin, with a spread of sign-up dates and study
+-- habits, a few new sign-ups (some not onboarded yet) and three disabled accounts. Every account's password is
+-- password123; emails end in @demo.mojo.io.
 --
--- Run once, after `make migrate content-import` (vocabulary reviews need the lessons), in Supabase's SQL
--- Editor or with psql. It stops without changing anything if the demo accounts already exist.
+-- Progress is real and follows the curriculum, as if each learner had used the app: on each day they practised
+-- they passed the next items in lesson order (flashcards, reading, listening, Kaiwa, kanji, writing), each
+-- stored as a passing attempt that earned its XP and logged its activity. Lessons before a learner's place are
+-- complete; the one they're on is partly done. A learner reaches N4 only by completing all of N5, as in the
+-- app, so N4 learners have N5 at 100%. XP, streaks and last logins are worked out from that activity.
+--
+-- Run after `make migrate content-import`, in Supabase's SQL Editor or with psql. Running it again replaces
+-- the demo accounts (and everything they did) with a fresh copy; other accounts are never touched.
 -- Days are UTC days, like the app's.
 
 begin;
 
 do $$
 begin
-  if exists (select 1 from "user" where email like '%@demo.mojo.io') then
-    raise exception 'Demo learners already exist (emails ending in @demo.mojo.io); nothing was changed.';
-  end if;
   if not exists (select 1 from vocabulary) then
     raise exception 'There are no lessons yet. Run make content-import first.';
   end if;
@@ -20,6 +23,21 @@ end $$;
 
 create extension if not exists pgcrypto;  -- crypt()/gen_salt() for bcrypt hashes; already on Supabase
 select setseed(0.42);                     -- the same "random" data on every database
+
+-- Replace earlier demo accounts. Their rows don't cascade, so they go first.
+create temp table old_demo on commit drop as select id from "user" where email like '%@demo.mojo.io';
+delete from reading_attempt_answer
+  where attempt_id in (select id from reading_attempt where user_id in (select id from old_demo));
+delete from reading_attempt where user_id in (select id from old_demo);
+delete from listening_exercise_attempt where user_id in (select id from old_demo);
+delete from dialogue_attempt where user_id in (select id from old_demo);
+delete from kanji_practice_attempt where user_id in (select id from old_demo);
+delete from writing_exercise_attempt where user_id in (select id from old_demo);
+delete from vocabulary_review where user_id in (select id from old_demo);
+delete from activity_log where user_id in (select id from old_demo);
+delete from learner_profile where user_id in (select id from old_demo);
+delete from auth_session where user_id in (select id from old_demo);
+delete from "user" where id in (select id from old_demo);
 
 create temp table demo_learner on commit drop as
 with people (full_name, handle, role) as (
@@ -74,81 +92,156 @@ select
   role,
   -- The first six learners signed up this week; the rest over the previous two months.
   case when n <= 6 then floor(r_age * 6)::int else 8 + floor(r_age * 55)::int end as joined_days_ago,
-  case when role = 'admin' then 'N5' when r_level < 0.62 then 'N5' when r_level < 0.88 then 'N4' else 'N3' end
-    as level,
-  -- How likely they practised on a given day this week: keen, casual or dormant.
-  case when n in (13, 27, 34) then 0                      -- disabled accounts
-       when r_engage > 0.62 then 0.85 when r_engage > 0.3 then 0.45 else 0.08 end as active_chance,
+  -- How likely they practised on a given day: keen, casual or dormant.
+  case when r_engage > 0.62 then 0.85 when r_engage > 0.3 then 0.45 else 0.08 end as active_chance,
+  0.35 + r_level * 0.55 as lessons_per_day,                  -- lessons finished on a day they practise
   case when n in (13, 27, 34) then now() - make_interval(days => 1 + floor(r_misc * 9)::int) end as disabled_at,
   not (n <= 6 and r_misc < 0.4) as onboarded,              -- a couple of new sign-ups mid-onboarding
-  floor(r_engage * r_engage * 1500)::int as earlier_xp,     -- XP from before this week
-  floor(r_engage * 60)::int as words_reviewed,
   (array['travel', 'work', 'anime_manga', 'jlpt', 'living_in_japan', 'other'])[1 + floor(r_misc * 6)::int]
     as study_intention,
   (array[10, 20, 30, 60])[1 + floor(r_level * 4)::int] as daily_minutes
 from numbered;
 
--- Accounts.
+-- Accounts, all starting at N5; learners who complete N5 below move up, as the app would move them.
 insert into "user" (
   username, email, full_name, hashed_password, is_onboarded, role, disabled_at, current_level_id,
   xp, streak, gems, created_at, updated_at, last_login_at
 )
 select
   l.handle, l.email, l.full_name, crypt('password123', gen_salt('bf', 10)), l.onboarded, l.role, l.disabled_at,
-  pl.id, l.earlier_xp, 0, floor(random() * 120)::int,
+  (select id from proficiency_level where name = 'N5'), 0, 0, floor(random() * 120)::int,
   now() - make_interval(days => l.joined_days_ago, hours => floor(random() * 12)::int),
   now(),
   now() - make_interval(days => l.joined_days_ago)  -- refined below for anyone who practised
-from demo_learner l
-join proficiency_level pl on pl.name = l.level;
+from demo_learner l;
 
--- Learning goals for everyone who finished onboarding.
-insert into learner_profile (user_id, target_level, study_intention, daily_study_minutes, created_at)
-select u.id,
-       case l.level when 'N5' then 'N4' when 'N4' then 'N3' else 'N2' end,
-       l.study_intention, l.daily_minutes, u.created_at
+-- The days each learner practised: never before they joined, nor once their account was disabled.
+create temp table demo_day on commit drop as
+select u.id as user_id, l.lessons_per_day, (now() at time zone 'utc')::date - d.days_ago as day
 from demo_learner l
 join "user" u on u.email = l.email
-where l.onboarded and l.role = 'learner';
+cross join generate_series(0, l.joined_days_ago) as d(days_ago)
+where l.role = 'learner' and l.onboarded
+  and (l.disabled_at is null or (now() at time zone 'utc')::date - d.days_ago < (l.disabled_at at time zone 'utc')::date)
+  -- random() refers to the day too, or Postgres would draw it once per learner (every day or none).
+  and random() + 0 * d.days_ago < l.active_chance;
 
--- A week of practice: each learner is active on some days (never before they joined), with 1-5 practices a day.
-with skills as (select array_agg(id order by id) as ids from skill),
-active_days as materialized (
-  select u.id as user_id, d.days_ago
-  from demo_learner l
-  join "user" u on u.email = l.email
-  cross join generate_series(0, 6) as d(days_ago)
-  where l.role = 'learner' and d.days_ago <= l.joined_days_ago and random() < l.active_chance
+-- Every item that counts towards progress, in curriculum order: N5 then N4, lesson by lesson, and within a
+-- lesson flashcards, reading, listening, Kaiwa, kanji, then writing (guided writing is never scored).
+create temp table demo_item on commit drop as
+with lessons as (
+  select ls.id as lesson_id, pl.name as level,
+         row_number() over (order by pl.sort_order, c.sort_order, ls.sort_order, ls.id) as position
+  from lesson ls
+  join course c on c.id = ls.course_id
+  join proficiency_level pl on pl.id = c.level_id
+  where pl.name in ('N5', 'N4')
 ),
-practices as materialized (
-  select a.user_id, a.days_ago, p.i
-  from active_days a
-  cross join lateral generate_series(1, 1 + floor(random() * 5 + 0 * a.days_ago)::int) as p(i)
+items as (
+  select lesson_id, 1 as kind_order, 'vocab' as kind, id as item_id, xp_reward from vocabulary
+  union all select lesson_id, 2, 'reading', id, xp_reward from reading_passage
+  union all select lesson_id, 3, 'listening', id, xp_reward from listening_exercise
+  union all select lesson_id, 4, 'speaking', id, xp_reward from dialogue
+  union all select lesson_id, 5, 'kanji', id, xp_reward from kanji_practice
+  union all select lesson_id, 6, 'writing', id, xp_reward from writing_exercise where type <> 'guided-writing'
 )
-insert into activity_log (user_id, skill_id, xp_earned, created_at)
-select p.user_id,
-       s.ids[1 + floor(random() * cardinality(s.ids))::int],
-       (array[5, 10, 15, 20])[1 + floor(random() * 4)::int],
+select l.position, l.level, i.kind, i.item_id, coalesce(i.xp_reward, 0) as xp,
+       row_number() over (order by l.position, i.kind_order, i.item_id) as seq
+from items i
+join lessons l on l.lesson_id = i.lesson_id;
+
+-- How far each learner got: whole lessons, plus part of the next. Nobody finishes the last two N4 lessons.
+create temp table demo_progress on commit drop as
+with practice as (
+  select user_id, count(*) as days, least(48, count(*) * max(lessons_per_day)) as lessons
+  from demo_day group by user_id
+)
+select p.user_id, p.days,
+       coalesce((select max(seq) from demo_item where position <= floor(p.lessons)), 0)
+       + floor((p.lessons - floor(p.lessons))
+               * (select count(*) from demo_item where position = floor(p.lessons) + 1))::int as items_done
+from practice p;
+
+-- Which item was passed when: in order, spread evenly over the days the learner practised.
+create temp table demo_done on commit drop as
+with ranked_days as (
+  select user_id, day, row_number() over (partition by user_id order by day) as r from demo_day
+)
+select p.user_id, i.kind, i.item_id, i.xp, i.level,
        least(
-         ((now() at time zone 'utc')::date - p.days_ago)::timestamp at time zone 'utc'
+         rd.day::timestamp at time zone 'utc'
            + make_interval(hours => 7 + floor(random() * 15)::int, mins => floor(random() * 60)::int),
          now() - interval '5 minutes'
-       )
-from practices p
-cross join skills s;
+       ) as done_at
+from demo_progress p
+join demo_item i on i.seq <= p.items_done
+join ranked_days rd on rd.user_id = p.user_id and rd.r = 1 + (i.seq - 1) * p.days / p.items_done;
 
--- Totals, streaks and last logins from that practice. A streak is the run of consecutive days that ends on
+-- The passing attempts.
+insert into vocabulary_review (
+  user_id, vocabulary_id, ease_factor, interval_days, repetitions, next_review_at, last_reviewed_at, last_result
+)
+select user_id, item_id, 2.5, r.interval_days, r.repetitions, done_at + make_interval(days => r.interval_days),
+       done_at, (array['good', 'easy', 'hard', 'good'])[1 + item_id % 4]
+from demo_done
+cross join lateral (select 1 + item_id % 3 as repetitions, (array[1, 6, 15])[1 + item_id % 3] as interval_days) r
+where kind = 'vocab';
+
+with attempts as (
+  insert into reading_attempt (user_id, passage_id, score, passed, xp_earned, started_at, completed_at)
+  select user_id, item_id, 100, true, xp, done_at - interval '6 minutes', done_at
+  from demo_done where kind = 'reading'
+  returning id, passage_id
+)
+insert into reading_attempt_answer (attempt_id, question_id, selected_option_id, is_correct)
+select a.id, q.id, o.id, true
+from attempts a
+join reading_question q on q.passage_id = a.passage_id
+join reading_question_option o on o.question_id = q.id and o.is_correct;
+
+insert into listening_exercise_attempt (user_id, exercise_id, score, passed, xp_earned, completed_at)
+select user_id, item_id, 70 + floor(random() * 4) * 10, true, xp, done_at from demo_done where kind = 'listening';
+
+insert into dialogue_attempt (user_id, dialogue_id, ai_score, xp_earned, started_at, completed_at)
+select user_id, item_id, 72 + floor(random() * 29), xp, done_at - interval '4 minutes', done_at
+from demo_done where kind = 'speaking';
+
+insert into kanji_practice_attempt (user_id, kanji_practice_id, ai_score, xp_earned, completed_at)
+select user_id, item_id, 62 + floor(random() * 39), xp, done_at from demo_done where kind = 'kanji';
+
+insert into writing_exercise_attempt (user_id, exercise_id, score, passed, xp_earned, completed_at)
+select user_id, item_id, 70 + floor(random() * 4) * 10, true, xp, done_at from demo_done where kind = 'writing';
+
+-- Each pass logged its XP under its skill (kanji counts as writing).
+insert into activity_log (user_id, skill_id, xp_earned, created_at)
+select d.user_id, s.id, d.xp, d.done_at
+from demo_done d
+join skill s on s.code = case d.kind when 'kanji' then 'writing' else d.kind end;
+
+-- Everyone who completed all of N5 has moved up to N4.
+update "user" u
+set current_level_id = (select id from proficiency_level where name = 'N4')
+where u.id in (
+  select user_id from demo_done where level = 'N5'
+  group by user_id
+  having count(*) = (select count(*) from demo_item where level = 'N5')
+);
+
+-- Learning goals for everyone who finished onboarding: the level above their own.
+insert into learner_profile (user_id, target_level, study_intention, daily_study_minutes, created_at)
+select u.id, case pl.name when 'N5' then 'N4' else 'N3' end, l.study_intention, l.daily_minutes, u.created_at
+from demo_learner l
+join "user" u on u.email = l.email
+join proficiency_level pl on pl.id = u.current_level_id
+where l.onboarded and l.role = 'learner';
+
+-- Totals, streaks and last logins from that activity. A streak is the run of consecutive days that ends on
 -- the learner's last active day.
-with demo_users as (
-  select u.id from "user" u join demo_learner l on l.email = u.email
-),
-days as (
-  select distinct a.user_id, (a.created_at at time zone 'utc')::date as day
-  from activity_log a join demo_users d on d.id = a.user_id
+with days as (
+  select distinct user_id, (done_at at time zone 'utc')::date as day from demo_done
 ),
 runs as (
-  select user_id, day, day - (row_number() over (partition by user_id order by day))::int as run
-  from days
+  select user_id, day, day - (row_number() over (partition by user_id order by day))::int as run from days
 ),
 last_run as (
   select distinct on (user_id) user_id, run, day as last_day from runs order by user_id, day desc
@@ -159,42 +252,23 @@ stats as (
   group by lr.user_id, lr.last_day
 ),
 totals as (
-  select a.user_id, sum(a.xp_earned) as week_xp, max(a.created_at) as last_practice
-  from activity_log a join demo_users d on d.id = a.user_id
-  group by a.user_id
+  select user_id, sum(xp) as xp, max(done_at) as last_practice from demo_done group by user_id
 )
 update "user" u
-set xp = u.xp + t.week_xp,
+set xp = t.xp,
     streak = s.streak,
     last_activity_date = s.last_day,
-    last_login_at = t.last_practice - interval '3 minutes'
+    last_login_at = t.last_practice + interval '3 minutes'
 from stats s
 join totals t on t.user_id = s.user_id
 where u.id = s.user_id;
 
--- Flashcard progress: each learner has reviewed the first words of their level, in curriculum order.
-insert into vocabulary_review (
-  user_id, vocabulary_id, ease_factor, interval_days, repetitions, next_review_at, last_reviewed_at, last_result
-)
-select u.id, w.id, 2.5, w.position % 6, 1 + w.position % 3,
-       now() + make_interval(days => (w.position % 9) - 3),
-       now() - make_interval(days => 1 + w.position % 10),
-       (array['good', 'easy', 'hard', 'good'])[1 + w.position % 4]
-from demo_learner l
-join "user" u on u.email = l.email
-cross join lateral (
-  select v.id, (row_number() over (order by c.sort_order, ls.sort_order, v.id))::int as position
-  from vocabulary v
-  join lesson ls on ls.id = v.lesson_id
-  join course c on c.id = ls.course_id
-  where c.level_id = u.current_level_id
-  order by c.sort_order, ls.sort_order, v.id
-  limit l.words_reviewed
-) w
-where l.role = 'learner';
-
 commit;
 
 -- What was created:
-select role, count(*) as accounts, count(*) filter (where disabled_at is not null) as disabled
-from "user" where email like '%@demo.mojo.io' group by role;
+select pl.name as level, u.role, count(*) as accounts,
+       count(*) filter (where u.disabled_at is not null) as disabled,
+       round(avg(u.xp)) as average_xp
+from "user" u join proficiency_level pl on pl.id = u.current_level_id
+where u.email like '%@demo.mojo.io'
+group by pl.name, pl.sort_order, u.role order by u.role, pl.sort_order;
