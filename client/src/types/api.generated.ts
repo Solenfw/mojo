@@ -596,6 +596,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/writing/exercises/{exercise_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Review Guided Writing
+         * @description Feedback on a guided-writing answer: required items and sentence count, mechanical slips, and an AI review
+         *     (corrections, a natural version, a comment). If the AI can't be reached, the basic checks still come back
+         *     (`ai` is false). Feedback only: no attempt is stored and no XP is earned.
+         */
+        post: operations["review_guided_writing_api_v1_writing_exercises__exercise_id__review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/writing/exercise-attempts": {
         parameters: {
             query?: never;
@@ -1481,6 +1503,57 @@ export interface components {
             /** Sampleanswer */
             sampleAnswer: string;
         };
+        /**
+         * GuidedWritingReviewData
+         * @description Feedback only: guided writing is never scored and earns no XP.
+         */
+        GuidedWritingReviewData: {
+            /** Text */
+            text: string;
+            /** Requirements */
+            requirements: components["schemas"]["RequirementCheck"][];
+            /** Sentencecount */
+            sentenceCount: number;
+            /** Issues */
+            issues: components["schemas"]["WritingIssue"][];
+            /** Corrected */
+            corrected: string;
+            /** Natural */
+            natural: string;
+            /** Comment */
+            comment: string | null;
+            /** Ai */
+            ai: boolean;
+        };
+        /** GuidedWritingReviewRequest */
+        GuidedWritingReviewRequest: {
+            /** Text */
+            text: string;
+        };
+        /** GuidedWritingReviewResponse */
+        GuidedWritingReviewResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Businesscode
+             * @default LMS-RESP-SUCCESS
+             */
+            businessCode: string;
+            /**
+             * Message
+             * @default Request completed successfully.
+             */
+            message: string;
+            data: components["schemas"]["GuidedWritingReviewData"];
+            /**
+             * Timestamp
+             * Format: date-time
+             */
+            timestamp: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -2256,6 +2329,20 @@ export interface components {
             /** Detect */
             detect: string[];
         };
+        /** RequirementCheck */
+        RequirementCheck: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "grammar" | "vocabulary";
+            /** Label */
+            label: string;
+            /** Used */
+            used: boolean;
+        };
         /** SRSReviewData */
         SRSReviewData: {
             /** Repetitions */
@@ -2778,6 +2865,19 @@ export interface components {
             /** Passed */
             passed: boolean;
         };
+        /** WritingIssue */
+        WritingIssue: {
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+            /** Excerpt */
+            excerpt: string;
+            /** Message */
+            message: string;
+            /** Suggestion */
+            suggestion: string | null;
+        };
     };
     responses: never;
     parameters: never;
@@ -2830,6 +2930,9 @@ export type GamificationStatusResponse = components['schemas']['GamificationStat
 export type GenerateKaiwaRequest = components['schemas']['GenerateKaiwaRequest'];
 export type GenerateKaiwaResponse = components['schemas']['GenerateKaiwaResponse'];
 export type GuidedWritingExerciseRead = components['schemas']['GuidedWritingExerciseRead'];
+export type GuidedWritingReviewData = components['schemas']['GuidedWritingReviewData'];
+export type GuidedWritingReviewRequest = components['schemas']['GuidedWritingReviewRequest'];
+export type GuidedWritingReviewResponse = components['schemas']['GuidedWritingReviewResponse'];
 export type HttpValidationError = components['schemas']['HTTPValidationError'];
 export type KaiwaHistoryItem = components['schemas']['KaiwaHistoryItem'];
 export type KanjiPracticeRead = components['schemas']['KanjiPracticeRead'];
@@ -2873,6 +2976,7 @@ export type RegisterData = components['schemas']['RegisterData'];
 export type RegisterRequest = components['schemas']['RegisterRequest'];
 export type RegisterResponse = components['schemas']['RegisterResponse'];
 export type Requirement = components['schemas']['Requirement'];
+export type RequirementCheck = components['schemas']['RequirementCheck'];
 export type SrsReviewData = components['schemas']['SRSReviewData'];
 export type SrsReviewRequest = components['schemas']['SRSReviewRequest'];
 export type SrsReviewResponse = components['schemas']['SRSReviewResponse'];
@@ -2905,6 +3009,7 @@ export type VocabularyRead = components['schemas']['VocabularyRead'];
 export type WritingExerciseListResponse = components['schemas']['WritingExerciseListResponse'];
 export type WritingExerciseResponse = components['schemas']['WritingExerciseResponse'];
 export type WritingExerciseSummary = components['schemas']['WritingExerciseSummary'];
+export type WritingIssue = components['schemas']['WritingIssue'];
 export type $defs = Record<string, never>;
 export interface operations {
     register_api_v1_auth_register_post: {
@@ -3946,6 +4051,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WritingExerciseResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_guided_writing_api_v1_writing_exercises__exercise_id__review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuidedWritingReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuidedWritingReviewResponse"];
                 };
             };
             /** @description Validation Error */

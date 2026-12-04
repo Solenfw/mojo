@@ -1,20 +1,16 @@
 /**
- * Sentence Completion and Paragraph Writing data, graded on the server. Guided writing is the exception:
- * gradeWriting() runs a SAMPLE grader (./sample-grader.ts) in the browser until the server has an AI one.
- * Kanji practice lives in ./api.ts.
+ * Sentence Completion and Paragraph Writing, graded on the server; guided writing gets a review (basic checks
+ * plus an AI review) instead of a grade. Kanji practice lives in ./api.ts.
  */
 import { getCourses, getLessons } from '@/features/curriculum/api';
 import { api, unwrap } from '@/lib/api-client';
 import type {
   BlankAnswerSubmission,
   ExerciseAttemptData,
-  GuidedWritingExerciseRead,
+  GuidedWritingReviewData,
   WritingExerciseSummary,
 } from '@/types/api.generated';
-import { gradeSample } from './sample-grader';
-import type { PracticeCategory, WritingExercise, WritingFeedback, WritingSection } from './types';
-
-const SAMPLE_GRADING_DELAY_MS = 500; // so the grading state is visible, as it will be with a real grader
+import type { PracticeCategory, WritingExercise, WritingSection } from './types';
 
 export const getWritingExercises = async (
   levelId: number,
@@ -57,8 +53,12 @@ export const getWritingSections = async (levelId: number): Promise<Record<Practi
   return { sentence: sectionsFor(sentence), paragraph: sectionsFor(paragraph) };
 };
 
-/** Keep the async signature: a real grader will be a server call. */
-export const gradeWriting = async (exercise: GuidedWritingExerciseRead, text: string): Promise<WritingFeedback> => {
-  await new Promise((resolve) => setTimeout(resolve, SAMPLE_GRADING_DELAY_MS));
-  return gradeSample(exercise, text);
-};
+/** Feedback on a guided-writing answer. Takes ~10 s with the AI; without it, only the basic checks come back. */
+export const reviewWriting = async (exerciseId: number, text: string): Promise<GuidedWritingReviewData> =>
+  unwrap(
+    await api.POST('/api/v1/writing/exercises/{exercise_id}/review', {
+      params: { path: { exercise_id: exerciseId } },
+      body: { text },
+    }),
+    'Unable to review your writing.',
+  ).data;

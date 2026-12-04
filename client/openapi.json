@@ -1485,6 +1485,64 @@
         }
       }
     },
+    "/api/v1/writing/exercises/{exercise_id}/review": {
+      "post": {
+        "tags": [
+          "writing"
+        ],
+        "summary": "Review Guided Writing",
+        "description": "Feedback on a guided-writing answer: required items and sentence count, mechanical slips, and an AI review\n(corrections, a natural version, a comment). If the AI can't be reached, the basic checks still come back\n(`ai` is false). Feedback only: no attempt is stored and no XP is earned.",
+        "operationId": "review_guided_writing_api_v1_writing_exercises__exercise_id__review_post",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "exercise_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Exercise Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuidedWritingReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuidedWritingReviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/writing/exercise-attempts": {
       "post": {
         "tags": [
@@ -3687,6 +3745,119 @@
         ],
         "title": "GuidedWritingExerciseRead"
       },
+      "GuidedWritingReviewData": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/RequirementCheck"
+            },
+            "type": "array",
+            "title": "Requirements"
+          },
+          "sentenceCount": {
+            "type": "integer",
+            "title": "Sentencecount"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/WritingIssue"
+            },
+            "type": "array",
+            "title": "Issues"
+          },
+          "corrected": {
+            "type": "string",
+            "title": "Corrected"
+          },
+          "natural": {
+            "type": "string",
+            "title": "Natural"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "ai": {
+            "type": "boolean",
+            "title": "Ai"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "requirements",
+          "sentenceCount",
+          "issues",
+          "corrected",
+          "natural",
+          "comment",
+          "ai"
+        ],
+        "title": "GuidedWritingReviewData",
+        "description": "Feedback only: guided writing is never scored and earns no XP."
+      },
+      "GuidedWritingReviewRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "GuidedWritingReviewRequest"
+      },
+      "GuidedWritingReviewResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "$ref": "#/components/schemas/GuidedWritingReviewData"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "GuidedWritingReviewResponse"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -5498,6 +5669,38 @@
         ],
         "title": "Requirement"
       },
+      "RequirementCheck": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "grammar",
+              "vocabulary"
+            ],
+            "title": "Kind"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "used": {
+            "type": "boolean",
+            "title": "Used"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "used"
+        ],
+        "title": "RequirementCheck"
+      },
       "SRSReviewData": {
         "properties": {
           "repetitions": {
@@ -6702,6 +6905,46 @@
           "passed"
         ],
         "title": "WritingExerciseSummary"
+      },
+      "WritingIssue": {
+        "properties": {
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "excerpt": {
+            "type": "string",
+            "title": "Excerpt"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "excerpt",
+          "message",
+          "suggestion"
+        ],
+        "title": "WritingIssue"
       }
     },
     "securitySchemes": {

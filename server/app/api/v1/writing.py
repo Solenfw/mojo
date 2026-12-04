@@ -8,6 +8,7 @@ import random
 from datetime import UTC, datetime
 from typing import Annotated
 
+import anyio
 from fastapi import APIRouter, Query, status
 from pydantic import TypeAdapter
 from sqlalchemy import exists, select
@@ -15,19 +16,34 @@ from sqlalchemy import exists, select
 from app.api.access import require_lesson_open, require_level_open
 from app.api.deps import CurrentUser, DbSession
 from app.api.errors import invalid, not_found, unavailable
-from app.models import Course, KanjiPractice, KanjiPracticeAttempt, Lesson, WritingExercise, WritingExerciseAttempt
+from app.clients.gemini import GeminiClient
+from app.core.config import settings
+from app.models import (
+    Course,
+    KanjiPractice,
+    KanjiPracticeAttempt,
+    Lesson,
+    ProficiencyLevel,
+    WritingExercise,
+    WritingExerciseAttempt,
+)
 from app.schemas import (
     BlankResult,
     EvaluateWritingData,
     EvaluateWritingRequest,
     EvaluateWritingResponse,
+    GuidedWritingReviewData,
+    GuidedWritingReviewRequest,
+    GuidedWritingReviewResponse,
     KanjiPracticeRead,
     KanjiPracticeResponse,
+    RequirementCheck,
     StrokeResult,
     SubmitWritingExerciseAttemptResponse,
     WritingExerciseListResponse,
     WritingExerciseResponse,
     WritingExerciseSummary,
+    WritingIssue,
 )
 from app.schemas.practice import ExerciseAttemptData, SubmitExerciseAttemptRequest, blanks_in, read_segments
 from app.schemas.writing import (
@@ -45,7 +61,7 @@ from app.schemas.writing import (
     WritingContent,
     WritingExerciseRead,
 )
-from app.services import kanji_grader, progress
+from app.services import kanji_grader, progress, writing_review
 from app.services.gamification import award_xp
 from app.services.practice import (
     KANJI_PASS_SCORE,
@@ -57,6 +73,7 @@ from app.services.practice import (
 
 router = APIRouter(prefix="/writing", tags=["writing"])
 content_adapter: TypeAdapter[WritingContent] = TypeAdapter(WritingContent)
+reviewer = GeminiClient(settings.gemini_api_key, settings.gemini_text_models)
 
 
 @router.get("/kanji/{practice_id}", response_model=KanjiPracticeResponse)
@@ -237,6 +254,53 @@ async def get_exercise(exercise_id: int, db: DbSession, current_user: CurrentUse
     exercise = await _load_exercise(db, exercise_id)
     await require_lesson_open(db, current_user, exercise.lesson_id)
     return WritingExerciseResponse(data=_read(exercise))
+
+
+@router.post("/exercises/{exercise_id}/review", response_model=GuidedWritingReviewResponse)
+async def review_guided_writing(
+    exercise_id: int, payload: GuidedWritingReviewRequest, db: DbSession, current_user: CurrentUser
+) -> GuidedWritingReviewResponse:
+    """
+    Feedback on a guided-writing answer: required items and sentence count, mechanical slips, and an AI review
+    (corrections, a natural version, a comment). If the AI can't be reached, the basic checks still come back
+    (`ai` is false). Feedback only: no attempt is stored and no XP is earned.
+    """
+    exercise = await _load_exercise(db, exercise_id)
+    await require_lesson_open(db, current_user, exercise.lesson_id)
+    content = _content(exercise)
+    if not isinstance(content, GuidedWritingContent):
+        raise invalid("Only guided-writing exercises are reviewed; the others are graded as attempts.")
+    level = await db.scalar(
+        select(ProficiencyLevel.name)
+        .join(Course, Course.level_id == ProficiencyLevel.id)
+        .join(Lesson, Lesson.course_id == Course.id)
+        .where(Lesson.id == exercise.lesson_id)
+    )
+    result = await anyio.to_thread.run_sync(writing_review.review, content, level, payload.text, reviewer)
+    return GuidedWritingReviewResponse(
+        data=GuidedWritingReviewData(
+            text=payload.text.rstrip(),
+            requirements=[
+                RequirementCheck(id=item.id, kind=item.kind, label=item.label, used=item.used)
+                for item in result.requirements
+            ],
+            sentence_count=result.sentence_count,
+            issues=[
+                WritingIssue(
+                    start=issue.start,
+                    end=issue.end,
+                    excerpt=issue.excerpt,
+                    message=issue.message,
+                    suggestion=issue.suggestion,
+                )
+                for issue in result.issues
+            ],
+            corrected=result.corrected,
+            natural=result.natural,
+            comment=result.comment,
+            ai=result.ai,
+        )
+    )
 
 
 @router.post(

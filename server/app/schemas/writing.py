@@ -93,7 +93,7 @@ class Requirement(CamelModel):
     id: str
     kind: Literal["grammar", "vocabulary"]
     label: str
-    detect: list[str]  # substrings that count as "used" (the client's sample grader)
+    detect: list[str]  # substrings that count as "used" (checked by the server's review)
 
 
 class SentenceRange(CamelModel):
@@ -110,6 +110,42 @@ class GuidedWritingContent(CamelModel):
     requirements: list[Requirement]
     target_sentences: SentenceRange
     sample_answer: str  # a natural model answer
+
+
+class GuidedWritingReviewRequest(CamelModel):
+    text: str = Field(min_length=1, max_length=2000)
+
+
+class RequirementCheck(CamelModel):
+    id: str
+    kind: Literal["grammar", "vocabulary"]
+    label: str
+    used: bool
+
+
+class WritingIssue(CamelModel):
+    start: int  # offsets into the reviewed text (trailing whitespace removed), end exclusive
+    end: int  # start == end: something to insert, e.g. a final 。
+    excerpt: str
+    message: str  # English
+    suggestion: str | None = None  # the replacement; "" deletes; null: rephrase, no single replacement
+
+
+class GuidedWritingReviewData(CamelModel):
+    """Feedback only: guided writing is never scored and earns no XP."""
+
+    text: str  # what was reviewed: the submission without trailing whitespace
+    requirements: list[RequirementCheck]
+    sentence_count: int
+    issues: list[WritingIssue]  # in text order
+    corrected: str  # the learner's text with the mistakes fixed
+    natural: str  # a more natural version (the exercise's model answer when ai is false)
+    comment: str | None = None  # a short overall comment from the AI
+    ai: bool  # false: the AI review was unavailable, so only the basic checks ran
+
+
+class GuidedWritingReviewResponse(ApiResponse[GuidedWritingReviewData]):
+    pass
 
 
 WritingContent = Annotated[

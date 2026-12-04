@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Mojo is a Japanese (JLPT) learning platform: a FastAPI backend in `server/` and a Next.js frontend in `client/`, connected by an OpenAPI contract. Google Gemini powers Kaiwa conversation and pronunciation feedback; handwritten kanji are graded stroke by stroke on the server against KanjiVG reference strokes (`services/kanji_grader.py`). `server/README.md`, `client/README.md` and `client/docs/api-layer.md` hold the detailed conventions; read the relevant one before changing that side.
+Mojo is a Japanese (JLPT) learning platform: a FastAPI backend in `server/` and a Next.js frontend in `client/`, connected by an OpenAPI contract. Google Gemini powers Kaiwa conversation and pronunciation feedback, and reviews guided writing (`clients/gemini.py`, falling back to rule-based checks); handwritten kanji are graded stroke by stroke on the server against KanjiVG reference strokes (`services/kanji_grader.py`). `server/README.md`, `client/README.md` and `client/docs/api-layer.md` hold the detailed conventions; read the relevant one before changing that side.
 
 ## Commands
 

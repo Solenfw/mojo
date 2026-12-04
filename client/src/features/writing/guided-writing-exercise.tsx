@@ -4,9 +4,9 @@ import { ArrowRight, CheckCircle2, Info, PenLine, Sparkles, XCircle } from 'luci
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { isImeComposing } from '@/lib/practice/ime';
-import { gradeWriting } from './practice-api';
-import { countSentences } from './sample-grader';
-import type { GuidedWritingExerciseRead, WritingError, WritingFeedback } from './types';
+import { reviewWriting } from './practice-api';
+import { countSentences } from './sentences';
+import type { GuidedWritingExerciseRead, GuidedWritingReviewData, WritingIssue } from './types';
 
 interface Props {
   exercise: GuidedWritingExerciseRead;
@@ -15,8 +15,8 @@ interface Props {
   onBack: () => void;
 }
 
-/** The submitted text with each error marked and numbered to match the list below it. */
-const MarkedText = ({ text, errors }: { text: string; errors: WritingError[] }) => {
+/** The submitted text with each issue marked and numbered to match the list below it. */
+const MarkedText = ({ text, errors }: { text: string; errors: WritingIssue[] }) => {
   const parts: ReactNode[] = [];
   let cursor = 0;
   errors.forEach((error, index) => {
@@ -36,8 +36,7 @@ const MarkedText = ({ text, errors }: { text: string; errors: WritingError[] }) 
 
 export function GuidedWritingView({ exercise, onGraded, onNext, onBack }: Props) {
   const [text, setText] = useState('');
-  const [gradedText, setGradedText] = useState('');
-  const [feedback, setFeedback] = useState<WritingFeedback | null>(null);
+  const [feedback, setFeedback] = useState<GuidedWritingReviewData | null>(null);
   const [grading, setGrading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -51,13 +50,11 @@ export function GuidedWritingView({ exercise, onGraded, onNext, onBack }: Props)
     setGrading(true);
     setError(null);
     try {
-      const result = await gradeWriting(exercise, text);
-      setGradedText(text.trimEnd());
-      setFeedback(result);
+      setFeedback(await reviewWriting(exercise.id, text));
       onGraded();
     } catch (err) {
-      console.error('Failed to grade writing', err);
-      setError(err instanceof Error ? err.message : 'Unable to grade your writing.');
+      console.error('Failed to review writing', err);
+      setError(err instanceof Error ? err.message : 'Unable to review your writing.');
     } finally {
       setGrading(false);
     }
@@ -122,10 +119,12 @@ export function GuidedWritingView({ exercise, onGraded, onNext, onBack }: Props)
             disabled={grading || !text.trim()}
             className="h-11 px-6 bg-primary hover:bg-primary/95 font-bold uppercase text-[10px] tracking-widest rounded-xl gap-2"
           >
-            <Sparkles className="w-4 h-4" /> {grading ? 'Checking…' : feedback ? 'Check again' : 'Get feedback'}
+            <Sparkles className="w-4 h-4" /> {grading ? 'Reviewing…' : feedback ? 'Review again' : 'Get feedback'}
           </Button>
         </div>
-        <p className="text-[10px] text-muted-foreground">Ctrl/⌘ + Enter also submits.</p>
+        <p className="text-[10px] text-muted-foreground">
+          Ctrl/⌘ + Enter also submits. {grading && 'The AI review takes about ten seconds.'}
+        </p>
         {error && <p className="text-xs font-bold text-destructive">{error}</p>}
       </div>
 
@@ -138,10 +137,22 @@ export function GuidedWritingView({ exercise, onGraded, onNext, onBack }: Props)
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h3 className="text-xl font-black text-primary tracking-tight">Feedback</h3>
-            <Badge className="bg-amber-50 text-amber-700 border border-amber-200 font-bold uppercase text-[9px] tracking-widest gap-1 self-start">
-              <Info className="w-3 h-3" /> Sample feedback, not a real grader yet
-            </Badge>
+            {feedback.ai ? (
+              <Badge className="bg-primary/5 text-primary border border-primary/10 font-bold uppercase text-[9px] tracking-widest gap-1 self-start">
+                <Sparkles className="w-3 h-3" /> AI review
+              </Badge>
+            ) : (
+              <Badge className="bg-amber-50 text-amber-700 border border-amber-200 font-bold uppercase text-[9px] tracking-widest gap-1 self-start">
+                <Info className="w-3 h-3" /> AI review unavailable: basic checks only
+              </Badge>
+            )}
           </div>
+
+          {feedback.comment && (
+            <p className="rounded-2xl bg-primary/5 border border-primary/10 p-4 text-sm text-primary leading-relaxed">
+              {feedback.comment}
+            </p>
+          )}
 
           <div className="space-y-2">
             <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">Requirements</span>
@@ -165,19 +176,19 @@ export function GuidedWritingView({ exercise, onGraded, onNext, onBack }: Props)
 
           <div className="space-y-2">
             <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">
-              Your text · {feedback.errors.length} {feedback.errors.length === 1 ? 'issue' : 'issues'}
+              Your text · {feedback.issues.length} {feedback.issues.length === 1 ? 'issue' : 'issues'}
             </span>
             <div className="rounded-2xl bg-secondary/20 border border-primary/5 p-4">
-              <MarkedText text={gradedText} errors={feedback.errors} />
+              <MarkedText text={feedback.text} errors={feedback.issues} />
             </div>
-            {feedback.errors.length > 0 && (
+            {feedback.issues.length > 0 && (
               <ol className="space-y-1.5">
-                {feedback.errors.map((item, index) => (
+                {feedback.issues.map((item, index) => (
                   <li key={`${item.start}-${index}`} className="flex gap-2 text-xs">
                     <span className="font-black text-red-500 w-4 shrink-0">{index + 1}</span>
                     <span className="text-gray-700">
                       {item.message}
-                      {item.suggestion !== undefined && item.suggestion !== '' && (
+                      {item.suggestion && (
                         <>
                           {' '}
                           → <span className="font-jp font-bold text-emerald-700">{item.suggestion}</span>
@@ -199,7 +210,7 @@ export function GuidedWritingView({ exercise, onGraded, onNext, onBack }: Props)
             </div>
             <div className="rounded-2xl border p-4 space-y-2">
               <span className="text-[10px] font-black uppercase tracking-widest text-accent flex items-center gap-1">
-                <Sparkles className="w-3 h-3" /> More natural
+                <Sparkles className="w-3 h-3" /> {feedback.ai ? 'More natural' : 'Model answer'}
               </span>
               <p className="font-jp text-sm text-primary leading-loose whitespace-pre-wrap">{feedback.natural}</p>
             </div>

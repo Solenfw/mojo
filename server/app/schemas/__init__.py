@@ -150,8 +150,12 @@ from app.schemas.writing import (
     EvaluateWritingData,
     EvaluateWritingRequest,
     EvaluateWritingResponse,
+    GuidedWritingReviewData,
+    GuidedWritingReviewRequest,
+    GuidedWritingReviewResponse,
     KanjiPracticeRead,
     KanjiPracticeResponse,
+    RequirementCheck,
     StrokeResult,
     SubmitWritingExerciseAttemptResponse,
     WritingContent,
@@ -159,6 +163,7 @@ from app.schemas.writing import (
     WritingExerciseRead,
     WritingExerciseResponse,
     WritingExerciseSummary,
+    WritingIssue,
 )
 
 __all__ = [
@@ -209,6 +214,9 @@ __all__ = [
     "GamificationStatusResponse",
     "GenerateKaiwaRequest",
     "GenerateKaiwaResponse",
+    "GuidedWritingReviewData",
+    "GuidedWritingReviewRequest",
+    "GuidedWritingReviewResponse",
     "KaiwaHistoryItem",
     "KanjiPracticeRead",
     "KanjiPracticeResponse",
@@ -250,6 +258,7 @@ __all__ = [
     "RegisterData",
     "RegisterRequest",
     "RegisterResponse",
+    "RequirementCheck",
     "ReviewResult",
     "Role",
     "SRSReviewData",
@@ -287,4 +296,5 @@ __all__ = [
     "WritingExerciseRead",
     "WritingExerciseResponse",
     "WritingExerciseSummary",
+    "WritingIssue",
 ]
