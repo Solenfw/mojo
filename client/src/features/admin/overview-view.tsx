@@ -72,7 +72,11 @@ export const OverviewView = () => {
             <CardDescription>Learners who practised, and the practices they finished</CardDescription>
           </CardHeader>
           <CardContent className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer
+              width="100%"
+              height="100%"
+              initialDimension={{ width: 1, height: 1 }} // measured right after; the default -1 only logs a warning
+            >
               <BarChart data={chart}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} />

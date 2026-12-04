@@ -19,8 +19,12 @@ interface GoogleIdApi {
 
 type GoogleWindow = Window & { google?: { accounts: { id: GoogleIdApi } } };
 
-// One script for the whole app, however many buttons mount.
+// One script and one initialize() for the whole page, however many times a button mounts (moving between
+// sign-in and sign-up, React's double mount in development). Google calls the one callback it was given, which
+// passes the token on to the button on screen now.
 let scriptLoading: Promise<void> | null = null;
+let initialized = false;
+let deliver: ((credential: string) => void) | null = null;
 
 const loadScript = (): Promise<void> => {
   scriptLoading ??= new Promise((resolve, reject) => {
@@ -61,7 +65,11 @@ export function GoogleSignInButton({
         const google = (window as GoogleWindow).google?.accounts.id;
         const container = containerRef.current;
         if (cancelled || !google || !container) return;
-        google.initialize({ client_id: CLIENT_ID, callback: ({ credential }) => callbackRef.current(credential) });
+        deliver = (credential) => callbackRef.current(credential);
+        if (!initialized) {
+          google.initialize({ client_id: CLIENT_ID, callback: ({ credential }) => deliver?.(credential) });
+          initialized = true;
+        }
         google.renderButton(container, {
           type: 'standard',
           theme: 'outline',

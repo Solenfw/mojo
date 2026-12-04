@@ -152,7 +152,11 @@ const DashboardContent = () => {
             </CardTitle>
           </CardHeader>
           <CardContent className="w-full">
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer
+              width="100%"
+              height={300}
+              initialDimension={{ width: 1, height: 300 }} // measured right after; the default -1 only logs a warning
+            >
               <AreaChart data={activity}>
                 <defs>
                   <linearGradient id="colorXp" x1="0" y1="0" x2="0" y2="1">
