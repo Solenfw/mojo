@@ -28,10 +28,9 @@ export const ContentView = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-black text-primary tracking-tight">Content</h1>
+        <h1 className="text-3xl font-black text-primary tracking-tight">Lesson Resources</h1>
         <p className="text-sm text-muted-foreground">
-          What&apos;s imported. Lessons are edited as files in <code>server/content</code> and loaded with{' '}
-          <code>make content-import</code>.
+          All currently available live lessons and resources.
         </p>
       </div>
 
