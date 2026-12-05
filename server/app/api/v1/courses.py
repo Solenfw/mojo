@@ -3,6 +3,8 @@ Curriculum structure: levels, courses and lessons. Practice content is served by
 Courses are listed at every level (to show what is ahead); a level's lessons open once the learner reaches it.
 """
 
+from collections import defaultdict
+from collections.abc import Sequence
 from typing import Annotated
 
 from fastapi import APIRouter, Query
@@ -19,6 +21,7 @@ from app.models import (
     ListeningExercise,
     ProficiencyLevel,
     ReadingPassage,
+    User,
     Vocabulary,
 )
 from app.schemas import (
@@ -28,6 +31,7 @@ from app.schemas import (
     LessonDetailResponse,
     LessonListResponse,
     LessonRead,
+    LevelLessonsResponse,
     PracticeRef,
     ProficiencyLevelListResponse,
     ProficiencyLevelRead,
@@ -68,6 +72,65 @@ async def list_lessons(course_id: int, db: DbSession, current_user: CurrentUser)
     return LessonListResponse(data=[LessonRead.model_validate(lesson) for lesson in lessons])
 
 
+async def _details(db: DbSession, user: User, lessons: Sequence[Lesson]) -> list[LessonDetailRead]:
+    """
+    The lessons plus what each contains (with whether the learner passed it), so the client knows which practices
+    to offer. One query per kind of item, however many lessons.
+    """
+    ids = [lesson.id for lesson in lessons]
+    passed_ids = progress.passed_ids(user)
+    refs: dict[str, dict[int, list[PracticeRef]]] = {}
+    kinds: dict[str, type[ReadingPassage | Dialogue | KanjiPractice | ListeningExercise]] = {
+        "reading_passages": ReadingPassage,
+        "dialogues": Dialogue,
+        "kanji_practices": KanjiPractice,
+        "listening_exercises": ListeningExercise,
+    }
+    for field, model in kinds.items():
+        rows = await db.execute(
+            select(
+                model.lesson_id, model.id, model.title, model.xp_reward, model.id.in_(passed_ids[model]).label("passed")
+            )
+            .where(model.lesson_id.in_(ids))
+            .order_by(model.id)
+        )
+        by_lesson: dict[int, list[PracticeRef]] = defaultdict(list)
+        for row in rows:
+            by_lesson[row.lesson_id].append(
+                PracticeRef(id=row.id, title=row.title, xp_reward=row.xp_reward, passed=row.passed)
+            )
+        refs[field] = by_lesson
+    counted = await db.execute(
+        select(Vocabulary.lesson_id, func.count()).where(Vocabulary.lesson_id.in_(ids)).group_by(Vocabulary.lesson_id)
+    )
+    counts = {lesson_id: count for lesson_id, count in counted}
+    return [
+        LessonDetailRead(
+            **LessonRead.model_validate(lesson).model_dump(),
+            vocabulary_count=counts.get(lesson.id, 0),
+            **{field: by_lesson.get(lesson.id, []) for field, by_lesson in refs.items()},
+        )
+        for lesson in lessons
+    ]
+
+
+@router.get("/levels/{level_id}/lessons", response_model=LevelLessonsResponse)
+async def list_level_lessons(level_id: int, db: DbSession, current_user: CurrentUser) -> LevelLessonsResponse:
+    """A whole level's lessons in one request: what every skill page lists (one call instead of one per lesson)."""
+    if await db.get(ProficiencyLevel, level_id) is None:
+        raise not_found("Level not found.")
+    await require_level_open(db, current_user, level_id)
+    lessons = (
+        await db.scalars(
+            select(Lesson)
+            .join(Course, Course.id == Lesson.course_id)
+            .where(Course.level_id == level_id)
+            .order_by(Course.sort_order, Course.id, Lesson.sort_order, Lesson.id)
+        )
+    ).all()
+    return LevelLessonsResponse(data=await _details(db, current_user, lessons))
+
+
 @router.get("/lessons/{lesson_id}", response_model=LessonDetailResponse)
 async def get_lesson(lesson_id: int, db: DbSession, current_user: CurrentUser) -> LessonDetailResponse:
     """The lesson plus what it contains, so the client knows which practices to offer."""
@@ -75,26 +138,5 @@ async def get_lesson(lesson_id: int, db: DbSession, current_user: CurrentUser) -
     if lesson is None:
         raise not_found("Lesson not found.")
     await require_lesson_open(db, current_user, lesson_id)
-
-    passed_ids = progress.passed_ids(current_user)
-
-    async def refs(model: type[ReadingPassage | Dialogue | KanjiPractice | ListeningExercise]) -> list[PracticeRef]:
-        passed = model.id.in_(passed_ids[model])
-        rows = await db.execute(
-            select(model.id, model.title, model.xp_reward, passed.label("passed"))
-            .where(model.lesson_id == lesson_id)
-            .order_by(model.id)
-        )
-        return [PracticeRef(id=row.id, title=row.title, xp_reward=row.xp_reward, passed=row.passed) for row in rows]
-
-    vocabulary_count = await db.scalar(select(func.count()).where(Vocabulary.lesson_id == lesson_id))
-    return LessonDetailResponse(
-        data=LessonDetailRead(
-            **LessonRead.model_validate(lesson).model_dump(),
-            vocabulary_count=vocabulary_count or 0,
-            reading_passages=await refs(ReadingPassage),
-            dialogues=await refs(Dialogue),
-            kanji_practices=await refs(KanjiPractice),
-            listening_exercises=await refs(ListeningExercise),
-        )
-    )
+    [detail] = await _details(db, current_user, [lesson])
+    return LessonDetailResponse(data=detail)

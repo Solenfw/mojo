@@ -35,12 +35,9 @@ export const getLesson = async (lessonId: number): Promise<LessonDetailRead> =>
     'Unable to load the lesson.',
   ).data;
 
-/**
- * Every lesson at a level, course by course in curriculum order, with what each one contains.
- * One request per lesson until the lesson list reports its contents (docs/api-layer.md, gap G1).
- */
-export const getLevelLessons = async (levelId: number): Promise<LessonDetailRead[]> => {
-  const courses = await getCourses(levelId);
-  const lessons = (await Promise.all(courses.map((course) => getLessons(course.id)))).flat();
-  return Promise.all(lessons.map((lesson) => getLesson(lesson.id)));
-};
+/** Every lesson at a level, course by course in curriculum order, with what each one contains (one request). */
+export const getLevelLessons = async (levelId: number): Promise<LessonDetailRead[]> =>
+  unwrap(
+    await api.GET('/api/v1/levels/{level_id}/lessons', { params: { path: { level_id: levelId } } }),
+    'Unable to load the lessons.',
+  ).data;

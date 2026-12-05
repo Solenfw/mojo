@@ -6,7 +6,7 @@ import { motion } from 'motion/react';
 import { Book, Headphones, Library, Lock, Mic, PenTool, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { LevelProgressRead, SkillCompletionRead } from '@/types/api.generated';
-import { skillHref, useActiveLevel } from './use-level';
+import { skillHref, useLevelProgress } from './use-level';
 
 type Skill = SkillCompletionRead['skill'];
 
@@ -127,7 +127,7 @@ const LevelTabs = ({
 
 export function CurriculumView() {
   const router = useRouter();
-  const { level: activeLevel, levels, loading, error, reload } = useActiveLevel();
+  const { level: activeLevel, levels, loading, error, reload } = useLevelProgress();
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   if (loading) {

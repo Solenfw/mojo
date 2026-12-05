@@ -28,6 +28,7 @@ export const login = async (email: string, password: string): Promise<AccessToke
   }
   const result = (await response.json()) as LoginResponse;
   applySession(result.data);
+  forgetCurrentUser();
   return result.data;
 };
 
@@ -44,6 +45,7 @@ export const loginWithGoogle = async (credential: string): Promise<AccessTokenDa
   }
   const result = (await response.json()) as LoginResponse;
   applySession(result.data);
+  forgetCurrentUser();
   return result.data;
 };
 
@@ -71,10 +73,20 @@ export const logout = async (): Promise<void> => {
     // Signing out locally still matters if the server is unreachable.
   } finally {
     clearSession();
+    forgetCurrentUser();
   }
 };
 
-export const getCurrentUser = async (): Promise<UserRead | null> => {
+// One /users/me per page load, shared by the auth guard, the layout and the pages. Signing in or out drops it,
+// announceUserUpdate replaces it, and a failed lookup isn't kept.
+let currentUser: Promise<UserRead | null> | null = null;
+
+/** Look the user up again next time (after something the server changed, e.g. onboarding). */
+export const forgetCurrentUser = (): void => {
+  currentUser = null;
+};
+
+const fetchCurrentUser = async (): Promise<UserRead | null> => {
   try {
     const { data, response } = await api.GET('/api/v1/users/me');
     return response.ok && data ? data : null;
@@ -83,10 +95,19 @@ export const getCurrentUser = async (): Promise<UserRead | null> => {
   }
 };
 
+export const getCurrentUser = (): Promise<UserRead | null> => {
+  currentUser ??= fetchCurrentUser().then((user) => {
+    if (!user) currentUser = null;
+    return user;
+  });
+  return currentUser;
+};
+
 const USER_UPDATED = 'mojo:user-updated';
 
 /** Tell the rest of the open app (the header) that the signed-in user changed, e.g. a new picture. */
 export const announceUserUpdate = (user: UserRead): void => {
+  currentUser = Promise.resolve(user);
   window.dispatchEvent(new CustomEvent<UserRead>(USER_UPDATED, { detail: user }));
 };
 

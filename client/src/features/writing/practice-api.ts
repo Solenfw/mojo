@@ -2,7 +2,7 @@
  * Sentence Completion and Paragraph Writing, graded on the server; guided writing gets a review (basic checks
  * plus an AI review) instead of a grade. Kanji practice lives in ./api.ts.
  */
-import { getCourses, getLessons } from '@/features/curriculum/api';
+import { getLevelLessons } from '@/features/curriculum/api';
 import { api, unwrap } from '@/lib/api-client';
 import type {
   BlankAnswerSubmission,
@@ -38,12 +38,11 @@ export const submitWritingAttempt = async (
 
 /** The level's lessons in curriculum order, each with its exercises per category. */
 export const getWritingSections = async (levelId: number): Promise<Record<PracticeCategory, WritingSection[]>> => {
-  const [courses, sentence, paragraph] = await Promise.all([
-    getCourses(levelId),
+  const [lessons, sentence, paragraph] = await Promise.all([
+    getLevelLessons(levelId),
     getWritingExercises(levelId, 'sentence'),
     getWritingExercises(levelId, 'paragraph'),
   ]);
-  const lessons = (await Promise.all(courses.map((course) => getLessons(course.id)))).flat();
   const sectionsFor = (exercises: WritingExerciseSummary[]) =>
     lessons.map((lesson) => ({
       lessonId: lesson.id,

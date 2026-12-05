@@ -49,3 +49,7 @@ class LessonDetailRead(LessonRead):
 
 class LessonDetailResponse(ApiResponse[LessonDetailRead]):
     pass
+
+
+class LevelLessonsResponse(ApiResponse[list[LessonDetailRead]]):
+    """Every lesson of a level with what it contains, in curriculum order (course, then lesson)."""

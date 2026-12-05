@@ -262,3 +262,33 @@ def test_media_paths_become_urls_under_the_media_base_url(monkeypatch):
     monkeypatch.setattr(settings, "media_base_url", "https://media.example.com/")
     assert media_url("listening/a.mp3") == "https://media.example.com/listening/a.mp3"
     assert media_url("https://cdn.example.org/a.mp3") == "https://cdn.example.org/a.mp3"
+
+
+async def test_a_levels_lessons_come_in_one_request_like_the_single_lesson_view(api, headers, content):
+    await api.post(
+        "/api/v1/reading/attempts",
+        json={
+            "passageId": content["passage"],
+            "answers": [{"questionId": content["question"], "selectedOptionId": content["right"]}],
+        },
+        headers=headers,
+    )
+
+    response = await api.get(f"/api/v1/levels/{content['n5']}/lessons", headers=headers)
+    [lesson] = response.json()["data"]
+    single = (await api.get(f"/api/v1/lessons/{lesson['id']}", headers=headers)).json()["data"]
+
+    assert response.status_code == 200
+    assert lesson == single  # the same view of a lesson, whichever way it's asked for
+    assert (lesson["title"], lesson["vocabularyCount"]) == ("Greetings", 1)
+    assert [(ref["id"], ref["passed"]) for ref in lesson["readingPassages"]] == [(content["passage"], True)]
+    assert [ref["id"] for ref in lesson["dialogues"]] == [content["dialogue"]]
+    assert [ref["id"] for ref in lesson["kanjiPractices"]] == [content["kanji"]]
+    assert [ref["id"] for ref in lesson["listeningExercises"]] == [content["listening"]]
+
+
+async def test_a_locked_or_unknown_levels_lessons_are_refused(api, headers, content):
+    locked = await api.get(f"/api/v1/levels/{content['n4']}/lessons", headers=headers)  # a new learner is at N5
+    unknown = await api.get("/api/v1/levels/999/lessons", headers=headers)
+
+    assert (locked.status_code, unknown.status_code) == (403, 404)

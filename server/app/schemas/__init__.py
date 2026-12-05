@@ -47,6 +47,7 @@ from app.schemas.course import (
     LessonDetailResponse,
     LessonListResponse,
     LessonRead,
+    LevelLessonsResponse,
     PracticeRef,
 )
 from app.schemas.gamification import (
@@ -219,6 +220,7 @@ __all__ = [
     "KanjiPracticeResponse",
     "LessonDetailRead",
     "LessonDetailResponse",
+    "LevelLessonsResponse",
     "LessonListResponse",
     "LessonRead",
     "LevelProgressRead",

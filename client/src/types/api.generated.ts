@@ -297,6 +297,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/levels/{level_id}/lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Level Lessons
+         * @description A whole level's lessons in one request: what every skill page lists (one call instead of one per lesson).
+         */
+        get: operations["list_level_lessons_api_v1_levels__level_id__lessons_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/lessons/{lesson_id}": {
         parameters: {
             query?: never;
@@ -1715,6 +1735,34 @@ export interface components {
             /** Sortorder */
             sortOrder: number | null;
         };
+        /**
+         * LevelLessonsResponse
+         * @description Every lesson of a level with what it contains, in curriculum order (course, then lesson).
+         */
+        LevelLessonsResponse: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /**
+             * Businesscode
+             * @default LMS-RESP-SUCCESS
+             */
+            businessCode: string;
+            /**
+             * Message
+             * @default Request completed successfully.
+             */
+            message: string;
+            /** Data */
+            data: components["schemas"]["LessonDetailRead"][];
+            /**
+             * Timestamp
+             * Format: date-time
+             */
+            timestamp: string;
+        };
         /** LevelProgressRead */
         LevelProgressRead: {
             /** Id */
@@ -2935,6 +2983,7 @@ export type LessonDetailRead = components['schemas']['LessonDetailRead'];
 export type LessonDetailResponse = components['schemas']['LessonDetailResponse'];
 export type LessonListResponse = components['schemas']['LessonListResponse'];
 export type LessonRead = components['schemas']['LessonRead'];
+export type LevelLessonsResponse = components['schemas']['LevelLessonsResponse'];
 export type LevelProgressRead = components['schemas']['LevelProgressRead'];
 export type ListeningAttemptData = components['schemas']['ListeningAttemptData'];
 export type ListeningExerciseListResponse = components['schemas']['ListeningExerciseListResponse'];
@@ -3574,6 +3623,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LessonListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_level_lessons_api_v1_levels__level_id__lessons_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                level_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LevelLessonsResponse"];
                 };
             };
             /** @description Validation Error */

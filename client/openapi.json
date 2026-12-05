@@ -760,6 +760,54 @@
         }
       }
     },
+    "/api/v1/levels/{level_id}/lessons": {
+      "get": {
+        "tags": [
+          "courses"
+        ],
+        "summary": "List Level Lessons",
+        "description": "A whole level's lessons in one request: what every skill page lists (one call instead of one per lesson).",
+        "operationId": "list_level_lessons_api_v1_levels__level_id__lessons_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "level_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Level Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LevelLessonsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/lessons/{lesson_id}": {
       "get": {
         "tags": [
@@ -4285,6 +4333,47 @@
           "sortOrder"
         ],
         "title": "LessonRead"
+      },
+      "LevelLessonsResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "businessCode": {
+            "type": "string",
+            "title": "Businesscode",
+            "default": "LMS-RESP-SUCCESS"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "Request completed successfully."
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/LessonDetailRead"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "businessCode",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "title": "LevelLessonsResponse",
+        "description": "Every lesson of a level with what it contains, in curriculum order (course, then lesson)."
       },
       "LevelProgressRead": {
         "properties": {

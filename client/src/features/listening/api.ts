@@ -2,7 +2,7 @@
  * Listening practice data: an audio file with multiple-choice questions and a fill-in task, graded on
  * the server. Sections are the level's curriculum lessons, each with its exercises.
  */
-import { getCourses, getLessons } from '@/features/curriculum/api';
+import { getLevelLessons } from '@/features/curriculum/api';
 import { api, unwrap } from '@/lib/api-client';
 import type {
   BlankAnswerSubmission,
@@ -37,8 +37,7 @@ export const submitListeningAttempt = async (
 
 /** The level's lessons in curriculum order, each with its exercises (lessons without any included). */
 export const getListeningSections = async (levelId: number): Promise<ListeningSection[]> => {
-  const [courses, exercises] = await Promise.all([getCourses(levelId), getListeningExercises(levelId)]);
-  const lessons = (await Promise.all(courses.map((course) => getLessons(course.id)))).flat();
+  const [lessons, exercises] = await Promise.all([getLevelLessons(levelId), getListeningExercises(levelId)]);
   return lessons.map((lesson) => ({
     lessonId: lesson.id,
     title: lesson.title,

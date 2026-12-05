@@ -17,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { getLevelLessons, getProgress } from '@/features/curriculum/api';
+import { getActiveLevel } from '@/features/curriculum/use-level';
 import { getReviewQueue } from '@/features/vocabulary/api';
 import { PASSAGE_PARAM } from '@/features/reading/api';
 import type {
@@ -90,13 +91,14 @@ const DashboardContent = () => {
         console.error('Failed to fetch dashboard data:', err);
         setError(err instanceof Error ? err.message : 'Unable to load your dashboard.');
       });
-    // Loaded separately so the rest of the dashboard doesn't wait for it.
+    // Loaded separately so the rest of the dashboard doesn't wait for them, and side by side: the lessons only
+    // need the level, which comes from the signed-in user rather than the (slower) progress report.
     getProgress()
-      .then(async ({ levels }) => {
-        const current = levels.find((item) => item.current) ?? null;
-        setLevel(current);
-        setLevelLessons(current ? await getLevelLessons(current.id) : []);
-      })
+      .then(({ levels }) => setLevel(levels.find((item) => item.current) ?? null))
+      .catch((err) => console.error('Failed to fetch progress:', err));
+    getActiveLevel()
+      .then((current) => getLevelLessons(current.id))
+      .then(setLevelLessons)
       .catch((err) => {
         console.error('Failed to fetch lessons:', err);
         setLevelLessons([]);
