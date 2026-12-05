@@ -20,6 +20,11 @@ services:
         generateValue: true
       - key: GEMINI_API_KEY
         sync: false
+      # Google refuses Gemini calls from Render's Singapore region, so they go through the site's /gemini forwarder.
+      - key: GEMINI_BASE_URL
+        sync: false # https://<your-app>.vercel.app/gemini
+      - key: GEMINI_PROXY_SECRET
+        sync: false # the same random value as Vercel's GEMINI_PROXY_SECRET
       - key: GOOGLE_CLIENT_ID
         sync: false # Google sign-in's OAuth Client ID; Vercel gets it too, as NEXT_PUBLIC_GOOGLE_CLIENT_ID
       - key: MEDIA_BASE_URL

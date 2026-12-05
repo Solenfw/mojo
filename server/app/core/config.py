@@ -37,6 +37,11 @@ class Settings(BaseSettings):
     # or slow. Flash-lite answers in about 5 s; gemini-4-hydrogen is often "high demand" (503) for now.
     # A JSON list; in an env file, quote it whole: GEMINI_TEXT_MODELS='["a","b"]'.
     gemini_text_models: list[str] = ["gemini-3.5-flash-lite", "gemini-4-hydrogen"]
+    # Google refuses Gemini requests from some hosting regions ("User location is not supported"); the deployed
+    # API runs in one. There, GEMINI_BASE_URL points at the client's forwarder on Vercel (https://<site>/gemini),
+    # which calls Google from the US and only accepts requests carrying GEMINI_PROXY_SECRET. Unset: call Google.
+    gemini_base_url: str | None = None
+    gemini_proxy_secret: str | None = None
 
     # Where listening media is served from: the R2 bucket's public address (https://pub-….r2.dev). Content
     # stores paths inside it (listening/x.mp3); empty serves them from the site root (client/public).

@@ -1,5 +1,9 @@
 """Guided-writing review: the checks that always run, the AI review on top, and falling back without it."""
 
+import contextlib
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from types import SimpleNamespace
 
 import pytest
@@ -158,6 +162,42 @@ def test_when_every_model_fails_the_review_is_unavailable():
 
     with pytest.raises(GeminiUnavailableError, match="gemini-4-hydrogen: TimeoutError"):
         client.generate_json("hi", {})
+
+
+def test_requests_can_go_through_a_forwarder():
+    """With a base URL the SDK sends to it, with the secret the forwarder checks and the key it passes on."""
+    seen: dict = {}
+
+    class Forwarder(BaseHTTPRequestHandler):
+        def do_POST(self):
+            seen.update(
+                path=self.path, secret=self.headers.get("x-mojo-proxy-secret"), key=self.headers.get("x-goog-api-key")
+            )
+            self.rfile.read(int(self.headers.get("content-length", 0)))
+            body = json.dumps({"id": "1", "status": "completed", "outputs": [{"type": "text", "text": '{"ok": 1}'}]})
+            self.send_response(200)
+            self.send_header("content-type", "application/json")
+            self.end_headers()
+            self.wfile.write(body.encode())
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Forwarder)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        client = GeminiClient(
+            "key",
+            ["gemini-3.5-flash-lite"],
+            base_url=f"http://127.0.0.1:{server.server_port}/gemini",
+            proxy_secret="s3",
+        )
+        with contextlib.suppress(GeminiUnavailableError):  # the answer needn't parse: only what was sent matters
+            client.generate_json("hi", {})
+    finally:
+        server.shutdown()
+
+    assert seen == {"path": "/gemini/v1/interactions", "secret": "s3", "key": "key"}
 
 
 # The route

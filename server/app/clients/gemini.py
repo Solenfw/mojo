@@ -6,6 +6,9 @@ Models are tried in order: the first is preferred, the rest are fallbacks for wh
 failing (new models often answer "high demand" for a while). Each try has its own timeout
 and the SDK's built-in retries are off, so a learner waits at most about `timeout` per model. When every model
 fails, or there's no API key, GeminiUnavailableError lets callers fall back to something simpler.
+
+`base_url` sends the requests through a forwarder instead of straight to Google (see GEMINI_BASE_URL in
+core/config.py), with `proxy_secret` in a header the forwarder checks.
 """
 
 import json
@@ -16,6 +19,7 @@ from typing import Any
 from google import genai
 from google.genai import types
 
+PROXY_SECRET_HEADER = "x-mojo-proxy-secret"  # the client's /gemini forwarder checks it
 THINKING_LEVEL = "low"  # the default (deeper) thinking made gemini-4-hydrogen take over a minute per review
 
 logger = logging.getLogger(__name__)
@@ -26,13 +30,24 @@ class GeminiUnavailableError(Exception):
 
 
 class GeminiClient:
-    def __init__(self, api_key: str | None, models: Sequence[str], *, timeout: float = 20) -> None:
+    def __init__(
+        self,
+        api_key: str | None,
+        models: Sequence[str],
+        *,
+        timeout: float = 20,
+        base_url: str | None = None,
+        proxy_secret: str | None = None,
+    ) -> None:
         self.models = list(models)
         self._client = (
             genai.Client(
                 api_key=api_key,
                 http_options=types.HttpOptions(
-                    timeout=int(timeout * 1000), retry_options=types.HttpRetryOptions(attempts=1)
+                    timeout=int(timeout * 1000),
+                    retry_options=types.HttpRetryOptions(attempts=1),
+                    base_url=base_url,
+                    headers={PROXY_SECRET_HEADER: proxy_secret} if proxy_secret else None,
                 ),
             )
             if api_key

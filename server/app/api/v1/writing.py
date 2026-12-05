@@ -73,7 +73,12 @@ from app.services.practice import (
 
 router = APIRouter(prefix="/writing", tags=["writing"])
 content_adapter: TypeAdapter[WritingContent] = TypeAdapter(WritingContent)
-reviewer = GeminiClient(settings.gemini_api_key, settings.gemini_text_models)
+reviewer = GeminiClient(
+    settings.gemini_api_key,
+    settings.gemini_text_models,
+    base_url=settings.gemini_base_url,
+    proxy_secret=settings.gemini_proxy_secret,
+)
 
 
 @router.get("/kanji/{practice_id}", response_model=KanjiPracticeResponse)
